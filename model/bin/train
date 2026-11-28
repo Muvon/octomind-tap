@@ -218,6 +218,9 @@ if [ -f data/eval_real.jsonl ]; then
   echo
   echo "==> eval_skills.py — does the right skill load for a task brief (eval briefs)"
   $PY scripts/eval_skills.py --model "$LAST_RUN" --json "$LAST_RUN/skills.json" | tee "$LAST_RUN/skills.txt" | tail -n 3
+  echo
+  echo "==> eval_skills.py --real — does the right skill load for a real-user prompt"
+  $PY scripts/eval_skills.py --model "$LAST_RUN" --real --json "$LAST_RUN/skills-real.json" | tee "$LAST_RUN/skills-real.txt" | tail -n 5
 else
   echo
   echo "==> eval_real.jsonl missing — skipping real-user eval"
@@ -252,6 +255,9 @@ if [ $SKIP_EXPORT -eq 0 ]; then
     echo
     echo "==> eval_skills.py — int8 ONNX graph"
     $PY scripts/eval_skills.py --model "$LAST_RUN/onnx" --json "$LAST_RUN/onnx/skills.json" | tee "$LAST_RUN/onnx/skills.txt" | tail -n 3
+    echo
+    echo "==> eval_skills.py --real — int8 ONNX graph"
+    $PY scripts/eval_skills.py --model "$LAST_RUN/onnx" --real --json "$LAST_RUN/onnx/skills-real.json" | tee "$LAST_RUN/onnx/skills-real.txt" | tail -n 5
     echo
     echo "==> dump_scores.py + calibrate_cpus.py — this machine only"
     $PY scripts/dump_scores.py --model "$LAST_RUN/onnx" --out "$LAST_RUN/scores/$(uname -m).json"

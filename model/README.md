@@ -27,21 +27,25 @@ The model:
   contrastive fine-tune. The runtime loads the ONNX graph with
   int8-stored weights (30 MB, fp32 arithmetic) and reads at most 512
   tokens of a text.
-- Measured 2026-11 on that graph, identical on ARM, x86 and x86 with
-  VNNI, against the weights published 2026-09 (scored on ARM; their
-  graph scored differently per CPU):
+- Measured 2026-11-28 on that graph (revision `109d5de0`), on x86 with
+  VNNI, at the constants octomind runs it with (threshold / margin):
+  0.68 / 0.05 for capabilities and skills, 0.66 / 0.05 for routing.
 
-  | | 2026-09 weights | 2026-11 weights |
-  | --- | --- | --- |
-  | Capability: right one activated (`eval_real`, 1,384 prompts) | 0.809 (0.796 on x86) | 0.837 |
-  | Capability: activated on a prompt that needs none (90 prompts) | 0.033 (0.022 on x86) | 0.022 |
-  | Routing: brief ranks its own agent first (2,184 briefs, own domain) | 0.682 | 0.824 |
-  | Routing: brief handed to its agent | 0.304 | 0.456 |
-  | Routing: brief handed to a wrong agent | 0.024 | 0.011 |
+  | | Result |
+  | --- | --- |
+  | Capability: right one activated (`eval_real`, 814 prompts) | 0.904 |
+  | Capability: activated on a prompt that needs none (90 prompts) | 0.011 |
+  | Routing: brief ranks its own agent first (2,304 briefs, 33 agents) | 0.558 |
+  | Routing: brief handed to its agent | 0.161 |
+  | Routing: brief handed to a wrong agent | 0.028 |
+  | Skill: right one loaded for a task brief (1,920 brief-skill pairs) | 0.755 |
+  | Skill: loaded for a brief of other work (14,076 pairs) | 0.040 |
+  | Skill: right one loaded for an `eval_real` prompt (610 prompts) | 0.953 |
+  | Skill: loaded for an `eval_real` prompt of another skill | 0.031 |
 
-  Each column is at the constants octomind runs those weights with
-  (threshold / margin): 0.65 / 0.06 for capabilities and 0.67 / 0.04 for
-  routing in 2026-09, 0.68 / 0.05 and 0.66 / 0.05 in 2026-11.
+  `baseline/` holds the reports behind these numbers. The `eval_real`
+  prompts are generated from the trigger phrases with typos and follow-up
+  wording, so they are an easier set than the task briefs.
 - Before 2026-09 the same repo held a BGE-small-en-v1.5 fine-tune. The
   base bake-off (`scripts/compare_bases.py` on the raw trigger corpus,
   each model at its own best operating point) put granite at gate 0.846
@@ -353,6 +357,14 @@ skill missed and the ones that loaded it by mistake; `--json <path>` writes
 the three lines as numbers. The skills counted in the summary are those that
 head a brief's `skills` list.
 
+The briefs are written by a model. `--real` scores real-user prompts in their
+place: the rows of `data/eval_real.jsonl` whose gold label is a skill, which
+`eval_gate.py` leaves out because it scores capability and null rows only.
+A prompt is scored once in a session of every agent its skill is offered to,
+and the last line counts the prompts scored and the ones skipped because
+their skill has no rule or no agent. Read both runs before a publish: a
+skill result on briefs alone has no real-user check.
+
 ## Publish gate
 
 `bin/publish` runs `eval_gate.py` against `eval_baselines.json` before
@@ -368,7 +380,7 @@ why in the commit message).
 There is one baseline, the shipped model scored on the current corpus:
 `eval_baselines.json` for the gate above, and `baseline/` with its audit,
 gate, routing and skill reports (`audit.txt`, `gate.txt`, `route.txt`,
-`skills.txt`, `skills.json`). Rewrite both after a corpus rebuild, before
+`skills.txt`, `skills.json`, `skills-real.txt`, `skills-real.json`). Rewrite both after a corpus rebuild, before
 gating a candidate, and again when a new model is rolled out.
 
 ## Runtime threshold calibration

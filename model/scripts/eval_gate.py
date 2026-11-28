@@ -46,6 +46,9 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import skill_rules  # noqa: E402
+
 
 # ---------------------------------------------------------------------------
 # Encoders
@@ -152,17 +155,26 @@ def load_encoder(model_path: str, onnx_file: str | None):
 def load_capability_eval_rows(eval_path: Path, triggers_by_cap: dict[str, set[str]]) -> list[dict]:
     """eval_real rows for the capability gate: null rows and rows whose gold label is a capability.
 
-    A row whose label is a skill (or anything else with no capability triggers)
-    cannot be the right answer of a decision that never offers that label, so
-    it is left out; the count per row kind is printed."""
+    A row whose label is a skill cannot be the right answer of a decision that
+    never offers that label, so it is left out here and `eval_skills.py --real`
+    scores it; the count per row kind is printed. A label that is neither a
+    capability nor a skill would be scored by no check, so it stops the run."""
     rows = [json.loads(line) for line in eval_path.read_text().splitlines() if line.strip()]
     kept = [r for r in rows if r.get("label") is None or r["label"] in triggers_by_cap]
-    left_out = defaultdict(int)
+    skill_names = set(skill_rules.load_skills())
+    left_out, unscored = defaultdict(int), defaultdict(int)
     for r in rows:
-        if r.get("label") is not None and r["label"] not in triggers_by_cap:
+        if r.get("label") is None or r["label"] in triggers_by_cap:
+            continue
+        if r["label"] in skill_names:
             left_out[r.get("kind", "")] += 1
+        else:
+            unscored[r["label"]] += 1
+    if unscored:
+        raise SystemExit(f"{eval_path}: rows labelled with neither a capability nor a skill, which no check "
+                         f"scores: {dict(sorted(unscored.items()))}. Relabel or remove them.")
     if left_out:
-        print(f"eval rows left out of the capability gate (label is not a capability): "
+        print(f"eval rows left out of the capability gate (label is a skill, scored by eval_skills.py --real): "
               f"{sum(left_out.values())} of {len(rows)} {dict(sorted(left_out.items()))}")
     return kept
 

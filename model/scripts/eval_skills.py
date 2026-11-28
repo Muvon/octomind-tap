@@ -3,6 +3,11 @@
 
   uv run python scripts/eval_skills.py --model checkpoints/<run> [--split eval] [--agent NAME ...]
                                        [--misses SKILL] [--limit N] [--json out.json]
+  uv run python scripts/eval_skills.py --model checkpoints/<run> --real
+
+`--real` scores the prompts of `data/eval_real.jsonl` whose gold label is a
+skill, the rows `eval_gate.py` leaves out, in place of the task briefs: each
+prompt once in a session of every agent its skill is offered to.
 
 `--model` is a sentence-transformers directory (fp32 weights), an `onnx/`
 directory holding `model_quantized.onnx` (the graph the runtime loads), or a hub
@@ -58,6 +63,7 @@ MISSES_SHOWN = 12
 BATCH = 32
 OWN_TARGET, OTHER_TARGET = 0.70, 0.08
 MODES = ("kw", "full", "reach")
+REAL_SPLIT = "real"  # the split name of the rows built from eval_real.jsonl
 SNAPSHOT_FILES = ["onnx/model_quantized.onnx", "tokenizer.json", "1_Pooling/config.json"]
 
 _UNSUPPORTED_REGEX = re.compile(r"\(\?[=!<]|\\[1-9]")
@@ -241,6 +247,34 @@ def load_briefs(path: Path, skills: dict[str, skill_rules.Skill]) -> list[dict]:
     return rows
 
 
+def load_real_prompts(path: Path, skills: dict[str, skill_rules.Skill]) -> tuple[list[dict], int, dict[str, int]]:
+    """The real-user prompts whose gold label is a skill, as rows `evaluate` takes.
+
+    `eval_gate.py` scores the rows of `data/eval_real.jsonl` labelled with a capability
+    (and the null rows) and leaves these out. A prompt is scored once in a session of
+    every agent its skill is offered to. Returns (rows, prompts scored, prompts skipped
+    per skill that no agent loads by itself).
+    """
+    rows, scored, manual_only = [], 0, defaultdict(int)
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        prompt = json.loads(line)
+        skill = skills.get(prompt["label"])
+        if skill is None:
+            continue
+        if "*" in skill.domains:
+            raise SystemExit(f"{prompt['label']} is offered to every agent: name the agents to score it for")
+        if not skill.domains or not skill.groups:
+            manual_only[prompt["label"]] += 1
+            continue
+        scored += 1
+        for agent in skill.domains:
+            rows.append({"agent": agent, "skills": [prompt["label"]], "split": REAL_SPLIT,
+                         "brief": prompt["intent"], "source": f"eval_real {prompt['kind']}"})
+    return rows, scored, dict(manual_only)
+
+
 def evaluate(embedder, skills: dict[str, skill_rules.Skill], all_rows: list[dict], split: str,
              agents: list[str] = (), misses_skill: str | None = None):
     """Hit counts per mode and skill, the per-skill table order, and the misses of `misses_skill`.
@@ -348,6 +382,9 @@ def main() -> int:
                     help="sentence-transformers dir, onnx/ dir, or hub id[@revision] (its onnx/model_quantized.onnx)")
     ap.add_argument("--repo", type=Path, default=skill_rules.REPO, help="tap checkout holding skills/ and agents/")
     ap.add_argument("--briefs", type=Path, default=root / "data" / "agent_briefs.jsonl")
+    ap.add_argument("--real", type=Path, nargs="?", const=root / "data" / "eval_real.jsonl", default=None,
+                    help="score the real-user prompts labelled with a skill (default data/eval_real.jsonl) "
+                         "instead of the task briefs")
     ap.add_argument("--split", default="eval", choices=["train", "eval"])
     ap.add_argument("--agent", nargs="*", default=[], help="only briefs of these agents")
     ap.add_argument("--misses", help="list the briefs a skill missed and the ones that loaded it by mistake")
@@ -356,9 +393,13 @@ def main() -> int:
     args = ap.parse_args()
 
     skills = skill_rules.load_skills(args.repo)
-    all_rows = load_briefs(args.briefs, skills)
+    if args.real:
+        all_rows, real_prompts, manual_only = load_real_prompts(args.real, skills)
+        split = REAL_SPLIT
+    else:
+        all_rows, split = load_briefs(args.briefs, skills), args.split
     embedder = load_embedder(args.model)
-    hits, primary, missed, noise = evaluate(embedder, skills, all_rows, args.split, args.agent, args.misses)
+    hits, primary, missed, noise = evaluate(embedder, skills, all_rows, split, args.agent, args.misses)
 
     for problem in unsupported_rules(skills):
         print("BAD RULE", problem)
@@ -375,15 +416,21 @@ def main() -> int:
     totals = summarize(hits, primary, args.agent, print_table=True)
     print()
     for mode in MODES:
-        print(summary_line(args.split, mode, totals[mode]))
+        print(summary_line(split, mode, totals[mode]))
     # The denominators: a change in either count moves every rate above.
-    n_briefs = sum(1 for r in all_rows if r["split"] == args.split and (not args.agent or r["agent"] in args.agent))
+    n_briefs = sum(1 for r in all_rows if r["split"] == split and (not args.agent or r["agent"] in args.agent))
     n_measured = len({s for r in all_rows for s in r["skills"]})
-    print(f"scored {n_briefs} {args.split} briefs; {totals['full']['skills']} skills counted in the summary "
+    print(f"scored {n_briefs} {split} briefs; {totals['full']['skills']} skills counted in the summary "
           f"(of {n_measured} carried by any brief)")
+    counts = {"briefs": n_briefs, "skills_counted": totals["full"]["skills"], "skills_measured": n_measured}
+    if args.real:
+        skipped = sum(manual_only.values())
+        print(f"{args.real.name}: {real_prompts + skipped} prompts are labelled with a skill; {real_prompts} scored, "
+              f"once per agent the skill is offered to; {skipped} skipped, their skill has no rule or no agent: "
+              f"{sorted(manual_only)}")
+        counts.update(prompts=real_prompts, prompts_skipped=skipped)
     if args.json:
-        counts = {"briefs": n_briefs, "skills_counted": totals["full"]["skills"], "skills_measured": n_measured}
-        args.json.write_text(json.dumps({"model": args.model, **counts, **to_numbers(args.split, totals)}, indent=2))
+        args.json.write_text(json.dumps({"model": args.model, **counts, **to_numbers(split, totals)}, indent=2))
     return 0
 
 

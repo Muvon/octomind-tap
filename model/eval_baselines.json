@@ -1,14 +1,14 @@
 {
-  "model": "muvon/octomind-embed@c3ecf962aaddbd7d025c35d726dd2d5724861c04 (onnx/model_quantized.onnx)",
+  "model": "muvon/octomind-embed",
   "n_eval": 904,
   "n_positives": 814,
   "n_nulls": 90,
   "top1_acc": 0.9778869778869779,
   "top3_acc": 0.9877149877149877,
-  "gate_acc": 0.9103194103194103,
-  "abstain_on_pos": 0.06756756756756757,
+  "gate_acc": 0.9017199017199017,
+  "abstain_on_pos": 0.07616707616707617,
   "null_fpr": 0.011111111111111112,
-  "mean_top1_margin": 0.1415473169567597,
+  "mean_top1_margin": 0.14238682449163503,
   "per_kind": {
     "ambiguous": {
       "n": 8,
@@ -27,18 +27,18 @@
     },
     "cross_domain_shell": {
       "n": 7,
-      "correct": 2,
-      "rate": 0.2857142857142857
+      "correct": 1,
+      "rate": 0.14285714285714285
     },
     "follow_up": {
       "n": 241,
-      "correct": 224,
-      "rate": 0.9294605809128631
+      "correct": 221,
+      "rate": 0.91701244813278
     },
     "multi_turn": {
       "n": 25,
-      "correct": 12,
-      "rate": 0.48
+      "correct": 13,
+      "rate": 0.52
     },
     "off_topic": {
       "n": 10,
@@ -52,8 +52,8 @@
     },
     "positive": {
       "n": 462,
-      "correct": 440,
-      "rate": 0.9523809523809523
+      "correct": 437,
+      "rate": 0.9458874458874459
     },
     "sarcastic_feedback": {
       "n": 14,
@@ -62,8 +62,8 @@
     },
     "typo_casual": {
       "n": 77,
-      "correct": 63,
-      "rate": 0.8181818181818182
+      "correct": 62,
+      "rate": 0.8051948051948052
     },
     "vague": {
       "n": 21,
@@ -79,8 +79,8 @@
     },
     "browser": {
       "n": 12,
-      "correct": 8,
-      "rate": 0.6666666666666666
+      "correct": 9,
+      "rate": 0.75
     },
     "calendar": {
       "n": 11,
@@ -89,8 +89,8 @@
     },
     "captions": {
       "n": 10,
-      "correct": 9,
-      "rate": 0.9
+      "correct": 8,
+      "rate": 0.8
     },
     "codesearch-graph": {
       "n": 12,
@@ -99,8 +99,8 @@
     },
     "codesearch-semantic": {
       "n": 13,
-      "correct": 13,
-      "rate": 1.0
+      "correct": 12,
+      "rate": 0.9230769230769231
     },
     "codesearch-structural": {
       "n": 10,
@@ -109,8 +109,8 @@
     },
     "composition": {
       "n": 10,
-      "correct": 9,
-      "rate": 0.9
+      "correct": 8,
+      "rate": 0.8
     },
     "core": {
       "n": 10,
@@ -119,8 +119,8 @@
     },
     "customer-management": {
       "n": 10,
-      "correct": 9,
-      "rate": 0.9
+      "correct": 8,
+      "rate": 0.8
     },
     "database-postgres": {
       "n": 14,
@@ -214,8 +214,8 @@
     },
     "lead-enrichment": {
       "n": 10,
-      "correct": 9,
-      "rate": 0.9
+      "correct": 10,
+      "rate": 1.0
     },
     "legal-ca": {
       "n": 10,
@@ -264,8 +264,8 @@
     },
     "memory-read": {
       "n": 11,
-      "correct": 8,
-      "rate": 0.7272727272727273
+      "correct": 7,
+      "rate": 0.6363636363636364
     },
     "memory-write": {
       "n": 12,
@@ -369,8 +369,8 @@
     },
     "runtime": {
       "n": 10,
-      "correct": 6,
-      "rate": 0.6
+      "correct": 5,
+      "rate": 0.5
     },
     "scraping": {
       "n": 12,
@@ -384,8 +384,8 @@
     },
     "shell": {
       "n": 26,
-      "correct": 12,
-      "rate": 0.46153846153846156
+      "correct": 11,
+      "rate": 0.4230769230769231
     },
     "slides": {
       "n": 10,
@@ -399,8 +399,8 @@
     },
     "stock": {
       "n": 10,
-      "correct": 9,
-      "rate": 0.9
+      "correct": 8,
+      "rate": 0.8
     },
     "svelte": {
       "n": 10,
@@ -429,18 +429,18 @@
     },
     "versioning": {
       "n": 10,
-      "correct": 10,
-      "rate": 1.0
+      "correct": 9,
+      "rate": 0.9
     },
     "video-editing": {
       "n": 10,
-      "correct": 7,
-      "rate": 0.7
+      "correct": 6,
+      "rate": 0.6
     },
     "video-gen": {
       "n": 10,
-      "correct": 9,
-      "rate": 0.9
+      "correct": 10,
+      "rate": 1.0
     },
     "voice": {
       "n": 10,
@@ -462,6 +462,6 @@
     "top_k": 3,
     "threshold": 0.68,
     "margin": 0.05,
-    "backend": "onnx"
+    "backend": "safetensors"
   }
 }

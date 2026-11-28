@@ -71,8 +71,8 @@ What runs (`bin/train`):
 4. `build_dataset.py` — `pairs.jsonl`, `triplets.jsonl`, `holdout.jsonl`, `raw_triggers.jsonl` (the un-augmented corpus the runtime embeds: trigger phrases and skill `semantic()` phrases without their thresholds, each row marked `capability` or `skill`; the capability gate scores against the capability rows only and skips `eval_real` rows labelled with a skill), `agent_pairs.jsonl`, `agent_triplets.jsonl`, `raw_agents.jsonl` (the 34 agent texts the runtime embeds) and `skill_brief_pairs.jsonl` (train briefs against a phrase of each skill they carry), with the `_oos` sink label, multi-turn surfaces, and hard-negative mining. Paraphrases in `intents.jsonl` whose label or source trigger is not in the catalog are dropped.
 5. `train.py` — CachedMNRL + Matryoshka: `train.max_steps` over the capability and agent files (`round_robin`), then `train.agent_steps` over the agent files and the skill pairs. Capability files train at `loss.scale` (10), agent files at `loss.agent_scale` (50) with batches of `train.agent_batch_size` (33), skill pairs at `loss.skill_scale` (10).
 6. `model_soup.py` + `compare_bases.py --skill-eval` — sweep `soup.alphas` against the base and keep the fine-tune or blend with the highest sum of capability gate accuracy, routing handoff rate and skill right-rate.
-7. `eval.py` (holdout), `eval_gate.py` (`eval_real`, informational here), `eval_route.py` (does a brief reach its agent among all 34: top-1, handoff, wrong) and `eval_skills.py` (replays the runtime's skill rule engine on the eval briefs: right skill loaded, wrong skill loaded).
-8. `export_onnx.py` (fp32 graph + int8-stored graph, checked against each other), then `eval_gate.py`, `eval_route.py`, `eval_skills.py`, `dump_scores.py` and `calibrate_cpus.py` on the graph the runtime loads.
+7. `eval.py` (holdout), `eval_gate.py` (`eval_real`, informational here), `eval_route.py` (does a brief reach its agent among all 34: top-1, handoff, wrong) and `eval_skills.py` (replays the runtime's skill rule engine on the eval briefs: right skill loaded, wrong skill loaded), then `eval_skills.py --real` on the `eval_real` prompts whose label is a skill. `eval_gate.py` scores the capability and null rows of `eval_real` and stops on a row whose label is neither a capability nor a skill, so every row is scored by one of the two.
+8. `export_onnx.py` (fp32 graph + int8-stored graph, checked against each other), then `eval_gate.py`, `eval_route.py`, `eval_skills.py` (briefs, then `--real`), `dump_scores.py` and `calibrate_cpus.py` on the graph the runtime loads.
 
 Other flags: `--skip-build` (reuse `data/`), `--skip-export`, `--ft checkpoints/<dir>` (redo soup, eval, export, and calibration on an existing run), `--iterations N` (re-mine capability triplets from the previous round's mistakes), `--legacy` (diagnostic `model.fit` path).
 
@@ -93,7 +93,7 @@ uv run python scripts/eval_runtime_gate.py --model checkpoints/<run>/onnx   # oc
 - `octomind/src/mcp/orchestration/tap_route.rs` — `ROUTE_THRESHOLD`, `ROUTE_MARGIN`
 - `model/configs/default.yaml` — `eval.runtime_threshold`, `eval.runtime_margin`, `eval.route_threshold`, `eval.route_margin` (the publish gate and `eval_route.py` score at these)
 
-The 2026-11 model runs at 0.68 / 0.05 for capabilities and 0.66 / 0.05 for routing, and scores identically on ARM, x86 and x86 with VNNI. The graph shipped 2026-09 quantized activations per batch and scored the same text up to 0.08 apart between ARM and x86; the per-CPU dumps are the check that this has not come back.
+The model published 2026-11-28 runs at 0.68 / 0.05 for capabilities and 0.66 / 0.05 for routing, measured on x86 with VNNI. A graph can score the same text differently per CPU kind: the one shipped 2026-09 quantized activations per batch and was up to 0.08 apart between ARM and x86. The per-CPU dumps are the check that this has not come back, so add the ARM dump before changing these constants.
 
 ### Publishing
 
@@ -167,7 +167,7 @@ Publishing and forgetting `--write-baseline` leaves the next publish gating agai
 
 - [ ] Trigger, semantic-phrase or agent-description change → full rebuild with `--llm --resume`, not `--skip-build`?
 - [ ] Training run inside tmux or nohup?
-- [ ] Winner evaluated on holdout, `eval_real`, `eval_route.py` and `eval_skills.py`; ONNX graphs exported and the small one scored?
+- [ ] Winner evaluated on holdout, `eval_real`, `eval_route.py` and `eval_skills.py` (eval briefs and `--real`); ONNX graphs exported and the small one scored?
 - [ ] Thresholds calibrated over dumps from every CPU kind and copied into `capability.rs`, `skill.rs`, `tap_route.rs`, and `configs/default.yaml`?
 - [ ] `eval_runtime_gate.py` reports PASS for octomind's fixtures?
 - [ ] Gate run against the incumbent rescored on the current corpus, with `eval_baselines.json` and `baseline/` rewritten and committed?

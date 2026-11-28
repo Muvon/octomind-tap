@@ -1,0 +1,41 @@
+{
+  "model": "muvon/octomind-embed@109d5de02f48d5399213eb79b42b4755ea433572",
+  "briefs": 980,
+  "skills_counted": 61,
+  "skills_measured": 61,
+  "prompts": 610,
+  "prompts_skipped": 0,
+  "split": "real",
+  "modes": {
+    "kw": {
+      "own_hit": 684,
+      "own_n": 980,
+      "other_hit": 232,
+      "other_n": 10620,
+      "skills_ok": 29,
+      "skills": 61,
+      "right_rate": 0.6979591836734694,
+      "wrong_rate": 0.021845574387947268
+    },
+    "full": {
+      "own_hit": 934,
+      "own_n": 980,
+      "other_hit": 329,
+      "other_n": 10620,
+      "skills_ok": 51,
+      "skills": 61,
+      "right_rate": 0.9530612244897959,
+      "wrong_rate": 0.030979284369114877
+    },
+    "reach": {
+      "own_hit": 935,
+      "own_n": 980,
+      "other_hit": 571,
+      "other_n": 10620,
+      "skills_ok": 46,
+      "skills": 61,
+      "right_rate": 0.9540816326530612,
+      "wrong_rate": 0.05376647834274953
+    }
+  }
+}

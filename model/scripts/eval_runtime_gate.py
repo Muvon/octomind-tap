@@ -12,7 +12,7 @@ the octomind sources.
       capability_routing_fixtures_match_expected_caps
       capability_routing_diversity_fixtures
   src/mcp/orchestration/tap_route_tests.rs
-      developer_tasks_reach_their_specialist_and_foreign_tasks_reach_none
+      tasks_reach_the_agent_of_their_field_and_uncovered_tasks_reach_none
 
 Besides pass/fail it lists the fixtures whose decision sits within
 `--edge` of flipping. The int8 graph scores a few hundredths differently per
@@ -205,11 +205,11 @@ def run_capability_tests(source: str, gate: Gate, top_k: int, min_chars: int, ed
 
 
 def run_route_test(source: str, gate: Gate, edge: float) -> bool:
-    name = "developer_tasks_reach_their_specialist_and_foreign_tasks_reach_none"
+    name = "tasks_reach_the_agent_of_their_field_and_uncovered_tasks_reach_none"
     source = strip_comments(source)
-    roster = tuples(source, "const DEVELOPER_ROSTER", rf"\(\s*{_STRING}\s*,\s*{_STRING}\s*,\s*{_STRING}{_END}")
-    tasks = tuples(source, "const DEVELOPER_TASKS", rf"\(\s*{_STRING}\s*,\s*(?:Some\({_STRING}\)|None){_END}")
-    max_missed = int(re.search(r"const MAX_MISSED_DEVELOPER_TASKS: usize = (\d+);", source).group(1))
+    roster = tuples(source, "const AGENT_ROSTER", rf"\(\s*{_STRING}\s*,\s*{_STRING}\s*,\s*{_STRING}{_END}")
+    tasks = tuples(source, "const AGENT_TASKS", rf"\(\s*{_STRING}\s*,\s*(?:Some\({_STRING}\)|None){_END}")
+    max_missed = int(re.search(r"const MAX_MISSED_AGENT_TASKS: usize = (\d+);", source).group(1))
 
     tags = [unescape(tag) for tag, _, _ in roster]
     vecs = gate.embed([f"{unescape(title)}. {unescape(description)}" for _, title, description in roster])
