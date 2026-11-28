@@ -365,6 +365,12 @@ upload. Fails if:
 Override with `bin/publish --force` only for emergencies (and record
 why in the commit message).
 
+There is one baseline, the shipped model scored on the current corpus:
+`eval_baselines.json` for the gate above, and `baseline/` with its audit,
+gate, routing and skill reports (`audit.txt`, `gate.txt`, `route.txt`,
+`skills.txt`, `skills.json`). Rewrite both after a corpus rebuild, before
+gating a candidate, and again when a new model is rolled out.
+
 ## Runtime threshold calibration
 
 The runtime compares cosines against constants that only fit one set of

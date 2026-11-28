@@ -1,0 +1,47 @@
+eval rows left out of the capability gate (label is not a capability): 570 of 1474 {'follow_up': 171, 'positive': 342, 'typo_casual': 57}
+onnx encoder: onnx/model_quantized.onnx  pooling=cls
+
+model:           muvon/octomind-embed@c3ecf962aaddbd7d025c35d726dd2d5724861c04
+eval set:        n=904 (positives=814, nulls=90)
+gate settings:   top_k=3  threshold=0.68  margin=0.05
+
+top1_acc:         0.978     ← positives ranked first
+top3_acc:         0.988     ← gold in top-3
+gate_acc:         0.910     ← runtime gate fires AND picks right
+abstain_on_pos:   0.068     ← positive but gate abstained (recall loss)
+null_fpr:         0.011     ← NULL prompt but gate fired (false positive)
+mean_top1_margin: 0.142     ← top1-top2 on correct positives
+
+per-kind breakdown:
+  ambiguous              n=   8  correct=   7  rate=0.875
+  chitchat               n=  28  correct=  28  rate=1.000
+  compound               n=   2  correct=   0  rate=0.000
+  cross_domain_shell     n=   7  correct=   2  rate=0.286
+  follow_up              n= 241  correct= 224  rate=0.929
+  multi_turn             n=  25  correct=  12  rate=0.480
+  off_topic              n=  10  correct=  10  rate=1.000
+  paste_dump             n=   9  correct=   9  rate=1.000
+  positive               n= 462  correct= 440  rate=0.952
+  sarcastic_feedback     n=  14  correct=  14  rate=1.000
+  typo_casual            n=  77  correct=  63  rate=0.818
+  vague                  n=  21  correct=  21  rate=1.000
+
+weakest 10 capabilities (recall on positives):
+  publish-instagram                n= 10  correct=  4  rate=0.400
+  shell                            n= 26  correct= 12  rate=0.462
+  avatar                           n= 10  correct=  6  rate=0.600
+  runtime                          n= 10  correct=  6  rate=0.600
+  browser                          n= 12  correct=  8  rate=0.667
+  video-editing                    n= 10  correct=  7  rate=0.700
+  edge-hosting                     n= 11  correct=  8  rate=0.727
+  memory-read                      n= 11  correct=  8  rate=0.727
+  codesearch-structural            n= 10  correct=  8  rate=0.800
+  device-mobile                    n= 10  correct=  8  rate=0.800
+
+  note: small-label drop (not gated, n=10 < 20) 'avatar': 0.600 < 0.800
+  note: small-label drop (not gated, n=11 < 20) 'calendar': 0.909 < 1.000
+  note: small-label drop (not gated, n=11 < 20) 'edge-hosting': 0.727 < 0.818
+  note: small-label drop (not gated, n=10 < 20) 'programming-swift': 0.800 < 0.900
+  note: small-label drop (not gated, n=10 < 20) 'video-editing': 0.700 < 0.900
+
+OK — no regression vs eval_baselines.json

@@ -735,6 +735,11 @@ def maybe_multi_turn(surface: str, rng: random.Random, ratio: float) -> str | No
 # Hard negative mining
 # ---------------------------------------------------------------------------
 
+# Phrases embedded per label to place its centroid. A label has about 2,300 phrases built
+# from the same templates, so a sample gives the same neighbours as all of them, and
+# embedding all of them takes hours on a CPU box.
+CENTROID_SAMPLE = 256
+
 
 def mine_hard_negatives(
     triplets_path: Path,
@@ -753,8 +758,12 @@ def mine_hard_negatives(
 
     labels = sorted(train_surfaces.keys())
     centroids: dict[str, np.ndarray] = {}
+    sample_rng = random.Random(seed)
     for label in labels:
-        v = model.encode(train_surfaces[label], normalize_embeddings=True, convert_to_numpy=True)
+        surfaces = train_surfaces[label]
+        if len(surfaces) > CENTROID_SAMPLE:
+            surfaces = sample_rng.sample(surfaces, CENTROID_SAMPLE)
+        v = model.encode(surfaces, normalize_embeddings=True, convert_to_numpy=True)
         c = v.mean(axis=0)
         n = np.linalg.norm(c) + 1e-9
         centroids[label] = c / n

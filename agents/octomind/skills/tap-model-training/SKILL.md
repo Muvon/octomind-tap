@@ -98,24 +98,23 @@ The 2026-11 model runs at 0.68 / 0.05 for capabilities and 0.66 / 0.05 for routi
 ### Publishing
 
 ```bash
-HF_TOKEN=hf_... bin/publish --run checkpoints/<dir> --baseline eval_baselines.shipped-<sha>.json
+HF_TOKEN=hf_... bin/publish --run checkpoints/<dir>
 ```
 
 `bin/publish` gates twice, the fp32 safetensors and then `onnx/model_quantized.onnx`, and aborts on regression (top-1 drop > 0.01, null FPR rise > 0.01, per-label recall drop > 0.05). Per-label recall only gates labels with at least `--per-label-min-n` positives (default 20): a 10-row label moves in 0.1 steps, so its one flipped prompt prints as a note instead of blocking. It warns when the int8 graph is missing — export it first, since the runtime prefers it. `--force`/`--skip-gate` are for documented emergencies; `--dry-run` prints without uploading.
 
-### Gate the candidate against the incumbent, not a stale baseline
+### Gate the candidate against the incumbent on the current corpus
 
-`eval_baselines.json` describes the graph that was current when it was written. It goes stale the moment the corpus is rebuilt, and then it measures the dataset change, not the model: the incumbent fails it too. Rescore the shipped graph on today's `data/eval_real.jsonl` first, then gate the candidate against that file:
+There is one baseline: `eval_baselines.json` holds the gate scores of the shipped graph, and `baseline/` holds its audit, gate, routing and skill reports (`audit.txt`, `gate.txt`, `route.txt`, `skills.txt`, `skills.json`). A corpus rebuild changes those scores, and a baseline from the old corpus then measures the dataset change, not the model: the incumbent fails it too. So rescore the shipped graph on today's `data/eval_real.jsonl` first, overwriting the baseline, then gate the candidate:
 
 ```bash
 INC=<checkpoint of HF main>    # confirm by sha256, not by name
-uv run python scripts/eval_gate.py --model $INC --write-baseline eval_baselines.shipped-<sha>.json
-uv run python scripts/eval_gate.py --model <candidate> --baseline eval_baselines.shipped-<sha>.json
-uv run python scripts/eval_gate.py --model <candidate>/onnx --onnx-file model_quantized.onnx \
-    --baseline eval_baselines.shipped-<sha>.json
+uv run python scripts/eval_gate.py --model $INC --write-baseline eval_baselines.json
+uv run python scripts/eval_gate.py --model <candidate>
+uv run python scripts/eval_gate.py --model <candidate>/onnx --onnx-file model_quantized.onnx
 ```
 
-Build the incumbent from a local copy whose hashes match the hub, not from a fresh download: `sha256sum` on `model.safetensors` and `onnx/model_quantized.onnx` against the LFS oids from `https://huggingface.co/api/models/<repo>/tree/main?expand=true`. Commit the resulting baseline file — it is what every publish compares against until the rollout lands.
+Build the incumbent from a local copy whose hashes match the hub, not from a fresh download: `sha256sum` on `model.safetensors` and `onnx/model_quantized.onnx` against the LFS oids from `https://huggingface.co/api/models/<repo>/tree/main?expand=true`. Commit the rewritten baseline: every publish compares against it until the rollout lands.
 
 ### Ship the pin with the weights
 
@@ -127,7 +126,7 @@ Octolib serves a repo already in its cache without asking the hub whether it cha
 
 Then verify the artifact that landed is the one that was gated: the `onnx/model_quantized.onnx` LFS oid on the hub must equal `sha256sum` of the checkpoint file. A mismatch means the upload pushed a different export.
 
-After the rollout is confirmed, rewrite the rolling baseline from what users now run and commit it:
+After the rollout is confirmed, rewrite the baseline from what users now run and commit it:
 
 ```bash
 uv run python scripts/eval_gate.py --model muvon/octomind-embed --write-baseline eval_baselines.json
@@ -171,7 +170,7 @@ Publishing and forgetting `--write-baseline` leaves the next publish gating agai
 - [ ] Winner evaluated on holdout, `eval_real`, `eval_route.py` and `eval_skills.py`; ONNX graphs exported and the small one scored?
 - [ ] Thresholds calibrated over dumps from every CPU kind and copied into `capability.rs`, `skill.rs`, `tap_route.rs`, and `configs/default.yaml`?
 - [ ] `eval_runtime_gate.py` reports PASS for octomind's fixtures?
-- [ ] Gate run against the incumbent rescored on the current corpus, with the baseline file committed — not against a stale `eval_baselines.json`?
+- [ ] Gate run against the incumbent rescored on the current corpus, with `eval_baselines.json` and `baseline/` rewritten and committed?
 - [ ] `bin/publish` passed the gate without `--force` on both the fp32 and the int8 graph?
 - [ ] `MODEL_REVISION` in `octomind/src/embeddings/mod.rs` bumped to the new hub sha in the same commit as the constants?
 - [ ] Published `onnx/model_quantized.onnx` hash equals the gated checkpoint's?
