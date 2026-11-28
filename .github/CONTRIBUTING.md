@@ -118,7 +118,7 @@ Include a short description of:
 |---------------|----------------|
 | `core` | `recall` |
 | `octofs` | `view`, `text_editor`, `batch_edit`, `extract_lines`, `shell`, `workdir` |
-| `agent` | `agent_*` (delegate to configured sub-agents) |
+| `orchestration` | `tap` for delegation and session variants, `schedule`, `monitor` |
 | `octocode` | `semantic_search`, `remember`, `memorize`, `view_signatures`, `graphrag` and more |
 
 ---

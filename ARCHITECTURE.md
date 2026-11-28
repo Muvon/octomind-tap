@@ -51,7 +51,7 @@ agents/developer/default.toml
 ```
 
 Each `capabilities/<name>/default.toml` is either:
-- A **real file** (built-ins: `core`, `agent`) — no symlink needed
+- A **real file** (built-ins: `core`, `orchestration`) — no symlink needed
 - A **symlink** pointing to the active provider (e.g. `default.toml → duckduckgo.toml`)
 
 Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates** them (`ln -sf`).
@@ -63,9 +63,8 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 | Capability     | Providers              | What it provides                                      |
 |----------------|------------------------|-------------------------------------------------------|
 | `core`         | default (built-in)     | `recall` (folded-context recall, only when attention compression is on); planning is not a tool: a plugin sets the plan — every agent declares it |
-| `agent`        | default (built-in)     | `agent_*` — delegate to your own **configured** sub-agents |
-| `orchestration`| default (built-in)     | `tap` (start copies of the agent, or run other agents matched to the task) + `schedule` (defer/recur loops) + `monitor` — **deliberate grant** |
-| `runtime`      | octomind (built-in)    | `mcp` · `agent`-register · `skill` · `capability` — runtime tool-surface config (**high-trust**; only `octomind` declares it) |
+| `orchestration`| default (built-in)     | `tap` (run copies, delegate to other agents, create session variants, or persist them with explicit user approval) + `schedule` (defer/recur loops) + `monitor` — **deliberate grant** |
+| `runtime`      | octomind (built-in)    | `mcp` · `skill` · `capability` — runtime tool-surface config (**high-trust**; only `octomind` declares it) |
 | `filesystem-read`  | octofs                 | read files, list directories, search file contents (read-only) |
 | `filesystem-write` | octofs                 | create, edit and delete files; several changes to one file in one call; copy line ranges |
 | `shell`            | octofs                 | run shell commands                        |
@@ -95,9 +94,8 @@ Capabilities are grouped by **who needs the tool**. Each tier is its own built-i
 |------|-----------|-------|-----------------|
 | self-management | `core` | `recall` (a plugin sets the plan) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `websearch`, `codesearch-*`, `legal-*`, … | per agent |
-| own sub-agents | `agent` | `agent_*` | agents that run their own *configured* sub-agents (`assistant`, `developer`) |
 | **orchestration** | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves; agents with a `# Uses:` header (`assistant`, `writer`), which also hand tasks to other agents |
-| runtime config | `runtime` | `mcp`, `agent`-register, `skill`, `capability` | **high-trust only**; `octomind` |
+| runtime config | `runtime` | `mcp`, `skill`, `capability` | **high-trust only**; `octomind` |
 
 **The rule — orchestration is for agents that intend to delegate.** An agent declares `core` + the tools its field needs. It declares `orchestration` only to start copies of itself (to scout or review read-only, or to split independent parts) or, with a `# Uses:` header, to hand tasks to other agents. Consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. This is enforced **structurally** — an undeclared tool is physically absent from the agent's context, not merely discouraged in the prompt. `tap`, `schedule` and `monitor` live on a separate built-in **`orchestration` server**, so an agent that declares `core` + `orchestration` resolves to `core:*` (`recall`) + `orchestration:*` (`tap`, `schedule`, `monitor`), while an agent that declares only `core` resolves to `core:*` (`recall`) alone — the orchestration server never enters its tool surface.
 
@@ -155,6 +153,7 @@ A skill can bring tools with it: `capabilities:` in its frontmatter loads them o
 An agent that declares the `orchestration` capability can delegate with the `tap` tool.
 
 - Copies. The agent can start copies of itself: `role` set to its own tag, or no `role` when it has no `# Uses:` header. A base agent that declares `orchestration` also reaches its own variants without a header. Each copy is a fresh session of the same agent. `readonly: true` starts a read-only copy that scouts before a large change or reviews finished work independently. Several writable copies can run at once for independent parts, each on its own files. A copy cannot start further copies.
+- Session variants. Create a session variant with `tap(action="create", name=slug, description=description, system=system, tools=tools)`. Use a variant slug for `name`, list exact tool names (no wildcards) in `tools`, and pass `model` only to override the model. Run it with `tap(action="run", role=returned_tag, prompt=task)`. Only after the user explicitly approves saving that variant, call `tap(action="persist", role=returned_tag)`.
 - Other agents. The `# Uses:` header is a header comment next to `# Title:` and `# Description:`: `# Uses: <entry>[, <entry>…]`. The header exists only on a base agent; a variant has none. An entry is `<ns>`, `<ns>:<variant>` or `*` for every other agent. The header sets which other agents this agent's `tap` runs can be matched to. An agent with the header declares `orchestration`. In this tap two agents carry it: `assistant`, as `# Uses: *`, hands tasks across all fields, and `writer`, as `# Uses: seo`, hands keyword research and SEO passes to `seo`. Agents must not use each other in a loop (`USES_CYCLE`), so `seo` does not list `writer`.
 - Matching. `tap` matches a task to an agent by comparing the brief with each reachable agent's `# Title:` and `# Description:`, so those headers must say the kind of work and the deliverable in the words a task brief would use.
 

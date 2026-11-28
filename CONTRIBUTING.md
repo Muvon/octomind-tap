@@ -223,7 +223,7 @@ The dependency system will:
 | server_ref | Provides |
 |------------|----------|
 | `core` | `recall` — folded-context recall; planning is not a tool: a plugin sets the plan |
-| `agent` | `agent_*` tools — delegate to your own configured sub-agents |
+| `orchestration` | `tap` for delegation and session variants, `schedule`, `monitor` |
 
 ### Adding Custom MCP Servers
 

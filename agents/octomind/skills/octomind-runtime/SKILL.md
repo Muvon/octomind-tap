@@ -49,15 +49,16 @@ Each agent namespace is a directory `agents/<ns>/`. Its base agent is `agents/<n
 |--------|-------|------------|
 | `core` | `recall` (only when compression attention is enabled) | `core` capability |
 | `orchestration` | `tap`, `schedule`, `monitor` | `orchestration` capability |
-| `runtime` | `mcp`, `agent`, `skill`, `capability` | `runtime` capability |
-| `agent` | `agent_<name>` per `[[agents]]` entry | `agent` capability |
+| `runtime` | `mcp`, `skill`, `capability` | `runtime` capability |
 | `local` | scripts in `.agents/tools/` | always, per workdir |
 
-In this tap only `octomind` declares `runtime` and only `assistant` declares `agent`.
+In this tap only `octomind` declares `runtime`.
 
 There is no plan tool: a plugin sets the plan, and `/plan` only displays it.
 
-`tap` actions: `run` (background child; `prompt`, optional `workdir`, optional `role` (the caller's own name starts a copy of itself); without a `role` the runtime compares the prompt with the `# Title:` and `# Description:` of the agents the caller may reach, which are the agents its `# Uses:` header declares, or every installed agent when the caller is not a tap agent, and starts the closest one if it is clearly ahead. A tap agent with no `# Uses:` header and no `role` starts a copy of itself. With the Besydr plugin connected, Besydr's decision model confirms or overrules the pick; when it gives no answer, the pick stands. With no match it starts nothing and reports that no agent matches the task. The result is `{id, role, title, workdir, message}`; pass `session=<id>` to continue a run, otherwise the child starts with zero context), `list`, `stop`, `send`, `capability` (push an intent through the auto-activation path), and `workflow` (list, show, or run a tap workflow in the background). Run ids look like `tap-developer-a3f1c2`; results arrive in a later turn.
+Session variants use `orchestration:tap`. Create a session variant with `tap(action="create", name=slug, description=description, system=system, tools=tools)`. Use a variant slug for `name`, list exact tool names (no wildcards) in `tools`, and pass `model` only to override the model. Run it with `tap(action="run", role=returned_tag, prompt=task)`. Only after the user explicitly approves saving that variant, call `tap(action="persist", role=returned_tag)`.
+
+Other `tap` actions: `run` (background child; `prompt`, optional `workdir`, optional `role` (the caller's own name starts a copy of itself); without a `role` the runtime compares the prompt with the `# Title:` and `# Description:` of the agents the caller may reach, which are the agents its `# Uses:` header declares, or every installed agent when the caller is not a tap agent, and starts the closest one if it is clearly ahead. A tap agent with no `# Uses:` header and no `role` starts a copy of itself. With the Besydr plugin connected, Besydr's decision model confirms or overrules the pick; when it gives no answer, the pick stands. With no match it starts nothing and reports that no agent matches the task. The result is `{id, role, title, workdir, message}`; pass `session=<id>` to continue a run, otherwise the child starts with zero context), `list`, `stop`, `send`, `capability` (push an intent through the auto-activation path), and `workflow` (list, show, or run a tap workflow in the background). Run ids look like `tap-developer-a3f1c2`; results arrive in a later turn.
 
 ### Capability anatomy
 

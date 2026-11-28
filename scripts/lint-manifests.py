@@ -282,7 +282,7 @@ if has_capabilities:
 
 else:
     # Legacy / explicit MCP: external server_refs must be defined under [[mcp.servers]]
-    BUILTIN_SERVERS = {"core", "octofs", "agent", "octocode"}
+    BUILTIN_SERVERS = {"core", "octofs", "octocode"}
     mcp_section = data.get("mcp", {})
     defined_servers = {s["name"] for s in mcp_section.get("servers", []) if "name" in s}
     server_refs = role.get("mcp", {}).get("server_refs", [])

@@ -122,8 +122,8 @@ welcome = "Ready. Working in {{CWD}}"
 reasoning_effort = "high"
 
 [roles.mcp]
-server_refs = ["core", "orchestration", "runtime", "filesystem", "agent"]
-allowed_tools = ["core:*", "orchestration:*", "runtime:*", "filesystem:*", "agent:*"]
+server_refs = ["core", "orchestration", "runtime", "filesystem"]
+allowed_tools = ["core:*", "orchestration:*", "runtime:mcp", "runtime:skill", "runtime:capability", "filesystem:*"]
 ```
 
 `server_refs` lists servers to enable; `allowed_tools` filters them, empty meaning all, `server:*` and trailing-`*` prefixes supported.
@@ -132,7 +132,7 @@ allowed_tools = ["core:*", "orchestration:*", "runtime:*", "filesystem:*", "agen
 
 `[mcp].allowed_tools` is a global fallback when a role does not specify its own.
 
-Builtin servers need no process: `core` (`recall`, only advertised when `[compression.attention]` or its governance is enabled), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (`mcp`, `agent`, `skill`, `capability`), `agent` (one `agent_<name>` tool per `[[agents]]` entry). The `filesystem` server default roles reference is the external octofs server supplied by the built-in tap.
+Builtin servers need no process: `core` (`recall`, only advertised when `[compression.attention]` or its governance is enabled), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (`mcp`, `skill`, `capability`). The `filesystem` server default roles reference is the external octofs server supplied by the built-in tap.
 
 Every server needs `name`, `type` (`builtin`|`http`|`stdio`), `timeout_seconds` (1–3600; an idle deadline that MCP progress notifications reset), and `tools` (filter list, `[]` = all). Optional `auto_bind = ["role"]` includes the server for those roles without a `server_ref`. HTTP adds `url` (required) and `headers`; stdio adds `command` (spawned directly, no shell), `args`, `env` (passed to the child), and `cwd`. Values in `headers` and `env` support `{{ENV:KEY}}`.
 
@@ -142,11 +142,9 @@ Authentication: a static `Authorization` header carries a bearer token and disab
 
 Webhook listeners: `name`, `bind` (e.g. `"0.0.0.0:9876"`, unique per hook), `script` (stdin = HTTP body, stdout = message to inject), `timeout` (default 30, 1–3600). Activate with `octomind run --daemon --format jsonl --hook <name>`.
 
-### `[[commands]]`, `[[agents]]`, `[[prompts]]`
+### `[[commands]]` and `[[prompts]]`
 
 `[[commands]]` fields: `name`, `description`, `command` (`"octomind acp <role>"`), `input_mode` (`last`|`all`|`summary`), `output_mode` (`none`|`append`|`replace`|`last`|`restart`), `output_role` (`assistant`|`user`), optional `workdir`. Model and prompt live in the referenced role, never in the command. Commands run as `/run <name>`.
-
-`[[agents]]`: `name`, `description`, `command` (any ACP server command), optional `workdir` (default `.`). Each becomes an MCP tool `agent_<name>` on the `agent` server.
 
 `[[prompts]]`: `name`, `prompt`, optional `description`. Inserted via `/prompt <name>`.
 

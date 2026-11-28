@@ -66,9 +66,9 @@ The agents are the directories under `agents/`, one per field of work. A new sub
 
 Agents declare capabilities, never MCP servers. At runtime octomind resolves each name to `capabilities/<name>/default.toml` (or the provider chosen in the user's `[capabilities]` config) and merges `[deps] require`, `server_refs`, `allowed_tools` and `[[mcp.servers]]` (deduplicated by name); `bin/load` mirrors this for local checks. Manifests never name a provider.
 
-- Tiers: `core` for every agent; domain capabilities as needed; `agent` for agents that run their own configured sub-agents; `orchestration` for agents that start copies of themselves or hand tasks to other agents; `runtime` only for `octomind`. A skill that needs a tool the agent lacks lists it in its own `capabilities:` frontmatter.
+- Tiers: `core` for every agent; domain capabilities as needed; `orchestration` for agents that start copies of themselves or hand tasks to other agents; `runtime` only for `octomind`. A skill that needs a tool the agent lacks lists it in its own `capabilities:` frontmatter.
 - `allowed_tools`: `server:*` exposes all of a server's tools; `server:tool`, bare names and trailing-`*` prefixes narrow it.
-- Every `server_refs` entry needs a matching `[[mcp.servers]]` block unless it is a built-in (`core`, `octofs`, `agent`, `octocode`).
+- Every `server_refs` entry needs a matching `[[mcp.servers]]` block unless it is a built-in (`core`, `octofs`, `octocode`).
 - Secrets go in stdio `env` or http `headers` as `{{ENV:EXACT_VAR_NAME}}`; octomind passes `env` to the child and withholds the capability until the variable is set. Never put secrets in `args`.
 - npx and uvx servers pin an exact version.
 - To see what exists, list `capabilities/` and read each provider's `# Description:` header.

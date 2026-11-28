@@ -30,7 +30,7 @@ USES_HEADER = "# Uses:"
 USES_ALL = "*"
 CYCLE_SEPARATOR = " → "
 
-BUILTIN_SERVERS = {"core", "octofs", "agent", "octocode"}
+BUILTIN_SERVERS = {"core", "octofs", "octocode"}
 SYSTEM_TAGS = [
     "identity",
     "voice",

@@ -12,6 +12,8 @@ triggers = [
 	"route this request to the right expert",
 	"discover an agent that can handle this",
 	"run a specialist agent for this task",
+	"create a session variant with specific tools",
+	"save this agent variant for future sessions",
 	"coordinate several specialists on this",
 	"hand this work off to another domain",
 	"schedule this to run later",

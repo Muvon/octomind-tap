@@ -172,9 +172,8 @@ welcome = "..."
 | Capability | What it provides | Default provider |
 |------------|-----------------|-----------------|
 | `core` | `recall` — universal self-management (every agent); a plugin sets the plan | built-in |
-| `agent` | `agent_*` — delegate to your configured sub-agents (declared by `assistant` and `developer`) | built-in |
-| `orchestration` | `tap` (start copies of the agent, or hand a task to the agent that fits it) + `schedule` (defer/recur loops) + `monitor` | built-in |
-| `runtime` | `mcp` · `agent`-register · `skill` · `capability` — runtime config (high-trust; only `octomind` declares it) | built-in |
+| `orchestration` | `tap` (delegate work, create session variants, and persist them with explicit user approval) + `schedule` (defer/recur loops) + `monitor` | built-in |
+| `runtime` | `mcp` · `skill` · `capability` — runtime config (high-trust; only `octomind` declares it) | built-in |
 | `filesystem-read` / `filesystem-write` | read files, list directories, search file contents / create, edit and delete files, copy line ranges | `octofs.toml` |
 | `shell` | run shell commands | `octofs.toml` |
 | `codesearch-semantic` | `semantic_search` | `octocode.toml` |

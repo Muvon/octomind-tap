@@ -141,7 +141,7 @@ tools = []
 
 `capabilities/<name>/config.toml` — routing metadata: non-empty `triggers = [...]` (user phrasings for deterministic auto-activation; also training data for the `model/` embedding) and an optional `domains = ["developer"]` hard gate. No Title/Description required.
 
-**Built-in server refs** (`core`, `octofs`, `agent`, `octocode`) do NOT need `[[mcp.servers]]` blocks. Every other server ref MUST have a matching `[[mcp.servers]]` block in its capability file.
+**Built-in server refs** (`core`, `octofs`, `octocode`) do NOT need `[[mcp.servers]]` blocks. Every other server ref MUST have a matching `[[mcp.servers]]` block in its capability file.
 
 **Version pins** — every registry-launched server (npx/uvx, including inside `sh -c`) must pin an exact package version (`pkg@X.Y.Z` / `pkg==X.Y.Z`) so a registry publish can never change what users run. `lint-capabilities.sh` enforces pin presence offline; `scripts/mcp-versions.sh` handles drift, updates, and live smoke-tests. A deliberate older pin carries `# mcp-versions: hold <package>` plus the reason; `update` skips it and `check` reports it as held.
 
@@ -202,9 +202,8 @@ Full authoring spec, rationale, anti-patterns: `skills/tap-agent-authoring/SKILL
 |------|-----------|-------|-----------------|
 | self-management | `core` | `recall` (planning is not a tool: a plugin sets the plan) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `codesearch-*`, `legal-*`, … | per agent |
-| own sub-agents | `agent` | `agent_*` | agents that run their own configured sub-agents (`assistant`, `developer`) |
 | orchestration | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves (for example `developer`); agents that also hand tasks to other agents through `# Uses:` (`assistant`, `writer`) |
-| runtime config | `runtime` | `mcp`, `agent`-register, `skill`, `capability` | high-trust only; declared by `octomind` |
+| runtime config | `runtime` | `mcp`, `skill`, `capability` | high-trust only; declared by `octomind` |
 
 An agent declares `core` + the capabilities its field needs. `orchestration` is declared only by agents that start copies of themselves, and by the agents with a `# Uses:` header, which also hand tasks to other agents; consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. Each server enters the tool surface only when declared. `orchestration`/`runtime` may also auto-activate on intent via their `config.toml` triggers; that is temporary, never a standing grant.
 
@@ -218,6 +217,8 @@ The tag of a base agent is its directory name, `<ns>`. A variant has the tag `<n
 - `octomind run <name> --readonly` starts a session that is offered and runs only tools whose MCP `readOnlyHint` annotation is true. A tool with no hint counts as mutable, and shell runners declare `readOnlyHint: false`, so a read-only session has no shell and cannot delegate.
 
 An agent that declares `orchestration` delegates with the `tap` tool. A base agent reaches its own variants without a header. It can start copies of itself (`role` set to its own tag, or no `role` when it has no `# Uses:` header). Each copy is a fresh session of the same agent. `readonly: true` starts a read-only copy that scouts before a large change or reviews finished work independently. Several writable copies can run at once for independent parts, each on its own files. A copy cannot start further copies.
+
+Create a session variant with `tap(action="create", name=slug, description=description, system=system, tools=tools)`. Use a variant slug for `name`, list exact tool names (no wildcards) in `tools`, and pass `model` only to override the model. Run it with `tap(action="run", role=returned_tag, prompt=task)`. Only after the user explicitly approves saving that variant, call `tap(action="persist", role=returned_tag)`.
 
 The `# Uses:` header exists only on a base agent, and a variant has none. It is a comma-separated list of `<ns>`, `<ns>:<variant>` or `*` for every other agent. It sets which other agents this agent's `tap` runs can be matched to. `tap` matches a task to an agent by comparing the brief with each reachable agent's `# Title:` and `# Description:`, so those headers specify the work and deliverable. In this tap two agents carry the header: `assistant`, as `# Uses: *`, hands tasks across all fields, and `writer`, as `# Uses: seo`, hands keyword research and SEO passes to `seo`. Agents must not use each other in a loop, so `seo` does not list `writer`.
 
@@ -395,7 +396,7 @@ octomind workflow <name> --dry-run    # touched workflow
 - Don't put a heredoc or here-string over 512 bytes in a shell script: bash 5.1+ writes it into a pipe before anything reads it, and macOS pipes can hold only 512 bytes, so the script hangs. Python goes in `scripts/<name>.py`, test data in `scripts/fixtures/`.
 - A symlink under `agents/`, a file directly under `agents/`, a variant file or anything else in an agent directory besides `default.toml` and `skills/` fails lint (`AGENT_SYMLINK`, `AGENT_FLAT_FILE`, `AGENT_STRAY_FILE`, `AGENT_VARIANT`, `AGENT_DIR_ENTRY`); every agent is a regular file `agents/<name>/default.toml`.
 - `setup-symlinks.sh` uses `ln -sf` (force) — safe to re-run; the `DECLARED` array must be updated manually or the script emits `WARN` for undeclared dirs.
-- `capabilities/core/`, `capabilities/agent/`, and `capabilities/orchestration/` have **real** `default.toml` files — no provider variants, no `link` entries for them.
+- `capabilities/core/` and `capabilities/orchestration/` have **real** `default.toml` files — no provider variants, no `link` entries for them.
 - Default providers live in `setup-symlinks.sh` — e.g. `websearch` currently defaults to `duckduckgo.toml` (not tavily). Switch a provider with `ln -sf <provider>.toml capabilities/<name>/default.toml`; reset all with `setup-symlinks.sh`.
 - `templates/` and `deps/lib/platform.sh` are symlinks into `scaffolds/tap/root/` — single source of truth so generated taps never drift; edit at the scaffold source.
 - The `octomind` agent is special — it operates on the tap itself and is exempt from the tap-path lint. Run `octomind run octomind` in this repo root for the tap-authoring assistant; its tap, workflow and config procedures are skills.
@@ -405,7 +406,7 @@ octomind workflow <name> --dry-run    # touched workflow
 
 - Write `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` in an agent manifest — they belong exclusively in capability files
 - Set `name = "..."` inside `[[roles]]` — injected at runtime from the tag
-- Add a `server_ref` without a matching `[[mcp.servers]]` block (built-ins exempt: `core`, `octofs`, `agent`, `octocode`)
+- Add a `server_ref` without a matching `[[mcp.servers]]` block (built-ins exempt: `core`, `octofs`, `octocode`)
 - Launch an npx/uvx server without an exact version pin
 - Add `orchestration` to an agent that neither starts copies of itself nor hands tasks to other agents, or `runtime` to any agent but `octomind` — `runtime` is high-trust only
 - Create a capability directory without adding it to both the `link` calls and the `DECLARED` array in `setup-symlinks.sh`

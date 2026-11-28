@@ -31,7 +31,7 @@ capabilities/<name>/
   default.toml  → <provider-a>.toml
 ```
 
-`default.toml` is always a symlink, except for the built-ins `core`, `agent`, and `orchestration`, which have real files and no `link` entries.
+`default.toml` is always a symlink, except for the built-ins `core` and `orchestration`, which have real files and no `link` entries.
 
 ### config.toml
 
@@ -76,7 +76,7 @@ env = { FOO_API_KEY = "{{ENV:FOO_API_KEY}}" }
 - Sections are optional per kind: deps-only (toolchains like `programming-python`), MCP-only, or both.
 - The `# Title:`/`# Description:` header is what `capability list` and `discover` show; mention required env vars there. The default provider's description (the file `default.toml` points to) is also the capability page's search snippet on octomind.run, so it must be 120–155 chars (`lint-capabilities.sh` checks it).
 - `allowed_tools`: `server:*` exposes everything; `server:tool` and trailing-`*` prefixes narrow it.
-- Built-in server refs (`core`, `octofs`, `agent`, `octocode`) need no `[[mcp.servers]]` block; every other `server_refs` entry must have one with the same `name`.
+- Built-in server refs (`core`, `octofs`, `octocode`) need no `[[mcp.servers]]` block; every other `server_refs` entry must have one with the same `name`.
 - stdio servers take `env` (passed to the child) and optional `cwd`; http servers take `url` and optional `headers` (e.g. `Authorization = "Bearer {{ENV:TOKEN}}"`).
 - `{{ENV:KEY}}` in `env` or `headers` resolves from the environment at spawn time. While any key the wiring references is unset, every load path skips the capability: an agent that lists it starts without its tools (no prompt), auto-activation passes it over, and `enable` refuses it. Use the exact variable name the server reads. Literal values in `env` are passed through as-is.
 - `{{INPUT:KEY}}` is a text substitution from the user's persistent input store at manifest load; prefer `{{ENV:KEY}}` for anything a server reads from its environment.

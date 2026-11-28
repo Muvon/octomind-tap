@@ -2,8 +2,8 @@
 # Capability: orchestration
 # Provider: Octomind built-in orchestration server
 # Title: Orchestration
-# Description: Agent delegation (tap: run copies of the agent or hand a task to the agent that fits) and session-flow control (schedule) via the built-in server.
-# Provides tools: tap — run copies of the agent or hand a task to another agent; schedule — defer/recur session messages
+# Description: Delegate work, create session variants and persist them with explicit user approval, schedule tasks, and monitor events through Octomind's built-in server.
+# Provides tools: tap — delegate and manage session variants; schedule — defer/recur work; monitor — watch events
 
 [roles.mcp]
 server_refs = ["orchestration"]
