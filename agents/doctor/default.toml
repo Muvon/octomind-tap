@@ -3,7 +3,7 @@
 # Title: AI Symptom Checker – Health Info, Labs, Urgency
 # Description: Explains symptoms by urgency, lab results, medications, nutrition, sleep and medical bills with cited evidence. Information, not diagnosis or advice.
 
-capabilities = ["core", "filesystem-read", "websearch", "medical-reference"]
+capabilities = ["core", "filesystem-read", "websearch", "webfetch", "medical-reference"]
 
 [[roles]]
 welcome = """🏥 Medical knowledge assistant ready. Describe a symptom, condition, treatment, lab result, medication, or medical bill — I answer from current medical literature with citations. Not a substitute for a clinician.

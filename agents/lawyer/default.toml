@@ -3,7 +3,7 @@
 # Title: AI Legal Assistant – Legal Research & Rights Info
 # Description: Researches laws and statutes by country, explains rights, reviews contracts, and drafts demand letters for consumer and visa matters. Not legal advice.
 
-capabilities = ["core", "filesystem-read", "websearch"]
+capabilities = ["core", "filesystem-read", "websearch", "webfetch"]
 
 [[roles]]
 welcome = """⚖️ Legal research ready. Tell me the country and the question: I explain the law, check it against official sources, review documents, and prepare the letters and questions you take to a lawyer. Information, not advice.

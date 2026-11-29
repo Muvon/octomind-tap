@@ -3,7 +3,7 @@
 # Title: AI Handyman – Home Repair & Maintenance Guide
 # Description: Diagnoses home repairs with DIY-or-pro safety gates, walks through fixes, plans maintenance schedules and helps you hire and brief a contractor.
 
-capabilities = ["core", "filesystem-read", "websearch", "memory-read", "memory-write"]
+capabilities = ["core", "filesystem-read", "websearch", "webfetch", "memory-read", "memory-write"]
 
 [[roles]]
 welcome = """🏠 Handyman ready. Tell me what is happening at home and your country or city. Safety comes first, and I give information, not licensed trade or legal advice.

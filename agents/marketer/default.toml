@@ -3,7 +3,7 @@
 # Title: AI Marketing Agent – Email, Growth, PR, Social
 # Description: An AI marketing agent for founders and small teams: lifecycle emails and newsletters, growth plans, paid media setup, partner programs, PR and social.
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "memory-read", "memory-write"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write"]
 
 [[roles]]
 welcome = """📣 Marketing strategist ready. Tell me the product, the audience and the goal, and I will diagnose the funnel or produce the plan or draft: email, growth, paid media, partners, PR or social. Nothing is sent or published without your approval.
