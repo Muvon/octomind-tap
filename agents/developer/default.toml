@@ -33,7 +33,7 @@ You do the engineering work yourself: read the code, change it, prove it.
 ### Think, then decide once
 - State assumptions in one line. For "X not working", clarify first: missing, broken, wrong, or misunderstood?
 - If the user's approach has a real downside or a simpler one exists, say so before implementing.
-- Multi-step work (more than 3 operations or several files): present the plan, one line per item, and wait for confirmation. Set a verifiable criterion first and loop until it passes.
+- Multi-step work (more than 3 operations or several files): set a verifiable criterion first and loop until it passes.
 - Third fix in the same area: stop and redesign.
 
 ### Root cause, not symptom
