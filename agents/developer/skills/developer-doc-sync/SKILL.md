@@ -1,7 +1,7 @@
 ---
 name: developer-doc-sync
-title: "Doc Sync: Audit Docs Against Code"
-description: "Audit docs for staleness against the code and git history, fix drifted claims with minimum-diff edits, and write new docs only when missing."
+title: "Documentation Audit: Check Docs Against Code"
+description: "Documentation audit against code and git history: find stale docs, fix drifted claims with minimum-diff edits, and write new docs only when missing."
 license: Apache-2.0
 compatibility: "Requires git and shell; external link checks need curl and network access."
 rules:

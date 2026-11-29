@@ -1,6 +1,6 @@
 ---
 name: marketing-paid
-title: "Paid Media Planning: Campaign Build and Tracking"
+title: "Paid Ads Planning: Campaign Build and Tracking"
 description: "Plans paid ads: campaign structure, bids, audiences, budget split, conversion tracking, test rules. Use when setting up or fixing ad accounts."
 license: Apache-2.0
 compatibility: "Needs web search to check current platform help pages. No ad-platform API is connected; the plan is applied by hand in the ad accounts. Any OS."

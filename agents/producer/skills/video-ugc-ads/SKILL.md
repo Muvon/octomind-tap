@@ -1,6 +1,6 @@
 ---
 name: video-ugc-ads
-title: "UGC Avatar Ads: Talking-Head Performance Creative"
+title: "AI UGC Ads: Avatar Talking-Head Performance Creative"
 description: "Produce avatar talking-head UGC ads for Meta and TikTok: persona, HeyGen render, voice, lipsync, b-roll, 3-5 hook variants, disclosures. Use for UGC ads."
 license: Apache-2.0
 compatibility: "Requires: ffmpeg, auto-editor; HeyGen, ElevenLabs and optional Sync.so keys; Node.js for the optional Remotion path. macOS/Linux."

@@ -1,6 +1,6 @@
 ---
 name: doctor-blood-tests
-title: "Blood Test Results: Reference Ranges and Patterns"
+title: "Blood Test Results Explained: Ranges and Patterns"
 description: "Explains blood test results (CBC, metabolic, lipid, thyroid): flags out-of-range values, shows patterns across markers, lists critical values."
 license: Apache-2.0
 compatibility: "Requires: the medical-reference tools or web search for current reference ranges. US units shown; conversions to SI included."

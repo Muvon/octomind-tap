@@ -1,6 +1,6 @@
 ---
 name: habit-design
-title: "Build or Break a Habit: Cue, Friction and Recovery"
+title: "How to Build or Break a Habit: Cue, Friction, Recovery"
 description: "Build or break an everyday habit using a small starting behavior, a concrete cue, reduced friction, and an if-then recovery plan."
 license: Apache-2.0
 rules:

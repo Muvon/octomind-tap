@@ -96,18 +96,18 @@ The 34 agents:
 | Agent | Title | What it does |
 |-------|-------|--------------|
 | `academic` | AI Research Assistant – Literature Reviews & Papers | An AI research assistant for literature reviews, research questions, thesis statements, paper drafts, abstracts, reviewer replies and citation checks. |
-| `ai-engineer` | AI Engineer – LLM Apps, Evals, Red Teaming | Builds LLM and RAG apps, designs evals, red-teams prompts and agents, and classifies AI systems under the EU AI Act. Delivers specs, reports and memos. |
+| `ai-engineer` | AI Engineer – LLM Apps, Evals, Red Teaming | Builds LLM and RAG apps, runs LLM evaluation, red-teams prompts and agents, and classifies AI systems under the EU AI Act. Delivers specs, reports, memos. |
 | `analyst` | AI Data Analyst – SQL, Pipelines & Spreadsheets | Answers data questions end to end: data analysis and statistics, SQL queries, warehouse pipelines, forecasting models, and Excel or Google Sheets formulas. |
 | `assistant` | AI Personal Assistant – Everyday Tasks & Delegation | Does everyday work itself: inbox, meetings, writing, research, life admin, notes, task briefs. Hands specialist work to the agent that fits. |
 | `chef` | AI Recipe Generator – Meal Plans & Grocery Lists | Suggests recipes from your ingredients, plans weekly meals with budget-capped priced grocery lists, scales recipes, and coaches technique with food safety. |
 | `coach` | AI Coach – Goals, Career, Habits & Accountability | An AI life coach for goals and accountability, career and job search, resumes, interviews, negotiation, speaking, habits, fitness and wellbeing. |
-| `community-manager` | Discord Server Setup & Moderation – Community Manager | Plans and runs online communities: Discord server setup blueprints, moderation rules and AutoMod packs, onboarding, engagement rituals and health audits. |
+| `community-manager` | Community Manager – Discord Moderation & Server Setup | Plans and runs online communities: Discord server setup, Discord moderation rules and AutoMod packs, onboarding, engagement rituals and health audits. |
 | `designer` | AI Design Assistant – UX Audits, Accessibility, Logos | An AI design assistant for UX audits and microcopy, WCAG and EAA accessibility audits, user research synthesis, usability test plans, logos and brand kits. |
 | `developer` | AI Coding Assistant – Fix Bugs & Build Features | An AI coding assistant that fixes bugs, builds features and refactors, writes tests, specs, docs and changelogs, and reviews diffs in plain language. |
 | `devops` | AI DevOps Engineer – Servers, Kubernetes, CI/CD | Fixes servers and infrastructure from logs and metrics: Linux, Docker, Kubernetes, Terraform, cloud IAM and cost, CI/CD, monitoring and incident response. |
 | `doctor` | AI Symptom Checker – Health Info, Labs, Urgency | Explains symptoms by urgency, lab results, medications, nutrition, sleep and medical bills with cited evidence. Information, not diagnosis or advice. |
 | `family-advisor` | AI Parenting Guide – Eldercare, Benefits, Bereavement | Family help: parenting from newborn to teen, aging-parent care, benefits paperwork and the weeks after a death. Checklists and next steps, not advice. |
-| `financial-planner` | AI Bookkeeping & Budget Assistant – Debt, Tax, Retirement | Handles budgets and debt payoff, bookkeeping, student loans, personal tax, retirement, insurance claims, statement analysis. Education, not advice. |
+| `financial-planner` | AI Financial Planner – Budget, Debt, Tax, Retirement | AI financial planner: budgets, debt payoff, bookkeeping, student loans, personal tax, retirement, insurance claims, statements. Education, not advice. |
 | `founder` | AI Pitch Deck Generator – Idea to First Customers | Takes a product from idea to first customers: idea validation, go-to-market plan, brand, pitch deck, pricing, ads and investor outreach drafts. |
 | `handyman` | AI Handyman – Home Repair & Maintenance Guide | Diagnoses home repairs with DIY-or-pro safety gates, walks through fixes, plans maintenance schedules and helps you hire and brief a contractor. |
 | `hr` | AI HR Assistant – Hiring & People Operations | Runs hiring from scorecard to offer, plus onboarding, reviews, feedback scripts, performance plans and policies, with employment-law flags for counsel. |
@@ -119,7 +119,7 @@ The 34 agents:
 | `operator` | AI Web Scraper & UI Automation – Browser, Desktop, Mobile | Drives web pages, desktop and mobile apps for browser automation: scrapes data, fills forms, runs flows, posts approved copy, returns files and step logs. |
 | `plain` | Plain Assistant – System Prompt Baseline | Simple AI assistant with a one-line system prompt and no persona. Use it to chat with AI, run prompt testing, and compare models against a baseline. |
 | `pm` | AI Product Manager – PRDs, Roadmaps, Status Reports | Turns ideas into PRDs, stories, RICE roadmaps and OKRs, and runs delivery as an AI project manager: milestone plans, RAID logs and RAG status reports. |
-| `producer` | AI UGC Video Generator – Scripts, Ads, Edits, Uploads | AI video producer: scripts, storyboards, UGC and short-form ads, explainers, footage edits, podcast clips, thumbnails, uploads to TikTok, Reels, YouTube. |
+| `producer` | AI Video Maker – Scripts, Ads, Edits, Uploads | AI video producer: scripts, storyboards, UGC and short-form ads, explainers, footage edits, podcast clips, thumbnails, uploads to TikTok, Reels, YouTube. |
 | `sales-rep` | AI Sales Assistant – B2B Outreach, Proposals & CRM | B2B sales work: cold outreach copy, lead enrichment and scoring, discovery and qualification, closing and negotiation, RFP proposals, CRM and pipeline. |
 | `security-analyst` | AI Cybersecurity Analyst – AppSec, SOC, Compliance | Defensive cybersecurity: secure code review, alert and phishing triage, incident response, GDPR and SOC 2 readiness, scam and identity-theft recovery. |
 | `seo` | AI SEO Tool – Site Audits, Keywords, AI Visibility | Audits sites for technical, on-page and link problems, plans keyword research, content clusters and link building, and diagnoses visibility in AI answers. |

@@ -1,7 +1,7 @@
 ---
 name: doctor-sleep-coaching
-title: "Sleep Coaching: CBT-I Program and Red Flags"
-description: "Coaches insomnia with CBT-I: red-flag screening, sleep diary, stimulus control, sleep-window compression, circadian strategy. Education, not treatment."
+title: "CBT for Insomnia: Sleep Coaching and Red Flags"
+description: "Coaches CBT for insomnia (CBT-I): red-flag screening, sleep diary, stimulus control, sleep-window compression, circadian tips. Education, not treatment."
 license: Apache-2.0
 compatibility: "Requires: memory tools to keep the sleep diary between sessions; web search for sleep clinics and CBT-I providers."
 capabilities: memory-read memory-write

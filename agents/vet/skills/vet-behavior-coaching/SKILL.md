@@ -1,6 +1,6 @@
 ---
 name: vet-behavior-coaching
-title: "Dog & Cat Training: Force-Free Behavior Coaching"
+title: "Force-Free Dog Training: Dog and Cat Behavior Coaching"
 description: "Coaches force-free training for dogs and cats: puppy basics, recall, reactivity, separation anxiety, litter-box problems. Rules out medical causes first."
 license: Apache-2.0
 compatibility: "Requires web search for credential and resource checks. Coaching only; it is not a veterinary or veterinary-behaviorist consultation."

@@ -1,6 +1,6 @@
 ---
 name: support-customer-success
-title: "QBR Prep, Health Scores and Churn Risk for CS"
+title: "Quarterly Business Review Prep: Health Scores, Churn Risk"
 description: "Onboards customers to first value, scores account health, runs churn-risk save plays, prepares quarterly business reviews (QBRs) and T-90 renewals."
 license: Apache-2.0
 compatibility: "Needs a customer record (CRM or supplied account data). Outbound email and calendar holds are drafts until the user approves them."

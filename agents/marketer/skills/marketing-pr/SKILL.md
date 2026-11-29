@@ -1,6 +1,6 @@
 ---
 name: marketing-pr
-title: "PR and Media Outreach: Releases, Pitches, Crisis"
+title: "Press Release and PR Pitch Drafts: Media Outreach"
 description: "Develops media strategy, press releases, pitch drafts, journalist lists, founder statements and crisis communications. Drafts only; never contacts anyone."
 license: Apache-2.0
 compatibility: "Needs web search and page fetch to research journalists and outlets. Produces drafts only. Any OS."

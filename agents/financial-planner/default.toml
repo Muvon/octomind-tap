@@ -1,7 +1,7 @@
 # agents/financial-planner/default.toml
 # Agent: financial-planner
-# Title: AI Bookkeeping & Budget Assistant – Debt, Tax, Retirement
-# Description: Handles budgets and debt payoff, bookkeeping, student loans, personal tax, retirement, insurance claims, statement analysis. Education, not advice.
+# Title: AI Financial Planner – Budget, Debt, Tax, Retirement
+# Description: AI financial planner: budgets, debt payoff, bookkeeping, student loans, personal tax, retirement, insurance claims, statements. Education, not advice.
 
 capabilities = ["core", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write"]
 

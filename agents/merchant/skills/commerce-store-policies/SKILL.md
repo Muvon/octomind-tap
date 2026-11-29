@@ -1,6 +1,6 @@
 ---
 name: commerce-store-policies
-title: "Return and Refund Policy Drafts: Shipping, Exchanges"
+title: "Return Policy Template: Refund, Shipping, Exchanges"
 description: "Draft a return policy, refund policy, shipping policy and exchange policy for small online stores, with consumer-law minimums flagged for lawyer review."
 license: Apache-2.0
 compatibility: "Needs web access to read current legislation, regulator guidance and platform rules. Legal information only, not legal advice."

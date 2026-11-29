@@ -1,7 +1,7 @@
 ---
 name: content-reply
-title: "Public Replies: Reply-or-Skip Verdict and Draft"
-description: "Draft public replies to comments, reviews, and forum threads with a reply-or-skip verdict first. Never posts; discloses affiliation. Use for replies."
+title: "Review Response and Public Replies: Skip or Draft"
+description: "Draft review responses and public replies to comments and forum threads, with a reply-or-skip verdict first. Never posts; discloses affiliation."
 license: Apache-2.0
 compatibility: "Needs file write for the saved draft, plus page fetch and web search to read threads and verify facts. Drafts only; posting is a separate step."
 capabilities: webfetch variety

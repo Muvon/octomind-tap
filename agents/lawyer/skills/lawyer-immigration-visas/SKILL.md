@@ -1,6 +1,6 @@
 ---
 name: lawyer-immigration-visas
-title: "Immigration & Visa Information: Official Sources First"
+title: "Immigration Visa Information: Official Sources First"
 description: "Visa and immigration orientation for any country: categories, documents, timelines, status rules, refusals and appeals, checked against official sources."
 license: Apache-2.0
 compatibility: "Needs web search for the destination country's official immigration site; can read user-shared documents. Information, not legal advice."

@@ -1,7 +1,7 @@
 ---
 name: data-analysis-statistics
-title: "Statistical Significance and A/B Tests: Data Analysis"
-description: "Turn messy data into a plain answer: exploratory analysis, honest statistics, A/B test reading and chart choice. Use for analysis and significance."
+title: "Statistical Significance: A/B Tests and Data Analysis"
+description: "Turn messy data into a plain answer: exploratory analysis, honest statistics, A/B test reading and chart choice. Use for statistical significance."
 license: Apache-2.0
 compatibility: "Needs Python with pandas, or uv to fetch packages; Polars or DuckDB for data larger than memory."
 capabilities: image-view

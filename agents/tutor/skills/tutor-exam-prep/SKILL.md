@@ -1,6 +1,6 @@
 ---
 name: tutor-exam-prep
-title: "Test Prep: Error Log and Timed Practice Plan"
+title: "SAT and Test Prep: Error Log, Timed Practice Plan"
 description: "Plans SAT, ACT, GRE, GMAT, LSAT, MCAT, IELTS and AP prep: baseline, error log by root cause, retrieval and spacing schedule, timed official practice."
 license: Apache-2.0
 compatibility: "Requires: web search to confirm current official test specs; file write for the plan and error log; memory tools for the score trajectory."

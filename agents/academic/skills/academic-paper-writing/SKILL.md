@@ -1,6 +1,6 @@
 ---
 name: academic-paper-writing
-title: "Academic Writing: Papers, Abstracts, Reviewer Replies"
+title: "How to Write a Research Paper: Abstract, Reviewer Replies"
 description: "Structure and edit research papers, write abstracts and reviewer response letters, decode a dense paper and verify that cited works exist."
 license: Apache-2.0
 compatibility: "Needs web search and page fetch to verify citations. Pandoc, Typst and poppler-utils are needed only for Word or PDF export. macOS/Linux."

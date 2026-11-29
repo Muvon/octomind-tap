@@ -2,7 +2,7 @@
 # Capability: webfetch
 # Provider: besydr fetch tool
 # Title: Web Fetch (besydr)
-# Description: Read URLs and local files (.html, .txt, .md, .pdf, .docx) with the besydr fetch tool; a query or regex pattern returns only the matching parts.
+# Description: Read URLs and local files (.html, .txt, .md, .pdf, .docx) with the besydr web fetch tool; a query or regex pattern returns only the matching parts.
 
 [deps]
 require = ["muvon/besydr"]

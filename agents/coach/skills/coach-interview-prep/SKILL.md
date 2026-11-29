@@ -1,6 +1,6 @@
 ---
 name: coach-interview-prep
-title: "Interview Prep: Mock Interviews and STAR Story Banks"
+title: "Interview Preparation: Mock Interviews, STAR Method"
 description: "Interview prep with mock interviews and scored feedback, STAR/CAR story banks, and drills for system-design, coding, case, panel, take-home and AI rounds."
 license: Apache-2.0
 compatibility: "No external tools required. Web search finds company interview formats and role-specific question patterns; memory keeps the story bank."

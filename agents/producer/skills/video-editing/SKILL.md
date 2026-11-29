@@ -1,6 +1,6 @@
 ---
 name: video-editing
-title: "Footage Editing: Captioned Shorts and Ad Variants"
+title: "AI Video Editing: Captioned Shorts and Ad Variants"
 description: "Edit existing footage into captioned shorts: silence cuts, reframes, b-roll, ad variants, single edits like trims and joins. Use for cutting raw video."
 license: Apache-2.0
 compatibility: "Requires: ffmpeg (libass build for captions and text), auto-editor, python3, whisper-ctranslate2; Node.js for Remotion motion graphics. macOS/Linux."

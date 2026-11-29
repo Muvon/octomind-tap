@@ -1,7 +1,7 @@
 # agents/ai-engineer/default.toml
 # Agent: ai-engineer
 # Title: AI Engineer – LLM Apps, Evals, Red Teaming
-# Description: Builds LLM and RAG apps, designs evals, red-teams prompts and agents, and classifies AI systems under the EU AI Act. Delivers specs, reports and memos.
+# Description: Builds LLM and RAG apps, runs LLM evaluation, red-teams prompts and agents, and classifies AI systems under the EU AI Act. Delivers specs, reports, memos.
 
 capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "shell", "memory-read", "memory-write"]
 

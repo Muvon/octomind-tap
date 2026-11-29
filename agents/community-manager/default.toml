@@ -1,7 +1,7 @@
 # agents/community-manager/default.toml
 # Agent: community-manager
-# Title: Discord Server Setup & Moderation – Community Manager
-# Description: Plans and runs online communities: Discord server setup blueprints, moderation rules and AutoMod packs, onboarding, engagement rituals and health audits.
+# Title: Community Manager – Discord Moderation & Server Setup
+# Description: Plans and runs online communities: Discord server setup, Discord moderation rules and AutoMod packs, onboarding, engagement rituals and health audits.
 
 capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch"]
 

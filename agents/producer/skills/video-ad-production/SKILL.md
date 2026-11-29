@@ -1,6 +1,6 @@
 ---
 name: video-ad-production
-title: "Short-Form Ad Production: Brief to Platform Render"
+title: "Video Ad Maker: Short-Form Brief to Platform Render"
 description: "Produce a cinematic short-form video ad end to end: script, frames, generated clips, voiceover, music, captions, platform-spec render. Use for ad builds."
 license: Apache-2.0
 compatibility: "Requires: ffmpeg, auto-editor; provider keys for image and video generation, voice and music; Node.js for the optional Remotion path. macOS/Linux."

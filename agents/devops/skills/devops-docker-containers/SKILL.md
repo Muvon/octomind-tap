@@ -1,7 +1,7 @@
 ---
 name: devops-docker-containers
-title: "Docker Containers: Dockerfile & Compose Hardening"
-description: "Build and harden containers: Dockerfiles, multi-stage builds, Compose stacks, image scanning and non-root defaults. Use for Docker builds and failures."
+title: "Dockerfile Security: Container and Compose Hardening"
+description: "Harden Dockerfiles, multi-stage builds and Compose stacks: image scanning, non-root defaults and container security. Use for Docker builds and failures."
 license: Apache-2.0
 compatibility: "Needs the Docker CLI with buildx and compose; image scanning uses Docker Scout or Trivy when installed."
 capabilities: docker

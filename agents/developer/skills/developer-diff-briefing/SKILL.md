@@ -1,6 +1,6 @@
 ---
 name: developer-diff-briefing
-title: "Diff Briefing: Plain-Language Review Cards"
+title: "Git Diff Summary: Plain-Language Review Cards"
 description: "Turn a diff, commit, branch or uncommitted changes into plain-language review cards with traced risk and source links. Use to brief a change."
 license: Apache-2.0
 compatibility: "Requires git and a checked-out repository; permalinks need an origin remote."

@@ -1,7 +1,7 @@
 ---
 name: devops-cloud-engineering
-title: "Cloud IAM & Cost: AWS, Azure, Google Cloud"
-description: "Write least-privilege IAM policies, debug cloud networks, cut spend and triage audit logs on AWS, Azure and Google Cloud, starting read-only."
+title: "Cloud Cost Optimization and IAM Policies: AWS, Azure, GCP"
+description: "Cloud cost optimization and least-privilege IAM policies, plus network debugging and audit-log triage on AWS, Azure and Google Cloud, starting read-only."
 license: Apache-2.0
 compatibility: "Needs the provider CLI (aws, az or gcloud) with a configured profile; works read-only first and never needs write permissions to analyze."
 rules:

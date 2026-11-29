@@ -1,6 +1,6 @@
 ---
 name: security-operations-triage
-title: "Security Operations: Alert and Phishing Triage"
+title: "Alert Triage: Phishing Emails and Security Incidents"
 description: "Triages alerts, logs, and phishing emails, ranks scanner findings by exploitability, and investigates incidents with evidence-cited timelines and writeups."
 license: Apache-2.0
 compatibility: "Requires: a shell for local artifact analysis and web access for IOC, CVE, and advisory lookups."

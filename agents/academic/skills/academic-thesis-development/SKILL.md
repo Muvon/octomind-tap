@@ -1,7 +1,7 @@
 ---
 name: academic-thesis-development
 title: "Thesis Statement: Research Question & Argument Outline"
-description: "Narrow a topic into a research question and provisional thesis, test arguability and feasibility, outline the argument and prepare a defense."
+description: "Write a thesis statement: narrow a topic into a research question, test arguability and feasibility, outline the argument and prepare a defense."
 license: Apache-2.0
 compatibility: "Any Octomind session with web search and page fetch. Works from the researcher's own topic, brief or document."
 rules:

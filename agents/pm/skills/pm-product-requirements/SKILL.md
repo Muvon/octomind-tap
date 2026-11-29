@@ -1,7 +1,7 @@
 ---
 name: pm-product-requirements
 title: "Product Requirements Document (PRD): Stories, RICE, OKRs"
-description: "Turns fuzzy ideas into problem statements, PRDs, user stories, RICE-scored roadmaps and OKRs, with an explicit never list. Use when deciding what to build."
+description: "Turns fuzzy ideas into a product requirements document: problem statement, user stories, RICE roadmap, OKRs, never list. Use when deciding what to build."
 license: Apache-2.0
 compatibility: "Needs web access for competitor scans. Backlog sync needs a connected task tracker."
 rules:

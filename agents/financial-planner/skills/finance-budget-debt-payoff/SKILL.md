@@ -1,7 +1,7 @@
 ---
 name: finance-budget-debt-payoff
-title: "Snowball vs Avalanche: Debt Payoff Plan and Budget"
-description: "Builds a household budget, debt payoff order and emergency fund from the user's numbers, using 50/30/20, snowball vs avalanche and a named priority order."
+title: "Debt Snowball vs Avalanche: Payoff Plan and Budget"
+description: "Builds a debt payoff plan, budget and emergency fund from the user's numbers, using 50/30/20, debt snowball vs avalanche and a named priority order."
 license: Apache-2.0
 compatibility: "Needs web search for current rates and limits."
 rules:

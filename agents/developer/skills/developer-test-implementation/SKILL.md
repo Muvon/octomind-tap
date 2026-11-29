@@ -1,6 +1,6 @@
 ---
 name: developer-test-implementation
-title: "Mutation Testing and Code Coverage: Writing Tests"
+title: "Unit Testing: Mutation Testing and Coverage Gaps"
 description: "Write behavior-proving tests in any language, close risk-ranked coverage gaps, set up mutation testing tooling, and prove each new test fails first."
 license: Apache-2.0
 compatibility: "Requires the project's own test runner; coverage and mutation tools are those of the project's language."

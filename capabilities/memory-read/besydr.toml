@@ -2,7 +2,7 @@
 # Capability: memory-read
 # Provider: besydr memory tool
 # Title: Memory (Read)
-# Description: Search notes agents stored, lessons learned from past sessions and the project's .box docs with the besydr memory tool. It also grants store and delete.
+# Description: Give an AI agent memory: search notes, lessons from past sessions and the project's .box docs with the besydr memory tool. It also grants store and delete.
 
 [deps]
 require = ["muvon/besydr"]
