@@ -1,6 +1,6 @@
 ---
 name: octomind-workflow-engineering
-title: "Octomind Workflows: Design, Dry-Run, Tune"
+title: "Octomind AI Agent Workflow: Design, Dry-Run, Tune"
 description: "Build and run octomind workflow pipelines: pick step types, verify roles, dry-run before spending tokens, then tune cost and loops."
 license: Apache-2.0
 compatibility: "Requires: octomind binary on PATH and at least one runnable role. macOS/Linux/Windows."

@@ -1,6 +1,6 @@
 ---
 name: developer-memory-curation
-title: "AI Agent Memory: Verified Code Anchors"
+title: "AI Agent Memory for Codebases: Verified Anchors"
 description: "Build and correct an AI agent's project memory by anchoring each entry to verified code, de-duplicating and linking entries. Use to learn a codebase."
 license: Apache-2.0
 compatibility: "Requires the memory store and read access to the repository."

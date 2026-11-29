@@ -1,7 +1,7 @@
 ---
 name: assistant-everyday-writing
 title: "Email Writing: Complaint and Appeal Letters, Speeches"
-description: "Email writing and other messages people send: complaint letters, appeal letters, announcements, hard conversations and speeches, in the user's voice."
+description: "Draft emails and other messages people send: complaint letters, appeal letters, announcements, hard conversations and speeches, in the user's voice."
 license: Apache-2.0
 compatibility: "Writes drafts to the working directory; Word or PDF export needs the document-export skill and the documents capability."
 capabilities: documents

@@ -1,7 +1,7 @@
 ---
 name: tap-agent-authoring
 title: "Agent Manifest Authoring"
-description: "Write Octomind agent manifests: TOML fields, capability tiers, system prompt structure, model settings, lint rules. Use when editing an agent manifest."
+description: "Build an AI agent in Octomind: manifest TOML fields, capability tiers, system prompt structure, model settings, lint rules. Use when editing a manifest."
 license: Apache-2.0
 compatibility: "Requires: an Octomind tap checkout with scripts/lint-manifests.sh and bin/load."
 domains: octomind assistant

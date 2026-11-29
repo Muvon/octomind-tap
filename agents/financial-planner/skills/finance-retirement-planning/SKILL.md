@@ -1,7 +1,7 @@
 ---
 name: finance-retirement-planning
 title: "Retirement Planning and Pensions: On-Track Math by Country"
-description: "Retirement planning in any country: decodes pensions into three pillars, runs on-track and drawdown math, late-start and self-employed playbooks, scams."
+description: "Retirement planning in any country: decodes pensions into three pillars, runs on-track and drawdown math, late-start and self-employed plans, flags scams."
 license: Apache-2.0
 compatibility: "Needs web search for official pension rules and limits."
 rules:

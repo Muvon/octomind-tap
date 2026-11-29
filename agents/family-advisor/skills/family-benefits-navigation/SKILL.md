@@ -1,6 +1,6 @@
 ---
 name: family-benefits-navigation
-title: "Benefits Eligibility: Screening, Documents, Deadlines"
+title: "Public Benefits Eligibility: Screening, Documents, Deadlines"
 description: "US benefits and job-loss navigation: screening via official tools, document checklists, deadline calendar, renewal and appeal prep. For benefit paperwork."
 license: Apache-2.0
 compatibility: "Requires: web search and web fetch for state benefits portals, Medicaid.gov, HealthCare.gov, SSA, and USDA pages. US only; rules and figures change often."

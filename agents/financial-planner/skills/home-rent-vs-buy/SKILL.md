@@ -1,6 +1,6 @@
 ---
 name: home-rent-vs-buy
-title: "Rent vs Buy Calculator: Affordability and Mortgages"
+title: "Rent vs Buy: Affordability, Mortgages, Tenant Basics"
 description: "Runs rent-vs-buy math, stress-tests affordability, compares mortgages and covers offers, closing and tenant basics. Educational, not licensed advice."
 license: Apache-2.0
 compatibility: "Needs web access for current local mortgage rates, transaction costs, scheme rules and tenant law."

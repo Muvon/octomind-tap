@@ -1,6 +1,6 @@
 ---
 name: finance-insurance-claims
-title: "Denied Insurance Claim Appeal Letters and Policy Decoding"
+title: "Insurance Claim Appeal Letter: Denials and Policy Decoding"
 description: "Decodes policies and exclusions, structures claims, sizes life and disability cover, drafts appeal letters for denied insurance claims, ombudsman steps."
 license: Apache-2.0
 compatibility: "Needs web search for the user's country regulator, ombudsman and deadlines. Works from a shared policy or denial letter when one is provided."

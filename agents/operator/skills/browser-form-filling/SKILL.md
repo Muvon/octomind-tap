@@ -1,7 +1,7 @@
 ---
 name: browser-form-filling
 title: "Auto Fill Web Forms: Verified Review From a Data File"
-description: "Auto fills applications, registrations and repetitive web forms from a data file, shows a verified review table, and submits only after an explicit yes."
+description: "Autofills applications, registrations and repetitive web forms from a data file, shows a verified review table, and submits only after an explicit yes."
 license: Apache-2.0
 compatibility: "Requires a Playwright browser already signed in to the target site, plus a user-designated data file readable from the working directory. Screenshots save under ./out/forms/."
 rules:

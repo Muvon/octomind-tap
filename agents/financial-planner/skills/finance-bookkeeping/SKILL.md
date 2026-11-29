@@ -1,7 +1,7 @@
 ---
 name: finance-bookkeeping
 title: "Small Business Bookkeeping: Invoicing, Close, Cash Flow"
-description: "Small business bookkeeping for freelancers: invoicing and AR follow-up, processor reconciliation, monthly close and a 13-week cash-flow view."
+description: "Small business bookkeeping for freelancers and solo founders: invoicing and AR follow-up, processor reconciliation, monthly close, 13-week cash-flow view."
 license: Apache-2.0
 compatibility: "Uses the connected payment processor for charges, payouts and refunds when available; otherwise works from files the user provides."
 capabilities: payments

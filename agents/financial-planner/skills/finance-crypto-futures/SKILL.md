@@ -1,7 +1,7 @@
 ---
 name: finance-crypto-futures
 title: "Crypto Futures Trading: Binance USDT-M Risk Sizing"
-description: "Crypto futures trading on Binance USDT-M: reads market structure, sizes positions from risk, manages entries, stops, exits. Every order needs confirmation."
+description: "Trades crypto futures on Binance USDT-M: reads market structure, sizes positions from risk, manages entries, stops, exits. Every order needs confirmation."
 license: Apache-2.0
 compatibility: "Needs the crypto trading and market-data tools connected to a Binance USDT-M futures account. Web search covers open interest and liquidation data."
 capabilities: market-data trading-crypto

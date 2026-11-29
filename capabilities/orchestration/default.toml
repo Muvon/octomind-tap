@@ -2,7 +2,7 @@
 # Capability: orchestration
 # Provider: Octomind built-in orchestration server
 # Title: Orchestration
-# Description: Delegate work, create session variants and persist them with explicit user approval, schedule tasks, and monitor events through Octomind's built-in server.
+# Description: AI agent orchestration: delegate work, create session variants and persist them with explicit user approval, schedule tasks, monitor events via Octomind.
 # Provides tools: tap — delegate and manage session variants; schedule — defer/recur work; monitor — watch events
 
 [roles.mcp]

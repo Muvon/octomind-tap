@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dep: muvon/besydr
 # type: mcp
-# description: besydr - Muvon CLI and MCP server for agent memory and file or URL fetching; installed with Besydr's own signed installer
+# description: besydr - Muvon CLI and MCP server for AI agent memory and file or URL fetching; installed with Besydr's own signed installer
 # check: besydr
 # https://besydr.com
 

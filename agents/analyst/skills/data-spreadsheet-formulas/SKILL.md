@@ -1,7 +1,7 @@
 ---
 name: data-spreadsheet-formulas
 title: "Excel Formulas and Google Sheets: Fix Lookups, Pivots"
-description: "Fix broken Excel formulas and Google Sheets formulas, lookups and pivots by diagnosing the data first, then teach the habit that prevents a repeat."
+description: "Fix broken Excel and Google Sheets formulas, lookups and pivots by diagnosing the data first, then teach the habit that prevents a repeat."
 license: Apache-2.0
 compatibility: "Works from pasted formulas and sample cells; Python is used only when editing the workbook file is faster than formulas."
 rules:

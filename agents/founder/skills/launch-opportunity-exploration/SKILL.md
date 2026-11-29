@@ -1,7 +1,7 @@
 ---
 name: launch-opportunity-exploration
-title: "Opportunity Exploration: Pain Mining and Gap Ranking"
-description: "Mine Reddit, Hacker News and review sites for user pain, map competitor gaps and rank scored product opportunities. Use for open market discovery."
+title: "Customer Pain Points: Research and Opportunity Ranking"
+description: "Mine Reddit, Hacker News and review sites for customer pain points, map competitor gaps and rank scored opportunities. Use for open market discovery."
 license: Apache-2.0
 compatibility: "Needs web search and a browser for reading full threads and reviews. Any OS."
 capabilities: browser

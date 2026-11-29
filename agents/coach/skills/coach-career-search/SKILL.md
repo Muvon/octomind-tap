@@ -1,6 +1,6 @@
 ---
 name: coach-career-search
-title: "Job Search Strategy and Career Change Plan"
+title: "Job Search Strategy: Career Change Plan, Funnel Diagnosis"
 description: "Plan a career change or job search strategy: Designing Your Life, positioning, hidden job market, funnel diagnosis, promotion case, weekly actions."
 license: Apache-2.0
 compatibility: "No external tools required. Web search gives live market salary data, target companies and role research; memory holds the target list."
