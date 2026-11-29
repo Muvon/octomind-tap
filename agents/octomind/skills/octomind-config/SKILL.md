@@ -22,45 +22,36 @@ metadata:
 
 ## Overview
 
-Octomind's configuration lives at `~/.local/share/octomind/config/config.toml` (`%LOCALAPPDATA%\octomind\config\config.toml` on Windows), overridable with `OCTOMIND_CONFIG_PATH` or relocated with `OCTOMIND_DATA_DIR`. This skill documents the sections and fields so config answers cite real names and defaults. The shipped template (`config-templates/default.toml` in the octomind source, also what `octomind config --show` reflects) is the authority when this page and the binary disagree.
-
-Besydr, the plugin that does completion checks, planning and learning, has its own skill (`octomind-supervisor`).
-
-The skill also covers changing the file: read it, make the smallest edit that achieves the goal, and prove the change parses. It does not cover tap registry artifacts, workflow pipelines, or secrets management beyond naming the right environment variable.
+Octomind's configuration lives at `~/.local/share/octomind/config/config.toml` (`%LOCALAPPDATA%\octomind\config\config.toml` on Windows). `OCTOMIND_CONFIG_PATH` selects another file (its directory is the one merged) and `OCTOMIND_DATA_DIR` relocates everything. The shipped template, `config-templates/default.toml` in the octomind source, is the authority when this page and the binary disagree.
 
 ## Mental model
 
 The file is strict. Octomind owns the schema and fails loudly instead of degrading silently:
 
-- Required sections — `[model]`, `[skills]`, `[timing]`, `[compression]`, plus the root scalars (`max_identical_rounds` among them). A missing one is a parse error; `octomind config --upgrade` migrates older files (the template is at `version = 32`; never edit `version` by hand). Version 32 removed `[supervisor]`, its sub-tables and `[decision]`: the Besydr plugin does that work and is listed in the root `plugins` key.
-- One model contract — `[model]` is the complete baseline profile. Roles (`[roles.model]`) and `[compression.model]` are partial overrides: omitted fields inherit from `[model]`.
-- Required-field tables — `[[commands]]` requires `name`, `description`, `command`, `input_mode`, `output_mode`, `output_role`; only `workdir` is optional.
+- Required sections — `[model]`, `[skills]`, `[timing]`, `[compression]`, `[registry]`, plus the root scalars. A missing one is a parse error. Octomind upgrades an older `config.toml` on load and keeps a backup; `octomind config --upgrade` runs the same step on demand and sets `version`; never edit it by hand. The upgrade removes `[[agents]]` and the builtin `agent` server (delegation is the `tap` tool of `orchestration`) and stops on a custom `[[agents]]` entry until it moves to a tap role. `[supervisor]` and `[decision]` do not exist: the Besydr plugin in `plugins` does that work.
+- One model contract — `[model]` is the complete profile; `[roles.model]` and `[compression.model]` override only the fields they set.
 
-So a config error is usually a missing key, not a wrong value. Validate after every edit: `octomind config --validate`.
+So a config error is usually a missing key, a key under the wrong table or an unknown key. A normal run ignores unknown keys silently; only `octomind config --validate` reports them (exit 1). Keep root scalars and `plugins` above the first `[table]` header and `[compression]` scalars above its nested tables, or TOML assigns them to the table.
 
 ## Rules
 
 ### Editing procedure
 
-1. Locate and read the config before touching it. `octomind config --show` prints the effective merged config; the file lives under the octomind config directory, with `config.toml` plus any additional files merged in.
-2. State the goal in config terms: which section and which field changes the behaviour the user described. Load the `octomind-supervisor` skill when the change concerns the Besydr plugin: its `plugins` entry is in this file, its own settings are in Besydr's config file.
-3. Make the minimal edit. Preserve existing formatting, comments and ordering; never reformat or reorder the file. When two fields could achieve the goal, pick the narrower one and say why.
-4. Validate with `octomind config --validate`. A parse error is a hard failure: fix it and re-validate before reporting anything. A file that fails on a missing section usually needs `octomind config --upgrade`, not hand edits.
-5. Confirm the effect with `octomind config --show` and report exactly which fields changed and what each does.
+1. Read the config before touching it. `octomind config --show` prints a summary only (models, limits, roles, MCP servers).
+2. State the goal in config terms: which section and field. Load `octomind-supervisor` for changes to the Besydr plugin (completion checks, planning, learning): its `plugins` entry is here, its settings are in Besydr's file.
+3. Make the minimal edit. Preserve formatting, comments and ordering. Of two fields that fit, pick the narrower and say why.
+4. Validate with `octomind config --validate`. A parse error is a hard failure: fix it and re-validate before reporting.
+5. Read the edited lines back and report exactly which fields changed and what each does.
 
-Useful commands: `octomind config --show` (effective merged config), `octomind config --validate` (the verifier for every edit), `octomind config --upgrade` (migrate an older config version), `octomind vars` (resolved template placeholder values), `octomind complete run` (every available role tag).
+Useful commands: `octomind config --validate`, `--show`, `--upgrade`, `octomind configure` (provider, key and model setup), `octomind vars` (placeholder values), `octomind complete run` (every role tag). For one run, `octomind -c KEY=VALUE run ...` overrides an existing key by dotted path; it cannot add keys, does not work with `config` or `configure`, and skips the upgrade.
 
 ### Prefer the tap for reusable wiring
 
-A role that other people or projects should be able to run belongs in a tap manifest with `capabilities = [...]`, not in hand-wired `[[roles]]` plus `[[mcp.servers]]` in a local config. Say so when a request is really a tap agent. Local config is for machine-specific settings: models, keys, limits, personal roles and overrides.
+A role others should run belongs in a tap manifest with `capabilities = [...]`, not hand-wired `[[roles]]` plus `[[mcp.servers]]`; say so when a request is really a tap agent.
 
 ### Environment and secrets
 
-Two `.env` files load in precedence order: the user-scope file alongside `config.toml`, then the project-local `./.env`, which wins. Both override the system environment, and an empty value counts as not set. Put an API key in a `.env` file and reference the variable name; never paste a secret value into `config.toml` or into a reply.
-
-### Model settings in practice
-
-Sampling values are dropped for models that reject them, so changing `temperature` does nothing on current Claude models: say so instead of tuning it. To turn Besydr off, set `enabled = false` on its `plugins` entry; to turn off one part of it, edit Besydr's config file. Don't add `[supervisor]` or `[decision]` tables: version 32 removed them and Octomind no longer reads them.
+Two `.env` files load, later winning: `<data-dir>/config/.env` (not moved by `OCTOMIND_CONFIG_PATH`; `octomind configure` writes it), then the project `./.env`. Both override the system environment. Put an API key in a `.env` file and reference the variable name; never paste a secret into `config.toml` or a reply.
 
 ### Root settings
 
@@ -68,19 +59,20 @@ Sampling values are dropped for models that reject them, so changing `temperatur
 |-------|---------|---------|
 | `log_level` | `"info"` | `none`, `info`, `debug` |
 | `default` | `"assistant"` | Tag used when `run`/`acp`/`server` get none |
-| `sandbox` | `false` | Restrict writes to CWD; Linux Landlock 5.13+, macOS Seatbelt |
-| `telemetry` | `true` | Anonymous usage counts; never code, prompts, paths, or env values |
-| `auto_capabilities` | `true` | Capability auto-activation on fresh user messages |
-| `mcp_response_tokens_threshold` | `20000` | Hard truncation ceiling per MCP response; `0` = unlimited |
-| `max_session_tokens_threshold` | `200000` | Session ceiling; validation fails above 2,000,000 |
-| `cache_keepalive_enabled` | `false` | Idle cache pings, currently Anthropic only |
-| `cache_keepalive_max_idle_seconds` | `1800` | Stop pinging after this idle time; max 86400, `0` = until session ends |
+| `sandbox` | `false` | Restrict writes to CWD (Linux Landlock 5.13+, macOS Seatbelt) |
+| `telemetry` | `true` | Anonymous usage counts, never code or prompts |
+| `auto_capabilities` | `true` | Capability auto-activation on user messages |
+| `mcp_response_tokens_threshold` | `20000` | Truncation ceiling per MCP response; `0` = unlimited |
+| `max_session_tokens_threshold` | `300000` | Context ceiling; `0` = no configured limit; validation fails above 2,000,000 |
+| `cache_keepalive_enabled` | `false` | Pings that keep the provider prompt cache warm; each costs cache-read tokens |
 | `enable_markdown_rendering` / `markdown_theme` | `true` / `"default"` | Themes: default, dark, light, ocean, solarized, monokai |
 | `max_session_spending_threshold` | `0.0` | USD; prompts before continuing when exceeded |
 | `max_request_spending_threshold` | `0.0` | USD; stops the current request when exceeded |
-| `system` | unset | Legacy global prompt fallback; prefer per-role `system` |
+| `commit_attribution` | `"Co-Authored-By: Octomind <345424151+octomindat3am@users.noreply.github.com>"` | Trailer on commits the agent writes; `""` = none |
+| `max_identical_rounds` | `10` | Stops the turn after this many tool rounds in a row repeat earlier calls and results; `0` = off |
+| `system` | unset | Legacy global prompt; prefer per-role `system` |
 
-`default = "assistant"` is a tap agent, not a role in this file. A name is looked up in `[[roles]]` first; if no role has that name, it resolves against taps and runs the agent of that name (the base agent tag is the namespace directory name, such as `assistant` for `agents/assistant/default.toml`; a variant is `<ns>:<variant>`).
+`default = "assistant"` is a tap agent, not a role in this file: a name is looked up in `[[roles]]` first, then resolved against taps (a tag is `<ns>`, or `<ns>:<variant>` for a variant).
 
 ### `[model]`
 
@@ -92,107 +84,103 @@ max_tokens = 32768           # 0 = provider default
 max_retries = 1
 retry_timeout = 30           # backoff base, seconds
 request_timeout_seconds = 300  # 0 = none
+stream_timeout_seconds = 0     # SSE/WebSocket inactivity limit, 0 = none
+request_transport = "websocket"  # or "http"; only octohub: and chatgpt: models use it
 ```
 
-These fields used to be root scalars (`model`, `max_tokens`, `reasoning_effort`, ...); `--upgrade` moves them. The deprecated `temperature`, `top_p`, and `top_k` keys are accepted in old configs but ignored; octomind sends no sampling parameters, so do not set them.
+`name` must name a known provider; `--validate` rejects an unknown one. A root-level `model`, `max_tokens` or `reasoning_effort` is the older layout; the upgrade moves it into `[model]`. `temperature`, `top_p` and `top_k` are ignored for every model; do not set them.
 
 ### `[capabilities]` and `[taps]`
 
 ```toml
 [capabilities]
-websearch = "brave"          # use capabilities/websearch/brave.toml instead of default.toml
+websearch = "brave"          # use brave.toml instead of default.toml
 
 [taps]
-developer = "ollama:glm-5"   # model name only, for the agent of that name
+developer = "ollama:glm-5"   # model name only; a namespace key also covers its variants, an exact tag wins
 ```
 
-Model priority, highest first: runtime override (`--model`, `/model`), the role's model, the `[taps]` entry, then `[model].name`. A `[taps]` value replaces only the model name; the rest of the profile is inherited.
+Model priority, highest first: runtime override (`--model`, `/model`), the role's model, the `[taps]` entry, then `[model].name`. A `[taps]` value replaces only the name.
 
 ### `[[roles]]`
 
-Fields: `name`, `system`, `welcome` (all required), optional `[roles.model]` override table (or `model = "provider:model"`), and `[roles.mcp]`. Deprecated sampling keys on a role are accepted in old configs but ignored. Roles in config override tap agents of the same name.
+Fields: `name`, `system`, `welcome` (all required), optional `[roles.model]` (or `model = "provider:model"`) and `[roles.mcp]`, which needs both `server_refs` and `allowed_tools`. A role named like a tap agent hides it, including the default `assistant`.
 
 ```toml
 [[roles]]
-name = "assistant"
+name = "my-role"
 system = "You are a helpful assistant."
 welcome = "Ready. Working in {{CWD}}"
-
-[roles.model]
-reasoning_effort = "high"
 
 [roles.mcp]
 server_refs = ["core", "orchestration", "runtime", "filesystem"]
 allowed_tools = ["core:*", "orchestration:*", "runtime:mcp", "runtime:skill", "runtime:capability", "filesystem:*"]
 ```
 
-`server_refs` lists servers to enable; `allowed_tools` filters them, empty meaning all, `server:*` and trailing-`*` prefixes supported.
+`server_refs` lists servers to enable; `allowed_tools` filters them (empty = all; `server:*` and trailing `*` work).
 
 ### `[mcp]` and `[[mcp.servers]]`
 
-`[mcp].allowed_tools` is a global fallback when a role does not specify its own.
+`[mcp].allowed_tools` is the outer limit for every role and runtime-activated server (empty = unrestricted): grants can narrow it, never widen it, and a server with no allowed tool never starts. Builtin synthetic tools (`code`, `search_tools`, `context`, project-local tools) are not filtered.
 
-Builtin servers need no process: `core` (`recall`, only advertised when `[compression.attention]` or its governance is enabled), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (`mcp`, `skill`, `capability`). The `filesystem` server default roles reference is the external octofs server supplied by the built-in tap.
+`code_mode` (`true`): tools of external servers are not sent as definitions; the model calls them from scripts through the builtin `code` tool, which takes only `script`. `false` sends every tool as a definition and drops `code`.
 
-Every server needs `name`, `type` (`builtin`|`http`|`stdio`), `timeout_seconds` (1–3600; an idle deadline that MCP progress notifications reset), and `tools` (filter list, `[]` = all). Optional `auto_bind = ["role"]` includes the server for those roles without a `server_ref`. HTTP adds `url` (required) and `headers`; stdio adds `command` (spawned directly, no shell), `args`, `env` (passed to the child), and `cwd`. Values in `headers` and `env` support `{{ENV:KEY}}`.
+Builtin servers need no process: `core` (`recall` when `[compression.attention]` or its governance is enabled, governance being on by default; `context` in authorized tap children; `code`, plus `search_tools` for long lists, when code mode is on and external tools exist), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (`mcp`, `skill`, `capability`). The `filesystem` server roles reference is the external octofs server from the built-in tap.
 
-Authentication: a static `Authorization` header carries a bearer token and disables OAuth discovery. Without one, Octomind uses MCP Authorization Discovery (RFC 9728), registers via CIMD/DCR, and authenticates with PKCE.
+Every server needs `name`, `type` (`builtin`|`http`|`stdio`), `timeout_seconds` (1–3600; an idle deadline that progress notifications reset), and `tools` (`[]` = all). Optional `auto_bind = ["role"]` adds the server to those roles without a `server_ref`; a namespace entry covers its base agent and every variant, an entry with `:` that one agent. HTTP adds `url` and `headers`; stdio adds `command` (no shell), `args`, `env` and `cwd`. `{{ENV:KEY}}` is expanded in `command`, `args`, `env` and `headers` values from the environment (`.env` included); a server with an unset or empty placeholder does not start. `{{INPUT:KEY}}` is for tap manifests only.
+
+Authentication: a static `Authorization` header carries a bearer token and disables OAuth. Without one, Octomind uses MCP Authorization Discovery (RFC 9728), CIMD/DCR registration and PKCE.
 
 ### `[[hooks]]`
 
-Webhook listeners: `name`, `bind` (e.g. `"0.0.0.0:9876"`, unique per hook), `script` (stdin = HTTP body, stdout = message to inject), `timeout` (default 30, 1–3600). Activate with `octomind run --daemon --format jsonl --hook <name>`.
+Webhook listeners: `name`, `bind` (unique, e.g. `"0.0.0.0:9876"`), `script` (stdin = HTTP body, stdout = message to inject), `timeout` (30, 1–3600). Activate with `octomind run --daemon --format jsonl --hook <name>`.
+
+### `plugins`
+
+An inline array above the first `[table]` header, or `[[plugins]]` tables in a split file. Fields: `name` (unique), `type` (`stdio`|`socket`|`http`), `command`/`args` (stdio), `path` (socket), `url`/`headers` (http), `enabled` (`true`), `roles` (empty = all), `timeout_seconds` (1–3600), `install_manifest` with `install_key` (both or neither). Unknown keys are rejected. To run without Besydr set `enabled = false` on its entry, or use `-c 'plugins=[]'` for one run; switch off a single part in Besydr's own file.
 
 ### `[[commands]]` and `[[prompts]]`
 
-`[[commands]]` fields: `name`, `description`, `command` (`"octomind acp <role>"`), `input_mode` (`last`|`all`|`summary`), `output_mode` (`none`|`append`|`replace`|`last`|`restart`), `output_role` (`assistant`|`user`), optional `workdir`. Model and prompt live in the referenced role, never in the command. Commands run as `/run <name>`.
+`[[commands]]` fields: `name`, `description`, `command` (`"octomind acp <role>"`), `input_mode` (`last`|`all`|`summary`), `output_mode` (`none`|`append`|`replace`|`last`|`restart`), `output_role` (`assistant`|`user`), optional `workdir`. Model and prompt live in the referenced role. Run with `/run <name>`.
 
 `[[prompts]]`: `name`, `prompt`, optional `description`. Inserted via `/prompt <name>`.
 
-Multi-step AI pipelines are not config — they are `octomind workflow <file.toml>`.
+Multi-step pipelines are `octomind workflow <file.toml>`, not config.
 
 ### `[skills]`
 
-`auto_activation` (`true`) evaluates declarative rules on fresh user messages. `auto_validation` (`false`) runs tap skills' `validate` scripts at the end of each assistant turn. `validation_timeout` (`60`, `0` = unlimited), `max_retries` (`3`), `activation_timeout` (reserved, kept for compatibility).
+`auto_activation` (`true`) evaluates skill rules on user messages. `auto_validation` (`false`) runs skills' `validate` scripts after each assistant turn. `validation_timeout` (`60`, `0` = unlimited), `max_retries` (`3`), `activation_timeout` (reserved).
 
 ### `[timing]`
 
-Per-person calibration for `/report`'s human-time and energy estimate: `think_overhead_min`, `deliberation_factor`, `attention_window_min`, `review_weight`, `wait_weight`, `switch_cost_dhe`.
+Calibration for `/report`'s time and energy estimate: `think_overhead_min`, `deliberation_factor`, `attention_window_min`, `review_weight`, `wait_weight`, `switch_cost_dhe`.
 
 ### `[compression]`
 
-`threshold` (`70000` absolute tokens, `0` disables), `knowledge_retention` (`25`), `analysis_findings_max_tokens` (`6000`, `0` disables). Depth is computed per cycle from measured growth and the context ceiling, not configured. Keep scalar keys above the nested tables, or TOML assigns them to the table.
+`threshold` (`120000` tokens, `0` disables), `idle` (`true`: compact first when the provider cache expired and it saves money), `knowledge_retention` (`25`), `analysis_findings_max_tokens` (`6000`, `0` disables). Depth is computed per cycle, not configured.
 
-`[compression.model]` overrides the profile for folds; the template uses `reasoning_effort = "none"` because thinking models otherwise spend the output budget reasoning. `[compression.attention]` (`enabled = false`, `validator`, `telemetry`, `[compression.attention.governance]`) is the evidence-grounded compaction layer that also enables the `recall` tool.
+`[compression.model]` overrides the profile for folds; the template sets `reasoning_effort = "none"` so folds do not spend their budget reasoning. `[compression.attention]` (`enabled = false`, `validator`, `telemetry`, `[compression.attention.governance]`) is the evidence-grounded compaction layer.
 
 ### `[registry]`
 
-`cache_ttl_hours` (`24`) governs tap manifest caching. `tap` (`"muvon/tap"`) names the built-in tap, which is always loaded last, after the taps the user added; `ref` names the branch, tag or commit of it to serve. Taps added with `octomind tap <user/repo>` follow their default branch.
+`cache_ttl_hours` (`24`) governs tap manifest caching. `tap` (`"muvon/tap"`) names the built-in tap, always loaded after the taps the user added; `ref` names the branch, tag or commit of it to serve. Added taps follow their default branch.
 
 ### Multi-file configuration
 
-All `*.toml` in the config directory merge: `config.toml` first, then other files alphabetically, then `mcp-*.toml` last. Arrays of tables concatenate with same-name entries deduplicated (last wins); scalars are overridden by later files. Runtime `mcp` persistence writes `<config_dir>/mcp-<name>.toml` with `auto_bind`.
+All `*.toml` in the config directory merge: `config.toml` first, then other files alphabetically, then `mcp-*.toml` last. Arrays of tables concatenate; a same-name entry replaces the whole earlier entry, so repeat every field of the server, role or command you override, in a file named `mcp-<name>.toml` (not `zz-<name>.toml`) so it loads last. Scalars and scalar arrays such as `allowed_tools` are overridden by later files. Keep non-config `.toml` files out of this directory. Runtime `mcp` persistence writes `mcp-<name>.toml`.
 
 ### Project guardrails (not config.toml)
 
-`<workdir>/.agents/guardrails.toml` holds `[[pipe]]` (transform or reject user input), `[[guard]]` (block a tool call), `[[hook]]` (script after a tool result), and `[[validator]]` (script after the final reply). It loads at session start; a parse error means no authored rules, never a crash. Validators there always run, independent of `[skills] auto_validation`.
+`<workdir>/.agents/guardrails.toml` holds `[[pipe]]` (user input), `[[guard]]` (block a tool call), `[[hook]]` (after a tool result) and `[[validator]]` (after the final reply). It loads at session start; a parse error means no authored rules, never a crash. Its validators run regardless of `[skills] auto_validation`.
 
 ### Template variables
 
-Expanded in role `system` and `welcome`: `{{CWD}}`, `{{ROLE}}`, `{{DATE}}`, `{{SHELL}}`, `{{OS}}`, `{{BINARIES}}`, `{{GIT_STATUS}}`, `{{GIT_TREE}}`, `{{README}}`, `{{CONTEXT}}`, `{{SYSTEM}}`. `octomind vars` lists them with live values. Anything else stays literal.
+In role `system` and `welcome`: `{{CWD}}`, `{{ROLE}}`, `{{DATE}}`, `{{SHELL}}`, `{{OS}}`, `{{BINARIES}}`, `{{GIT_STATUS}}`, `{{GIT_TREE}}`, `{{README}}`, `{{CONTEXT}}`, `{{SYSTEM}}`. `octomind vars` lists them with live values; anything else stays literal.
 
 ## Examples
 
 ### Example 1: command missing required modes
 
-❌ Bad:
-```toml
-[[commands]]
-name = "task_refiner"
-description = "Refines requests"
-command = "octomind acp task_refiner"
-```
-
-✅ Good:
 ```toml
 [[commands]]
 name = "task_refiner"
@@ -203,45 +191,18 @@ output_mode = "none"
 output_role = "assistant"
 ```
 
-What changed: the three mode fields have no defaults — the first version fails loading.
-
-### Example 2: model settings at the root
-
-❌ Bad:
-```toml
-model = "openai:gpt-5"
-reasoning_effort = "high"
-```
-
-✅ Good:
-```toml
-[model]
-name = "openai:gpt-5"
-reasoning_effort = "high"
-# remaining profile fields as in the template
-```
-
-What changed: model settings live in the `[model]` profile; root scalars are the pre-upgrade layout.
-
-### Example 3: overriding a server from a separate file
-
-Put the override in `mcp-github.toml`, not `zz-github.toml`. Only the `mcp-*.toml` prefix guarantees loading after every regular file.
+Leave out `input_mode`, `output_mode` or `output_role` and the file fails to load: they have no defaults.
 
 ## Checklist
 
-- [ ] `octomind config --validate` run after the edit and passing?
-- [ ] `version` untouched; older layouts migrated with `--upgrade` rather than by hand?
-- [ ] Model settings in `[model]`, `[roles.model]`, or `[compression.model]` — not at the root?
-- [ ] Every `[[commands]]` entry has `description` and all three modes?
-- [ ] Every `[[mcp.servers]]` has `timeout_seconds` and `tools`, plus `url` for http or `command` for stdio?
+- [ ] `octomind config --validate` run after the edit and passing, `version` untouched?
+- [ ] Model settings in `[model]`, `[roles.model]`, or `[compression.model]`?
+- [ ] Every `[[commands]]` entry has all three modes; every `[[mcp.servers]]` has `timeout_seconds`, `tools` and `url` or `command`?
 - [ ] Secrets referenced as `{{ENV:KEY}}` or set in `.env`, never written into the file?
-- [ ] Override files that must win named `mcp-*.toml`?
-- [ ] Comments, ordering and formatting of the user's file left as they were?
-- [ ] The reported change names each field touched and its effect?
+- [ ] Override files named `mcp-*.toml`, with every field of the entry repeated?
+- [ ] Comments, ordering and formatting left as they were, and the report names each field touched?
 
 ## Composition / References
 
-- Pairs with `octomind-cli` for the `octomind config` flags that mutate this file.
-- Pairs with `octomind-supervisor` for the Besydr plugin and its `plugins` entry.
-- Pairs with `octomind-runtime` for how capabilities and taps resolve into a role's tool surface.
-- Octomind docs: `doc/reference/03-config-reference.md`, `doc/usage/03-configuration.md`, `doc/usage/06-roles.md`, `doc/usage/10-commands-and-layers.md`, `doc/usage/18-guardrails.md`
+- Pairs with `octomind-cli` for the `octomind config` flags, `octomind-supervisor` for the Besydr plugin, and `octomind-runtime` for how capabilities and taps resolve into a role's tool surface.
+- Octomind docs: `doc/reference/03-config-reference.md`, `doc/usage/03-configuration.md`, `doc/usage/06-roles.md`, `doc/usage/10-commands-and-layers.md`, `doc/usage/18-guardrails.md`. The same pages are served at https://octomind.run/docs/.

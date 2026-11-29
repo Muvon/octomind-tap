@@ -83,8 +83,8 @@ cd model && uv sync && bin/train             # embedding model full pipeline (--
 - A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace, and skills are the default: this tap has 34 base agents and no variants. A new subject or format is a new skill, not a new agent. A new agent needs a new field of work.
 - A variant is the exception. Octomind supports it; this tap's lint rejects it (`AGENT_VARIANT`) and a private tap may use it. Make one only when a skill cannot do the job: the agent needs its own system prompt and identity, its own capability set (fewer or different tools), its own model, or its own safety rules. Extra instructions, or extra tools on top of the base agent, are a skill (`capabilities:` in its frontmatter brings tools).
 - A base agent with `orchestration` reaches the variants of its own namespace without a header. `# Uses:` exists only on a base agent. Two agents here carry the header: `assistant` hands tasks across all fields (`# Uses: *`), and `writer` hands SEO work to `seo` (`# Uses: seo`). Full statement: `ARCHITECTURE.md`, "Namespaces, base agents, variants, and skills".
-- A skill is addressed by its bare name in workflow steps, `OCTOMIND_SKILLS` and `/skill use`, so a skill name exists once in the tap, in one of the two locations.
-- A skill loads when the user's message matches its `rules:`, when a workflow step lists it in `skills = [...]`, when `OCTOMIND_SKILLS=a,b octomind run <name>` preloads it, or when `/skill use <name>` loads it by hand. Preload explicitly any skill a workflow step depends on.
+- A skill is addressed by its bare name in workflow steps, `OCTOMIND_SKILLS` and `/skill <name>`, so a skill name exists once in the tap, in one of the two locations.
+- A skill loads when the user's message matches its `rules:`, when a workflow step lists it in `skills = [...]`, when `OCTOMIND_SKILLS=a,b octomind run <name>` preloads it, or when `/skill <name>` loads it by hand. Preload explicitly any skill a workflow step depends on.
 - A skill can bring tools with it: `capabilities:` in its frontmatter loads them on activation. A tool that only one specialty needs is declared by that skill, not by the agent.
 - Keep work that depends on the same evidence in one session. Give a delegate the relevant source, constraints, authority, and acceptance checks. Split work at an independently verifiable boundary or an independent review.
 - Test a skill's rules with relevant requests next to close negatives, requests for other fields, and brief-only inputs. Check missed and false activation.
@@ -119,7 +119,7 @@ name = "..."
 
 ### Capability Files (two kinds per capability)
 
-`capabilities/<name>/<provider>.toml` — provider wiring, with `# Capability:`, `# Provider:`, `# Title:` (5–60 chars), `# Description:` (20–160 chars) header comments:
+`capabilities/<name>/<provider>.toml` — provider wiring, with `# Capability:`, `# Provider:`, `# Title:` (5–60 chars), `# Description:` (20–160 chars; 120–155 for the default provider, `DESC_DEFAULT_RANGE`) header comments:
 
 ```toml
 [deps]
@@ -129,7 +129,7 @@ require = ["muvon/octofs"]          # dep scripts to run before session
 server_refs = ["octofs"]            # MCP server names to activate
 allowed_tools = ["octofs:*"]        # tools to expose (wildcards OK)
 
-[[mcp.servers]]                     # REQUIRED if server_ref is non-builtin
+[[mcp.servers]]                     # required for every server_ref
 name = "octofs"
 type = "stdio"
 command = "octofs"
@@ -141,7 +141,7 @@ tools = []
 
 `capabilities/<name>/config.toml` — routing metadata: non-empty `triggers = [...]` (user phrasings for deterministic auto-activation; also training data for the `model/` embedding) and an optional `domains = ["developer"]` hard gate. No Title/Description required.
 
-**Built-in server refs** (`core`, `octofs`, `octocode`) do NOT need `[[mcp.servers]]` blocks. Every other server ref MUST have a matching `[[mcp.servers]]` block in its capability file.
+**Server blocks** — every server ref has a matching `[[mcp.servers]]` block in its capability file (`MCP_MISSING_SERVER`). Octomind's own servers (`core`, `orchestration`, `runtime`) use `type = "builtin"`. `octofs` and `octocode` are separate programs that Octomind starts as MCP servers, with `type = "stdio"` and a dep script.
 
 **Version pins** — every registry-launched server (npx/uvx, including inside `sh -c`) must pin an exact package version (`pkg@X.Y.Z` / `pkg==X.Y.Z`) so a registry publish can never change what users run. `lint-capabilities.sh` enforces pin presence offline; `scripts/mcp-versions.sh` handles drift, updates, and live smoke-tests. A deliberate older pin carries `# mcp-versions: hold <package>` plus the reason; `update` skips it and `check` reports it as held.
 
@@ -301,7 +301,7 @@ if pkg_check "<command>"; then exit 0; fi
 ---
 name: skill-name            # required; matches directory name; ≤64 chars, lowercase-hyphens
 title: "Skill Title"        # required; 5–60 chars
-description: "What and when."  # required; 20–1024 chars
+description: "What and when."  # required; 120–155 chars
 license: Apache-2.0
 compatibility: "Requires: tool1. macOS/Linux."   # ≤500 chars; environment only — never skill pairings
 capabilities: versioning memory-read    # auto-load capabilities on activation
@@ -322,7 +322,7 @@ Where a skill lives decides which agents it is bound to. One namespace uses it: 
 - Workflow step: `skills = ["spec-authoring"]` on the step preloads the skills it depends on
 - Env preload: `OCTOMIND_SKILLS=programming-rust,git-workflow octomind run developer` (permanent, no rules evaluated)
 - Auto-activation: skills the running agent owns, and shared skills whose `domains` include its name, get their `rules` evaluated on conversation events; already-active skills are skipped. A skill loads only when the request shows the work: every rule line needs a message check (`content`, `match` or `semantic`); `file`/`grep`/`bin`/`env`/`workdir` only narrow a line, since alone they fire for any request in a matching repo. `session(...)` alone is allowed by the lint, but tap skills do not use it.
-- Manual: `skill(action="use"|"forget"|"list", name=...)` or `/skill <use|forget|list>`
+- Manual: `skill(action="use"|"forget"|"list", name=...)`, or in a session `/skill <name>` (loads the skill, or removes it when it is active) and `/skill` (lists skills; `/skill <glob>` filters)
 
 **Rule expressions** — list items are OR branches; multiple expressions on one line are AND:
 
@@ -408,7 +408,7 @@ octomind workflow <name> --dry-run    # touched workflow
 
 - Write `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` in an agent manifest — they belong exclusively in capability files
 - Set `name = "..."` inside `[[roles]]` — injected at runtime from the tag
-- Add a `server_ref` without a matching `[[mcp.servers]]` block (built-ins exempt: `core`, `octofs`, `octocode`)
+- Add a `server_ref` without a matching `[[mcp.servers]]` block in the capability file
 - Launch an npx/uvx server without an exact version pin
 - Add `orchestration` to an agent that neither starts copies of itself nor hands tasks to other agents, or `runtime` to any agent but `octomind` — `runtime` is high-trust only
 - Create a capability directory without adding it to both the `link` calls and the `DECLARED` array in `setup-symlinks.sh`

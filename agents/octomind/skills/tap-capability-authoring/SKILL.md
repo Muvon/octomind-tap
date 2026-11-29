@@ -45,7 +45,7 @@ triggers = [
 # domains = ["developer"]   # agent names; omit = available to every agent
 ```
 
-Author 5–15 short, concrete phrasings in the user's voice, not abstract descriptions. Use vocabulary specific to this capability; sibling capabilities that share generic verbs (all `messaging-*`, all `legal-*`) end in near-ties and the runtime abstains. A capability without `config.toml` or with empty triggers fails to resolve. Changing triggers changes the embedding model's training data — see the `tap-model-training` skill.
+Author 5–15 short, concrete phrasings in the user's voice, not abstract descriptions. Use vocabulary specific to this capability; sibling capabilities that share generic verbs (all `messaging-*`, all `legal-*`) end in near-ties and the runtime abstains. A capability without `config.toml` (`MISSING_CONFIG`) or with fewer than 3 triggers (`TRIGGERS_FEW`, `TRIGGERS_EMPTY`) fails lint and does not resolve. Changing triggers changes the embedding model's training data — see the `tap-model-training` skill.
 
 ### Provider file
 
@@ -76,7 +76,7 @@ env = { FOO_API_KEY = "{{ENV:FOO_API_KEY}}" }
 - Sections are optional per kind: deps-only (toolchains like `programming-python`), MCP-only, or both.
 - The `# Title:`/`# Description:` header is what `capability list` and `discover` show; mention required env vars there. The default provider's description (the file `default.toml` points to) is also the capability page's search snippet on octomind.run, so it must be 120–155 chars (`lint-capabilities.sh` checks it).
 - `allowed_tools`: `server:*` exposes everything; `server:tool` and trailing-`*` prefixes narrow it.
-- Built-in server refs (`core`, `octofs`, `octocode`) need no `[[mcp.servers]]` block; every other `server_refs` entry must have one with the same `name`.
+- Every `server_refs` entry needs a `[[mcp.servers]]` block with the same `name` (`MCP_MISSING_SERVER`), whichever server it is. `core`, `orchestration` and `runtime` are part of the Octomind binary and use `type = "builtin"`. `octofs` and `octocode` are separate programs that Octomind starts as stdio MCP servers; copy their block from `capabilities/filesystem-read/octofs.toml` or `capabilities/codesearch-semantic/octocode.toml`.
 - stdio servers take `env` (passed to the child) and optional `cwd`; http servers take `url` and optional `headers` (e.g. `Authorization = "Bearer {{ENV:TOKEN}}"`).
 - `{{ENV:KEY}}` in `env` or `headers` resolves from the environment at spawn time. While any key the wiring references is unset, every load path skips the capability: an agent that lists it starts without its tools (no prompt), auto-activation passes it over, and `enable` refuses it. Use the exact variable name the server reads. Literal values in `env` are passed through as-is.
 - `{{INPUT:KEY}}` is a text substitution from the user's persistent input store at manifest load; prefer `{{ENV:KEY}}` for anything a server reads from its environment.
@@ -84,7 +84,7 @@ env = { FOO_API_KEY = "{{ENV:FOO_API_KEY}}" }
 
 ### Version pins
 
-Every registry-launched server (`npx`, `uvx`, including inside `sh -c`) pins an exact version (`pkg@X.Y.Z`, `pkg==X.Y.Z`), so a registry publish never changes what users run. `lint-capabilities.sh` enforces presence offline; `scripts/mcp-versions.sh check|update|test` handles drift and live MCP handshakes. Keep a deliberate older pin with a `# mcp-versions: hold <package>` comment and the reason beside it; `update` leaves it alone.
+Every registry-launched server (`npx`, `uvx`, including inside `sh -c`) pins an exact version (`pkg@X.Y.Z`, `pkg==X.Y.Z`), so a registry publish never changes what users run. `lint-capabilities.sh` enforces presence offline (`MCP_UNPINNED`); `scripts/mcp-versions.sh check|update|test` handles drift and live MCP handshakes. Keep a deliberate older pin with a `# mcp-versions: hold <package>` comment and the reason beside it; `update` leaves it alone.
 
 ### Registration
 
@@ -99,7 +99,7 @@ Then run `bash scripts/setup-symlinks.sh` — it force-creates links, exits 1 on
 
 ### Dep scripts
 
-Every `require = ["<org>/<tool>"]` needs `deps/<org>/<tool>.sh` plus a companion `.md`. `type: mcp` makes a server launchable (ensures `npx`/`uvx`), `type: dep` installs a CLI used directly. Load the `tap-deps-authoring` skill to write them.
+Every `require = ["<org>/<tool>"]` needs `deps/<org>/<tool>.sh` (`DEPS_MISSING_SCRIPT`) plus a companion `.md`. `type: mcp` makes a server launchable (ensures `npx`/`uvx`), `type: dep` installs a CLI used directly. Load the `tap-deps-authoring` skill to write them.
 
 ### Creation checklist
 
@@ -148,7 +148,7 @@ Bare tool names in `allowed_tools` narrow the surface to exactly those tools.
 # Capability: programming-python
 # Provider: uv
 # Title: Python Runtime via uv
-# Description: Python runtime and package management via uv and uvx.
+# Description: Manage Python projects, virtual environments and dependencies with uv, and run one-off Python command-line tools with uvx.
 
 [deps]
 require = ["astral-sh/uv"]
@@ -164,7 +164,7 @@ require = ["astral-sh/uv"]
 
 - [ ] `config.toml` has 5–15 concrete, capability-specific triggers?
 - [ ] Provider header has Title, Description, and required env vars?
-- [ ] Every non-built-in `server_refs` entry has a matching `[[mcp.servers]]` block with `timeout_seconds` and `tools`?
+- [ ] Every `server_refs` entry has a matching `[[mcp.servers]]` block with `timeout_seconds` and `tools`?
 - [ ] npx/uvx servers pinned to an exact version?
 - [ ] Secrets passed via `env`/`headers` with `{{ENV:KEY}}` using the server's exact variable name?
 - [ ] `link` and `DECLARED` updated; `setup-symlinks.sh`, `lint-capabilities.sh`, `lint-deps.sh`, `validate-capabilities.sh` all pass?

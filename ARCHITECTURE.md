@@ -142,7 +142,7 @@ Each specialty procedure (QA test planning, contract review for one jurisdiction
 - automatically, when the user's message matches its `rules:`;
 - from a workflow step that lists it in `skills = [...]`;
 - from the environment: `OCTOMIND_SKILLS=a,b octomind run <name>`;
-- by hand: `/skill use <name>`.
+- by hand: `/skill <name>`.
 
 A skill can bring tools with it: `capabilities:` in its frontmatter loads them on activation. A tool that only one specialty needs is declared by that skill, not by the agent.
 
@@ -247,7 +247,7 @@ In the user's Octomind config, `[taps]` sets the model for one agent:
 # Capability: <name>
 # Provider: <provider-name>
 # Title: <Short Capability Title (5–60 chars)>
-# Description: <What this capability provides (20–160 chars)>
+# Description: <What this capability provides (20–160 chars; 120–155 for the default provider)>
 
 [deps]
 require = ["muvon/octocode"]
@@ -347,7 +347,7 @@ To place a new skill: one agent uses it, so it goes under that agent; two or mor
 |-------|----------|-------------|
 | `name` | ✅ | Max 64 chars. Lowercase letters, numbers, hyphens. No leading/trailing hyphen. Must match directory name. |
 | `title` | ✅ | 5–60 chars. Short human-readable label for the skill. |
-| `description` | ✅ | 20–1024 chars. What the skill does and when to use it. |
+| `description` | ✅ | 120–155 chars. What the skill does and when to use it. |
 | `capabilities` | optional | Capabilities to auto-load when skill activates. Space-delimited or array: `versioning memory-read` or `["versioning", "memory-read"]`. Names must match `capabilities/<name>/` directories. |
 | `domains` | shared skills only | Names of two or more agent namespaces the skill is bound to — each value must exactly match an existing `agents/<name>/default.toml` (runtime compares against the running agent's namespace). Space-delimited or array. A shared skill without it is manual-only. An owned skill must not set it: its location binds it. |
 | `rules` | optional | Auto-activation rules — list of expressions evaluated against the project and conversation. See [Auto-activation rules](#auto-activation-rules). |
@@ -370,9 +370,11 @@ Comma-delimited skill names. Activated permanently, no rules evaluated.
 
 **Manual activation** — the AI calls the `skill` MCP tool or user runs `/skill` command:
 
-- `skill(action="use", name="<name>")` or `/skill use <name>` — inject skill into context
-- `skill(action="forget", name="<name>")` or `/skill forget <name>` — remove skill
-- `skill(action="list")` or `/skill list` — discover available skills
+- `skill(action="use", name="<name>")` — inject skill into context
+- `skill(action="forget", name="<name>")` — remove skill
+- `skill(action="list")` — discover available skills
+- `/skill <name>` — load the skill, or remove it when it is active
+- `/skill`, `/skill <page>`, `/skill <glob>` — list skills, by page or filtered by a pattern
 
 ### Auto-activation rules
 
@@ -459,7 +461,7 @@ The lint script validates:
 - `name` matches directory name and exists once in the tap
 - an owned skill has no `domains:`; a shared skill's `domains:` lists two or more agents
 - `title` length (5–60 chars)
-- `description` length (20–1024 chars) and `compatibility` length limits
+- `description` length (120–155 chars) and `compatibility` length limits
 - Non-empty body after frontmatter
 - Every `reference/<file>` cited in the body exists
 - `validate` script is executable if it exists
@@ -559,7 +561,7 @@ All agents and capabilities require `# Title:` and `# Description:` comment line
 | Agent | `# Title:` | 5–60 chars. Short human-readable label. |
 | Agent | `# Description:` | 120–155 chars. What the agent does. |
 | Capability | `# Title:` | 5–60 chars. Short capability label. |
-| Capability | `# Description:` | 20–160 chars. What the capability provides. |
+| Capability | `# Description:` | 20–160 chars; 120–155 for the default provider. What the capability provides. |
 
 ---
 

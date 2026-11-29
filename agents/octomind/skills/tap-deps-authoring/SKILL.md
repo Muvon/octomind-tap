@@ -70,7 +70,7 @@ install_dep nodejs/node
 #!/usr/bin/env bash
 # dep: hashicorp/terraform
 # type: dep
-# description: Terraform infrastructure-as-code CLI
+# description: Terraform - HashiCorp infrastructure-as-code CLI for planning and applying cloud resources; installed from the package manager or the HashiCorp releases
 # check: terraform
 # https://developer.hashicorp.com/terraform
 
@@ -89,13 +89,13 @@ case "$OS" in
     ;;
   linux)
     case "$PKG_MANAGER" in
-      apt)    apt_install terraform ;;
-      dnf)    dnf_install terraform ;;
+      apt) apt_install terraform ;;
+      dnf) dnf_install terraform ;;
       pacman) pkg_install terraform ;;
       zypper) pkg_install terraform ;;
-      apk)    pkg_install terraform ;;
+      apk) pkg_install terraform ;;
       *)
-        curl -fsSL https://releases.hashicorp.com/terraform/install.sh | sh
+        die "No supported package manager found. Install terraform from https://developer.hashicorp.com/terraform/install"
         ;;
     esac
     ;;
@@ -131,16 +131,23 @@ case "$OS" in
     ;;
   linux)
     case "$PKG_MANAGER" in
-      apt)    apt_install <pkg> ;;
-      dnf)    dnf_install <pkg> ;;
+      apt) apt_install <pkg> ;;
+      dnf) dnf_install <pkg> ;;
       pacman) pkg_install <pkg> ;;
       zypper) pkg_install <pkg> ;;
-      apk)    pkg_install <pkg> ;;
+      apk) pkg_install <pkg> ;;
       *)
-        # Universal fallback
+        # Universal fallback: the tool's official installer, or die with the manual link
         curl -fsSL https://example.com/install.sh | sh
         ;;
     esac
+    ;;
+  windows)
+    if pkg_check winget; then
+      winget install <Id> --accept-package-agreements --accept-source-agreements
+    else
+      die "winget not found. Install <tool> manually: https://example.com"
+    fi
     ;;
 esac
 
@@ -197,7 +204,9 @@ For plain deps (`type: dep`) — copy `templates/dep-tool.md`, must include:
 bash scripts/lint-deps.sh deps/<org>/<tool>.sh
 ```
 
-Checks: header lines 2–6 present in order, `# dep:` matches the file path, description length, `# type:` set, companion `.md` exists with an H1 equal to `<org>/<tool>` and the required `##` sections for its type. It does not check platform coverage or the executable bit — test the script yourself on an installed and a clean machine.
+Checks, with the code each failure prints: the six header lines in order (`HEADER_SHORT` for fewer than six header lines, `HEADER_DEP`, `HEADER_TYPE`, `HEADER_DESC`, `HEADER_CHECK`, `HEADER_URL`); `# dep:` equals the file path (`HEADER_DEP_MISMATCH`); the description is 120–155 chars and reads `<Name> - <what it does>` (`HEADER_DESC_SHORT`, `HEADER_DESC_LONG`, `HEADER_DESC_NAME`); the path is exactly `deps/<org>/<tool>.sh`; the companion `.md` exists (`COMPANION_MISSING`), its H1 equals `<org>/<tool>` (`COMPANION_H1_MISMATCH`) and it has the `##` sections for its type (`COMPANION_MCP_SECTION`, `COMPANION_DEP_SECTION`). It does not check platform coverage or the executable bit — test the script on an installed and a clean machine.
+
+Format the script with `shfmt -w -s -i 2 -ci deps/<org>/<tool>.sh`; the pre-commit hook runs the same command, and `lint-deps.sh` is not part of pre-commit, so run it by hand.
 
 ## Examples
 
@@ -207,7 +216,7 @@ Checks: header lines 2–6 present in order, `# dep:` matches the file path, des
 #!/usr/bin/env bash
 # dep: modelcontextprotocol/filesystem
 # type: mcp
-# description: MCP filesystem server — requires Node.js/npx
+# description: MCP Filesystem Server - read, write, search and list files in allowed directories through the official MCP server; runs with npx and needs no API key
 # check: npx
 # https://github.com/modelcontextprotocol/servers
 
@@ -226,7 +235,7 @@ install_dep nodejs/node
 #!/usr/bin/env bash
 # dep: myorg/mcp-server
 # type: mcp
-# description: My Python MCP server — requires uvx
+# description: My Python MCP Server - exposes the example service as MCP tools for search and lookup; runs with uvx and needs EXAMPLE_API_KEY in the environment
 # check: uvx
 # https://github.com/myorg/mcp-server
 
@@ -239,13 +248,13 @@ if pkg_check uvx; then exit 0; fi
 install_dep astral-sh/uv
 ```
 
-### Example 3: GitHub release binary install
+### Example 3: GitHub release binary install (macOS and Linux arms; add a `windows` arm as in Full Script Structure)
 
 ```bash
 #!/usr/bin/env bash
 # dep: muvon/octofs
 # type: dep
-# description: Installs the octofs CLI from GitHub releases
+# description: octofs - Muvon command-line tool for viewing and editing files; installed from GitHub releases or the muvon/tap Homebrew formula
 # check: octofs
 # https://github.com/muvon/octofs
 
@@ -267,7 +276,8 @@ case "$OS" in
       | grep '"tag_name":' | head -1 | sed -E 's/.*"([^"]+)".*/\1/')
     case "$ARCH" in
       x86_64) TARGET="x86_64-unknown-linux-musl" ;;
-      arm64)  TARGET="aarch64-unknown-linux-musl" ;;
+      arm64) TARGET="aarch64-unknown-linux-musl" ;;
+      *) die "Unsupported architecture: $ARCH" ;;
     esac
     curl -fsSL "https://github.com/muvon/octofs/releases/download/$VERSION/octofs-$VERSION-$TARGET.tar.gz" \
       | tar xz -C "$INSTALL_DIR"
@@ -299,7 +309,7 @@ brew_install something
 - [ ] Header comments on lines 2–6 in order: `# dep:`, `# type:`, `# description:`, `# check:`, URL
 - [ ] Sources `deps/lib/platform.sh` — never re-implements platform detection
 - [ ] Fast-path `pkg_check` exit at top; idempotent on an installed machine
-- [ ] Handles `macos` + all Linux package managers + universal fallback; nothing written to stdout that matters
+- [ ] Handles `macos`, every Linux package manager, a universal fallback and `windows` (CI runs each changed script on Ubuntu, macOS and Windows); where a platform has no installer, `die` with the manual link
 - [ ] Post-install `pkg_check` verify with `die` on failure
 - [ ] Companion `deps/<org>/<tool>.md` exists, its H1 is `<org>/<tool>`, and it has the sections for its type
 - [ ] `bash scripts/lint-deps.sh deps/<org>/<tool>.sh` passes clean

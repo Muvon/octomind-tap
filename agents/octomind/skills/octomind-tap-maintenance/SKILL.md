@@ -44,6 +44,7 @@ Work in the current directory when it is a tap (it has `agents/` or `capabilitie
 - Capabilities: `bash scripts/setup-symlinks.sh`, `bash scripts/lint-capabilities.sh capabilities/<name>`, `bash scripts/validate-capabilities.sh`; `scripts/mcp-versions.sh test <name>` for npx and uvx servers.
 - Deps: `bash scripts/lint-deps.sh deps/<org>/<tool>.sh`.
 - Skills: `bash scripts/lint-skills.sh <skill dir>`.
+- Live test of an edited agent: delete its cached manifest first (`rm -f "${OCTOMIND_DATA_DIR:-$HOME/.local/share/octomind}"/agents/<name>.*.toml`), then `octomind run <name>`; a fresh cache entry wins over the tap file, for up to `[registry] cache_ttl_hours` (default 24).
 
 ### Layout
 
@@ -52,7 +53,7 @@ agents/<name>/default.toml          one [[roles]], capabilities = [...] at top l
 agents/<name>/skills/<skill>/SKILL.md  owned skill: one namespace uses it, no domains line
 capabilities/<name>/config.toml    triggers (+ optional domains)
 capabilities/<name>/<provider>.toml  [deps], [roles.mcp], [[mcp.servers]]
-capabilities/<name>/default.toml   symlink to the active provider (real file for core, agent, orchestration)
+capabilities/<name>/default.toml   symlink to the active provider (real file for core and orchestration)
 deps/<org>/<tool>.sh + .md         installer + companion doc
 skills/<skill>/SKILL.md            shared skill: two or more namespaces, bound by domains
 workflows/<name>.toml              public workflows
@@ -68,7 +69,7 @@ Agents declare capabilities, never MCP servers. At runtime octomind resolves eac
 
 - Tiers: `core` for every agent; domain capabilities as needed; `orchestration` for agents that start copies of themselves or hand tasks to other agents; `runtime` only for `octomind`. A skill that needs a tool the agent lacks lists it in its own `capabilities:` frontmatter.
 - `allowed_tools`: `server:*` exposes all of a server's tools; `server:tool`, bare names and trailing-`*` prefixes narrow it.
-- Every `server_refs` entry needs a matching `[[mcp.servers]]` block unless it is a built-in (`core`, `octofs`, `octocode`).
+- Every `server_refs` entry in a provider file needs a matching `[[mcp.servers]]` block (`MCP_MISSING_SERVER`). `core`, `orchestration` and `runtime` are part of the Octomind binary and use `type = "builtin"`; `octofs` and `octocode` are separate programs Octomind starts as stdio MCP servers, so their blocks carry a command.
 - Secrets go in stdio `env` or http `headers` as `{{ENV:EXACT_VAR_NAME}}`; octomind passes `env` to the child and withholds the capability until the variable is set. Never put secrets in `args`.
 - npx and uvx servers pin an exact version.
 - To see what exists, list `capabilities/` and read each provider's `# Description:` header.

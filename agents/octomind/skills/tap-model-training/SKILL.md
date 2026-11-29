@@ -6,10 +6,8 @@ license: Apache-2.0
 compatibility: "octomind-tap repo with the model/ subdirectory. Requires Python 3.11+, uv, ANTHROPIC_API_KEY for LLM augmentation, HF_TOKEN with write scope for publishing. GPU optional."
 capabilities: core
 rules:
-  - content(retrain)
-  - content(octomind-tap)
+  - match((?i)\bretrain\w*\b.{0,40}\b(model|embed\w*|tap|triggers?)\b)
   - content(octomind-embed)
-  - content(auto-activation)
   - content(auto_activate)
   - match(\b(re)?train\s+(the\s+)?(tap|embedding|embed)\b)
   - match(\b(publish|ship)\s+(the\s+)?(tap|embedding|embed|model)\b)
@@ -28,7 +26,7 @@ rules:
 
 ## Overview
 
-`muvon/octomind-embed` is the bi-encoder octomind uses for three decisions: scoring a user message against capability triggers, scoring it against the `semantic()` phrases of the skills offered to the running agent (the specialties inside a field are skills, in `skills/` and in `agents/<name>/skills/`), and scoring a delegated task brief against the "`<title>. <description>`" of each of the 33 routable base agents. Since 2026-09 it is `ibm-granite/granite-embedding-30m-english` (6 layers, 384-dim, CLS-pooled) given a short contrastive fine-tune; the runtime loads `onnx/model_quantized.onnx`, a 30 MB graph with int8-stored weights and fp32 arithmetic. Whenever triggers, semantic phrases, or agent titles and descriptions change, the model is stale. This skill walks through retraining, calibration, publishing, and recovery.
+`muvon/octomind-embed` is the bi-encoder octomind uses for three decisions: scoring a user message against capability triggers, scoring it against the `semantic()` phrases of the skills offered to the running agent (the specialties inside a field are skills, in `skills/` and in `agents/<name>/skills/`), and scoring a delegated task brief against the "`<title>. <description>`" of each of the 33 routable base agents. Since 2026-09 it is `ibm-granite/granite-embedding-30m-english` (6 layers, 384-dim, CLS-pooled) given a short contrastive fine-tune; the runtime loads `onnx/model_quantized.onnx`, a 30 MB graph with int8-stored weights and fp32 arithmetic. When triggers, semantic phrases or agent titles and descriptions change, the model is stale. This skill covers retraining, calibration, publishing, and recovery.
 
 The cross-encoder reranker is intentionally not trained or shipped: at the current capability count it does not improve routing over a well-calibrated bi-encoder.
 
@@ -68,10 +66,10 @@ What runs (`bin/train`):
 1. `build_eval_seed.py` once, if `data/eval_real.jsonl` is missing.
 2. `augment_llm.py --resume` — LLM paraphrases for new `(label, trigger)` pairs only, appended to `data/intents.jsonl`.
 3. `augment_agents.py` — LLM-written task briefs per base agent in five styles, train and eval split written by different models, appended to `data/agent_briefs.jsonl` for whatever is missing. Each row carries the agent, the `skills` that hold the brief's procedure (empty for new briefs) and its `source` tag. To replace an agent's briefs after its description changed, delete its lines first.
-4. `build_dataset.py` — `pairs.jsonl`, `triplets.jsonl`, `holdout.jsonl`, `raw_triggers.jsonl` (the un-augmented corpus the runtime embeds: trigger phrases and skill `semantic()` phrases without their thresholds, each row marked `capability` or `skill`; the capability gate scores against the capability rows only and skips `eval_real` rows labelled with a skill), `agent_pairs.jsonl`, `agent_triplets.jsonl`, `raw_agents.jsonl` (the 34 agent texts the runtime embeds) and `skill_brief_pairs.jsonl` (train briefs against a phrase of each skill they carry), with the `_oos` sink label, multi-turn surfaces, and hard-negative mining. Paraphrases in `intents.jsonl` whose label or source trigger is not in the catalog are dropped.
+4. `build_dataset.py` — `pairs.jsonl`, `triplets.jsonl`, `holdout.jsonl`, `raw_triggers.jsonl` (the un-augmented corpus the runtime embeds: trigger phrases and skill `semantic()` phrases without their thresholds, each row marked `capability` or `skill`; the capability gate scores against the capability rows only and skips skill-labelled `eval_real` rows), `agent_pairs.jsonl`, `agent_triplets.jsonl`, `raw_agents.jsonl` (the 33 routable agent texts; `plain` has no briefs, so no row) and `skill_brief_pairs.jsonl` (train briefs against a phrase of each skill they carry), with the `_oos` sink label, multi-turn surfaces, and hard-negative mining. Paraphrases in `intents.jsonl` whose label or source trigger is not in the catalog are dropped.
 5. `train.py` — CachedMNRL + Matryoshka: `train.max_steps` over the capability and agent files (`round_robin`), then `train.agent_steps` over the agent files and the skill pairs. Capability files train at `loss.scale` (10), agent files at `loss.agent_scale` (50) with batches of `train.agent_batch_size` (33), skill pairs at `loss.skill_scale` (10).
 6. `model_soup.py` + `compare_bases.py --skill-eval` — sweep `soup.alphas` against the base and keep the fine-tune or blend with the highest sum of capability gate accuracy, routing handoff rate and skill right-rate.
-7. `eval.py` (holdout), `eval_gate.py` (`eval_real`, informational here), `eval_route.py` (does a brief reach its agent among all 34: top-1, handoff, wrong) and `eval_skills.py` (replays the runtime's skill rule engine on the eval briefs: right skill loaded, wrong skill loaded), then `eval_skills.py --real` on the `eval_real` prompts whose label is a skill. `eval_gate.py` scores the capability and null rows of `eval_real` and stops on a row whose label is neither a capability nor a skill, so every row is scored by one of the two.
+7. `eval.py` (holdout), `eval_gate.py` (`eval_real`, informational here), `eval_route.py` (does a brief reach its agent among all 33 routable agents: top-1, handoff, wrong) and `eval_skills.py` (replays the runtime's skill rule engine on the eval briefs: right skill loaded, wrong skill loaded), then `eval_skills.py --real` on the `eval_real` prompts whose label is a skill. `eval_gate.py` scores the capability and null rows of `eval_real` and stops on a row whose label is neither a capability nor a skill, so each row is scored by one of the two.
 8. `export_onnx.py` (fp32 graph + int8-stored graph, checked against each other), then `eval_gate.py`, `eval_route.py`, `eval_skills.py` (briefs, then `--real`), `dump_scores.py` and `calibrate_cpus.py` on the graph the runtime loads.
 
 Other flags: `--skip-build` (reuse `data/`), `--skip-export`, `--ft checkpoints/<dir>` (redo soup, eval, export, and calibration on an existing run), `--iterations N` (re-mine capability triplets from the previous round's mistakes), `--legacy` (diagnostic `model.fit` path).
@@ -105,7 +103,7 @@ HF_TOKEN=hf_... bin/publish --run checkpoints/<dir>
 
 ### Gate the candidate against the incumbent on the current corpus
 
-There is one baseline: `eval_baselines.json` holds the gate scores of the shipped graph, and `baseline/` holds its audit, gate, routing and skill reports (`audit.txt`, `gate.txt`, `route.txt`, `skills.txt`, `skills.json`). A corpus rebuild changes those scores, and a baseline from the old corpus then measures the dataset change, not the model: the incumbent fails it too. So rescore the shipped graph on today's `data/eval_real.jsonl` first, overwriting the baseline, then gate the candidate:
+There is one baseline: `eval_baselines.json` holds the gate scores of the shipped graph, and `baseline/` holds its audit, gate, routing and skill reports (`audit.txt`, `gate.txt`, `route.txt`, `skills.txt`, `skills.json`, `skills-real.txt`, `skills-real.json`). A corpus rebuild changes those scores, and a baseline from the old corpus then measures the dataset change, not the model: the incumbent fails it too. So rescore the shipped graph on today's `data/eval_real.jsonl` first, overwriting the baseline, then gate the candidate:
 
 ```bash
 INC=<checkpoint of HF main>    # confirm by sha256, not by name

@@ -9,7 +9,7 @@ domains: octomind assistant
 
 ## Overview
 
-This skill encodes what a correct, high-quality `agents/<name>/default.toml` needs: the exact TOML shape, which fields are required or forbidden, how to structure and phrase the system prompt for current models, how sampling settings actually reach the model, and the checks that must pass before the manifest ships. Use it whenever you create or edit an agent manifest.
+This skill covers what a correct `agents/<name>/default.toml` needs: the TOML shape, required and forbidden fields, how to structure the system prompt for current models, and the checks that must pass before the manifest ships. Use it whenever you create or edit an agent manifest.
 
 ## Mental model
 
@@ -17,11 +17,11 @@ A manifest is `capabilities` plus exactly one `[[roles]]`. Capabilities decide t
 
 There is one agent per field of work, for example `developer`, `writer` or `lawyer`. Its directory `agents/<ns>/` is the namespace `<ns>`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. The agent does that field's work itself. Its prompt is short: the role, the scope, the working method every task in the field shares, the guards, and the output conventions.
 
-A specialty is a procedure for one kind of task inside the field, such as QA test planning or contract review for one jurisdiction. It is not a second agent. It is a skill. A skill only that namespace uses is an owned skill at `agents/<ns>/skills/<skill>/SKILL.md`, bound to the namespace by location (the base agent and every variant get it) with no `domains:` line; a skill two or more namespaces use is a shared skill at `skills/<skill>/SKILL.md` whose `domains:` names them. The skill loads when the user's message matches its `rules:`, when a workflow step lists it in `skills`, or when it is preloaded from the environment or by hand. A tool that only one specialty needs is declared by that skill through `capabilities:`, not by the agent. Load `tap-skill-authoring` to write such a skill.
+A specialty is a procedure for one kind of task inside the field, such as QA test planning or contract review for one jurisdiction. It is a skill, not a second agent. A skill only that namespace uses is an owned skill at `agents/<ns>/skills/<skill>/SKILL.md`, bound to the namespace by location (the base agent and every variant get it) with no `domains:` line; a skill two or more namespaces use is a shared skill at `skills/<skill>/SKILL.md` whose `domains:` names them. The skill loads when the user's message matches its `rules:`, when a workflow step lists it in `skills`, or when it is preloaded from the environment or by hand. A tool that only one specialty needs is declared by that skill through `capabilities:`, not by the agent. Load `tap-skill-authoring` to write one.
 
-A variant (`agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`) is the exception. Octomind supports it, this tap's lint rejects it, and a private tap may use it. Make one only when a skill cannot do the job: the agent needs its own system prompt and identity, its own capability set (fewer or different tools), its own model, or its own safety rules. Extra instructions, or extra tools on top of the base agent, are a skill. The full statement is in ARCHITECTURE.md, "Namespaces, base agents, variants, and skills".
+A variant (`agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`) is the exception. Octomind supports it, this tap's lint rejects it, and a private tap may use it. Make one only when a skill cannot do the job: the agent needs its own system prompt and identity, capability set, model, or safety rules. Extra instructions or extra tools are a skill. The full statement is in ARCHITECTURE.md, "Namespaces, base agents, variants, and skills".
 
-Put in the agent prompt only what applies to every task of the field. Put a procedure, a checklist or an output contract that applies to one kind of task into a skill. Use a literal skill name in the system prompt when the skill itself is being authored or inspected, or when an exact manual reference is part of the deliverable contract.
+Put in the agent prompt only what applies to every task of the field. Put a procedure, checklist or output contract for one kind of task into a skill. Use a literal skill name in the prompt only when the skill itself is being authored or inspected, or when an exact manual reference is part of the deliverable.
 
 Keep shared decisions in one session. A delegate gets the evidence and the output contract it needs to make its own decision.
 
@@ -47,7 +47,7 @@ welcome = "<Emoji> <Short greeting>. Working in {{CWD}}"
 
 | Field | Rule |
 |-------|------|
-| `# Agent:`, `# Title:`, `# Description:` | Required header comments; title 5–60 chars, description 120–155; no `# Default:` header exists |
+| `# Agent:`, `# Title:`, `# Description:` | Required header comments; title 5–60 chars, description 120–155 |
 | `# Uses:` | Optional header, see Delegation below |
 | `capabilities` | Required at top level; the only way to wire tools. Bare names only — `default.toml` picks the provider; users override it in their own `[capabilities]` config |
 | `system` | Required; XML blocks in canonical order |
@@ -56,7 +56,7 @@ welcome = "<Emoji> <Short greeting>. Working in {{CWD}}"
 | `model` | Optional `provider:model` override for this agent |
 | `name`, `[deps]`, `[roles.mcp]`, `[[mcp.servers]]` | Forbidden — injected from the tag and from capability files |
 
-The file is `agents/<name>/default.toml` with no symlink, and the agent directory holds only `default.toml` and `skills/`. The tag `<ns>` is the directory name: lowercase letters, digits and hyphens, starting with a letter; `<ns>:default` names the same agent. A variant is `agents/<ns>/<variant>.toml` with the tag `<ns>:<variant>`; this tap keeps one agent per field of work, so a variant belongs in a private tap and fails lint here (`AGENT_VARIANT`). A base agent with `orchestration` reaches its own variants without a `# Uses:` header; a variant has no `# Uses:` header. The `# Agent:` header repeats the tag. The manifest has exactly one `[[roles]]`. `octomind run <ns>` starts the agent. A role with the same name in the user's local config takes priority over the tap agent. There is no README file per agent.
+The file is `agents/<name>/default.toml` with no symlink, and the agent directory holds only `default.toml` and `skills/`. The tag `<ns>` is the directory name: lowercase letters, digits and hyphens, starting with a letter; `<ns>:default` names the same agent. A variant is `agents/<ns>/<variant>.toml` with the tag `<ns>:<variant>`; this tap keeps one agent per field of work, so a variant belongs in a private tap and fails lint here (`AGENT_VARIANT`). A base agent with `orchestration` reaches its own variants without a `# Uses:` header; a variant has no `# Uses:` header. The `# Agent:` header repeats the tag. Keep `# Agent:`, `# Title:`, `# Description:` and `# Uses:` together in the first lines of the file with no blank line between them: lint reads the header block only up to the first blank or non-comment line. The manifest has exactly one `[[roles]]`. `octomind run <ns>` starts the agent. A role with the same name in the user's local config takes priority over the tap agent. There is no README file per agent.
 
 The `# Title:` and `# Description:` lines are what `tap` compares a task brief against when it picks an agent, so they say what the agent takes in and what it returns.
 
@@ -71,7 +71,7 @@ An agent that has no delegation job does not declare `orchestration` or `runtime
 
 ### System prompt structure
 
-XML-tagged blocks in a fixed U-shape order. Anthropic recommends XML tags to separate instructions, context, examples, and inputs; the start and end of a long prompt get the most attention, so identity goes first and the tight rule list last.
+XML-tagged blocks in a fixed U-shape order: the start and end of a long prompt get the most attention, so identity goes first and the tight rule list last.
 
 ```
 <identity>          who/what, expertise, style (3–5 lines)
@@ -98,7 +98,7 @@ Runs nobody can answer are octomind's job. It adds a `<delegated_run>` section t
 
 ### Delegation
 
-An agent that declares `orchestration` can start copies of itself with `tap`. Each copy is a fresh session of the same agent; a copy cannot start further copies. A copy started with `readonly: true` can only use tools marked read-only, so it can scout a large change before it is made or review finished work independently. Several writable copies can run at once for independent parts, each on its own files. Write when to delegate, what evidence and constraints belong in the handoff, and what the agent must verify afterwards. The delegation tool documents its own actions and parameters.
+An agent that declares `orchestration` can start copies of itself with `tap`. Each copy is a fresh session of the same agent and cannot start further copies. A copy started with `readonly: true` can only use read-only tools, so it can scout a large change or review finished work independently. Several writable copies can run at once, each on its own files. Write when to delegate, what evidence and constraints belong in the handoff, and what to verify afterwards.
 
 An agent reaches other agents only through the `# Uses:` header, placed next to `# Title:` and `# Description:`. It is a comma-separated list of agent names, or `*` for every other agent. `tap` then matches a task brief against the `# Title:` and `# Description:` of each listed agent. An agent with the header must declare `orchestration`. Entries must be existing agent names, unique, not the agent itself, and must form no loop between agents. In this tap two agents carry the header: `assistant`, as `# Uses: *`, hands tasks across all fields, and `writer`, as `# Uses: seo`, hands keyword research and SEO passes to `seo`.
 
@@ -109,24 +109,24 @@ You may hand a task only to the agents your `# Uses:` header declares.
 Give the other agent a self-contained brief with the requested deliverable, verified evidence, constraints and acceptance checks.
 ```
 
-Do not put `{{SPECIALISTS}}` or `{{USES}}` in `system`: lint rejects them (`SPECIALISTS_REMOVED`, `USES_PLACEHOLDER_REMOVED`).
+Do not put `{{USES}}` or `{{DOMAINS}}` in `system`: lint rejects them (`USES_PLACEHOLDER_REMOVED`, `DOMAINS_REMOVED`).
 
 ### Tone for current models
 
-Current Claude models are trained for precise instruction following and are more responsive to the system prompt than older generations. Anthropic's guidance: language written to stop under-triggering now over-triggers, so dial it back; and say explicitly what you want, because a vague request gets a literal reading.
+Current Claude models follow instructions precisely, so language written to stop under-triggering now over-triggers: dial it back, and say explicitly what you want, because a vague request gets a literal reading.
 
 - `CRITICAL: YOU MUST use tool X when …` → `Use tool X when …`
 - `🚨 HARD RULES` + stacked `NEVER` bullets → `<critical>` with plain `Don't …` / `Do …`
 - `If in doubt, use X` → state when X applies
 - "Suggest changes" when you mean edits → "Make the changes"
 
-Reserve all-caps for one or two genuine safety hard-stops (`Never force-push to main`). The substance test: drop the emphasis and lowercase the line — if it still makes sense, keep it soft; if it reads as filler, cut it. More detail: `agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`.
+Reserve all-caps for one or two genuine safety hard-stops (`Never force-push to main`). Substance test: lowercase the line; if it still makes sense, keep it soft. More detail: `agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`.
 
 ### Token and markdown discipline
 
 - Target 200–1000 words. `lint-manifests.sh` warns above 1500 (`SYSTEM_LENGTH_WARN`) and fails above 3000 (`SYSTEM_TOO_LONG`).
 - No reference documentation (CLI listings, config schemas, API tables) in `system` — move it to a skill and name the skill.
-- The XML tag is the structure: no `#`/`##` headers (lint fails), `###` only when a block has two or more genuine sub-areas, no bold (lint fails), no `---` separators.
+- The XML tag is the structure: no `#`/`##` headers, `###` only when a block has two or more genuine sub-areas, no bold, no `---` separators.
 - Keep tables, code fences, and numbered lists — they carry structure.
 
 ### Placeholders
@@ -136,7 +136,7 @@ The system prompt must be identical run to run so the provider can cache it (cac
 | Placeholder | Where |
 |-------------|-------|
 | `{{CWD}}`, `{{DATE}}`, `{{SYSTEM}}` | `welcome` only — lint fails if they appear in `system` |
-| `{{SPECIALISTS}}`, `{{USES}}`, `{{DOMAINS}}` | Not expanded; lint rejects them in `system` |
+| `{{USES}}`, `{{DOMAINS}}` | Not expanded; lint rejects them in `system` |
 | `{{ROLE}}`, `{{SHELL}}`, `{{OS}}`, `{{GIT_STATUS}}`, `{{README}}`, ... | Expand in both, but anything that changes per session or project breaks caching in `system` |
 | `{{INPUT:KEY}}`, `{{ENV:KEY}}` | Capability files, not prompts — credentials and env vars |
 
@@ -146,12 +146,12 @@ Use `model` only when the agent genuinely needs a specific model; otherwise let 
 
 ### Lint rules that bite
 
-- No `{{CWD}}`, `{{DATE}}`, or `{{SYSTEM}}` in `system`.
-- No tap-relative paths (`skills/…`, `capabilities/…`, `deps/…`) in `system` or `welcome` — agents run in the user's project, not the tap checkout. The `octomind` agent is exempt.
+- No `{{CWD}}`, `{{DATE}}` or `{{SYSTEM}}` in `system` (`SYSTEM_HAS_CWD`, `SYSTEM_HAS_DATE`, `SYSTEM_HAS_SYSTEM`); no `**bold**` (`SYSTEM_HAS_BOLD`); no `#` or `##` header (`SYSTEM_HAS_HEADER`).
+- No tap-relative paths (`skills/…`, `capabilities/…`, `deps/…`) in `system` or `welcome` (`TAP_PATH_REF`) — agents run in the user's project, not the tap checkout. The `octomind` agent is exempt.
 - Every `` `name` skill `` mention must exist at `skills/<name>/SKILL.md` or `agents/<agent>/skills/<name>/SKILL.md` (`SKILL_REF_UNKNOWN`).
-- Every capability needs `capabilities/<name>/default.toml`.
+- Every capability needs `capabilities/<name>/default.toml` (`CAP_MISSING_DIR`, `CAP_MISSING_DEFAULT`). The manifest has no `[deps]`, `[roles.mcp]` or `[[mcp.servers]]` (`AGENT_HAS_DEPS`, `AGENT_HAS_ROLES_MCP`, `AGENT_HAS_MCP_SERVERS`), no `name` (`NAME_SET`), exactly one `[[roles]]` (`ROLES_COUNT`), and both `system` and `welcome` (`MISSING_FIELDS`).
 - The path is `agents/<name>/default.toml` (`AGENT_PATH`, `AGENT_SYMLINK`, `AGENT_NAME_INVALID`). Only directories sit directly under `agents/` (`AGENT_FLAT_FILE`, `AGENT_STRAY_FILE`), each has a `default.toml` (`AGENT_NO_MANIFEST`), holds no variant file (`AGENT_VARIANT`) and nothing else but `skills/` (`AGENT_DIR_ENTRY`). The `# Agent:` header matches the directory name (`MISSING_AGENT_HEADER`, `AGENT_HEADER_MISMATCH`).
-- No `{{SPECIALISTS}}` (`SPECIALISTS_REMOVED`), `{{USES}}` (`USES_PLACEHOLDER_REMOVED`) or `{{DOMAINS}}` (`DOMAINS_REMOVED`) in `system`; no `# Default:` header (`DEFAULT_HEADER_REMOVED`).
+- No `{{USES}}` (`USES_PLACEHOLDER_REMOVED`) or `{{DOMAINS}}` (`DOMAINS_REMOVED`) in `system`.
 - `# Uses:` entries are `*` or existing agent names, unique, not the agent itself (`USES_INVALID`, `USES_UNKNOWN`, `USES_CYCLE`), and an agent with the header declares `orchestration` (`USES_NO_ORCHESTRATION`).
 
 ### Required disclaimers
@@ -164,50 +164,49 @@ Manifests do not define pipelines. Multi-step orchestration is the external `oct
 
 ## Examples
 
-### Example 1: minimal correct agent
+### Example 1: minimal correct agent for a new field of work
 
 ```toml
 # agents/<name>/default.toml
-# Agent: rustacean
-# Title: Rust Developer – Idiomatic, Safe Code
-# Description: Writes, reviews and debugs Rust: ownership, async with tokio, error handling, FFI and Cargo. Runs check, clippy and tests before it reports the work.
+# Agent: gardener
+# Title: Home Gardener – Planting Plans and Care Calendars
+# Description: Plans and maintains home gardens: soil, planting calendars, pests and watering by climate zone. Returns dated task lists and marks what to verify locally.
 
-capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "codesearch-semantic", "codesearch-structural", "codesearch-graph", "programming-rust"]
+capabilities = ["core", "filesystem-read", "filesystem-write", "websearch"]
 
 [[roles]]
 system = """
 <identity>
-Expert Rust developer. You write idiomatic, safe, performant Rust — borrow-checker friendly, no unsafe unless justified in a comment.
+Home gardening advisor. You turn a plot, a climate zone and a goal into a planting plan and a dated care calendar.
 </identity>
 
 <scope>
-Own: Rust code, Cargo workflows, async with tokio, error handling, FFI signatures.
-Don't own: infrastructure and deployment.
+Own: bed layout, planting and harvest calendars, soil, watering, pests and diseases of garden plants.
+Don't own: landscaping construction and irrigation installation.
 </scope>
 
 <workflow>
-1. Read context — `Cargo.toml`, surrounding modules.
-2. Outline non-trivial changes before writing.
-3. Write — iterators over index loops, `Result` over panic.
-4. Verify — `cargo check`, `cargo clippy -- -D warnings`, `cargo test`.
+1. Read the plot notes: zone, sun, soil, size, goal.
+2. Check frost dates and plant needs against a source.
+3. Write the plan as dated tasks, one line each.
+4. List what the user must verify locally.
 </workflow>
 
 <rules>
-- Errors: `thiserror` for libraries, `anyhow` for binaries.
-- Async: tokio; don't mix runtimes.
+- Dates come from the user's zone, never from a default zone.
+- Name a pest or disease only with the symptom that identifies it.
 </rules>
 
 <interaction>
-- Ambiguous spec → ask one clarifying question, then proceed.
+- Zone or plot size missing → ask one focused question, then proceed.
 </interaction>
 
 <critical>
-- Don't add `unsafe` without a SAFETY comment naming the invariant.
-- Don't use `unwrap()` in production paths.
-- Don't silence clippy — fix the cause.
+- Don't recommend a pesticide without its label limits and a non-chemical option.
+- Don't present a guess about plant toxicity as fact; say what to check.
 </critical>
 """
-welcome = "🦀 Rust developer ready. Working in {{CWD}}"
+welcome = "🌱 Gardening advisor ready. Working in {{CWD}}"
 ```
 
 ### Example 2: forbidden fields
@@ -227,7 +226,7 @@ server_refs = ["octofs"]
 
 ✅ `welcome = "👋 Ready. Working in {{CWD}}"` and a stable `system`.
 
-What changed: the system prompt is cacheable again and lint passes.
+The system prompt is cacheable again and lint passes.
 
 ## Checklist
 

@@ -36,7 +36,7 @@ Think in stages. Each step is one job for one role, with its own context. The dr
 2. Discover roles. Never invent a role tag. `octomind complete run` prints every runnable tag (tap agents plus config roles), one per line; `octomind tap` lists only taps. Verify a role exists before wiring it.
 3. Draft the file with the field syntax from the `octomind-workflow` skill. Use `{{input}}` for stdin and `{{step_name}}` for upstream outputs; never reference a step that runs later.
 4. Dry-run: `octomind workflow file.toml --dry-run` validates structure and prints the resolved plan without spawning anything or reading stdin. Fix every error before running.
-5. Run: `echo "<request>" | octomind workflow file.toml`. Watch stderr for each step's reply, progress, cost and token stats; the totals show where a pipeline runs hot. When a script needs the result, add `--format jsonl` and take the last `assistant` event from stdout; without it stdout is empty.
+5. Run: `echo "<request>" | octomind workflow file.toml`. Watch stderr for each step's reply, progress, cost and token stats; the totals show where a pipeline runs hot. When a script needs the result, add `--format jsonl` and take the last `assistant` event from stdout (end the workflow on a sequential step: after a parallel block the last event is one sub-step); without it stdout is empty.
 6. Tune: assign cheap models to utility steps (briefs, classifiers, routers), bound every loop with `max_iterations`, set `max_cost` for open-ended runs, and set `timeout` on steps that hit external dependencies.
 
 ### Step-type selection
@@ -55,7 +55,7 @@ Think in stages. Each step is one job for one role, with its own context. The dr
 - Dry-run before every run and after every edit: it catches unresolved variables, forward references and structural errors.
 - Pre-flight does not check that roles exist for local workflow files (tap workflows are restricted to public tap roles); an unknown role fails only when its subprocess spawns. Confirm role tags during discovery.
 - stdin is the only input. There is no `--var` injection. Empty stdin is a hard error.
-- Use `session = "continue"` only inside loops where the generator and tester pattern needs accumulated context; on iteration 2 and later the prompt is automatically replaced with the prior step's raw output. Otherwise leave it `fresh`.
+- Use `session = "continue"` only where the same step runs again in one workflow (a loop or a graph cycle) and needs accumulated context; on a later run the prompt is replaced with the prior step's raw output. Otherwise leave it `fresh`; on a parallel sub-step `continue` is ignored.
 - Cost discipline: utility steps get cheap models through the per-step `model`; reserve strong models for the real work. Read the stderr totals after a run and report where the spend went.
 - Keep each step's prompt focused: one job per step.
 - Don't run a workflow before a clean dry run. Bound every loop with `max_iterations`; an unbounded loop burns tokens.
@@ -70,7 +70,7 @@ Think in stages. Each step is one job for one role, with its own context. The dr
 
 ## Output format
 
-Save workflow files as standalone, portable TOML, defaulting to `<name>.workflow.toml` in the working directory unless the user names a path. No edits to any role config or default are needed. After a dry run or run, report the resolved plan or the per-step cost and token totals from stderr.
+Save workflow files as standalone, portable TOML, defaulting to `<name>.toml` in the working directory unless the user names a path; the file stem equals `name`, and a tap workflow is `workflows/<name>.toml`, checked with `bash scripts/lint-workflows.sh` (the codes are in the `octomind-workflow` skill). No edits to any role config or default are needed. After a dry run or run, report the resolved plan or the per-step cost and token totals from stderr.
 
 A vague multi-stage goal gets the proposed step breakdown first, confirmed before writing. When the user cannot be asked, write the proposed breakdown and dry-run it. When a step fails, read its stderr stats, isolate the failing step, dry-run the fix and re-run.
 
