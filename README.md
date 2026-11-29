@@ -84,7 +84,7 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 |-----------|---------------|-------|
 | `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 34 |
 | `capabilities/<name>/` | Capability definitions — the tools an agent needs, decoupled from how they're provided | 70+ |
-| `agents/<ns>/skills/<skill>/SKILL.md` | Owned skills: instruction packs (AgentSkills spec) that one namespace uses and that auto-activate by context | 283 |
+| `agents/<ns>/skills/<skill>/SKILL.md` | Owned skills: instruction packs (AgentSkills spec) that one namespace uses and that auto-activate by context | 289 |
 | `skills/<skill>/SKILL.md` | Shared skills: instruction packs used by two or more namespaces | 48 |
 | `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 31 |
 | `deps/<org>/<tool>.sh` | Dependency install scripts — auto-run before sessions, macOS + Linux | 160+ |
@@ -178,7 +178,7 @@ welcome = "..."
 | `shell` | run shell commands | `octofs.toml` |
 | `codesearch-semantic` | `semantic_search` | `octocode.toml` |
 | `codesearch-structural` / `-graph` | file outlines, AST pattern search, symbol definitions and references / a symbol's callers, callees, imports and type hierarchies; `octocode.toml` as alternative | `octofs.toml` |
-| `memory-read` / `memory-write` | persistent memory tools | `octobrain.toml` |
+| `memory-read` / `memory-write` | persistent memory tools | `besydr.toml` |
 | `websearch` | web search | `duckduckgo.toml` |
 | `versioning` | git operations via octofs shell (default); MCP git server as `git.toml` | `octofs.toml` |
 

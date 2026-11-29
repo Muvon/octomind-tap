@@ -1,7 +1,7 @@
 ---
 name: octomind-guardrails
-title: "Octomind Project Guardrails"
-description: "Write and debug Octomind project guardrails in .agents/guardrails.toml: pipe, guard, hook and validator tables, match syntax, script contract and limits."
+title: "Octomind AI Agent Guardrails"
+description: "Write and debug LLM guardrails for an Octomind AI agent in .agents/guardrails.toml: pipe, guard, hook and validator tables, match syntax, scripts."
 license: Apache-2.0
 compatibility: "Requires: octomind binary to try rules in a session; scripts need an executable bit on macOS/Linux and their interpreter installed."
 rules:

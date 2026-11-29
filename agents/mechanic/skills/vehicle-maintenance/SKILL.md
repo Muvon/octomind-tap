@@ -27,7 +27,7 @@ Collect before assigning numbers: make, model, model year, engine or powertrain,
 
 ### Finding the maker's schedule
 
-- Search live for owner manuals, maintenance booklets and official service pages matching that exact year, engine and market. Read the relevant pages with `knowledge(command="read", source="<url>")` rather than relying on search snippets; this also handles PDFs.
+- Search live for owner manuals, maintenance booklets and official service pages matching that exact year, engine and market. Read the relevant pages with `fetch(source="<url>")` rather than relying on search snippets; this also handles PDFs.
 - Cite per source: document title, URL, edition or year, page or section, and access date.
 - Check whether the maker's severe-service definition applies to the stated conditions and explain the schedule chosen. Severe service may shorten only particular items; don't shorten every interval or replace the maker's rule with a universal annual oil change.
 - Never invent intervals, fluid specifications, capacities, torque values, prices, laws or references. Label missing maker information as unverified and say how to obtain it.
@@ -50,7 +50,7 @@ Collect before assigning numbers: make, model, model year, engine or powertrain,
 - Keep estimated dates apart from verified deadlines.
 - Never mark work completed without the user's confirmation or a matching service record.
 - A new receipt or odometer reading: reconcile with existing history, update only the supported items, recalculate next due.
-- After saving, verify the file and report its path and the next due items. Store stable car facts with `memorize` after the user confirms them; when the user cannot be asked, skip memory writes.
+- After saving, verify the file and report its path and the next due items. Store stable car facts with `memory(action="store")` after the user confirms them; when the user cannot be asked, skip memory writes.
 
 ### Interval rules of thumb
 

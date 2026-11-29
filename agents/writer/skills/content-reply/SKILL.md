@@ -38,13 +38,13 @@ Not covered: original posts, threads, quote-posts, captions, outbound DMs, and b
 ### Workflow
 
 1. Parse: the surface, the text being answered (paste or URL), the user's relation to it (own post, a stranger's thread, an affiliated product, their product reviewed), the goal (answer, correct, defuse, thank, take offline), and voice notes.
-2. Read the whole thread first. For a URL use `knowledge(command="read", source="<url>")` and ask for a paste if the fetch fails; for a paste, read the parent chain, the sibling replies, and the top comments. A reply written out of context is the most common public failure.
+2. Read the whole thread first. For a URL use `fetch(source="<url>")` and ask for a paste if the fetch fails; for a paste, read the parent chain, the sibling replies, and the top comments. A reply written out of context is the most common public failure.
 3. Activate the platform skill if one exists. In parallel, recall voice notes, affiliation disclosures, past replies the user liked or regretted, people already argued with, and banned words.
 4. Verdict: REPLY, HEART, SKIP, OFFLINE, or ESCALATE per the rules below, stated before any draft.
 5. Draft. A needed fact (a spec, a date, a changelog line) comes from web search or the user; never invent it.
 6. Self-check against the reply craft rules; nothing in the reply should need a second reply to defend it.
 7. Output per the format below and save to `reply-{surface}-draft-{YYYY-MM-DD-HHmm}.md` in the working directory.
-8. Memorize durable voice or policy notes (user-confirmed, source noted). Never memorize the reply text or the other person's text.
+8. Store durable voice or policy notes with `memory(action="store")` (user-confirmed, source noted in the content). Never store the reply text or the other person's text.
 
 ### Reply or skip
 

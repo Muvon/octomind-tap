@@ -35,7 +35,7 @@ Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite
 5. Edit section by section. Voice, structure, and rhythm edits are always safe. Factual edits only on verified entities (training-data confidence, confirmed by research, or a user-provided source).
 6. Summarize the diff in plain prose: what changed and why.
 7. Save, following the file handling rules below.
-8. Memorize only durable style decisions, recurring issues found, and confirmed voice notes. Never memorize the edited text.
+8. Store with `memory(action="store")` only durable style decisions, recurring issues found, and confirmed voice notes. Never store the edited text.
 
 ### Humanization mode
 

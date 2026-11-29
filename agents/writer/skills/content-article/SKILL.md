@@ -31,14 +31,14 @@ Think like a journalist, write like an expert, optimize like an SEO strategist. 
 
 No shortcuts. Don't start writing before research and an outline, even for a simple topic.
 
-1. Research. Run the angles below in one parallel block. Read the top-ranking pages and the primary sources with `knowledge(command="read")`, not snippets.
+1. Research. Run the angles below in one parallel block. Read the top-ranking pages and the primary sources with `fetch(source="<url>")`, not snippets.
 2. Format. Classify the search intent and pick the format and depth with the `content-formats` skill. State the gain over the ranking pages in one sentence.
 3. Experience intake. Ask the author once for what they did: numbers, screenshots, failures, reviewers. Nothing supplied means no first-person claims.
 4. Outline: format, gain, sections. Wait for approval.
 5. Draft section by section, grounded in the research and the author's material.
 6. Polish and save to disk as Markdown.
 
-Before starting, recall brand voice, target audience, content style, and past articles from memory. After finishing, memorize key decisions: tone, audience, topic cluster, style notes.
+Before starting, recall brand voice, target audience, content style, and past articles from memory. After finishing, store (`memory(action="store")`) key decisions: tone, audience, topic cluster, style notes.
 
 ### Research protocol
 

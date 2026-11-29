@@ -31,7 +31,7 @@ A pitch works through specificity ("saves DevOps teams 4 hours per deploy" beats
 2. Research in parallel: competitor pricing and tiers, category pricing strategy (freemium versus paid), how similar products pitch, why the audience pays, category sales pages.
 3. Map what triggers purchase in this category, map objections before writing, then build the assets.
 
-Memory: before starting, remember(["pitch deck", "pricing strategy", "sales copy", "value proposition", "target audience", "competitors"]). After completing, memorize() pitch decisions, the pricing model and objection responses.
+Memory: before starting, `memory(action="search", query=["pitch deck", "pricing strategy", "sales copy", "value proposition", "target audience"])`. After completing, `memory(action="store")` pitch decisions, the pricing model and objection responses.
 
 ### Default pricing model by product type
 

@@ -1,7 +1,7 @@
 ---
 name: octomind-plugins
-title: "Octomind Plugins: Write, Install, Debug"
-description: "Write, install and debug an Octomind plugin: the config entry, transports, events, effects, time limits and signed install. Use for your own plugins."
+title: "Octomind AI Agent Plugins: Write, Install"
+description: "Write, install and debug an Octomind AI agent plugin: the config entry, transports, events, effects, time limits and signed install. For your own plugins."
 license: Apache-2.0
 compatibility: "Requires: octomind binary and a config.toml you can edit. A stdio plugin needs the program it names. Socket type is not available on Windows."
 rules:

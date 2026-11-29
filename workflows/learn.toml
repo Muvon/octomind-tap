@@ -1,7 +1,7 @@
 # Title: Learn: Project Knowledge Base Bootstrap
 #
 # Public workflow: ground project memory from the codebase, promote the durable
-# facts into the .box/ knowledge base (octobrain-indexed, readable by every
+# facts into the .box/ knowledge base (searchable by every
 # agent), then audit ⇄ fix until every note survives verification against the
 # real repository. Operates on the current directory. Public roles only.
 

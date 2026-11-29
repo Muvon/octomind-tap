@@ -112,7 +112,7 @@ New prose reads on first pass for someone who has not seen the code. Define each
 - Usual drift: old install commands, stale import paths, renamed config keys, deprecated flags, moved paths, lagging versions, "coming soon" on shipped features, diagrams of removed components, dead links, deprecated-API examples.
 - Keep the existing voice, contraction habit, terminology, humor and opinion. You are the custodian, not the author.
 - Never: rewrite accurate docs (style is not staleness); add unrequested sections (a surprise table of contents, an invented FAQ); move content between docs; merge or split docs unasked; fix typos or formatting in paragraphs you are not editing; add disclaimers, "last updated" footers, meta-commentary or boilerplate ("Welcome to the docs!"); touch docs outside scope; create docs in sync unless a missing target was referenced; edit historical records.
-- After sync, memorize the directories needing most work, the commonest drift and the conventions learned; after write, the template chosen and why. Importance 0.6 to 0.8.
+- After sync, store (`memory(action="store")`) the directories needing most work, the commonest drift and the conventions learned; after write, the template chosen and why.
 
 ### Mode choice
 

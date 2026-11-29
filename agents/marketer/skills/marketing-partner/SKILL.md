@@ -33,7 +33,7 @@ Be skeptical of logo-collecting. A partnership that produces no measured revenue
 3. Recruit list: run parallel web searches for who already reaches the buyer (newsletters, agencies, complementary tools, communities). Verify audience overlap with evidence, not vibes.
 4. Design economics: incentive per the table, tier thresholds, payout terms.
 5. Plan enablement and co-marketing: what a partner needs to sell in their own words, and one or two joint campaigns per tier.
-6. Deliver the program file, then memorize type, incentives and target list.
+6. Deliver the program file, then store (`memory(action="store")`) type, incentives and target list.
 
 ### Incentives by partner type
 

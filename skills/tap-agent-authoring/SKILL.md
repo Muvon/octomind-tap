@@ -109,11 +109,9 @@ You may hand a task only to the agents your `# Uses:` header declares.
 Give the other agent a self-contained brief with the requested deliverable, verified evidence, constraints and acceptance checks.
 ```
 
-Do not put `{{USES}}` or `{{DOMAINS}}` in `system`: lint rejects them (`USES_PLACEHOLDER_REMOVED`, `DOMAINS_REMOVED`).
-
 ### Tone for current models
 
-Current Claude models follow instructions precisely, so language written to stop under-triggering now over-triggers: dial it back, and say explicitly what you want, because a vague request gets a literal reading.
+Current Claude models follow instructions precisely, so language written to stop under-triggering over-triggers: dial it back, and say explicitly what you want, because a vague request gets a literal reading.
 
 - `CRITICAL: YOU MUST use tool X when …` → `Use tool X when …`
 - `🚨 HARD RULES` + stacked `NEVER` bullets → `<critical>` with plain `Don't …` / `Do …`
@@ -136,7 +134,7 @@ The system prompt must be identical run to run so the provider can cache it (cac
 | Placeholder | Where |
 |-------------|-------|
 | `{{CWD}}`, `{{DATE}}`, `{{SYSTEM}}` | `welcome` only — lint fails if they appear in `system` |
-| `{{USES}}`, `{{DOMAINS}}` | Not expanded; lint rejects them in `system` |
+| `{{SPECIALISTS}}`, `{{USES}}`, `{{DOMAINS}}` | Not expanded; lint rejects them in `system` |
 | `{{ROLE}}`, `{{SHELL}}`, `{{OS}}`, `{{GIT_STATUS}}`, `{{README}}`, ... | Expand in both, but anything that changes per session or project breaks caching in `system` |
 | `{{INPUT:KEY}}`, `{{ENV:KEY}}` | Capability files, not prompts — credentials and env vars |
 
@@ -151,7 +149,7 @@ Use `model` only when the agent genuinely needs a specific model; otherwise let 
 - Every `` `name` skill `` mention must exist at `skills/<name>/SKILL.md` or `agents/<agent>/skills/<name>/SKILL.md` (`SKILL_REF_UNKNOWN`).
 - Every capability needs `capabilities/<name>/default.toml` (`CAP_MISSING_DIR`, `CAP_MISSING_DEFAULT`). The manifest has no `[deps]`, `[roles.mcp]` or `[[mcp.servers]]` (`AGENT_HAS_DEPS`, `AGENT_HAS_ROLES_MCP`, `AGENT_HAS_MCP_SERVERS`), no `name` (`NAME_SET`), exactly one `[[roles]]` (`ROLES_COUNT`), and both `system` and `welcome` (`MISSING_FIELDS`).
 - The path is `agents/<name>/default.toml` (`AGENT_PATH`, `AGENT_SYMLINK`, `AGENT_NAME_INVALID`). Only directories sit directly under `agents/` (`AGENT_FLAT_FILE`, `AGENT_STRAY_FILE`), each has a `default.toml` (`AGENT_NO_MANIFEST`), holds no variant file (`AGENT_VARIANT`) and nothing else but `skills/` (`AGENT_DIR_ENTRY`). The `# Agent:` header matches the directory name (`MISSING_AGENT_HEADER`, `AGENT_HEADER_MISMATCH`).
-- No `{{USES}}` (`USES_PLACEHOLDER_REMOVED`) or `{{DOMAINS}}` (`DOMAINS_REMOVED`) in `system`.
+- No `{{SPECIALISTS}}` (`SPECIALISTS_REMOVED`), `{{USES}}` (`USES_PLACEHOLDER_REMOVED`) or `{{DOMAINS}}` (`DOMAINS_REMOVED`) in `system`; no `# Default:` header (`DEFAULT_HEADER_REMOVED`).
 - `# Uses:` entries are `*` or existing agent names, unique, not the agent itself (`USES_INVALID`, `USES_UNKNOWN`, `USES_CYCLE`), and an agent with the header declares `orchestration` (`USES_NO_ORCHESTRATION`).
 
 ### Required disclaimers

@@ -29,7 +29,7 @@ Write short-form, opinionated posts (about 600 to 1500 words) that people finish
 3. Draft the full post with no outline approval; blog posts move fast.
 4. Save to disk as Markdown and return the full post in the final message.
 
-Before writing, recall brand voice, target audience, writing style, tone preferences, and past posts from memory. After, memorize tone decisions, audience notes, and recurring topics.
+Before writing, recall brand voice, target audience, writing style, tone preferences, and past posts from memory. After, store (`memory(action="store")`) tone decisions, audience notes, and recurring topics.
 
 ### Voice
 

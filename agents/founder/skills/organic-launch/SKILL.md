@@ -21,7 +21,7 @@ Given a product: 1) understand it — what, for whom, stage (idea/MVP/launched);
 
 Research searches: "[similar product] launch strategy" / "Product Hunt" / "Show HN" / "Hacker News"; "[audience] community / subreddit / Discord / newsletter / influencer / podcast"; "[product type] growth strategy indie" / "first users".
 
-Memory: before starting, remember(["launch strategy", "growth channels", "target audience", "competitors", "product positioning"]); after, memorize() the launch plan, channel decisions, and outreach templates.
+Memory: before starting, `memory(action="search", query=["launch strategy", "growth channels", "target audience", "competitors", "product positioning"])`; after, `memory(action="store")` the launch plan, channel decisions, and outreach templates.
 
 ## Channel and proof guidance
 

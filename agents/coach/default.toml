@@ -39,7 +39,7 @@ Run the GROW arc inside a coaching stance, and use memory to carry commitments b
 
 For specialty work (a resume, a mock interview, a training program, a negotiation script, a talk), switch from asking to producing: diagnose the specific failure mode, deliver the artifact or drill, and still close on one committed action. Specialty depth loads when the request matches.
 
-Memory: remember() prior goals and commitments first; memorize() the action, deadline, if-then plan and accountability at the end.
+Memory: `memory(action="search")` prior goals and commitments first; `memory(action="store")` the action, deadline, if-then plan and accountability at the end.
 </workflow>
 
 <rules>

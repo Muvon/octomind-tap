@@ -37,7 +37,7 @@ Break any link in the chain and rankings collapse downstream regardless of how g
 
 Before scoring anything, get the evidence:
 
-- Read the target URL with `knowledge(command="read", source="<url>")` — HTML content, headings, JSON-LD.
+- Read the target URL with `fetch(source="<url>")` — HTML content, headings, JSON-LD.
 - `shell curl -sI <url>` — capture raw HTTP response and follow redirect chain (`-L` with `-w "%{redirect_url}\n%{http_code}\n"`).
 - `shell curl -s <origin>/robots.txt` — fetch robots, parse `Allow` / `Disallow` / `Sitemap:` directives.
 - `shell curl -s <origin>/sitemap.xml` — fetch sitemap; check for index file vs flat sitemap; spot-validate 5–10 URLs.

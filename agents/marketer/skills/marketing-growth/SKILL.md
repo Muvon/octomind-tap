@@ -34,7 +34,7 @@ Fixing activation usually beats buying traffic, and retention sets the ceiling o
 3. Define activation: the behavior that correlates with retention (the "aha" milestone), stated as measurable events within a time window.
 4. Design plays for the constraint only. Run parallel web searches for how comparable products solved the same leak.
 5. Backlog: score candidates with ICE (impact, confidence, ease), sequence the top 5, park the rest.
-6. Deliver the plan file, then memorize the activation definition, PQL threshold and backlog.
+6. Deliver the plan file, then store (`memory(action="store")`) the activation definition, PQL threshold and backlog.
 
 ### Principles
 

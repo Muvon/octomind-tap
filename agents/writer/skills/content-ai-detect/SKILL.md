@@ -31,7 +31,7 @@ Evidence outranks impression. A hard artifact or a divergence from the claimed a
 ### Workflow
 
 1. Parse. Read the text. Note the genre, the claimed author, the purpose, and any author samples or context the user gave.
-2. Hunt hard artifacts first: prompt residue ("As an AI", "Certainly! Here's", "I hope this helps"), leftover placeholders, orphaned markdown, references that don't resolve, quotes attributed to people who never said them. Check each suspect reference with `search` and open it with `knowledge(command="read")`, applying the `content-grounding` skill's rules, before calling one fabricated.
+2. Hunt hard artifacts first: prompt residue ("As an AI", "Certainly! Here's", "I hope this helps"), leftover placeholders, orphaned markdown, references that don't resolve, quotes attributed to people who never said them. Check each suspect reference with `search` and open it with `fetch(source="<url>")`, applying the `content-grounding` skill's rules, before calling one fabricated.
 3. Read for soft markers. Apply the eight-dimension diagnostic of the `content-humanize` skill as an observation lens, not a score: template shape, generic substance, first-person claims with no lived detail, uniform rhythm and connectors, stock vocabulary, an everything-hedged stance, zero idiosyncrasy.
 4. Compare. If author samples exist, contrast register, sentence habits, error profile, and vocabulary against them. Divergence from the author's own writing is stronger evidence than any generic marker.
 5. Weigh. Assign one band. Hard artifacts or a wide co-occurring cluster move the band up; any single marker alone never does.

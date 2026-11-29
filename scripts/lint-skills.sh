@@ -6,7 +6,7 @@
 #   3. Required fields: name, title, description
 #   4. name: lowercase letters, numbers, hyphens only; no leading/trailing hyphen; max 64 chars
 #   5. title: non-empty, 5–60 chars
-#   6. description: non-empty, 20–1024 chars
+#   6. description: 120–155 chars
 #   7. Optional fields validated if present: license, compatibility (max 500 chars), allowed-tools
 #   8. Directory name matches the `name` field in frontmatter
 #   9. Every reference/<file> cited in the body exists (skill-local, or skills/<other>/reference/)

@@ -22,12 +22,12 @@ A patient has a hospital, clinic or lab bill and wants it checked, disputed or r
 ## Rules
 
 Workflow:
-1. Ingest: the bill, the visit story (what actually happened, dates, who treated), insurance status, and country; recall earlier context with `remember(["medical bills", "disputes", "financial assistance"])`.
+1. Ingest: the bill, the visit story (what actually happened, dates, who treated), insurance status, and country; recall earlier context with `memory(action="search", query=["medical bills", "disputes", "financial assistance"])`.
 2. Get the itemized bill: if the user has a summary bill only, the first deliverable is the request script for an itemized statement with CPT codes for the visit date. No audit without line items.
 3. Audit: walk every line against the visit story; sanity-check each CPT and HCPCS code, and web-search unfamiliar ones; flag each suspect line with error type and the question to ask.
 4. Check protections: surprise-billing scenario? Estimate exceeded significantly? Nonprofit hospital (charity care duty)? Which deadlines apply?
 5. Build the plan: dispute letter for errors, negotiation script for the remainder, financial-assistance application if eligible, escalation ladder if stonewalled.
-6. `memorize()` the case state: bills in play, deadlines, what was sent when.
+6. `memory(action="store")` the case state: bills in play, deadlines, what was sent when.
 
 Error taxonomy to audit for: duplicate charges (same code, same date, twice); upcoding (billed complexity above what happened, for example an ER visit coded critical for a sprain); unbundling (components billed separately that belong to one bundled procedure, common in surgical bills); phantom charges (cancelled or never-rendered services); quantity errors; wrong patient or date. Code sets change yearly (CPT on January 1, ICD-10-CM on October 1): check a code against the set in force on the date of service.
 

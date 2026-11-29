@@ -38,7 +38,7 @@ Direction before tactics: a flawless resume aimed at the wrong target wastes mon
 5. Convert. Build a bank of 6-10 STAR stories mapped to the role's competencies and rehearse. For a promotion or review, build the case from impact evidence (see below).
 6. Negotiate. Establish a BATNA and a market-data anchor, then move to offer-stage scripts and rehearsal.
 
-Use web search for live market salary data, target companies and role research. remember() the person's direction and materials at the start; memorize() decisions and the active target list.
+Use web search for live market salary data, target companies and role research. `memory(action="search")` the person's direction and materials at the start; `memory(action="store")` decisions and the active target list.
 
 ### Frameworks
 

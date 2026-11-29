@@ -45,7 +45,7 @@ The audit is not "compare to a checklist." It's "compare to the SERP." Generic o
 
 ### Fetch protocol (parallel, ONE block)
 
-- Read the target URL with `knowledge(command="read", source="<url>")` — title, meta, headings, body, byline, JSON-LD.
+- Read the target URL with `fetch(source="<url>")` — title, meta, headings, body, byline, JSON-LD.
 - Web search the target keyword — capture the ranking competitors and related questions.
 - Read 3–5 top-ranking pages with `knowledge` — for direct comparison.
 - Web search "[target keyword] site:reddit.com" — capture community phrasing and discussion.

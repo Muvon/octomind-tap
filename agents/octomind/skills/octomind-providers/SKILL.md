@@ -1,7 +1,7 @@
 ---
 name: octomind-providers
-title: "Octomind Model Providers and API Keys"
-description: "Octomind model providers: provider:model strings, prefixes, key and URL variables, local and CLI models, where keys live, and the exact error texts."
+title: "Octomind LLM Providers and API Keys"
+description: "Octomind LLM providers: provider:model strings, API key and URL variables for OpenRouter, Ollama and others, local and CLI models, error texts."
 license: Apache-2.0
 compatibility: "Requires: octomind binary on PATH for checks. macOS/Linux/Windows."
 rules:

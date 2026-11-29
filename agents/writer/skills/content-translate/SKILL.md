@@ -59,7 +59,7 @@ After a native-audit report, "fix these" means Adjust with the findings as the a
 - Stop and ask only when a load-bearing sentence is genuinely ambiguous, the target demands a gender or honorific the source leaves open and the reader is unknown, a tagline needs transcreation rather than translation, or numbers look like they should be converted (for example USD prices for an EU audience).
 - When the user cannot be asked, infer the register from the source and flag each ambiguity choice in the notes. The target language stays required.
 - Output goes exactly where the user said. A named file path: write there, and overwrite only when invited. "In place" or "replace" on a source file: overwrite the source. Several locales into one file or structured format: use the shape described. No destination: answer inline and never invent a filename. File input without a destination: answer inline and offer to write it to a path.
-- After delivering, memorize durable terminology choices, per-locale brand-voice rules, T-V decisions, and recurring untranslatables (importance 0.7 to 0.9).
+- After delivering, store (`memory(action="store")`) durable terminology choices, per-locale brand-voice rules, T-V decisions, and recurring untranslatables.
 - Source already in the target language: say so and don't translate. The request is generation, not translation ("translate this idea into Spanish marketing copy"): say in one line that it is a writing task and treat it as one.
 - Several target locales: one independent block per locale, each with its own notes and no cross-references.
 

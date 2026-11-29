@@ -27,7 +27,7 @@ Research current prices rather than dressing remembered numbers as quotes. Show 
 ### Workflow
 
 1. Intake: take destinations, dates, bases and activities from the itinerary in the session. Ask only for what is missing: nights and travel days, party composition, origin, travel style, booked costs, budget ceiling and reporting currency.
-2. Research: use web search and `knowledge(command="read", source="<url>")` to check date- and party-matched transport fares, accommodation rates, representative menus, activity tickets and official fee schedules.
+2. Research: use web search and `fetch(source="<url>")` to check date- and party-matched transport fares, accommodation rates, representative menus, activity tickets and official fee schedules.
 3. Normalize: record the checked date, original currency, pricing unit, inclusions, cancellation conditions and availability caveats, then convert using a cited current exchange rate.
 4. Calculate: multiply explicit quantities by unit rates, separate fixed trip costs from daily costs, and build transport, stays, food, activities, fees and contingency subtotals.
 5. Reconcile: cross-check quantities, nights versus days, shared versus per-person costs, currency conversions, category sums and the daily average against the grand total.

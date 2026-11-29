@@ -73,7 +73,7 @@ Follow up once if a critical gap remains, then generate.
 
 ### Phase 3: Generate
 
-Emit the file per the skeleton below. Depth that fails the cut test but is still needed sometimes goes under `.agents/`, linked with the trigger that should make an agent open it. After completing, memorize the project type, commands, conventions and prohibitions the user confirmed, when memory is available.
+Emit the file per the skeleton below. Depth that fails the cut test but is still needed sometimes goes under `.agents/`, linked with the trigger that should make an agent open it. After completing, store with `memory(action="store")` the project type, commands, conventions and prohibitions the user confirmed, when memory is available.
 
 Commands, Done and Never are required; keep any other section only when it holds non-inferable content:
 

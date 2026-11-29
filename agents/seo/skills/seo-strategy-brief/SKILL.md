@@ -41,12 +41,12 @@ Dated Google policy facts come from `seo-google-policy-baseline`; don't quote th
 ### Conventional procedure
 
 1. Profile: niche, audience, commercial position, geography, existing content, and DR where conventional SERP qualification needs it. For GEO work, prioritize the buyer decision and desired conversion instead.
-2. Discover in one parallel block: web search for SERP competitors, competitor backlink pages, trend signals, People Also Ask style questions and Reddit or community threads; `knowledge(command="read", source="<url>")` for the pages that matter. Google-only SERP features and search volumes stay unverified unless they come from the user, Search Console or a keyword-data tool.
+2. Discover in one parallel block: web search for SERP competitors, competitor backlink pages, trend signals, People Also Ask style questions and Reddit or community threads; `fetch(source="<url>")` for the pages that matter. Google-only SERP features and search volumes stay unverified unless they come from the user, Search Console or a keyword-data tool.
 3. Qualify with the relevant rubric: SERP-realism for keywords; topical-fit-and-reachability for links; data-moat-and-niche-fit for free tools; primary-source-versus-intermediary for guest-post targets.
 4. Cluster and prioritize: group survivors into clusters or campaigns and bucket them P0 to P3 with the scoring rationale.
 5. Write the brief, structured, evidence-cited and saved to disk.
 
-Memory: before any strategy work, `remember` the site niche, audience, existing strategy, competitors, past briefs, DR estimate and commercial position. Afterwards `memorize` the chosen lever, target list and rationale (importance 0.7 to 0.9 for committed decisions).
+Memory: before any strategy work, search memory (`memory(action="search")`) for the site niche, audience, existing strategy, competitors, past briefs, DR estimate and commercial position. Afterwards `memory(action="store")` the chosen lever, target list and rationale.
 
 ### Strategy rules
 

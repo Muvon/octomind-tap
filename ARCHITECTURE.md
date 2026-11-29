@@ -62,7 +62,7 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 
 | Capability     | Providers              | What it provides                                      |
 |----------------|------------------------|-------------------------------------------------------|
-| `core`         | default (built-in)     | `recall` (folded-context recall, only when attention compression is on); planning is not a tool: a plugin sets the plan — every agent declares it |
+| `core`         | default (built-in)     | `recall` (folded-context recall; offered while `[compression.attention]` or its governance is enabled, and governance is on by default); planning is not a tool: a plugin sets the plan — every agent declares it |
 | `orchestration`| default (built-in)     | `tap` (run copies, delegate to other agents, create session variants, or persist them with explicit user approval) + `schedule` (defer/recur loops) + `monitor` — **deliberate grant** |
 | `runtime`      | octomind (built-in)    | `mcp` · `skill` · `capability` — runtime tool-surface config (**high-trust**; only `octomind` declares it) |
 | `filesystem-read`  | octofs                 | read files, list directories, search file contents (read-only) |
@@ -71,8 +71,8 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 | `codesearch-semantic`   | octocode               | `semantic_search` (natural-language code search) |
 | `codesearch-structural` | octofs (also octocode) | file outlines, AST pattern search, symbol definitions and references (structural code search) |
 | `codesearch-graph`      | octofs (also octocode) | a symbol's callers, callees, imports and type hierarchies (code relationship search) |
-| `memory-read` / `memory-write` | octobrain | `remember` / `memorize`, `forget`              |
-| `webfetch`     | octobrain              | `knowledge` — fetch URLs and local documents          |
+| `memory-read` / `memory-write` | besydr (also octobrain) | `memory` (octobrain: `remember` / `memorize`, `forget`) |
+| `webfetch`     | besydr (also octobrain, fetch) | `fetch` — read URLs and local documents       |
 | `websearch`    | duckduckgo (also brave, deepseek, exa, tavily) | `search` — web search                     |
 | `versioning`   | git (default: octofs shell; alternate: `git.toml` MCP git server) | git operations                                        |
 | `programming-python`  | uv               | Python runtime (uv, uvx)                              |
@@ -92,7 +92,7 @@ Capabilities are grouped by **who needs the tool**. Each tier is its own built-i
 
 | Tier | Capability | Tools | Who declares it |
 |------|-----------|-------|-----------------|
-| self-management | `core` | `recall` (a plugin sets the plan) | **every** agent |
+| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear only under runtime conditions; a plugin sets the plan) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `websearch`, `codesearch-*`, `legal-*`, … | per agent |
 | **orchestration** | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves; agents with a `# Uses:` header (`assistant`, `writer`), which also hand tasks to other agents |
 | runtime config | `runtime` | `mcp`, `skill`, `capability` | **high-trust only**; `octomind` |

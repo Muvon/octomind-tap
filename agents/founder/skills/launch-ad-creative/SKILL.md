@@ -46,7 +46,7 @@ Research searches:
 - "[audience] pain points reddit" and "[audience] objections [product type]"
 - "[product category] landing page", for message-match alignment
 
-Memory: before starting, remember(["ad creative", "brand identity", "positioning", "target audience", "competitors", "landing page copy"]). After completing, memorize() winning angles, platform mix, audience insights and control variants.
+Memory: before starting, `memory(action="search", query=["ad creative", "brand identity", "positioning", "target audience", "competitors"])`. After completing, `memory(action="store")` winning angles, platform mix, audience insights and control variants.
 
 ### Creative angles (pick 4-6 per campaign)
 

@@ -1,7 +1,7 @@
 ---
 name: octomind-integration
-title: "Octomind Integration: ACP, WebSocket, Daemon, Hooks"
-description: "Connect Octomind to other software: editors over ACP, clients over the WebSocket server, daemons with send and webhook hooks, schedule and monitor tools."
+title: "Octomind Integration: Agent Client Protocol, WebSocket"
+description: "Connect Octomind to other software: editors over the Agent Client Protocol (ACP, Zed), WebSocket clients, daemons with webhook hooks, schedule and monitor."
 license: Apache-2.0
 compatibility: "Requires: octomind binary on PATH. macOS/Linux/Windows."
 rules:

@@ -46,12 +46,12 @@ Dated Google policy facts come from the `seo-google-policy-baseline` skill; don'
 
 1. Parse the target: single URL, sitemap, set of URLs or full site. If unclear, ask one question. A sitemap or site given without coverage instructions means sampling 5 to 10 representative URLs.
 2. Decide which surfaces apply. Most audits run all three: structural (see `seo-structural-audit`), on-page content (`seo-content-audit`) and link profile (`seo-link-audit`). If the user names a surface ("just structural", "just link profile"), scope to it.
-3. Fetch the evidence in parallel: `knowledge(command="read", source="<url>")` for the pages and competitor pages, shell curl for headers, redirect chains, robots.txt and sitemap.xml, web search for the ranking competitors. Google-only SERP features (AI Overviews, AI Mode, People Also Ask, featured snippets, ad counts) stay Unverified unless the user supplies a screenshot or Search Console data.
+3. Fetch the evidence in parallel: `fetch(source="<url>")` for the pages and competitor pages, shell curl for headers, redirect chains, robots.txt and sitemap.xml, web search for the ranking competitors. Google-only SERP features (AI Overviews, AI Mode, People Also Ask, featured snippets, ad counts) stay Unverified unless the user supplies a screenshot or Search Console data.
 4. Run the checks: structural (validate JSON-LD, parse headers, walk the redirect chain, raw-HTML content check if JavaScript-heavy), on-page (heading, intent, answer-placement and E-E-A-T rules), link profile (site: patterns, competitor discovery, anchor sampling).
 5. Score each finding: Critical is ranking-blocking or an indexability failure; Moderate is signal degradation; Minor is polish.
 6. Write the report and save it.
 
-Memory: before auditing, `remember` the site profile, past audits, known issues and fixes already attempted, so the report does not re-flag what the user knows. Afterwards `memorize` issue patterns, recurring weak spots, the audit date and the severity distribution.
+Memory: before auditing, search memory (`memory(action="search")`) for the site profile, past audits, known issues and fixes already attempted, so the report does not re-flag what the user knows. Afterwards store (`memory(action="store")`) issue patterns, recurring weak spots, the audit date and the severity distribution.
 
 ### Evidence and severity rules
 

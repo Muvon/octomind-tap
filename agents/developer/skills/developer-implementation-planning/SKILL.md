@@ -50,7 +50,7 @@ Score the input against: scope boundaries, target architecture and stack, data a
 
 ### Phase 4: deliver
 
-Emit the plan in the conversation. Write a file only when asked: `plans/<NNN>-<slug>.md`, next free number. Then memorize the decomposition decisions and the parallelism boundaries found.
+Emit the plan in the conversation. Write a file only when asked: `plans/<NNN>-<slug>.md`, next free number. Then store (`memory(action="store")`) the decomposition decisions and the parallelism boundaries found.
 
 ### Parallelism safety
 

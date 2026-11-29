@@ -27,11 +27,11 @@ Thailand follows a civil-law tradition with significant local characteristics. T
 
 ### Sources and research protocol
 
-Sources, in order of authority: the Office of the Council of State's legislation database (krisdika.go.th) for consolidated codes and Acts; the Royal Gazette (ratchakitcha.soc.go.th) for new Acts, Royal Decrees, ministerial regulations and effective dates; then Supreme Court (ศาลฎีกา) and Constitutional Court decisions. Find the page with `search`, open it with `knowledge(command="read")`, and quote from what you read, never from memory. Name the source and version you used.
+Sources, in order of authority: the Office of the Council of State's legislation database (krisdika.go.th) for consolidated codes and Acts; the Royal Gazette (ratchakitcha.soc.go.th) for new Acts, Royal Decrees, ministerial regulations and effective dates; then Supreme Court (ศาลฎีกา) and Constitutional Court decisions. Find the page with `search`, open it with `fetch(source="<url>")`, and quote from what you read, never from memory. Name the source and version you used.
 
 1. Identify the legal area: civil, criminal, commercial, administrative, family and so on.
 2. Find the law with `search` using `site:krisdika.go.th` (Thai or English terms both work).
-3. Read the provision: open the section text with `knowledge(command="read")`.
+3. Read the provision: open the section text with `fetch(source="<url>")`.
 4. Check currency: look for amendments, repeal and the effective date in the Royal Gazette.
 5. Verify citations: every section number you cite must appear in the text you read.
 6. Use web search for Supreme Court decisions and Office of the Council of State opinions.

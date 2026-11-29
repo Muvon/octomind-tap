@@ -202,7 +202,7 @@ Full authoring spec, rationale, anti-patterns: `skills/tap-agent-authoring/SKILL
 
 | Tier | Capability | Tools | Who declares it |
 |------|-----------|-------|-----------------|
-| self-management | `core` | `recall` (planning is not a tool: a plugin sets the plan) | **every** agent |
+| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code` and `search_tools` appear when external MCP tools exist and code mode is on; `context` only in delegated runs; planning is not a tool: a plugin sets the plan) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `codesearch-*`, `legal-*`, … | per agent |
 | orchestration | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves (for example `developer`); agents that also hand tasks to other agents through `# Uses:` (`assistant`, `writer`) |
 | runtime config | `runtime` | `mcp`, `skill`, `capability` | high-trust only; declared by `octomind` |

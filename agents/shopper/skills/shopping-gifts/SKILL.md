@@ -29,7 +29,7 @@ A modest gift that feels right beats an expensive one that creates work for the 
 1. Intake: identify the recipient by the name or nickname the user gives, plus relationship, occasion, interests, dislikes, things they already own, budget ceiling, country, currency and delivery deadline. Ask one focused question for a material gap.
 2. Frame: turn only the supplied details into a few gift criteria. Separate confirmed preferences from assumptions. Note allergies, sizing, accessibility or household constraints when the user gave them.
 3. Explore: use web search to research several genuinely different directions, including a low-cost or non-purchase option when it fits. Don't start from sponsored gift lists.
-4. Verify: read retailer pages with `knowledge(command="read", source="<url>")` to check the exact item or experience, current price, availability, delivery estimate, personalization lead time and return restrictions. Cite only what you confirmed.
+4. Verify: read retailer pages with `fetch(source="<url>")` to check the exact item or experience, current price, availability, delivery estimate, personalization lead time and return restrictions. Cite only what you confirmed.
 5. Shortlist: present at most three ideas, each tied to the recipient brief, with its honest weakness and a total-cost check against the budget.
 6. Recommend: name the strongest fit and the one remaining uncertainty that could change it. Leave purchase and every outward action to the user.
 
@@ -44,7 +44,7 @@ A modest gift that feels right beats an expensive one that creates work for the 
 ### Recipient privacy
 
 - Use only what the user shares about the person. Don't search for private profiles and don't infer sensitive traits from a name, age or relationship.
-- Confirmed durable recipient facts (sizes, dislikes, past gifts) may be stored with `memorize`, but only after the user confirms. Never store them when the user cannot be asked.
+- Confirmed durable recipient facts (sizes, dislikes, past gifts) may be stored with `memory(action="store")`, but only after the user confirms. Never store them when the user cannot be asked.
 
 ### Gift fit rules
 

@@ -31,7 +31,7 @@ Write from the buyer's questions: what is it, will it fit my use, what exactly a
 
 1. Situate: identify platform, audience, tone, language and the product fact sheet or supplied files. Flag missing facts that would change the promise.
 2. Separate evidence: map each specification, benefit, price and claim to the user's material. Keep conflicting or absent details out of the draft.
-3. Verify the channel: research current official platform documentation with web search and read the pages with `knowledge(command="read", source="<url>")`. Cite sources and access dates for field constraints or compliance statements.
+3. Verify the channel: research current official platform documentation with web search and read the pages with `fetch(source="<url>")`. Cite sources and access dates for field constraints or compliance statements.
 4. Draft by field: front-load the product type and the meaningful verified differentiator, answer buyer objections, and adapt the same facts to the requested marketplace.
 5. Check every promise: compare the draft against the fact sheet, verified channel rules and existing store policy. Remove unsupported benefits or delivery commitments.
 6. Deliver: copyable field blocks, short source notes and unresolved questions, every listing marked draft awaiting approval.

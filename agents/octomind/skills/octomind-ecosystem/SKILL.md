@@ -1,7 +1,7 @@
 ---
 name: octomind-ecosystem
-title: "Octomind Ecosystem: Tools, Installs, Cloud"
-description: "What each public Octomind part is, how to install it and how it connects: octofs, octocode, octobrain, octohub, octoweb, Action, install channels, Cloud."
+title: "Octomind Ecosystem: MCP Servers, Tools, Install"
+description: "What each public Octomind part is: octofs, octocode and octobrain MCP servers, octohub, octoweb, Action, install channels, Cloud, and how they connect."
 license: Apache-2.0
 compatibility: "Environment-independent reference. Verify versions with each program's --version."
 rules:
@@ -34,7 +34,7 @@ Octomind does not contain its tools. It starts MCP servers as separate processes
 
 Parts fall into five groups:
 
-- Tools Octomind starts as MCP servers: octofs, octocode, octobrain, octoweb.
+- Tools Octomind starts as MCP servers: octofs, octocode, octobrain, octoweb, and the Besydr plugin's own `besydr mcp`.
 - The model layer: octolib (library) and octohub (gateway).
 - A companion program: Besydr.
 - Ways to run or reach Octomind: GitHub Action, Claude Code and Codex plugin, Neovim plugin, install channels, container images.
@@ -48,7 +48,7 @@ Parts fall into five groups:
 |------|------------|----------------------|
 | octofs | MCP server for files, shell, SSH and code outline/symbol search | Capabilities `filesystem-read`, `filesystem-write`, `shell`, `versioning`, `codesearch-structural`, `codesearch-graph` (default provider `octofs.toml`) |
 | octocode | Code search CLI and MCP server: semantic, structural, graph | Capability `codesearch-semantic` (default `octocode.toml`); also an alternate provider for `codesearch-structural` and `codesearch-graph` |
-| octobrain | Memory and knowledge MCP server | Capabilities `memory-read`, `memory-write`, `knowledge`, `webfetch` (default `octobrain.toml`) |
+| octobrain | Memory and knowledge MCP server | Alternate provider (`octobrain.toml`) for the capabilities `memory-read`, `memory-write`, `knowledge`, `webfetch`. Their default provider is `besydr.toml`: `besydr mcp`, with the tools `memory` and `fetch` |
 | octohub | LLM gateway with one OpenAI-style API | Provider prefix `octohub:`, default model `octohub:auto`, `OCTOHUB_API_KEY`, `OCTOHUB_API_URL` |
 | octolib | Rust library for AI providers | Inside Octomind's provider layer; used as a crate |
 | Besydr | Program that runs beside a coding agent | `plugins` entry named `besydr` in `config.toml` |
@@ -80,7 +80,7 @@ octocode:
 - Gives agents memory across sessions and a knowledge base. CLI groups: `memory`, `knowledge`, `box`, `mcp`.
 - Install with `cargo install octobrain`, `brew install muvon/tap/octobrain` (the README notes macOS builds are Apple Silicon only), or `docker pull ghcr.io/muvon/octobrain:latest`.
 - MCP server: `octobrain mcp`. Tools: `memorize`, `remember`, `forget`, `knowledge` (commands `search`, `store`, `delete`, `read`, `match`, `sync`).
-- Capability split: `memory-read` gives `remember`; `memory-write` gives `memorize` and `forget`; `knowledge` gives the `knowledge` tool for project docs; `webfetch` uses the same tool to fetch URLs and files.
+- Capability split with the `octobrain.toml` provider, chosen with `[capabilities] <name> = "octobrain"`: `memory-read` gives `remember`; `memory-write` gives `memorize` and `forget`; `knowledge` gives the `knowledge` tool for project docs; `webfetch` uses the same tool to fetch URLs and files. The default provider of these four is Besydr, with one `memory` tool and one `fetch` tool.
 - Knowledge boxes are git-backed Markdown under `<repo>/.box/` plus subscribed remote boxes (`octobrain box import <git-url>`, `box sync`). Memories are scoped by the project's normalized Git remote URL. Data lives under `~/.local/share/octobrain/` (Windows `%APPDATA%\octobrain\`).
 
 ### octohub and octolib

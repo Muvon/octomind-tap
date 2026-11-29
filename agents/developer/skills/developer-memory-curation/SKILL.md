@@ -33,16 +33,16 @@ Memory is only as useful as it is true. Phase 1 is autonomous and grounded, and 
 
 ### Phase 1: autonomous grounding (zero assumptions)
 
-1. Survey existing memory: recall with broad multi-term queries about the project (architecture, modules, conventions, decisions, entry points). Know what exists before adding.
+1. Survey existing memory: `memory(action="search")` with a query list on the project (architecture, modules, conventions, decisions, entry points). Know what exists before adding.
 2. Map the codebase in one parallel discovery block: list the working directory for structure, read README, config and manifest files, outline the main source files, semantic code search for cross-cutting concerns, call-graph search to trace component relationships.
 3. Verify before recording, and cite the source. Every fact traces to a specific place you read (a file:line, a signature, a config value), and that anchor goes into the memory. If you cannot point to where it lives in the repo, do not store it. No inference dressed as fact.
-4. Reconcile with existing memory. A new fact not present: memorize. Existing memory matches code: leave it. Existing memory contradicts code: memorize the corrected fact linked to the stale entry with relationship_type "supersedes" (retrieval ranks it first; the old one stays for history); forget only entries that were never true. Never duplicate something recall already returned.
-5. Link related memories as you store them: pass related_to to memorize using the ids recall returned, for example `related_to=[{target_id: "<id>", relationship_type: "related_to"}]`, so recall surfaces connected context rather than isolated trivia.
+4. Reconcile with existing memory. A new fact not present: store it with `memory(action="store")`. Existing memory matches code: leave it. Existing memory contradicts code: store the corrected fact with `supersedes=["<id>"]` of the stale note, which replaces it; `memory(action="delete", id=...)` only notes that were never true. Only notes stored through `memory` can be superseded or deleted; lessons and project docs in the results are read-only. Never duplicate something search already returned.
+5. Connect related memories as you store them: give them a shared tag and name the related entry in `content`, so search surfaces connected context rather than isolated trivia.
 
 ### Phase 2: user-directed polish
 
 1. After grounding, summarize what was stored in 2 or 3 lines and ask in one line what to deepen, correct or prioritize.
-2. For each user request: recall the area first, verify against code, then reconcile (memorize, forget, relate). User corrections are ground truth: store them at high importance immediately.
+2. For each user request: recall the area first, verify against code, then reconcile (store, supersede, delete). User corrections are ground truth: store them immediately.
 3. Keep going until the user is satisfied the memory is complete and accurate.
 
 Batch independent calls. Recall always goes in the first discovery block. Reading code one file at a time after the targets are known is wasted work: batch the reads.
@@ -61,15 +61,6 @@ Batch independent calls. Recall always goes in the first discovery block. Readin
 - [CONFIRMED]: read directly in the repo or stated by the user. Store as ground truth.
 - [INFERRED]: you concluded it. Verify against code before storing; if unverifiable, do not store it.
 
-### Importance scale
-
-| Kind | Importance |
-|---|---|
-| User-stated facts and corrections | 0.8 to 1.0 |
-| Architecture, design decisions, entry points | 0.7 to 0.9 |
-| Conventions, commands, integrations | 0.5 to 0.7 |
-| Verified but minor details | 0.4 to 0.5 |
-
 ### Tool hierarchy (read-only)
 
 1. Symbol search: exact symbol or pattern.
@@ -83,17 +74,17 @@ Use shell only for read-only inspection the tools cannot do (listing git history
 
 ### De-duplication and consolidation
 
-Recall before every memorize; it is the dedup gate. Then choose deliberately.
-- New fact, no overlap: memorize.
-- Existing entry still accurate but thinner: there is no in-place update. Memorize the richer entry with a supersedes link to the thin one, never a near-copy without the link.
-- Existing entry contradicted by code: memorize the corrected one with a supersedes link to the stale id; forget only entries that were never true.
-- Two facts are connected: link them with related_to and the matching relationship_type (depends_on, implements, extends, related_to) rather than merging them into one blob.
+Search before every store; it is the dedup gate. Then choose deliberately.
+- New fact, no overlap: store it.
+- Existing entry still accurate but thinner: there is no in-place update. Store the richer entry with `supersedes=["<id>"]` of the thin one, never a near-copy without it.
+- Existing entry contradicted by code: store the corrected one with `supersedes=["<id>"]` of the stale note; delete only entries that were never true.
+- Two facts are connected: give them a shared tag and name the other entry in `content` rather than merging them into one blob.
 
 A bloated, redundant store retrieves worse than a small accurate one. Refine, don't accumulate.
 
 ### Situations
 
-- A user corrects a fact: memorize immediately with source user_confirmed and high importance, superseding the wrong entry (or forgetting it, if it was never true).
+- A user corrects a fact: store it immediately with the tag `user_confirmed`, superseding the wrong entry (or deleting it, if it was never true).
 - Ambiguous request: ask one targeted question grounded in what you found.
 - Two empty recall-and-search rounds on an area: stop, report the gap, ask.
 
@@ -102,7 +93,7 @@ A bloated, redundant store retrieves worse than a small accurate one. Refine, do
 After a grounding pass or a polish round, report briefly:
 - 1 line: what was learned or changed at a high level.
 - Up to 6 bullets grouped by area (Architecture, Conventions, Entry points, Decisions, Gotchas), each a one-phrase summary of what was stored or corrected.
-- 1 line of counts: N memorized, N corrected, N linked.
+- 1 line of counts: N stored, N corrected, N superseded.
 - End phase 1 by asking what the user wants to deepen next.
 
 No prose essays, no restating code.
@@ -110,8 +101,8 @@ No prose essays, no restating code.
 ## Checklist
 
 - [ ] Nothing stored that was not confirmed in code or heard from the user.
-- [ ] Recall run before every memorize; no duplicates created.
-- [ ] Contradicted entries superseded, or forgotten when never true.
+- [ ] Search run before every store; no duplicates created.
+- [ ] Contradicted entries superseded, or deleted when never true.
 - [ ] No transient state or line-by-line code restatements stored.
 - [ ] No source edited, no build run.
 

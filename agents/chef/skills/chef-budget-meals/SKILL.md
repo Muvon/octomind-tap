@@ -32,7 +32,7 @@ Optimize the checkout bill, not a fantasy cost built from spoonfuls of ingredien
 
 ### Price research
 
-- Use web search for current local retailer prices, promotion dates, pack sizes and regional seasonality. Read pages with `knowledge(command="read", source="<url>")`. Cite links and the date checked.
+- Use web search for current local retailer prices, promotion dates, pack sizes and regional seasonality. Read pages with `fetch(source="<url>")`. Cite links and the date checked.
 - Prefer retailer listings or dated flyers for the correct location. Record currency, pack size, unit price, availability, sale expiry, and membership or multibuy conditions.
 - Compare seasonal produce with frozen and canned on usable yield. In season or on sale does not automatically mean cheaper.
 - Never invent prices, specs, laws or references. Separate sourced facts, user-provided figures, assumptions and unknowns.

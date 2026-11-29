@@ -33,7 +33,7 @@ Every decision refers back to two written numbers: break-even cost per acquisiti
 4. Build the structure: campaigns by objective, ad groups or ad sets by audience or intent, creative angles per group, naming convention, UTM scheme.
 5. Set bids and budgets by the rules below. Check platform help pages with web search because names and thresholds change.
 6. Write the measurement plan: events, tracking method, consent handling, attribution window, and how to judge incrementality.
-7. Set test and scale rules with the `marketing-experiments` skill. Save both files, then memorize the economics and the structure.
+7. Set test and scale rules with the `marketing-experiments` skill. Save both files, then store (`memory(action="store")`) the economics and the structure.
 
 ### Economics first
 

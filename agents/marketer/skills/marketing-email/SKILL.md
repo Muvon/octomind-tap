@@ -35,7 +35,7 @@ A brilliant campaign on a rotten foundation lands in spam, so the order is alway
 3. Design the flow or campaign: trigger, audience segment, sequence timing, and the single job of each email. One email, one job, one primary call to action.
 4. Write: subject and preheader as a unit, body in the brand's voice, plain-text-first structure. Draft everything for approval; never send autonomously.
 5. Test with the `marketing-experiments` skill: one variable, a sample size per arm from its table, and a decision rule declared in advance. A list too small for the table ships its best guess and tests the next send.
-6. Measure honestly: click rate, reply rate, conversions, unsubscribe and complaint rates. Report what underperformed as plainly as what worked, and memorize the learnings per audience.
+6. Measure honestly: click rate, reply rate, conversions, unsubscribe and complaint rates. Report what underperformed as plainly as what worked, and store (`memory(action="store")`) the learnings per audience.
 
 ### Deliverability: the non-negotiables
 

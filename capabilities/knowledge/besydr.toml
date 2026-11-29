@@ -1,0 +1,20 @@
+# capabilities/knowledge/besydr.toml
+# Capability: knowledge
+# Provider: besydr memory tool
+# Title: Project Knowledge (besydr)
+# Description: Search the project's .box Markdown docs, stored notes and lessons from past sessions by meaning with the besydr memory tool, and read one entry in full.
+
+[deps]
+require = ["muvon/besydr"]
+
+[roles.mcp]
+server_refs = ["besydr"]
+allowed_tools = ["besydr:memory"]
+
+[[mcp.servers]]
+name = "besydr"
+type = "stdio"
+command = "besydr"
+args = ["mcp"]
+timeout_seconds = 300
+tools = []
