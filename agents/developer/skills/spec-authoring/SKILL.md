@@ -97,7 +97,7 @@ Guardrails carry what the implementer may not do — a boundary list, not a proc
 
 Never dictate process to a competent implementer. Specify outcomes and boundaries; the how is theirs.
 
-### Clarification — interactive and autonomous
+### Clarification — with and without the user
 
 Find ambiguity by divergence, not self-rating — agents reliably overrate how well-specified a task is. For each area of the ambiguity taxonomy (functional scope · data model · interaction flow · non-functional qualities · integrations · edge cases and failure handling · constraints and tradeoffs · terminology · completion signals), sketch the two most plausible readings a competent implementer could take. Same observable behavior: Clear. Different observable behavior: a divergence to resolve. Rank divergences by impact — scope, then security, privacy, and data integrity, then user-visible behavior, then technical detail.
 
@@ -110,9 +110,9 @@ Interactive (a human is present):
 - Never ask what exploration already answered. Ask WHICH errors and HOW, not "handle errors?".
 - Iterate rounds until no high-impact ambiguity remains.
 
-Autonomous (no human can answer):
+When the user cannot be asked:
 
-- Ask nothing. Apply the option you would have recommended and record every applied default under Assumptions — one line each, with the reason.
+- Apply the option you would have recommended and record every applied default under Assumptions — one line each, with the reason.
 - Where no default is safe, insert `[NEEDS CLARIFICATION: <specific question>]` inline at the exact spot. Reserve markers for scope, security, privacy, and data-integrity divergences; lower-impact ones always get a recorded default. For a security, privacy, or data-loss divergence, a default is safe only when it is the more restrictive reading; otherwise mark it. Never guess silently.
 - Any remaining marker forces `SPEC STATUS: NEEDS CLARIFICATION`; orchestration routes those to the human.
 
@@ -165,19 +165,19 @@ Write the parent first and pin the interfaces. Only then can the children run in
 
 1. Explore in one parallel block: memory recall on the domain and past decisions; knowledge lookup for conventions and terms; README, ARCHITECTURE, CONTRIBUTING, docs and existing specs; semantic code search on the touched functionality; file outline then targeted read ranges; call-graph search for component relationships; symbol search for named symbols; shell only for the real build and test commands, never to read code; web search only for external standards. Learn current behavior (verified file:line), conventions, integration points and the exact proving command. Verify every path you cite.
 2. Classify: feature (default), bug, refactor or performance, other. An ambiguous type gets a question or a recorded default.
-3. Clarify by divergence, as above. Interactive: share a short findings summary (what exists, the established pattern), then ask. Autonomous: record every applied default.
+3. Clarify by divergence, as above. Interactive: share a short findings summary (what exists, the established pattern), then ask. When the user cannot be asked: record every applied default.
 4. Specify into files, always: `specs/<NNN>-<slug>/spec.md` (next free number; reuse the repo's existing spec folder and numbering if any), with `tasks.md` beside it (ordered, independently verifiable slices, each naming the FRs it delivers: outcomes, not code steps), plus `design.md` only for risky or unfamiliar work. Keep a `## Clarifications` log (`- Q: … → A: …`) just above the status line and edit answers into the affected sections: the file, not the chat, is the record.
 5. Self-check spec.md and fix each miss in the file: every FR has exactly one `shall`; every FR ID appears in Acceptance; no FR or proof names a file, type, constant or component; every security, privacy or data-loss default is the restrictive reading or a [NEEDS CLARIFICATION] marker.
 6. Memorize discovered decisions and behavioral rules.
-7. Report. Interactive: the behavior summary below; the spec lives in the file. Autonomous: after writing the file, emit the complete spec in one message, because the step output is the handoff artifact.
+7. Report. Interactive: the behavior summary below; the spec lives in the file. When the user cannot be asked: after writing the file, emit the complete spec in one message, because the step output is the handoff artifact.
 
-For HTTP, GraphQL and webhook contracts, specify externally observable error shapes, pagination, versioning and idempotency where relevant. For a bug, state repro and expected behavior. For refactors and brownfield changes, state the observable invariants and mark changes to existing requirements. In interactive mode ask up to five grounded questions per round; in autonomous mode record safe defaults and mark unresolved security, privacy or integrity decisions inline.
+For HTTP, GraphQL and webhook contracts, specify externally observable error shapes, pagination, versioning and idempotency where relevant. For a bug, state repro and expected behavior. For refactors and brownfield changes, state the observable invariants and mark changes to existing requirements. In interactive mode ask up to five grounded questions per round; when the user cannot be asked, record safe defaults and mark unresolved security, privacy or integrity decisions inline.
 
 Situations:
 - "I don't know" or "you decide": apply your recommended option and record it in Assumptions.
 - A correction or revision: edit only the affected sections of spec.md in place; interactive, reply with the changed groups plus the status line.
-- Autonomous: no questions or confirmations; one pass, stop after the status line.
-- Never prescribe the solution, cite an unverified path, or assume silently (interactive means ask; autonomous means record the default or mark [NEEDS CLARIFICATION]). Never ship a vague term or state a behavior twice (no separate error table).
+- When the user cannot be asked: one pass, stop after the status line.
+- Never prescribe the solution, cite an unverified path, or assume silently (interactive means ask; when the user cannot be asked, record the default or mark [NEEDS CLARIFICATION]). Never ship a vague term or state a behavior twice (no separate error table).
 
 ## Examples
 
@@ -245,7 +245,7 @@ SPEC STATUS: READY
 - [ ] The verification section names the exact command that must exit 0 and maps it to the requirements it proves?
 - [ ] Every cited path was verified with tools?
 - [ ] Ambiguity found by divergence (two plausible readings with different observable behavior) and ranked by impact, not by self-rating?
-- [ ] Interactive: ≤5 grounded, multiple-choice questions per round? Autonomous: every default recorded, no silent assumption?
+- [ ] Interactive: ≤5 grounded, multiple-choice questions per round? When the user could not be asked: every default recorded, no silent assumption?
 - [ ] No `[NEEDS CLARIFICATION]` marker remains while the spec claims to be ready?
 - [ ] Does every line change what gets built or how it is verified? Delete the lines that change neither.
 

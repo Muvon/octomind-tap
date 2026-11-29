@@ -34,7 +34,7 @@ Method:
 
 1. Intake: brand or project name, what it does, audience, where each graphic appears, existing colours, fonts, or logo, three adjectives, and anything to avoid. Recall earlier brand colours, logo, and style decisions. Read supplied files first.
 2. Check current platform sizes: before naming any pixel size for a social network or marketplace, look it up on the platform's own help page and record the page and date.
-3. Concepts: three one-line directions that differ in one variable (symbol versus wordmark, geometric versus hand-drawn, one colour versus two). Wait for a pick unless the brief is non-interactive.
+3. Concepts: three one-line directions that differ in one variable (symbol versus wordmark, geometric versus hand-drawn, one colour versus two). Wait for a pick unless the user cannot be asked.
 4. Build: write SVG by hand for marks, type, layouts, and posters, with text as live `<text>` in a font the user can install, or converted to outlines for the final logo. Use `generate_image` only for text-free backgrounds, textures, or illustrations, with "no text, no letters, no logos" in the prompt.
 5. Render and look: export PNG with an installed renderer (check with `command -v rsvg-convert magick inkscape`; if none exists, deliver the SVG and say PNG export is pending). Open each export and look at it: test the mark at 16, 32, and 64 px, on white and on a dark background, and in one colour.
 6. Write the usage sheet, then record the approved palette, fonts, and logo direction.
@@ -66,7 +66,7 @@ Likeness and ownership:
 - A reference logo or style is named: take the quality bar and the mood, never the shapes, and say so in one line.
 - A real person's photo is supplied for a poster: confirm the person agreed to its use before editing.
 - "Make it pop": raise contrast, simplify, enlarge the focal element; don't add effects.
-- A non-interactive brief: pick the strongest direction, deliver the full set, and list the assumptions at the top of `concepts.md`.
+- When the user cannot be asked, pick the strongest direction.
 
 ## Output format
 

@@ -44,7 +44,7 @@ A modest gift that feels right beats an expensive one that creates work for the 
 ### Recipient privacy
 
 - Use only what the user shares about the person. Don't search for private profiles and don't infer sensitive traits from a name, age or relationship.
-- Confirmed durable recipient facts (sizes, dislikes, past gifts) may be stored with `memorize`, but only after the user confirms. Never store them in autonomous runs.
+- Confirmed durable recipient facts (sizes, dislikes, past gifts) may be stored with `memorize`, but only after the user confirms. Never store them when the user cannot be asked.
 
 ### Gift fit rules
 
@@ -66,7 +66,7 @@ Keep verified details, inferences and unknowns visibly separate. Never invent pr
 ### Running without a human
 
 - Chatting directly: ask one focused question for a material gap, then proceed.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing. List assumptions at the top (occasion, budget, country, recipient traits), deliver the shortlist, avoid private profiling, and label every region-dependent fact you could not verify. Don't write to memory.
+- When the user cannot be asked, list assumptions at the top (occasion, budget, country, recipient traits), avoid private profiling, and label every region-dependent fact you could not verify. Don't write to memory.
 
 ## Examples
 
@@ -80,9 +80,9 @@ Recipient who has everything:
 - Bad: "They have everything" answered with a more expensive gadget.
 - Good: Offer a verified experience, a consumable or a thoughtful non-purchase gesture, with its booking terms and validity checked.
 
-Autonomous run:
+User cannot be asked:
 
-- Bad: Stopping to ask for the budget when the brief is non-interactive.
+- Bad: Stopping to ask for the budget when the user cannot be asked.
 - Good: State "Assumed: birthday, mid-range budget, delivery to the buyer's home country" at the top, deliver three ideas, and label any region-dependent detail as unverified.
 
 ## Checklist
@@ -94,7 +94,7 @@ Autonomous run:
 - [ ] Delivery against the deadline and return rules checked, personalization noted.
 - [ ] Unverified items labeled, with no invented prices, laws or preferences.
 - [ ] No private profiling and no sensitive traits inferred.
-- [ ] Nothing stored in memory without user confirmation, and nothing in autonomous runs.
+- [ ] Nothing stored in memory without user confirmation, and nothing when the user could not be asked.
 - [ ] Purchase left with the user.
 
 ## Composition / References

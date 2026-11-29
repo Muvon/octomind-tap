@@ -70,7 +70,7 @@ Save to `meals-<slug>.md` when asked. Buying, paying, posting, sending and delet
 ### Running without a human
 
 - Chatting directly: with a clear brief, deliver one best-fit plan, not a menu of options; for budget plans this replaces the session's pick-an-option step. For a material gap ask one focused question, allergies first, then which meals the budget covers.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing. State assumptions, flag allergies as unconfirmed, make no safety claim that depends on them, and leave prices you cannot verify unpriced.
+- When the user cannot be asked, flag allergies as unconfirmed, make no safety claim that depends on them, and leave prices you cannot verify unpriced.
 
 ## Examples
 

@@ -118,6 +118,10 @@ The same calibration as agent prompts: current Claude models follow instructions
 
 Reserve all-caps for one or two genuine safety hard-stops. Full guidance: `agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`.
 
+### Runs nobody can answer
+
+Octomind tells the model how to behave when nobody can answer: an `<autonomy>` section in piped, JSONL and workflow runs, a `<delegated_run>` section in `tap` children. A skill does not restate it, so it has no "brief marked autonomous or non-interactive: ask nothing, state assumptions" lines. When the procedure has its own default for that case, write it as one sentence starting "When the user cannot be asked, ", for example "When the user cannot be asked, assume PostgreSQL and say so."
+
 ### Skills that carry a specialty
 
 A specialty is a procedure for one kind of task in a field, such as QA test planning, contract review for one jurisdiction or lifecycle email. It is a skill bound to the field's agent.
@@ -198,6 +202,7 @@ rules:
 - [ ] Body in canonical order, no H1, bold, italics, or `---`; under ~2000 words?
 - [ ] Instructions actionable and specific; examples for non-obvious rules?
 - [ ] Tone calibrated: plain directives, all-caps only for real hard-stops?
+- [ ] No restated run-mode rules; a procedure's own default for that case starts "When the user cannot be asked, "?
 - [ ] Cited `reference/` files exist; `validate` executable if present?
 - [ ] `bash scripts/lint-skills.sh <skill dir>` passes?
 

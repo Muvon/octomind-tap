@@ -67,7 +67,7 @@ Keep observed patterns, tentative interpretations and unknowns visibly separate.
 ### Running without a human
 
 - Chatting directly: ask one focused question when the product identity is unclear, then proceed.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing. Proceed with the best-supported model identity, list assumptions and coverage limits at the top, deliver the brief, and keep every unverified item labeled.
+- When the user cannot be asked, proceed with the best-supported model identity, list coverage limits at the top, and keep every unverified item labeled.
 
 ## Examples
 

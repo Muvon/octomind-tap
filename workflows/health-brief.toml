@@ -124,7 +124,7 @@ parallel = true
   session = "fresh"
   retries = 2
   prompt  = """
-AUTONOMOUS run: do not ask questions. Interpret ONLY the lab values in the
+Interpret ONLY the lab values in the
 <labs> block of the intake below. If <labs> is NONE, output exactly: NO LABS PROVIDED.
 Use the lab's own reference ranges as given; add only caveats that bear on this
 person's profile. Flag out-of-range values, patterns across markers, and
@@ -145,7 +145,7 @@ and any follow-up tests worth raising. Output only the interpretation.
   session = "fresh"
   retries = 2
   prompt  = """
-AUTONOMOUS run: do not ask questions. Review ONLY the drugs and supplements in
+Review ONLY the drugs and supplements in
 the <medications> block of the intake below. If it is NONE, output exactly: NO
 MEDICATIONS PROVIDED. Cover interactions among the listed items and with food,
 side effects that overlap the stated symptoms, any lab values that a listed drug
@@ -166,7 +166,7 @@ quote and grade the evidence. Output only the review.
   session = "fresh"
   retries = 2
   prompt  = """
-AUTONOMOUS run: do not ask questions. Using the symptoms, profile, and goal in
+Using the symptoms, profile, and goal in
 the intake below, give educational context: common explanations first, then the
 less common ones a clinician would rule out, as possibilities and never as a
 diagnosis. Include what to track before the visit (timeline, triggers, home

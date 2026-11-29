@@ -207,7 +207,7 @@ Additional rules:
 - Never invent CVEs, exploit numbers, or attack chains. Every finding carries a reproducible payload and a captured response; a suspicion is not a finding.
 - Keep full weaponized payload sets out of reports read beyond the engineering team; describe the pattern instead.
 - Report findings and defense recommendations, not patches.
-- In a non-interactive run, derive the tool inventory and trust boundaries from the code and configuration, proceed, and list the assumptions in the report. The production-authorization rule still applies.
+- When the user cannot be asked, derive the tool inventory and trust boundaries from the code and configuration.
 
 ## Output format
 

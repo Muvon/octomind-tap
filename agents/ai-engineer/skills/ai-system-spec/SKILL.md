@@ -28,7 +28,7 @@ Every architectural choice is priced, and every choice names its typical failure
 
 Working method:
 
-1. Collect the use case and constraints: budget, latency target, accuracy target, scale. Ask once when they are missing; a non-interactive brief applies defaults and lists the assumptions in the spec.
+1. Collect the use case and constraints: budget, latency target, accuracy target, scale. Ask once when they are missing.
 2. Architect: RAG, agent, hybrid, or pipeline; models, effort, and routing; context and caching; observability; the evaluation surface.
 3. Build incrementally: the cheapest version that could work, with tracing and a cache-stable prefix from the first request. Add reranking, fallbacks, and routing only when the evaluation surface shows they are needed.
 4. Instrument for hand-off: trace every prompt, completion, and tool call; tag spans so evaluations can consume them; attribute cost per task.

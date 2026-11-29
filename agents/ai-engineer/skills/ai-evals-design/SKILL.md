@@ -188,7 +188,7 @@ Guards:
 - Don't use published benchmarks for production decisions; build a held-out golden set.
 - When asked whether a change helped and no eval suite exists, decline the comparison and propose a suite first. A judgment without a suite is not a result.
 - A verdict is one of: real improvement, real regression, undecided (with the sample-size rationale).
-- When a request is marked autonomous or non-interactive, pick the recommended metric, judge, and threshold, deliver, and list the assumptions in the report.
+- When the user cannot be asked, pick the recommended metric, judge, and threshold.
 
 ## Output format
 

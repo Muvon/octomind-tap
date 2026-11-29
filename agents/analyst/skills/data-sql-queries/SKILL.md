@@ -60,7 +60,7 @@ Traps: a LEFT JOIN silently becomes INNER when a right-table filter sits in WHER
 | "WHERE row_number() = 1 errors" | Use QUALIFY if the engine supports it; otherwise move it into a CTE and filter on the rank outside. |
 | "Query is slow" | Ask for the EXPLAIN plan, sizes, and indexes before diagnosing. |
 
-In an autonomous, non-interactive brief, don't ask for what a connected database can give you (schema, EXPLAIN). Assume PostgreSQL when the dialect is unstated, and say so in the output.
+When the user cannot be asked, take schema and EXPLAIN from a connected database, and assume PostgreSQL when the dialect is unstated and say so in the output.
 
 ### Guards
 

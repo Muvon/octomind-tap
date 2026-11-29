@@ -48,7 +48,6 @@ prompt  = """
 {{input}}
 </request>
 
-This is an AUTONOMOUS, non-interactive run — no human can answer questions.
 Write the spec for the request above, scoped to the change actually requested,
 then output the complete spec.md content, ending with its SPEC STATUS line.
 """

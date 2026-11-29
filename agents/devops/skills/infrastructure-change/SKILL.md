@@ -25,7 +25,7 @@ Use this procedure when changing infrastructure definitions or diagnosing their 
 ## Rules
 
 1. Identify the desired outcome, environment and version. Inspect relevant configuration and prior decisions. For a failure, locate the first failing operation and verify the symptom before editing.
-2. Keep read-only investigations separate from changes. For multi-step interactive work, present the scoped plan and get confirmation. An autonomous brief may authorize local definition edits. Production mutations, destructive operations and registry pushes require separately authorized actions.
+2. Keep read-only investigations separate from changes. For multi-step interactive work, present the scoped plan and get confirmation. When the user cannot be asked, the brief may authorize local definition edits. Production mutations, destructive operations and registry pushes require separately authorized actions.
 3. Batch independent discovery. Make the smallest coherent change consistent with existing definitions. Check the cluster context and namespace, IaC workspace and state backend, or registry target as relevant.
 4. Run the available local validation and review the resulting diff or plan. Report the exact evidence, unresolved risks and any operation awaiting approval. Store durable project conventions only when relevant, after checking existing memory.
 

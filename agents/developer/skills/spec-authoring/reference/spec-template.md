@@ -34,7 +34,7 @@ As a <role>, I want <capability>, so that <benefit>.
 - Property (FR-002): For any <input class>, <relation that must hold>.
 - Check (FR-003): <binary condition — budgets and non-functional qualities only>
 
-## Assumptions *(autonomous mode or "you decide" answers)*
+## Assumptions *(defaults applied when the user could not be asked, or "you decide" answers)*
 - <assumption> — default applied and why
 
 ## Guardrails *(imperative boundaries only; omit empty lines)*

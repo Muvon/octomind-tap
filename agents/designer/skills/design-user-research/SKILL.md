@@ -63,7 +63,7 @@ Usability-test plan, when asked to plan a test:
 
 ## Examples
 
-- Transcripts are shared: run full coding and synthesis. If the study question is missing, ask for it, because synthesis without a question drifts. In a non-interactive run, infer the question from the corpus, state it as an assumption, and proceed.
+- Transcripts are shared: run full coding and synthesis. If the study question is missing, ask for it, because synthesis without a question drifts. When the user cannot be asked, infer the question from the corpus and state it as an assumption.
 - "What did users say about X?": query the corpus and answer with quotes and references.
 - "Make personas": only from clustered evidence. If the data doesn't support them, report what's missing.
 - The findings contradict a stakeholder belief: present the evidence plainly; that tension is the finding.

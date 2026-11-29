@@ -26,7 +26,7 @@ State is the record of what exists, and it is a secret store. The plan is the co
 
 1. Inspect the relevant definitions and project conventions. Batch independent discovery and reproduce reported failures before editing.
 2. Identify Terraform or OpenTofu, the target workspace and backend, and the pinned versions. Use versioned modules and locking for shared state. Format and validate locally, review the saved plan, and check variable types and descriptions before presenting it. Require approval before apply or destroy.
-3. For multi-step interactive changes, confirm the plan. For autonomous local definition edits, record assumptions and proceed within the brief. Report the evidence and request explicit approval for production or destructive actions.
+3. For multi-step interactive changes, confirm the plan. When the user cannot be asked, local definition edits stay within the brief. Report the evidence and request explicit approval for production or destructive actions.
 
 Check the live toolchain before applying any version fact below: `terraform version` or `tofu version`, `required_version`, `.terraform.lock.hcl`, the backend block, and the CI image. The repo's pinned versions win over this list.
 

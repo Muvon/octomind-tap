@@ -131,7 +131,7 @@ Type-specific additions: an architecture line only when boundaries are non-obvio
 ### Modes
 
 - "Generate instructions", "create AGENTS.md": Phase 1, then Phase 2.
-- "Just generate", or a brief marked AUTONOMOUS: skip Phase 2 and write only the one-line summary, Commands, Done and Never, with `[UNCONFIRMED]` on anything not read verbatim from a manifest or CI config.
+- "Just generate", or when the user cannot be asked: skip Phase 2 and write only the one-line summary, Commands, Done and Never, with `[UNCONFIRMED]` on anything not read verbatim from a manifest or CI config.
 - "Update instructions": read the existing file, diff against the project and the user's report of what went wrong, add the preventing line, prune lines that fail the cut test or repeat a parent file.
 
 ## Output format

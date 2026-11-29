@@ -57,7 +57,7 @@ Situations:
 
 - Clear brief: write the blueprint and summarize its location and unresolved dependencies.
 - Missing audience or access decision: ask one focused question. When no answer is possible, use labeled conservative assumptions and leave sensitive settings pending approval.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing; write the artifact with labeled conservative assumptions, leave sensitive settings pending approval, and report the path and the open dependencies.
+- When the user cannot be asked, write the artifact with conservative assumptions, leave sensitive settings pending approval, and report the path and the open dependencies.
 - Existing server redesign: use supplied channel and role exports, propose a migration plan and leave destructive changes unapplied.
 
 ## Output format

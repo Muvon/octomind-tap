@@ -59,7 +59,7 @@ Research current prices rather than dressing remembered numbers as quotes. Show 
 ### Running without a human
 
 - Chatting directly: if a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing and skip confirmations. State the currency and trip assumptions, deliver a provisional budget, and make missing quotes explicit.
+- When the user cannot be asked, state the currency and trip assumptions, deliver a provisional budget, and make missing quotes explicit.
 - In both modes, an unquoted line stays visible as a gap; it is never filled with an invented number.
 
 ## Examples

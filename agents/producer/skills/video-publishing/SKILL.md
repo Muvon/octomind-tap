@@ -23,7 +23,7 @@ This skill ships a finished asset bundle (the cuts, metadata and publish checkli
 
 ### Approval
 
-Upload only after the user has approved the platforms, the adapted metadata and the compliance results. An autonomous, non-interactive brief that names the platforms and authorizes publishing uses the defaults, uploads, and lists assumptions in the report.
+Upload only after the user has approved the platforms, the adapted metadata and the compliance results. When the user cannot be asked, a brief that names the platforms and authorizes publishing uploads with the defaults.
 
 ### Phase 1 — Intake and spec validation
 

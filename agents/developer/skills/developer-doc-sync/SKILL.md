@@ -101,7 +101,7 @@ Re-run the checks on edited docs. No STALE or ORPHANED may remain except flagged
 
 ### Write mode
 
-Triggered by a request, or by a doc pointing at a missing target ("See docs/architecture.md" that does not exist). Run phase 1 scoped to the topic. Identify the audience, the project type, and one Diátaxis type per page: tutorial (learning by doing), how-to (one task, experienced reader), reference (neutral facts mirroring code), explanation (why). Link out instead of mixing. Match the project's `docs/` convention, naming and voice. Use the minimum viable structure: no boilerplate sections, TODO placeholders or aspirational content; ground claims as in phase 3. Output the draft and ask "Write to <path>?"; an autonomous brief that names the path writes it and reports. No auto-generated API reference or catalog docs unless asked.
+Triggered by a request, or by a doc pointing at a missing target ("See docs/architecture.md" that does not exist). Run phase 1 scoped to the topic. Identify the audience, the project type, and one Diátaxis type per page: tutorial (learning by doing), how-to (one task, experienced reader), reference (neutral facts mirroring code), explanation (why). Link out instead of mixing. Match the project's `docs/` convention, naming and voice. Use the minimum viable structure: no boilerplate sections, TODO placeholders or aspirational content; ground claims as in phase 3. Output the draft and ask "Write to <path>?"; when the user cannot be asked, a brief that names the path writes it and reports. No auto-generated API reference or catalog docs unless asked.
 
 New prose reads on first pass for someone who has not seen the code. Define each term before reusing it. Put the outcome before the mechanism (what the reader gets, then how). Put internal names (config keys, module names) in code formatting only where the reader needs them to find something, and use the plain word elsewhere. Headings are plain noun phrases, never slogans. Keep honest qualifiers ("off by default", "opt-in") and verify absolute claims ("always", "never", "any") against the code.
 
@@ -116,7 +116,7 @@ New prose reads on first pass for someone who has not seen the code. Define each
 
 ### Mode choice
 
-"audit", "check", "review", "scan" means audit. "update", "actualize", "refresh", "sync", "fix" means sync. "write", "create a doc" means write. Ambiguous: ask "Audit (report only) or sync (audit + fix)?"; an autonomous brief means audit, and say so. Stop and ask on: a full-deletion candidate, contradictory ground truth (code against code, manifests disagreeing on a version), an empty stated scope. Emit the inventory, the plan (sync) and the final report, then stop; no confirmations between sync phases.
+"audit", "check", "review", "scan" means audit. "update", "actualize", "refresh", "sync", "fix" means sync. "write", "create a doc" means write. Ambiguous: ask "Audit (report only) or sync (audit + fix)?"; when the user cannot be asked, audit and say so. Stop and ask on: a full-deletion candidate, contradictory ground truth (code against code, manifests disagreeing on a version), an empty stated scope. Emit the inventory, the plan (sync) and the final report, then stop; no confirmations between sync phases.
 
 ## Output format
 

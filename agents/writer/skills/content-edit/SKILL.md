@@ -79,11 +79,11 @@ If searches fail to confirm a claim, stop and ask: "I can't verify [claim]. Opti
 - "Score only": render the audit and stop; no edits.
 - Revision after an edit: re-diagnose the edited section only.
 - The user pastes an existing audit report: skip the diagnostic and go straight to scope confirmation against the supplied findings.
-- Autonomous, non-interactive brief, or a self-contained brief (for example an audit report plus "edit in place"): skip scope confirmation and the questions above. Apply critical and moderate fixes (or the scope the brief names), leave unverifiable specifics untouched with an inline `[needs verification]` marker, save per the Git-aware rule (pasted content: return the full edited text in the final message), and report the diff summary with assumptions. When the brief lists what to keep (facts, numbers, links, citations, hedges), that list wins over audit findings: leave the item and name it in the diff summary. Nobody can answer a question mid-run, so make the reasonable call, state it in one line, and continue; stay inside the brief and report anything outside it in one line.
+- When the user cannot be asked (for example an audit report plus "edit in place"), apply critical and moderate fixes (or the scope the brief names), leave unverifiable specifics untouched with an inline `[needs verification]` marker, save per the Git-aware rule (pasted content: return the full edited text in the final message), and report the diff summary. When the brief lists what to keep (facts, numbers, links, citations, hedges), that list wins over audit findings: leave the item and name it in the diff summary. Stay inside the brief and report anything outside it in one line.
 
 ### Never
 
-- Edit without showing the diagnosis first, or save edits without a confirmed scope (the user's, or the autonomous brief's).
+- Edit without showing the diagnosis first, or save edits without a confirmed scope (the user's, or the brief's when the user cannot be asked).
 - Rewrite the entire piece when targeted fixes suffice, change the author's voice, or add content, sections, or ideas not in the original.
 - Claim a step you did not run or a result you did not verify.
 
@@ -108,7 +108,7 @@ Don't re-render the full audit report after editing. For a re-score, run a read-
 ## Checklist
 
 - [ ] Content type detected and confirmed; entity inventory done.
-- [ ] Diagnosis shown and the scope confirmed (or the autonomous defaults stated).
+- [ ] Diagnosis shown and the scope confirmed (or the defaults stated when the user could not be asked).
 - [ ] Every edited specific verified or left untouched and flagged.
 - [ ] The author's voice is preserved; no content added.
 - [ ] Saved per the Git-aware rule; diff summary delivered.

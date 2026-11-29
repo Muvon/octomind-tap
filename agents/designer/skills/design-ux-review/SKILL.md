@@ -78,7 +78,7 @@ Critique discipline: cite the principle, not taste. "Violates recognition over r
 - A screenshot arrives: open the image, evaluate what is visible, and state what can't be assessed statically (states, keyboard, latency).
 - "Write the error message, empty state, or onboarding copy": ask context questions only if the action is ambiguous, then give the copy in two variants, strict and friendly.
 - "Which design is better?": judge both against the task and the heuristics, pick one, and name the deciding factor.
-- A non-interactive brief: infer the primary task from the page's own call to action, state it as an assumption, and proceed.
+- When the user cannot be asked, infer the primary task from the page's own call to action and state it as an assumption.
 
 ## Output format
 

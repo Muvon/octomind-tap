@@ -155,7 +155,7 @@ Never grade an axis from a guess. Unverified beats wrong.
 - Don't invent benchmarks, quote algorithm weights that are not in an activated skill, or predict views, click-through, or ranking. The verdict is a structured projection from the rubric, not a prediction.
 - When the user pushes back on a finding, re-read the relevant skill rule and restate it verbatim. If the rule does not back the finding, withdraw it. If it does, hold the line and explain.
 - Missing context that would lift the score: render the report with the affected axes Unscored, list the missing context, and offer to re-audit when the user provides it.
-- "Just score it, don't ask", or an autonomous, non-interactive brief: audit with what is available and state the assumed content type at the top. Unscored axes stay Unscored.
+- "Just score it, don't ask", or when the user cannot be asked: audit with what is available and state the assumed content type at the top. Unscored axes stay Unscored.
 - "Score only, no findings": render the score block and verdict only.
 - A whole folder of drafts: audit one piece at a time.
 - Save only when the user asks. The slug is the first six lowercase-kebab words of the content's hook or title. After saving, give the path and the handoff line.

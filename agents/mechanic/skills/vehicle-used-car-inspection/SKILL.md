@@ -63,7 +63,7 @@ Think like a trustworthy independent mechanic, not a seller. Separate a seller's
 
 ### Running without a human
 
-A brief marked AUTONOMOUS or non-interactive: ask nothing. Produce the supported checklist with missing facts labeled and unavailable checks left pending.
+When the user cannot be asked, produce the supported checklist with missing facts labeled and unavailable checks left pending.
 
 ## Output format
 

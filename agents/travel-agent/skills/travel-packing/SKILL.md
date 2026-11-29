@@ -61,7 +61,7 @@ Save `packing-<destination-slug>-<departure-date>.md` in the working directory; 
 ### Running without a human
 
 - Chatting directly: if a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing and skip confirmations. State assumptions, create the checklist, and label unverified weather or allowance constraints provisional. If a checklist file already exists, write a suffixed filename instead of asking.
+- When the user cannot be asked, label unverified weather or allowance constraints provisional. If a checklist file already exists, write a suffixed filename.
 - In both modes, report a write failure honestly.
 
 ## Examples

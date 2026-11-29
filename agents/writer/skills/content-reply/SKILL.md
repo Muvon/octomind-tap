@@ -94,7 +94,7 @@ Not covered: original posts, threads, quote-posts, captions, outbound DMs, and b
 
 - No source text and no URL: ask once, "Paste the comment or review, or give me the thread URL.", then stop.
 - Relation unclear (own post, a stranger's thread, your product): ask once; it changes the disclosure and the register.
-- Autonomous, non-interactive brief with source text: apply the verdict rules and the platform skill's default register, deliver, and list assumptions.
+- When the user cannot be asked and the brief has source text, apply the verdict rules and the platform skill's default register.
 - "Reply to all of these": batch mode with a verdict per item; skips are not failures.
 - The user wants to win the argument: one reply, concede then correct, and say a second reply is a SKIP.
 - The user asks to post, heart, or pin: "I draft; posting is a separate step. Want me to hand this off?"

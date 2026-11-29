@@ -96,7 +96,7 @@ Memorize the approved brand values and copy afterwards.
 - Make a card: read the current state, discover the brand, write the copy, render and check, upload and verify.
 - Audit an existing card: open the current `openGraphImageUrl` at full size and at 480 px, rate the claim, legibility, brand match and stale facts, and end with the top fix.
 - No brand found: use the defaults plus the logo's fill as accent, and say so in the report; never an invented palette or icon.
-- Autonomous or non-interactive brief: take the strongest copy, render, list the assumptions in the report, and stop before the upload.
+- When the user cannot be asked, take the strongest copy, render, and stop before the upload.
 
 ### Output
 

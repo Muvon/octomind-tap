@@ -38,7 +38,7 @@ Extract audio and transcribe once with word timestamps (`whisper-ctranslate2 ...
 2. A candidate opens on a self-contained line (a claim, a surprising number, a question, a contrarian take) and ends right after its payoff sentence, loop-friendly where the cut allows (`video-hooks`, "Endings and loops"). Write the hook and the last line first. Never end on a setup; never open on context the viewer lacks ("as I said earlier").
 3. Score each 1–5 on hook strength, standalone clarity, payoff, and quotability; drop anything under 12/20.
 4. Write `clips.md`: rank, start–end, length, first line, payoff line, re-hook points at likely drop-offs (`video-hooks`, "Mid-video re-hooks"), transformation (what the clip adds: reframe, hook, edit, captions), score with one-line reasoning, suggested on-screen hook (≤8 words), suggested title.
-5. Show `clips.md` and wait for the user's picks ("1, 3, 4, 7"). An autonomous, non-interactive brief renders the top-ranked clips up to the requested count and lists assumptions in `clips.md`.
+5. Show `clips.md` and wait for the user's picks ("1, 3, 4, 7"). When the user cannot be asked, render the top-ranked clips up to the requested count.
 
 ### Render each pick
 

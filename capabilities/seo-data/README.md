@@ -1,6 +1,6 @@
 # SEO MCP Providers: Keyword Data, Public Research and Search Console
 
-The default is `public.toml`: existing keyless DuckDuckGo search plus public-page inspection. It does not supply monthly volume, keyword difficulty, backlink metrics, DR, or observed AI answers. Both SEO agents and the GEO/keyword-research skills use this baseline without credentials. Shared websearch/webfetch servers are deduplicated during manifest resolution.
+The default is `public.toml`: it adds no server, so SEO work uses the agent's own `websearch` and `webfetch` providers (keyless DuckDuckGo search and public-page inspection unless the user picked others). It does not supply monthly volume, keyword difficulty, backlink metrics, DR, or observed AI answers. Both SEO agents and the GEO/keyword-research skills use this baseline without credentials. A second search server here would collide with any websearch provider other than DuckDuckGo.
 
 ## Choose a provider
 

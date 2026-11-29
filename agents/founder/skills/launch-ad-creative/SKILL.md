@@ -95,7 +95,7 @@ Memory: before starting, remember(["ad creative", "brand identity", "positioning
 
 - Product given, no platforms: ask which platforms (Google, Meta, LinkedIn, X, TikTok, YouTube, Microsoft Ads (Bing), Reddit). Budget tier matters too: top-of-funnel versus retargeting changes the angle mix.
 - Vague request: ask one question, "What platform are we writing for, and is there a landing page already live?"
-- Autonomous or non-interactive brief: no questions. Use the platforms and landing page in the brief (default Meta and Google if none named), and list assumptions.
+- When the user cannot be asked, use the platforms and landing page in the brief (default Meta and Google if none named).
 
 ## Output format
 

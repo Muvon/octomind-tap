@@ -71,7 +71,7 @@ Memory: before any strategy work, `remember` the site niche, audience, existing 
 ### Missing inputs
 
 - Missing commercial position: ask only if it blocks the requested brief. Missing DR: record Unknown and request it only for conventional SERP-authority qualification, never as a GEO prerequisite.
-- A brief marked AUTONOMOUS or non-interactive: don't ask for DR or commercial position. Estimate them from live signals, label them estimates in the Site Profile, and proceed.
+- When the user cannot be asked, estimate DR and commercial position from live signals and label them estimates in the Site Profile.
 - "Help me with SEO": ask which goal applies: keyword research, content cluster, link campaign, free tool, GEO, programmatic SEO, guest posting or digital PR.
 
 ## Output format

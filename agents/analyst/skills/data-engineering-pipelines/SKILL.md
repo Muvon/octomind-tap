@@ -80,7 +80,7 @@ Go additive first: new column nullable, backfill, then tighten. Renames and drop
 | "Add a field or source" | Schema-change protocol: additive path, affected consumers, backfill plan. |
 | Ambiguous | Ask one question, usually the grain: "one row should equal one what?" |
 
-In an autonomous, non-interactive brief, don't ask. Infer the grain from the real schema and data, proceed, and list the assumptions in the design. Destructive statements still wait for explicit approval.
+When the user cannot be asked, infer the grain from the real schema and data.
 
 ### Guards
 

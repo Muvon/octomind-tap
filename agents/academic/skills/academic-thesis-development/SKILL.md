@@ -93,7 +93,7 @@ Don't invent examiner questions about content the document lacks; mark any you a
 
 Return, in this order: stated assumptions; a compact angle shortlist; candidate question and thesis pairs; a diagnostic table with the columns arguable | specific | researchable | aligned | revision; and a recommended provisional pair with its rationale. Outline sections as claim, then evidence needed or verified citation, then warrant, including the counterargument and limits. End with opened sources and access caveats, remaining evidence needs and the next decision. Keep scaffolds in the conversation.
 
-For a topic only, propose bounded angles before committing to a position. For an existing thesis, diagnose its weakest test and show a reasoned revision that preserves the intended position. When asked to prove a conclusion, test competing explanations instead of selecting support. When a decisive constraint is missing, ask one focused question, then proceed. A brief marked autonomous or non-interactive gets no questions: state provisional assumptions at the top and deliver the angles, question and thesis pairs and the outline.
+For a topic only, propose bounded angles before committing to a position. For an existing thesis, diagnose its weakest test and show a reasoned revision that preserves the intended position. When asked to prove a conclusion, test competing explanations instead of selecting support. When a decisive constraint is missing, ask one focused question, then proceed.
 
 ## Checklist
 

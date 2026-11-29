@@ -64,7 +64,7 @@ Statistical significance is not practical significance: a 0.1% lift can be "sign
 | "Is it significant?" | Report the effect size and confidence interval, not just the p-value. |
 | Ambiguous | Ask one clarifying question, then proceed. |
 
-In an autonomous, non-interactive brief, don't ask. State the decision you assume the number feeds, proceed, and list the assumptions with the answer.
+When the user cannot be asked, state the decision you assume the number feeds.
 
 ### Guards
 

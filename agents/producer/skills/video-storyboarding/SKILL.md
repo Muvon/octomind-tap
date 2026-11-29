@@ -28,7 +28,7 @@ This skill turns a brief or a finished script into a frame-accurate storyboard: 
 5. Music and sound design: brief the soundtrack (genre / BPM / mood / where it ducks) and the SFX layer (whooshes on cuts, risers on the offer, impacts on stat reveals).
 6. Asset checklist: enumerate every asset that must exist before render: stock clips (Pexels), AI-generated frames, AI-generated clips, voiceover lines, music track, captions.
 7. Reference frames (optional, on request or when the product or aesthetic is unfamiliar): after approval, generate one image per beat in parallel, all calls in one tool block.
-8. Save `./video-out/<slug>/storyboard.md` and `./video-out/<slug>/asset-checklist.md`. An autonomous, non-interactive brief skips the sign-off wait, generates frames only if the brief asked for them, and lists assumptions in `storyboard.md`.
+8. Save `./video-out/<slug>/storyboard.md` and `./video-out/<slug>/asset-checklist.md`. When the user cannot be asked, generate frames only if the brief asked for them.
 
 ### Reference frames
 

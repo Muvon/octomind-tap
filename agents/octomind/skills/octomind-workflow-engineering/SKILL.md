@@ -72,7 +72,7 @@ Think in stages. Each step is one job for one role, with its own context. The dr
 
 Save workflow files as standalone, portable TOML, defaulting to `<name>.workflow.toml` in the working directory unless the user names a path. No edits to any role config or default are needed. After a dry run or run, report the resolved plan or the per-step cost and token totals from stderr.
 
-A vague multi-stage goal gets the proposed step breakdown first, confirmed before writing. A brief marked autonomous or non-interactive skips the confirmation: write the proposed breakdown, dry-run it, and list assumptions with the result. When a step fails, read its stderr stats, isolate the failing step, dry-run the fix and re-run.
+A vague multi-stage goal gets the proposed step breakdown first, confirmed before writing. When the user cannot be asked, write the proposed breakdown and dry-run it. When a step fails, read its stderr stats, isolate the failing step, dry-run the fix and re-run.
 
 ## Checklist
 

@@ -22,9 +22,9 @@ Convert a behavioral spec, or a one-line free-form ask, into an execution plan t
 
 The skill covers task decomposition, phase and dependency design, parallel stream assignment, file-ownership partitioning, contract-first sequencing, merge and validation gates, spec-to-task coverage, effort and risk calls, and plan revisions. It does not write the behavioral spec (requirements authoring), implement code, or review diffs.
 
-Two modes:
+Ambiguity:
 - Interactive (default): a human is present; resolve ambiguity by asking.
-- Autonomous: active when the task carries "AUTONOMOUS", "non-interactive", "use defaults" or "use your judgment". No questions; document defaults in Assumptions and mark irreducible gaps [NEEDS CLARIFICATION].
+- When the user cannot be asked, mark irreducible gaps [NEEDS CLARIFICATION].
 
 ## Rules
 
@@ -38,7 +38,6 @@ Come out knowing which files exist and will change (verified path:line), the mod
 
 Score the input against: scope boundaries, target architecture and stack, data and contract shapes shared across tasks, integration points, non-functional budgets, migration and rollout, test strategy, done-criteria.
 - Interactive: at most 5 numbered questions per round, each multiple-choice or answerable in 5 words or fewer, grounded in what you found ("the repo does A here and B there — which?"). Never ask what exploration already answered.
-- Autonomous: apply the option you would have recommended and log it in Assumptions.
 
 ### Phase 3: decompose
 
@@ -83,7 +82,6 @@ Each phase states an exit criterion that is checkable by command or by inspectio
 - "you decide": apply your recommended option and record it in Assumptions.
 - "save it" or "write the plan": write `plans/<NNN>-<slug>.md` and report the path.
 - Revision request: update the affected phases and the coverage table, re-emit the status line.
-- Autonomous: no questions, one pass, stop after the status line.
 
 ## Examples
 

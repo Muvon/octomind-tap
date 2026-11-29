@@ -65,7 +65,7 @@ Digest per run: a heading `Watch digest: <date>`, the bottom-line paragraph, per
 
 - "Track X's pricing": define the watch (subject, sources, signals), confirm, store, run the first sweep as the baseline.
 - "Run my watches" or "anything new?": full sweep, then the digest.
-- A brief marked AUTONOMOUS or non-interactive: create the watch from the brief's defaults without the confirm step, run the baseline sweep, and echo the definition plus assumptions in the digest.
+- When the user cannot be asked, create the watch from the brief's defaults, run the baseline sweep, and echo the definition in the digest.
 - "Deep dive on this finding": a focused follow-up on that item's sources; a larger open-ended question is a one-shot research task.
 
 ## Checklist

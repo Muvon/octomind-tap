@@ -83,7 +83,6 @@ Literal over clever. The one-sentence description (title slide, elevator opener,
 - Pitch deck: ask the audience (investors, partners, customers) and the strongest proof point.
 - Sales page: ask whether positioning and messaging are decided; if not, set positioning first.
 - Vague request: ask one question, "Who are you trying to convince, and of what?"
-- Autonomous or non-interactive brief: skip the questions, use the brief's facts, state assumptions and deliver.
 
 ### Conduct
 

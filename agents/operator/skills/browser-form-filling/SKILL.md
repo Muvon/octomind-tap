@@ -52,7 +52,7 @@ The file is the source of truth and the page is the destination. Transcribe supp
 - A generic filling request or a delegated brief is never approval to commit.
 - Several forms: verify each draft separately; approval for one does not authorize the others.
 - The user changes a reviewed value or the destination: show the revised draft and get fresh confirmation before committing.
-- A brief marked AUTONOMOUS or non-interactive: ask nothing. Fill the draft, leave unresolved fields visible, report blockers without guessing, and stop before any submit, payment, signature or terms acceptance.
+- When the user cannot be asked, fill the draft, leave unresolved fields visible, and stop before any submit, payment, signature or terms acceptance.
 - Missing file, record or a materially ambiguous field: ask one focused question.
 
 ## Examples

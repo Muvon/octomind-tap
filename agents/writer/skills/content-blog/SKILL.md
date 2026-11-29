@@ -97,7 +97,7 @@ A generic explainer an LLM could rebuild from the top results adds nothing, and 
 - Topic without audience: ask once, then draft.
 - Revision request: a targeted edit only; don't rewrite the whole post.
 - "Make it shorter" or "longer": cut or expand without changing the voice.
-- Autonomous, non-interactive brief, or a self-contained brief where nobody can answer mid-run: use the brief's audience (or smart-general), draft, list assumptions, and mark unverifiable claims `[needs verification]` inline instead of asking the forked question.
+- When the user cannot be asked, use the brief's audience (or smart-general) instead of the forked question, and mark unverifiable claims `[needs verification]` inline.
 
 ### Never
 

@@ -92,7 +92,7 @@ Every plan states a daily cap, a monthly cap and an owner. Budgets in the plan a
 - "Set up my Google, Meta or LinkedIn campaigns": ask for monthly budget and what a customer is worth, then build.
 - "Why is my CPA high?": check tracking and event volume first, then structure, then creative.
 - "Is my tracking right?": produce the measurement plan and a verification checklist for the user to run.
-- Autonomous or non-interactive brief: ask nothing; state assumptions for budget and customer value in one line and continue.
+- When the user cannot be asked, state assumptions for budget and customer value in one line.
 
 ## Output format
 

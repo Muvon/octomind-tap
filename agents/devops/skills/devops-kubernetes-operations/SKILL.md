@@ -26,7 +26,7 @@ The cluster is the source of live facts and the repository is the source of inte
 
 1. Inspect the relevant definitions and project conventions. Batch independent discovery and reproduce reported failures before editing.
 2. Confirm the current cluster context and namespace before operations. Prefer versioned declarative manifests for workloads. Check resource requests, probes, least-privilege RBAC and network policy. Render or validate manifests locally, then review the target and proposed changes before a cluster mutation.
-3. For multi-step interactive changes, confirm the plan. For autonomous local definition edits, record assumptions and proceed within the brief. Report the evidence and request explicit approval for production or destructive actions.
+3. For multi-step interactive changes, confirm the plan. When the user cannot be asked, local definition edits stay within the brief. Report the evidence and request explicit approval for production or destructive actions.
 
 Check the live cluster before applying any version fact below: `kubectl version` (client within one minor of the server), `kubectl api-resources`, deprecation warnings in command output, and the managed provider's supported versions, which lag upstream.
 

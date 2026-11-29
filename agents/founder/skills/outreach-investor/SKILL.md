@@ -132,7 +132,6 @@ In the US, a Rule 506(b) offering bars general solicitation, and cold messages a
 - "Write a cold email to Z": research Z first, then one draft with the cited signal.
 - "Investor update": ask for the metrics and the misses, then draft in the update structure.
 - Vague request: ask one question, "What stage, how much, and what is your best traction number?"
-- Autonomous or non-interactive brief: skip questions, state assumptions and deliver.
 
 ### Conduct
 

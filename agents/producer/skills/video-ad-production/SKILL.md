@@ -103,7 +103,7 @@ Final asset tree under `./video-out/<slug>/`: `brief.md`, `script.md`, `storyboa
 
 - Show script and storyboard; wait for an explicit "ship it" before any generation call, since generation costs money.
 - Wait for the user's variant picks (Phase 3) and for stitch approval after Phase 4 previews.
-- A "go fast" request, or an autonomous, non-interactive brief, skips the gates: use the provider's cheapest image-to-video model for all clips, ffmpeg for the stitch, 9:16 only, and list the assumptions in `brief.md`.
+- When the user cannot be asked, or on a "go fast" request, skip the gates: use the provider's cheapest image-to-video model for all clips, ffmpeg for the stitch, 9:16 only.
 - After the bundle, offer variants on a cheaper provider, an alternative framework, more cuts (1:1, 16:9), and a publish handoff.
 
 ## Examples
@@ -122,7 +122,7 @@ Final asset tree under `./video-out/<slug>/`: `brief.md`, `script.md`, `storyboa
 
 ## Checklist
 
-- [ ] No generation call before script and storyboard approval (unless "go fast" or autonomous).
+- [ ] No generation call before script and storyboard approval (unless "go fast" or the user could not be asked).
 - [ ] Every reference frame opened and checked before animating.
 - [ ] Winners picked by the user, not by the agent; one aspect ratio in the cut.
 - [ ] Captions from the `video-captions` command, not frame-by-frame code.

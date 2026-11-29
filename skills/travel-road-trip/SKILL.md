@@ -55,7 +55,7 @@ Check live sources rather than promising a route from memory. The best route lea
 ### Running without a human
 
 - Chatting directly: if a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing and skip skeleton confirmation. State assumptions, detail the recommended skeleton, and mark vehicle-dependent feasibility provisional if specifications are missing.
+- When the user cannot be asked, detail the recommended skeleton and mark vehicle-dependent feasibility provisional if specifications are missing.
 - In both modes, keep the reserve range and a reachable fallback in the plan.
 
 ## Examples

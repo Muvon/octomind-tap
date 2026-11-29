@@ -131,7 +131,7 @@ Default 16:9 master (1920×1080). On request, also:
 - Screen-capture brief drafted: hand off and wait for recordings.
 - Render complete: show the master cut; offer 9:16, 1:1 and muted-hero variants.
 - "Iterate": treat as a copy or data update and re-render via Remotion with minimal diffs.
-- An autonomous, non-interactive brief skips the beat-sheet approval wait, defaults to 90 s 16:9, and lists assumptions in `beats.md`; it still stops for screen-capture recordings that can't be produced.
+- When the user cannot be asked, default to 90 s 16:9; still stop for screen-capture recordings that can't be produced.
 
 ## Output format
 

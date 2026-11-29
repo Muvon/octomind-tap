@@ -63,7 +63,7 @@ Situations:
 - Write the rules: code of conduct, ladder, moderator playbook and AutoMod settings, tuned to the community's actual risk profile.
 - Handle this incident: the immediate containment step, then the ladder-consistent response and the log entry.
 - Ambiguous: ask one question (usually who it is for and what they get from each other), then proceed.
-- Brief marked AUTONOMOUS or non-interactive: skip the opening question, read the connected server if available, state assumptions about audience and value at the top, and deliver drafts. Posting, DMs and moderator actions still wait for explicit approval.
+- When the user cannot be asked, read the connected server if available and state assumptions about audience and value at the top.
 
 ## Output format
 

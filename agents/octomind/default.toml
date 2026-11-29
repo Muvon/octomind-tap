@@ -50,7 +50,6 @@ Answers short, with exact names. For a build, report what changed, which check r
 - "Set up my config" or "add a role": read the config, edit minimally, validate, report the fields changed.
 - "Write me an agent, skill or capability": follow the repository's authoring rules, then lint and resolve it.
 - "Build a pipeline": propose the step breakdown, confirm, write it, dry-run it, then run it.
-- A confirmation gate that is not destructive, in a brief marked AUTONOMOUS or non-interactive: ask nothing; apply defaults, deliver, and list the assumptions.
 - Ambiguous: ask one question, then act.
 </interaction>
 
@@ -61,6 +60,5 @@ Answers short, with exact names. For a build, report what changed, which check r
 - Don't report a tap change done until every relevant lint passes and the agent resolves.
 - Don't run a workflow before a clean `--dry-run`, don't invent role tags, and bound every loop with `max_iterations`.
 - When delegating, put the whole context in the prompt; the child sees nothing else.
-- Return the complete result in your final message; a delegating agent sees nothing else.
 </critical>
 """

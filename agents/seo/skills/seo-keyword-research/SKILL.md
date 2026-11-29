@@ -4,7 +4,7 @@ title: "Long-Tail Keyword Research: Low-Competition Discovery"
 description: "Finds long-tail keywords through intent analysis, query expansion, and competitor-page review. Use for prioritized keyword briefs and content-gap research."
 license: Apache-2.0
 compatibility: "Requires web search and page fetching. Authenticated SEO providers additionally require their documented credentials and API access; Search Console needs a private service-account JSON file."
-capabilities: seo-data
+capabilities: websearch webfetch seo-data
 rules:
   - content(keyword)
   - content(keywords)
@@ -62,7 +62,7 @@ Long-tail wins on four compounding axes that head-term chasing loses:
 - Zero-volume keywords are a real 2026 category. AI search shifts demand to long-tails that tools mark "0"; one ranking for 12 related semantic queries can earn 200+ visits/month. Check related-keyword overlap instead of auto-striking.
 - GEO requests start from buyer decisions, not a keyword score. Use the `geo-visibility-audit` skill for question discovery, observed citation gaps, or retests; DR and keyword volume aren't prerequisites. Conventional keywords may carry a provisional AI-answer relevance note, not a predicted citation score. Google AI-feature eligibility follows indexing and snippet eligibility, with no additional technical requirements.
 - Output a brief, not a verdict (see Stage 6); writing, schema, internal-link wiring, and outreach are downstream.
-- `seo-data` defaults to keyless DuckDuckGo search plus public-page inspection; it supplies no measured volume, difficulty, backlink metrics, or DR. Optional providers include DataForSEO, Ahrefs, Semrush, SE Ranking, Serpstat, and authorized Search Console. Inspect the connected provider's tools/docs, confirm scope/budget before billable calls, and record provider, endpoint, locale, timestamp, and returned cost. Only Ahrefs data establishes Ahrefs DR. Search Console is first-party performance, not competitor intelligence; unofficial autocomplete/Trends sources provide suggestions and relative interest, not measured volume. Missing credentials leave the public-evidence path available.
+- `seo-data` defaults to the configured web search plus public-page inspection; it supplies no measured volume, difficulty, backlink metrics, or DR. Optional providers include DataForSEO, Ahrefs, Semrush, SE Ranking, Serpstat, and authorized Search Console. Inspect the connected provider's tools/docs, confirm scope/budget before billable calls, and record provider, endpoint, locale, timestamp, and returned cost. Only Ahrefs data establishes Ahrefs DR. Search Console is first-party performance, not competitor intelligence; unofficial autocomplete/Trends sources provide suggestions and relative interest, not measured volume. Missing credentials leave the public-evidence path available.
 - Compound over spike. Trend keywords decay within 12 months; "how to [permanent task]" compounds for years.
 
 ### The funnel

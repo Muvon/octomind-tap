@@ -112,7 +112,7 @@ Burn captions on every final cut as support: audio is primary (over 75% of Reels
 - Three variants picked: confirm body length and CTA, then render in parallel.
 - "Many variants": offer the Remotion-template route.
 - Confirm paid Meta or TikTok ad-library compliance versus an organic post.
-- An autonomous, non-interactive brief doesn't ask: use a public HeyGen avatar and the defaults above, and list assumptions in the bundle. The consent confirmation for a real person's likeness stays mandatory.
+- When the user cannot be asked, use a public HeyGen avatar and the defaults above. The consent confirmation for a real person's likeness stays mandatory.
 
 ## Examples
 

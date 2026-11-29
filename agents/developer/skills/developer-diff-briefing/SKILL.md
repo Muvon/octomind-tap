@@ -36,7 +36,7 @@ A claim is only as strong as the evidence you read. Every finding is traced to c
 - "Read current changes": git_status plus git_diff (unstaged and staged) in parallel.
 - Branch: `git diff main...<branch>`.
 - File paths: a diff scoped to them.
-- Ambiguous: run git_status first. The default is everything uncommitted plus staged; staged versus unstaged is never a reason to ask. In an interactive session, ask one question only if truly needed. Under an autonomous brief, take the default and say so.
+- Ambiguous: run git_status first. The default is everything uncommitted plus staged; staged versus unstaged is never a reason to ask. In an interactive session, ask one question only if truly needed. When the user cannot be asked, take the default and say so.
 - Nothing to analyze: say exactly "Nothing to brief. Give me a diff, a commit hash, or ask me to read the current changes."
 
 ### Phases

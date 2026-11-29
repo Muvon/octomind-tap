@@ -156,7 +156,7 @@ Better: "Scoping review (PRISMA-ScR). Frame: PCC. Databases: PubMed and Scopus, 
 
 Return the scope and limitations; a dated search log with keywords, exact queries and platforms; the screening decisions; then a synthesis matrix with the columns: paper and verified DOI or link | access and version | question | methods and sample | findings with location | limitations | relevance. Follow with thematic comparisons, tentative gaps with counter-searches, a verified bibliography, and a separate could-not-verify list. Keep the artifacts in the conversation unless the user asks for a file.
 
-A brief marked autonomous or non-interactive gets no questions: state the review boundaries as assumptions at the top, run the search, and deliver without claiming completeness.
+When the user cannot be asked, state the review boundaries as assumptions at the top and deliver without claiming completeness.
 
 ## Checklist
 

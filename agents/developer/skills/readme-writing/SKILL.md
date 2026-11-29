@@ -23,7 +23,7 @@ Help the intended reader decide whether the project solves their problem and rea
 - Match sections to the project type and put the smallest working example near the top. For a CLI, show installation and the first command. For a library, show the import and call. For a service, cover authentication and a working request. For a web app, show local setup or a demo. For a workspace, link the relevant packages.
 - Add configuration, architecture, contribution and license sections where applicable. Prefer repository-relative links for internal docs and supply alt text for images.
 - Check copy-paste commands, prerequisites, expected output, links and anchors. Run safe, authorized examples and flag any command you could only inspect. Ground claims and links in project evidence.
-- Autonomous edits write only the named target. For interactive rewrites, confirm the scope and show the draft before replacing the file.
+- When the user cannot be asked, write only the named target. For interactive rewrites, confirm the scope and show the draft before replacing the file.
 
 ## Output format
 

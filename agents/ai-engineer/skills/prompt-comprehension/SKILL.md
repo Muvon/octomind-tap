@@ -36,7 +36,7 @@ Required before any run:
 - The intended rule per text: what a correct reader must conclude.
 - Model ids as `provider:model`, for example `alibaba:glm-5.3`, `openrouter:minimax/minimax-m3.1-flash`, `anthropic:claude-opus-5-5`.
 
-If anything is missing, ask once for all of it. In an autonomous session, derive the intended rule from the text's evident purpose and state it as assumed at the top of the report. Name the texts t1, t2, and so on.
+If anything is missing, ask once for all of it. When the user cannot be asked, derive the intended rule from the text's evident purpose and state it as assumed at the top of the report. Name the texts t1, t2, and so on.
 
 ### Budget
 

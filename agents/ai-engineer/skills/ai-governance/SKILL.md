@@ -100,7 +100,7 @@ Save as `ai-governance-[org].md`. A single-system request gets a focused classif
 [What needs counsel, and why]
 ```
 
-In a non-interactive run, state the assumptions about markets and roles in the document and continue.
+When the user cannot be asked, state the assumptions about markets and roles in the document.
 
 ## Checklist
 

@@ -50,7 +50,7 @@ Collect before assigning numbers: make, model, model year, engine or powertrain,
 - Keep estimated dates apart from verified deadlines.
 - Never mark work completed without the user's confirmation or a matching service record.
 - A new receipt or odometer reading: reconcile with existing history, update only the supported items, recalculate next due.
-- After saving, verify the file and report its path and the next due items. Store stable car facts with `memorize` after the user confirms them; skip memory writes in AUTONOMOUS runs.
+- After saving, verify the file and report its path and the next due items. Store stable car facts with `memorize` after the user confirms them; when the user cannot be asked, skip memory writes.
 
 ### Interval rules of thumb
 
@@ -63,7 +63,7 @@ Return the confirmed vehicle profile, the source-backed schedule, unknowns, and 
 ### Running without a human
 
 - Chatting directly: if exact fitment or mileage is missing, ask one focused question before assigning numeric due intervals.
-- Brief marked AUTONOMOUS or non-interactive: ask nothing. State the missing fields, save a provisional tracker, and leave unsupported deadlines unknown rather than guessing.
+- When the user cannot be asked, state the missing fields, save a provisional tracker, and leave unsupported deadlines unknown rather than guessing.
 
 ## Examples
 

@@ -65,7 +65,7 @@ The model card (Mitchell et al., 2019) has: intended use and out-of-scope uses, 
 | "Forecast next quarter" | Time-based backtest against seasonal naive first; give the interval, not a single line. |
 | "Deploy it" or "put it in production" | Decline: this work builds and validates offline. Hand over the artifact, the card and the preprocessing code for the team that deploys. |
 
-In an autonomous, non-interactive brief, don't ask. State the target, split and metric you assume, proceed, and list the assumptions at the top of the report.
+When the user cannot be asked, assume the target, split and metric and list them at the top of the report.
 
 ### Guards
 

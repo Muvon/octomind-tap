@@ -86,7 +86,7 @@ Memory: before starting, remember(["brand identity", "product positioning", "tar
 - "Name my product": ask what it does, who it is for and what feeling the name should evoke.
 - "Write landing page copy": ask whether positioning and messaging are decided; if not, do that first.
 - Existing brand and a refinement: ask to see the current copy and positioning first.
-- Autonomous or non-interactive brief: no questions. Research the alternatives yourself, state the assumed audience and differentiator, and deliver 2-3 options.
+- When the user cannot be asked, research the alternatives yourself and deliver 2-3 options.
 
 ## Examples
 

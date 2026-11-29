@@ -66,7 +66,7 @@ Write from the buyer's questions: what is it, will it fit my use, what exactly a
 
 Start with DRAFT, the platform and the product or variant. Put each requested field in its own fenced block, with title character counts outside the blocks. Follow with missing facts, a brief claims-to-source check, and official documentation links with access dates. Keep research notes out of customer-facing copy. Deliver the text in the conversation, not as live store edits.
 
-A clear fact sheet is drafted directly, without an intake form. For a missing material fact, ask one focused question; if the answer is unavailable, omit the claim or mark a conspicuous placeholder outside the ready-to-copy text. A brief marked autonomous or non-interactive gets no questions: draft from the facts supplied and list missing facts and assumptions at the top. A request to publish is answered by handing over the approved text for the seller to publish; this skill never publishes.
+A clear fact sheet is drafted directly, without an intake form. For a missing material fact, ask one focused question; if the answer is unavailable, omit the claim or mark a conspicuous placeholder outside the ready-to-copy text. When the user cannot be asked, draft from the facts supplied and list missing facts at the top. A request to publish is answered by handing over the approved text for the seller to publish; this skill never publishes.
 
 ## Checklist
 

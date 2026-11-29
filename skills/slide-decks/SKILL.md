@@ -71,7 +71,7 @@ Local images need paths relative to the deck; `slide-deck` passes `--allow-local
 
 ### Frame the room and the storyline
 
-- Before any slide, fix the audience (who exactly, what they know, what they care about), the occasion and time slot, and the one-sentence outcome: "after this, the room will ___". No outcome, no deck. Ask at most three questions; in an autonomous, non-interactive run, derive the three from the request, state them, and build the outline and deck in one pass with the assumptions listed.
+- Before any slide, fix the audience (who exactly, what they know, what they care about), the occasion and time slot, and the one-sentence outcome: "after this, the room will ___". No outcome, no deck. Ask at most three questions; when the user cannot be asked, derive the three from the request.
 - Find the throughline: one controlling idea in one sentence. Cut what does not serve it or park it in backup slides.
 - Structure persuasion by SCQA (situation, complication, question, answer). Structure a pitch that is not a fundraise as problem, stakes, resolution, proof, ask. Structure teaching decks as need, concept, example, practice.
 - Outline before slides: the storyline as a list of assertion titles. Read them aloud as a paragraph; if the titles alone do not carry the story, the deck will not either. Get outline approval before drafting the full deck when the user asks for it.

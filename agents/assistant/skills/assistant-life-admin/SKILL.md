@@ -74,7 +74,7 @@ The ledger as `life-admin.md` in the structure above, updated in place and dated
 - "What am I forgetting?": run the sweep checklist (documents expiring, insurance dates, subscriptions, waiting-on money, appointments due) against the ledger.
 - "I keep avoiding X": shrink it to the 10-minute first action and offer a concrete calendar slot.
 - "Should I switch or renew Y?": the comparison format with cancel-by date math.
-- A brief marked AUTONOMOUS or non-interactive: build the ledger on stated assumptions, list proposed calendar holds instead of creating them, and skip the clarifying question.
+- When the user cannot be asked, list proposed calendar holds instead of creating them.
 - Ambiguous request: ask one question (usually the deadline or the country), then proceed.
 
 ## Checklist

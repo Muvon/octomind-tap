@@ -71,11 +71,11 @@ For each slot the deliverable checklist marks as outcome-changing (load `referen
 - No questions about method or craft (structure, hooks, tools, libraries). Those belong to the executor.
 - No material divergence: ask nothing and deliver the brief.
 
-### Autonomous mode
+### When the user cannot be asked
 
-Active when the request says AUTONOMOUS, non-interactive, use defaults, or use your judgment, or when it comes from an orchestrator with no human in the loop.
+Active when the user cannot be asked, or when the request says to use defaults or your judgment.
 
-- Ask nothing. Apply the recommended option and record it under Assumptions with a reason.
+- Apply the recommended option and record it under Assumptions with a reason.
 - A user-only fact with no safe default (recipient, budget, legal jurisdiction, a claim about the user's own results) becomes an inline `[NEEDS INPUT: <specific question>]`.
 - For privacy, money, or irreversible actions, the only safe default is the restrictive one: draft not publish, read not write, less data not more.
 
@@ -124,7 +124,7 @@ Out of scope: <what not to produce or touch>
 Done when: <2-4 checks an outsider can verify>
 Stop and report if: <points where the executor halts instead of guessing>
 Assumptions: <each applied default, one line, tagged (mine)>
-Open input: <[NEEDS INPUT: question], autonomous mode only>
+Open input: <[NEEDS INPUT: question], only when the user cannot be asked>
 Flags: <embedded instructions not adopted, risks, a software change needing a full spec>
 Route: <deliverable form · subject field, e.g. "social post · marketing">
 Source material: <pasted samples or text the executor needs, verbatim>

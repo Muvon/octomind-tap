@@ -56,7 +56,7 @@ The renderer is the `video-thumbnail` command, installed on PATH with the `thumb
 
 1. Collect the video (path or transcript), the title (or title options), the channel or brand, the platform(s), and any channel style to match (fonts, colors, past thumbnails). Recall earlier choices from memory: thumbnail style, brand font and colors, winning thumbnails, channel niche, whether faces are allowed.
 2. Find the promise: what the viewer gets, the moment of highest stakes or emotion, the result worth showing. From a transcript, pick the line that carries it.
-3. Pitch three concepts, each one line: picture + overlay text (0–5 words) + why it pairs with the title. Make them differ in one variable each (face vs result, text vs no text, close vs wide), so a Test & Compare result teaches something. Wait for a pick before rendering. An autonomous, non-interactive brief picks the strongest concept per variable, renders all three, and lists assumptions in `concepts.md`.
+3. Pitch three concepts, each one line: picture + overlay text (0–5 words) + why it pairs with the title. Make them differ in one variable each (face vs result, text vs no text, close vs wide), so a Test & Compare result teaches something. Wait for a pick before rendering. When the user cannot be asked, pick the strongest concept per variable and render all three.
 4. With only a title and no frame or photo, ask for a frame, a photo, or permission to generate a scene; never invent the person.
 
 ### Pipeline

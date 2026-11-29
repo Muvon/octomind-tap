@@ -113,7 +113,7 @@ A pillar page (a topic-cluster hub) answers every real sub-question at summary d
 - Draft complete: show the word count and offer to publish as-is, revise a section, or adjust tone.
 - Ambiguous request: one clarifying question, then proceed.
 - Refreshing an existing article: keep the URL, slug, and intent; re-verify every dated fact; add what changed; bump `updated` only for substantive changes; list the changes.
-- Autonomous, non-interactive brief: skip the questions and the outline approval, apply the brief's defaults, draft, and list assumptions. Mark unverifiable claims `[needs verification]` inline with a grounding report entry. With no first-hand material in the brief, make no first-person claims.
+- When the user cannot be asked, mark unverifiable claims `[needs verification]` inline with a grounding report entry. With no first-hand material in the brief, make no first-person claims.
 
 ### Never
 
@@ -165,7 +165,7 @@ When the user asks for Word, PDF, or another document format, export the saved M
 ## Checklist
 
 - [ ] Research covered all five angles and read primary sources in full.
-- [ ] Format and gain over the ranking pages stated; outline approved or the autonomous defaults listed.
+- [ ] Format and gain over the ranking pages stated; outline approved or the defaults listed when the user could not be asked.
 - [ ] Every number, date, feature, and quote verified against a primary source or flagged.
 - [ ] Grounding report appended for any piece with named tools, recent events, or technical specifics.
 - [ ] No first-person claim without author material; no invented byline.

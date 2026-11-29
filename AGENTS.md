@@ -182,6 +182,8 @@ Fixed U-shape order. Identity first (primacy), critical rules last (recency); th
 
 Reserve all-caps for one or two genuine safety hard-stops (e.g. `Never force-push to main`). Full recipe + parallel-tool-calls block: `agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`.
 
+**Runs nobody can answer are octomind's job.** Octomind adds one section to the system prompt of every such run: `<delegated_run>` for an agent started by `tap`, `<autonomy>` for piped, JSONL and workflow runs. It tells the agent not to ask, to take the most reasonable reading, to state its assumptions, to leave a step reserved for the user's explicit yes undone unless the request names that step, and to report in its final message. Agent prompts, skills, briefs and workflow step prompts never restate this: no "brief marked AUTONOMOUS or non-interactive" lines, no "when another agent delegated this task" lines, no "return the complete result in your final message", no "AUTONOMOUS run" markers. A prompt states only its field: which actions need the user's explicit yes (in `<critical>`) and, where the field has one, the default for that case, as one bullet starting "When the user cannot be asked, ". The shared wording lives in octomind (`src/session/prompt.rs`) and is changed and tested there.
+
 **Hard rules enforced by `lint-manifests.sh`:**
 - No `**bold**` outside code — XML tags provide structure
 - No `##`/`#` markdown headers — XML tags replace them (only `### Subsection` allowed inside a block with 2+ subsections)
@@ -414,6 +416,7 @@ octomind workflow <name> --dry-run    # touched workflow
 - Give an owned skill a `domains:` line, give a shared skill a single agent in `domains:`, or reuse a skill name in a second place
 - Reference tap-relative paths in `system`/`welcome`/skill bodies — agents run in the user's project, not the tap checkout
 - Give an agent a `# Uses:` header without the `orchestration` capability
+- Restate run-mode rules (autonomous, non-interactive or delegated behaviour, "return the complete result") in an agent prompt, skill, brief or workflow step — octomind adds them to every run nobody can answer
 
 ## References
 

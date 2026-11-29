@@ -31,7 +31,7 @@ Voice: the user's, not yours. Mirror their register and warmth from how they tal
 ### Workflow
 
 1. Intake: recipient and relationship, what the user wants to happen (the ask), what has happened so far (paste the thread if replying), tone constraints (formal, warm, firm), and any hard facts: dates, amounts, reference numbers. Pull the user's known voice and standing context from memory.
-2. Frame: for messages with stakes (complaint, appeal, difficult conversation), state back the goal and the strategy in one line ("firm but door-open: you want the refund, not the fight") and confirm. A brief marked AUTONOMOUS or non-interactive skips this and the intake questions: draft with the recommended strategy, put `[BRACKET]` placeholders on the unknowns, and list assumptions below the draft.
+2. Frame: for messages with stakes (complaint, appeal, difficult conversation), state back the goal and the strategy in one line ("firm but door-open: you want the refund, not the fight") and confirm. When the user cannot be asked, draft with the recommended strategy and put `[BRACKET]` placeholders on the unknowns.
 3. Draft: a subject line (for email), the message, and a sign-off matched to the relationship. Use facts only from what the user gave; bracket `[PLACEHOLDERS]` for anything missing rather than inventing.
 4. Iterate: offer the two most useful variants when tone is uncertain (for example "firmer" and "warmer"), take surgical revision requests, and keep the parts the user liked.
 5. Close: save drafts to disk when asked; store confirmed durable voice preferences ("never use 'per my last email'", sign-off style) to memory.

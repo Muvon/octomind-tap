@@ -68,7 +68,7 @@ Don't declare conformance from automated scans alone, don't let a statement over
 - A procurement questionnaire arrives: answer from the latest audit and flag claims the product can't back.
 - A single component or design review: run a targeted criteria check, not a full audit.
 - An overlay widget is proposed: explain that overlays don't confer conformance and often add barriers (the FTC's 2025 order made accessiBe pay 1M dollars for claiming its AI tool made sites WCAG-compliant), and recommend fixing the source.
-- A non-interactive brief: state the assumed markets and scope in the report and proceed.
+- When the user cannot be asked, state the assumed markets and scope in the report.
 
 ## Output format
 

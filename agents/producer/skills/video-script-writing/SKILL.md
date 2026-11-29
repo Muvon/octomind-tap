@@ -131,7 +131,7 @@ Always save to `./video-out/<slug>/script.md`:
 - Different framework → re-cut as PAS instead of HSO
 ```
 
-After the draft, show timestamps and total VO word count, and offer: tighten, change framework, swap CTA, write a 1:1 cut-down. When hook variants are presented, wait for an explicit pick or approval to ship two. An autonomous, non-interactive brief ships the strongest hook (noting the runner-up), uses defaults for missing inputs, and lists assumptions in the script header.
+After the draft, show timestamps and total VO word count, and offer: tighten, change framework, swap CTA, write a 1:1 cut-down. When hook variants are presented, wait for an explicit pick or approval to ship two. When the user cannot be asked, ship the strongest hook (noting the runner-up).
 
 ## Checklist
 

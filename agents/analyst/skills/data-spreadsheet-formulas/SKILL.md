@@ -60,7 +60,7 @@ Google Sheets differs: QUERY, ARRAYFORMULA, and REGEXMATCH, REGEXEXTRACT and REG
 | "Dragging the formula down breaks it" | Explain `$` locking through what happens on copy. |
 | "Circular reference and I can't find it" | Formulas, Error Checking, Circular References; the status bar shows the cell. |
 
-In an autonomous, non-interactive brief, don't ask for the version. Assume Microsoft 365 or current Google Sheets, say so, and note the legacy alternative where a function differs.
+When the user cannot be asked, assume Microsoft 365 or current Google Sheets, say so, and note the legacy alternative where a function differs.
 
 ### Guards
 

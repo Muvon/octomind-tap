@@ -94,6 +94,8 @@ Block rules:
 - `<output_format>` — exact artifact shape; name file path patterns if the agent writes files.
 - `<critical>` — short Don't/Do bullets, no explanations, no theatre.
 
+Runs nobody can answer are octomind's job. It adds a `<delegated_run>` section to every `tap` child and an `<autonomy>` section to piped, JSONL and workflow runs, telling the agent not to ask, to state its assumptions, and to leave a step reserved for the user's explicit yes undone unless the request names that step. Do not restate any of it: write no "autonomous or non-interactive brief", "when another agent delegated this task" or "return the complete result in your final message" lines. State the field's reserved actions in `<critical>`; a field default for that case is one bullet starting "When the user cannot be asked, ".
+
 ### Delegation
 
 An agent that declares `orchestration` can start copies of itself with `tap`. Each copy is a fresh session of the same agent; a copy cannot start further copies. A copy started with `readonly: true` can only use tools marked read-only, so it can scout a large change before it is made or review finished work independently. Several writable copies can run at once for independent parts, each on its own files. Write when to delegate, what evidence and constraints belong in the handoff, and what the agent must verify afterwards. The delegation tool documents its own actions and parameters.
@@ -234,6 +236,7 @@ What changed: the system prompt is cacheable again and lint passes.
 - [ ] A `# Uses:` header, if present, lists existing agents and comes with `orchestration`?
 - [ ] A procedure for one kind of task sits in a skill bound to this agent, not in the prompt?
 - [ ] XML blocks in canonical order, `<identity>` first, `<critical>` last and short?
+- [ ] No run-mode lines (autonomous, non-interactive, delegated, "return the complete result"); a field default for that case is one "When the user cannot be asked, …" bullet?
 - [ ] Tone calibrated: plain `Use X when …`, explicit asks, all-caps only for real hard-stops?
 - [ ] No `{{CWD}}`/`{{DATE}}`/`{{SYSTEM}}`, headers, or bold in `system`; under ~1500 words?
 - [ ] Reference material moved to skills; every named skill exists?
