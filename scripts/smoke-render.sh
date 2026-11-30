@@ -2,8 +2,8 @@
 # scripts/smoke-render.sh
 # End-to-end check of the artifact CLIs the tap ships. Installs their deps with
 # the dep scripts, then renders a slide deck, a PDF and DOCX, an ATS resume, a
-# thumbnail, burned-in captions, a GitHub social preview, HTML cards as PNG, and a
-# scripted screen recording. Fails on any missing output or failed check.
+# thumbnail, burned-in captions, a GitHub social preview, and HTML cards as PNG.
+# Fails on any missing output or failed check.
 #
 # Usage: bash scripts/smoke-render.sh [workdir]   # default: a fresh temp dir
 
@@ -13,7 +13,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 FIXTURES="$REPO_ROOT/scripts/fixtures/smoke-render"
 DEPS=(muvon/slide-deck muvon/doc-export jgm/pandoc typst/typst freedesktop/poppler muvon/office-fonts
   rendercv/rendercv ffmpeg/ffmpeg muvon/video-fonts muvon/video-thumbnail muvon/video-captions
-  muvon/ui-fonts muvon/social-preview muvon/html-render muvon/screen-record)
+  muvon/ui-fonts muvon/social-preview muvon/html-render)
 
 # Dep scripts link CLIs into ~/.local/bin; later steps need it on PATH too.
 export PATH="$HOME/.local/bin:$PATH"
@@ -103,10 +103,5 @@ if grep -q 'low-contrast' carousel.log; then
   exit 1
 fi
 
-echo "== screen-record"
-cp "$FIXTURES/demo-app.html" "$FIXTURES/demo-scenario.mjs" .
-screen-record run demo-scenario.mjs -o demo.mp4
-need_file demo.mp4
-need_file demo.steps.json
 echo
 echo "ALL RENDERS OK"

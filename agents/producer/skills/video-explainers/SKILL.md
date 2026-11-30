@@ -4,7 +4,7 @@ title: "Explainer Videos: SaaS Demos and Hero Videos"
 description: "Produce 60-180s explainer, SaaS demo and landing-page hero videos with Remotion motion graphics, voiceover, screen-capture briefs and captions."
 license: Apache-2.0
 compatibility: "Requires: Node.js, ffmpeg; ElevenLabs key for voice and music; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
-capabilities: video-gen voice music composition browser screen-recording
+capabilities: video-gen voice music composition screen-recording
 rules:
   - match((?i)\bexplainer\s+(videos?|films?|animations?)\b|\bexplainers?\b.{0,40}\b(voiceover|captions?|diagrams?|animated)\b)
   - match((?i)\b(make|create|produce|build|put together|turn|deliver)\b.{0,60}\b(explainer|walkthrough|recap video|hero (explainer|video)|pre-?roll)\b)
@@ -67,7 +67,7 @@ A real product UI can't be generated, so a software explainer uses recordings of
 ## Recording 2 — …
 ```
 
-A web app reachable from this machine is recorded from a script, following the `video-screen-recording` skill: walk each flow with the browser tools, write a scenario with one chapter per entry, run `screen-record run scenario.mjs -o ./video-out/<slug>/screen-cap/raw/demo.mp4 --check` and look at the PNGs, then run it again without `--check` (`screen-record --help` documents the scenario format). Each recording comes with a `steps.json` timeline; use its chapter times to place the voiceover.
+A web app reachable from this machine is recorded from a script, following the `video-screen-recording` skill: walk each flow with the browser tools, write a scenario file with one step per entry, run it with one `browser_run_code_unsafe` call, look at frames taken at the step times, and convert the WebM to MP4. Each run returns the start time of every step; save it as `demo.steps.json` and use the times to place the voiceover.
 
 A desktop or mobile app, or a web app that can't be reached or signed in to, is recorded by the user from the same brief: wait for the files in `./video-out/<slug>/screen-cap/raw/` before continuing. Never skip this step for a software product.
 

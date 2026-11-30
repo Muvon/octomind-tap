@@ -4,7 +4,7 @@ title: "Motion Graphics from HTML: Stats, Stings, Lower Thirds"
 description: "Build motion graphics with HyperFrames: animated charts, logo animation, lower thirds, kinetic text; render from HTML to MP4, GIF or transparent video."
 license: Apache-2.0
 compatibility: "Requires: Node.js 22.19+, ffmpeg, Chrome or Chromium (HyperFrames finds one), network access on the first render. Version pinned in every command. macOS/Linux/Windows."
-capabilities: shell motion-graphics image-view
+capabilities: shell motion-graphics
 rules:
   - match((?i)\banimat(e|ed|ing)\s+(a\s+|an\s+|the\s+|this\s+|my\s+|our\s+)?(bar\s+|line\s+|pie\s+|donut\s+)?(charts?|graphs?|stats?|statistics|numbers?|counters?|infographics?|kpis?)\b)
   - match((?i)\b(stat|number|metric|kpi)\s+reveals?\b|\bcount(s|ing)?[- ]?up\b.{0,40}\b(number|stat|counter|metric)\b)

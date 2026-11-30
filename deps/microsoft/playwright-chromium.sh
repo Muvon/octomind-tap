@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # dep: microsoft/playwright-chromium
 # type: dep
-# description: Playwright Chromium - Playwright 1.65.1 Node library and its browser in a private prefix; html-render and screen-record load it from there
+# description: Playwright Chromium - Playwright 1.65.1 Node library and its browser in a private prefix; the html-render command loads it from there
 # check: node
 # https://playwright.dev
 

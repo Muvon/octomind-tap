@@ -4,7 +4,7 @@ title: "HTML to Image: Social Graphics, Ads and Carousels"
 description: "Write social media graphics, ad creatives and carousels as HTML, then render PNG or JPEG at every platform size with layout checks. Use for posts and ads."
 license: Apache-2.0
 compatibility: "Requires: Node.js 18+ and Playwright's Chromium (the installer adds both) and the html-render command on PATH. Web access for platform size pages. macOS/Linux."
-capabilities: shell html-render image-view
+capabilities: shell html-render
 domains: designer marketer producer
 rules:
   - match((?i)\b(make|design|create|build|produce)\b.{0,30}\b(ad\s+creatives?|display\s+ads?|ad\s+images?|image\s+ads?)\b)
@@ -39,7 +39,7 @@ It does not cover logos and brand kits, video thumbnails, or slide decks.
 3. Build one HTML template. Keep copy and brand colours in CSS custom properties at the top. Size type in `vmin` (1% of the shorter side of the viewport) so it scales with the canvas. Adjust per aspect ratio with media queries on `aspect-ratio` or with container queries.
 4. Load fonts from local files through `@font-face`. Use a font whose licence allows this use, and ship the font file next to the HTML.
 5. Render every size in one `html-render shot` call. Fix every ERROR. Read every WARN and decide: fix it or keep it on purpose.
-6. Open every PNG with `image-view`. Check the headline reads at phone size, the call to action is visible, and nothing sits where the platform overlays its own interface.
+6. Open every PNG with the `view` tool, which returns the image itself. Check the headline reads at phone size, the call to action is visible, and nothing sits where the platform overlays its own interface.
 7. Export carousels from one HTML file with `--each`: one element per slide, one file per element.
 8. Deliver the PNGs and the HTML source. Say which findings you kept and why.
 

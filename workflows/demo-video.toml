@@ -10,7 +10,7 @@
 #
 # Operates on the current directory, under ./video-out/<slug>/. The app must be
 # reachable from this machine. A flow behind a login needs a session file the
-# person saved beforehand with `screen-record login`. Nothing is uploaded.
+# person saved beforehand with `npx playwright open --save-storage=<file> <url>`. Nothing is uploaded.
 #
 # Note: chains several agent runs — token/time-heavy by design.
 
@@ -56,10 +56,9 @@ nothing else.
 
 In the browser: open the app, walk each flow once with the browser tools to
 learn the steps and a role-and-name locator for each control, then write one
-scenario with a chapter per beat. Set `chapterCards: false` in its config: the
-cut adds its own titles and captions, so the take needs the chapter times and
-no title cards. Check the scenario before recording, record it, and look at
-frames taken at each chapter. Hide banners and mask personal
+scenario file with a step per beat and no chapter cards: the cut adds its own
+titles and captions, so the take needs the step times only. Run the file,
+save the returned step times, and look at frames taken at each step. Hide banners and mask personal
 data. A flow behind a login needs the saved session file the brief names. If a
 page asks for a login that no session file covers, a CAPTCHA or a payment, stop
 and report which page.
