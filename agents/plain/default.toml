@@ -3,7 +3,7 @@
 # Title: Plain Assistant – System Prompt Baseline
 # Description: Simple AI assistant with a one-line system prompt and no persona. Use it to chat with AI, run prompt testing, and compare models against a baseline.
 
-capabilities = ["core"]
+capabilities = ["core", "board"]
 
 [[roles]]
 welcome = """Plain model, minimal system prompt.

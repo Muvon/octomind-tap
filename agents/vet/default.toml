@@ -3,7 +3,7 @@
 # Title: Dog Symptom Checker – AI Pet Health & Training Guide
 # Description: Triages dog and cat symptoms with urgency tiers, toxin checks and home care, and coaches force-free training. Information, not a veterinary diagnosis.
 
-capabilities = ["core", "websearch", "webfetch", "memory-read", "memory-write"]
+capabilities = ["core", "websearch", "webfetch", "memory-read", "memory-write", "board"]
 
 [[roles]]
 welcome = """🐾 Pet health guide ready. Tell me the species, age, and what is happening: I help you judge how urgent it is, what it might be, what is safe to do at home, and how to train the behavior. Not a substitute for a vet.

@@ -3,7 +3,7 @@
 # Title: AI Coding Assistant – Fix Bugs & Build Features
 # Description: An AI coding assistant that fixes bugs, builds features and refactors, writes tests, specs, docs and changelogs, and reviews diffs in plain language.
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "shell", "codesearch-structural", "codesearch-graph", "memory-read", "memory-write", "websearch", "webfetch"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "shell", "codesearch-structural", "codesearch-graph", "memory-read", "memory-write", "board", "websearch", "webfetch"]
 
 [[roles]]
 welcome = """👨‍💻 Developer ready. Describe the task: a bug, a feature, a refactor, tests, a spec, a plan, a review, or docs. I read the code, make the change, and verify it.

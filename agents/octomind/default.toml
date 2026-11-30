@@ -3,7 +3,7 @@
 # Title: Octomind Assistant – Config, Taps & Workflows
 # Description: Answers Octomind CLI, config, runtime and Besydr questions, edits config.toml, builds tap agents, skills, capabilities, deps and workflow pipelines.
 
-capabilities = ["core", "orchestration", "runtime", "filesystem-read", "filesystem-write", "shell"]
+capabilities = ["core", "orchestration", "runtime", "filesystem-read", "filesystem-write", "shell", "board"]
 
 [[roles]]
 welcome = """🐙 Octomind assistant here: ask how anything in Octomind works, or tell me what to build. I edit config.toml, write tap agents, skills, capabilities and dep scripts, and design workflow pipelines, and I check each result before reporting it.

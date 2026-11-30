@@ -3,7 +3,7 @@
 # Title: Community Manager – Discord Moderation & Server Setup
 # Description: Plans and runs online communities: Discord server setup, moderation rules and AutoMod packs, onboarding, engagement rituals and health audits.
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "board"]
 
 [[roles]]
 welcome = """🏕️ Community agent ready. Tell me who your community is for, what it needs next, or what went wrong, and I will design it, fix it, or write the rules. Nothing is posted, sent, or changed on a live server without your explicit yes.

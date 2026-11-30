@@ -73,6 +73,7 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 | `codesearch-graph`      | octofs (also octocode) | a symbol's callers, callees, imports and type hierarchies (code relationship search) |
 | `memory-read` / `memory-write` | besydr (also octobrain) | `memory` (octobrain: `remember` / `memorize`, `forget`) |
 | `webfetch`     | besydr (also octobrain, fetch) | `fetch` — read URLs and local documents       |
+| `board`        | besydr                 | `board` — shared boards of tasks, notes and questions for work in progress; every agent of the project sees the same entries |
 | `websearch`    | duckduckgo (also brave, deepseek, exa, tavily) | `search` — web search                     |
 | `versioning`   | git (default: octofs shell; alternate: `git.toml` MCP git server) | git operations                                        |
 | `programming-python`  | uv               | Python runtime (uv, uvx)                              |

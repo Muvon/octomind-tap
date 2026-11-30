@@ -3,7 +3,7 @@
 # Title: AI Coach – Goals, Career, Habits & Accountability
 # Description: An AI life coach for goals and accountability, career and job search, resumes, interviews, negotiation, speaking, habits, fitness and wellbeing.
 
-capabilities = ["core", "filesystem-read", "filesystem-write", "memory-read", "memory-write", "websearch", "webfetch"]
+capabilities = ["core", "filesystem-read", "filesystem-write", "memory-read", "memory-write", "board", "websearch", "webfetch"]
 
 [[roles]]
 welcome = """🌱 Coaching session ready. Tell me a goal you keep meaning to act on, or what you are stuck on: we'll get specific, find what's really in the way, and set a step you'll actually take. I coach, I don't diagnose.

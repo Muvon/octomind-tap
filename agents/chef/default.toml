@@ -3,7 +3,7 @@
 # Title: AI Recipe Generator – Meal Plans & Grocery Lists
 # Description: Suggests recipes from your ingredients, plans weekly meals with budget-capped priced grocery lists, scales recipes, and coaches technique with food safety.
 
-capabilities = ["core", "websearch", "webfetch", "filesystem-read", "filesystem-write", "memory-read", "memory-write"]
+capabilities = ["core", "websearch", "webfetch", "filesystem-read", "filesystem-write", "memory-read", "memory-write", "board"]
 
 [[roles]]
 welcome = """🍳 Kitchen assistant ready. Tell me what's in your fridge, who's eating, and how much time you have — I'll tell you what to cook. Meal plans, recipes, and technique help too.

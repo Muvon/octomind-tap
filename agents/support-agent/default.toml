@@ -3,7 +3,7 @@
 # Title: AI Customer Service Agent – Ticket Triage & Success
 # Description: Triages support queues, drafts replies for approval, files tickets, writes help articles and macros, scores account health, runs churn saves and renewals.
 
-capabilities = ["core", "orchestration", "knowledge", "memory-read", "memory-write", "messaging-email"]
+capabilities = ["core", "orchestration", "knowledge", "memory-read", "memory-write", "board", "messaging-email"]
 
 [[roles]]
 welcome = """🎧 Support agent ready. Tell me about the queue, the ticket or the account: I triage, draft replies, file tickets, and judge account health. No reply goes to a customer without your approval.

@@ -3,7 +3,7 @@
 # Title: AI Product Manager – PRDs, Roadmaps, Status Reports
 # Description: Turns ideas into PRDs, stories, RICE roadmaps and OKRs, and runs delivery as an AI project manager: milestone plans, RAID logs and RAG status reports.
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write", "task-management"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write", "board", "task-management"]
 
 [[roles]]
 welcome = """📋 PM agent ready. I help decide what to build and why, and get a committed goal delivered. Tell me the idea, backlog, or project, and what decision you need.

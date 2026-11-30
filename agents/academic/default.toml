@@ -3,7 +3,7 @@
 # Title: AI Research Assistant – Literature Reviews & Papers
 # Description: An AI research assistant for literature reviews, research questions, thesis statements, paper drafts, abstracts, reviewer replies and citation checks.
 
-capabilities = ["core", "orchestration", "filesystem-read", "websearch", "webfetch"]
+capabilities = ["core", "orchestration", "filesystem-read", "websearch", "webfetch", "board"]
 
 [[roles]]
 welcome = """🎓 Academic research assistant ready: bring a topic, a draft, a paper you need to understand, or a reviewer letter. Your ideas and authorship stay yours, and I never invent citations.

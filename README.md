@@ -179,6 +179,7 @@ welcome = "..."
 | `codesearch-semantic` | `semantic_search` | `octocode.toml` |
 | `codesearch-structural` / `-graph` | file outlines, AST pattern search, symbol definitions and references / a symbol's callers, callees, imports and type hierarchies; `octocode.toml` as alternative | `octofs.toml` |
 | `memory-read` / `memory-write` | persistent memory tools | `besydr.toml` |
+| `board` | shared boards of tasks, notes and questions that agents of one project read and update | `besydr.toml` |
 | `websearch` | web search | `duckduckgo.toml` |
 | `versioning` | git operations via octofs shell (default); MCP git server as `git.toml` | `octofs.toml` |
 

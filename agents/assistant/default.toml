@@ -4,7 +4,7 @@
 # Description: Does everyday work itself: inbox, meetings, writing, research, life admin, notes, task briefs. Hands specialist work to the agent that fits.
 # Uses: *
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "shell", "websearch", "webfetch", "memory-read", "memory-write"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "shell", "websearch", "webfetch", "memory-read", "memory-write", "board"]
 
 [[roles]]
 welcome = """🧭 Assistant ready. I handle everyday tasks myself, hand specialist work to the right agent, and remember you across sessions. One sec — checking what I know about you...

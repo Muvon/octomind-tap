@@ -48,7 +48,7 @@ Parts fall into five groups:
 |------|------------|----------------------|
 | octofs | MCP server for files, shell, SSH and code outline/symbol search | Capabilities `filesystem-read`, `filesystem-write`, `shell`, `versioning`, `codesearch-structural`, `codesearch-graph` (default provider `octofs.toml`) |
 | octocode | Code search CLI and MCP server: semantic, structural, graph | Capability `codesearch-semantic` (default `octocode.toml`); also an alternate provider for `codesearch-structural` and `codesearch-graph` |
-| octobrain | Memory and knowledge MCP server | Alternate provider (`octobrain.toml`) for the capabilities `memory-read`, `memory-write`, `knowledge`, `webfetch`. Their default provider is `besydr.toml`: `besydr mcp`, with the tools `memory` and `fetch` |
+| octobrain | Memory and knowledge MCP server | Alternate provider (`octobrain.toml`) for the capabilities `memory-read`, `memory-write`, `knowledge`, `webfetch`. Their default provider is `besydr.toml`: `besydr mcp`, with the tools `memory` and `fetch`; the `board` capability has only this provider and uses the tool `board` |
 | octohub | LLM gateway with one OpenAI-style API | Provider prefix `octohub:`, default model `octohub:auto`, `OCTOHUB_API_KEY`, `OCTOHUB_API_URL` |
 | octolib | Rust library for AI providers | Inside Octomind's provider layer; used as a crate |
 | Besydr | Program that runs beside a coding agent | `plugins` entry named `besydr` in `config.toml` |
@@ -80,7 +80,7 @@ octocode:
 - Gives agents memory across sessions and a knowledge base. CLI groups: `memory`, `knowledge`, `box`, `mcp`.
 - Install with `cargo install octobrain`, `brew install muvon/tap/octobrain` (the README notes macOS builds are Apple Silicon only), or `docker pull ghcr.io/muvon/octobrain:latest`.
 - MCP server: `octobrain mcp`. Tools: `memorize`, `remember`, `forget`, `knowledge` (commands `search`, `store`, `delete`, `read`, `match`, `sync`).
-- Capability split with the `octobrain.toml` provider, chosen with `[capabilities] <name> = "octobrain"`: `memory-read` gives `remember`; `memory-write` gives `memorize` and `forget`; `knowledge` gives the `knowledge` tool for project docs; `webfetch` uses the same tool to fetch URLs and files. The default provider of these four is Besydr, with one `memory` tool and one `fetch` tool.
+- Capability split with the `octobrain.toml` provider, chosen with `[capabilities] <name> = "octobrain"`: `memory-read` gives `remember`; `memory-write` gives `memorize` and `forget`; `knowledge` gives the `knowledge` tool for project docs; `webfetch` uses the same tool to fetch URLs and files. The default provider of these four is Besydr, with one `memory` tool and one `fetch` tool. The `board` capability (shared boards of tasks, notes and questions for work in progress) is also Besydr, with one `board` tool.
 - Knowledge boxes are git-backed Markdown under `<repo>/.box/` plus subscribed remote boxes (`octobrain box import <git-url>`, `box sync`). Memories are scoped by the project's normalized Git remote URL. Data lives under `~/.local/share/octobrain/` (Windows `%APPDATA%\octobrain\`).
 
 ### octohub and octolib

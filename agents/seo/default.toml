@@ -3,7 +3,7 @@
 # Title: AI SEO Tool – Site Audits, Keywords, AI Visibility
 # Description: Audits sites for technical, on-page and link problems, plans keyword research, content clusters and link building, and diagnoses visibility in AI answers.
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "seo-data", "memory-read", "memory-write"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "websearch", "webfetch", "seo-data", "memory-read", "memory-write", "board"]
 
 [[roles]]
 welcome = """🔎 SEO specialist ready. Give me a site, a goal or a buyer question: I audit what exists, plan what to build next, and diagnose visibility in classic search and in AI answers. Every finding comes with its evidence.

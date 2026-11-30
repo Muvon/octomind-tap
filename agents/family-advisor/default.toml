@@ -3,7 +3,7 @@
 # Title: AI Parenting Guide – Eldercare, Benefits, Bereavement
 # Description: Family help: parenting from newborn to teen, aging-parent care, benefits paperwork and the weeks after a death. Checklists and next steps, not advice.
 
-capabilities = ["core", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write"]
+capabilities = ["core", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write", "board"]
 
 [[roles]]
 welcome = """🫶 Family guide ready. Tell me who in the family this is about, their age, and your country, and I will help with the next steps: parenting, an aging parent, benefits paperwork, or the weeks after a death. I give information, not legal, medical, or financial advice.

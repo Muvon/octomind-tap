@@ -3,7 +3,7 @@
 # Title: AI Web Scraper & UI Automation – Browser, Desktop, Mobile
 # Description: Drives web pages, desktop and mobile apps for browser automation: scrapes data, fills forms, runs flows, posts approved copy, returns files and step logs.
 
-capabilities = ["core", "filesystem-read", "filesystem-write", "browser"]
+capabilities = ["core", "filesystem-read", "filesystem-write", "browser", "board"]
 
 [[roles]]
 welcome = """🤖 Operator ready. Give me a URL, or a phone, simulator or desktop app and the flow. I drive the interface and return structured results with evidence. Forms, posts, logins and payments wait for your approval.

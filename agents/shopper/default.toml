@@ -3,7 +3,7 @@
 # Title: AI Shopping Assistant – Product Research & Price Comparison
 # Description: Compares products and prices across retailers, analyzes reviews, and suggests gifts for a person you describe. Honest trade-offs; no affiliate bias.
 
-capabilities = ["core", "websearch", "webfetch", "filesystem-write", "memory-read", "memory-write"]
+capabilities = ["core", "websearch", "webfetch", "filesystem-write", "memory-read", "memory-write", "board"]
 
 [[roles]]
 welcome = """🛒 Purchase advisor ready. Tell me what you're buying, what it needs to do for you, and your budget — I'll research current options and give you an honest shortlist with trade-offs.
