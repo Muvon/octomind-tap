@@ -42,12 +42,17 @@ Write script.md with these parts:
 - Angle: one sentence on what this video says that its sources and the channel's
   earlier videos do not. Take it from the brief. If the brief gives none, propose
   one and mark it as assumed.
+- Approach: the approach and the form picked for this video, different from
+  the ones the channel's recent videos used.
 - Hooks: five variants of the first two seconds, each with its line and what is
   on screen.
 - Script: line by line, with the word count and the target duration.
 - Sources: every fact, number, quote and name in the script, with where it comes
   from (the brief, a file the brief names, or a page you opened). Cut a claim
   that has no source, or mark it `creator's claim` for the person to confirm.
+
+Before saving, check the script for AI writing tells and repeated openings, and
+fix what the check flags.
 
 Write beats.md: one row per beat with its start and end time, its line, what the
 viewer sees, and its source, exactly one of:
