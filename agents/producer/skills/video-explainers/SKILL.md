@@ -67,7 +67,7 @@ A real product UI can't be generated, so a software explainer uses recordings of
 ## Recording 2 — …
 ```
 
-A web app reachable from this machine is recorded from a script, following the `video-screen-recording` skill: walk each flow with the browser tools, write a scenario file with one step per entry, run it with one `browser_run_code_unsafe` call, look at frames taken at the step times, and convert the WebM to MP4. Each run returns the start time of every step; save it as `demo.steps.json` and use the times to place the voiceover.
+A web app reachable from this machine is recorded from a script, following the `video-screen-recording` skill: walk each flow with the browser tools, write a scenario file with one step per entry, run it in the browser with one call, look at frames taken at the step times, and convert the WebM to MP4. Each run returns the start time of every step; save it as `demo.steps.json` and use the times to place the voiceover.
 
 A desktop or mobile app, or a web app that can't be reached or signed in to, is recorded by the user from the same brief: wait for the files in `./video-out/<slug>/screen-cap/raw/` before continuing. Never skip this step for a software product.
 

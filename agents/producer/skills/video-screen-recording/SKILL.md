@@ -23,7 +23,7 @@ It replaces a hand recording of the screen, which cannot be repeated when the in
 
 ## Mental model
 
-The recorder is the browser the agent already drives. The Playwright MCP server exposes `browser_run_code_unsafe`, which runs a file of Playwright code against the open page, and Playwright's screencast API (`page.screencast`) writes the video. No second browser and no extra recorder program is involved.
+The recorder is the browser the agent already drives. Its browser tools include one that runs a file of Playwright code against the open page, and Playwright's screencast API (`page.screencast`) writes the video. No second browser and no extra recorder program is involved.
 
 Why the whole flow goes into one file and one call: between two tool calls the agent thinks for seconds, and a recording made call by call would show those seconds as a frozen screen. A scenario file runs at the app's own pace, and it runs again unchanged after the UI changes.
 
@@ -40,9 +40,9 @@ confirm app, demo account, seed data
 ### Method
 
 1. Confirm with the user: the app URL, a demo account (never a real customer's), seed data that looks believable, and what each beat must show. No real customer data on screen. Blur what cannot be removed.
-2. Walk the flow once with the browser tools: `browser_navigate`, `browser_snapshot`, then click and type by ref. Note a role-and-name locator for each control (`getByRole('button', { name: 'Add order' })`, `getByLabel`, `getByTestId`); avoid long CSS chains.
+2. Walk the flow once with the browser tools: open the page, take a snapshot, then click and type. Note a role-and-name locator for each control (`getByRole('button', { name: 'Add order' })`, `getByLabel`, `getByTestId`); avoid long CSS chains.
 3. Write `scenario.js` (below): one `step()` per beat, a pause after each result so the viewer can read it, a zoom or a callout where the beat is about one detail.
-4. Run it: `browser_run_code_unsafe` with `filename` set to the scenario path. The call returns `{ video, duration_s, steps }`. Save that JSON as `raw/demo.steps.json`. On an error the call names the failing line: fix the scenario and run it again, and do not patch a bad take.
+4. Run it: pass the scenario file path to the browser tool that runs Playwright code. The call returns `{ video, duration_s, steps }`. Save that JSON as `raw/demo.steps.json`. On an error the call names the failing line: fix the scenario and run it again, and do not patch a bad take.
 5. Look. Extract frames at the step times (`ffmpeg -ss 5.0 -i raw/demo.webm -frames:v 1 check-5.0.png`) and open them: right page, right state, text readable, cursor visible, nothing private, no banner in the way. Re-record until they are right; a take costs seconds.
 6. Convert: `ffmpeg -i raw/demo.webm -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart raw/demo.mp4`. `ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate:format=duration raw/demo.mp4` should show h264, yuv420p, the size asked for, and a duration close to `duration_s`.
 7. Hand off the MP4 and `demo.steps.json`: `video-explainers` for cutaways inside an explainer, `video-editing` for trims and the mix, `video-captions` once the voiceover is final.
@@ -118,7 +118,7 @@ A flat full-page take makes the viewer search for the detail. Zoom onto it with 
 An app behind a login needs a session file, and only the person makes it. The agent never types credentials.
 
 1. Ask the person to run `npx playwright open --save-storage=video-out/<slug>/screen-cap/session.json <url>`, sign in in the window that opens, and close it. This is Playwright's own command; it saves the cookies and local storage to that file. If it reports a missing browser, add `--channel chrome` to use the installed Chrome.
-2. Start the scenario with `await page.context().setStorageState('video-out/<slug>/screen-cap/session.json');` before `page.goto`. Call the same line once with `browser_run_code_unsafe` before walking the flow, so the browser tools see the signed-in app too.
+2. Start the scenario with `await page.context().setStorageState('video-out/<slug>/screen-cap/session.json');` before `page.goto`. Run the same line once in the browser before walking the flow, so the browser tools see the signed-in app too.
 3. Keep the session file out of version control.
 
 ### Pace
@@ -168,7 +168,7 @@ Bad: the user is asked to record the screen, and the take cannot be repeated.
 Please record the dashboard for 30 seconds, hover over the chart, then click Export.
 ```
 
-Good: the scenario file above, run with one `browser_run_code_unsafe` call. It returns:
+Good: the scenario file above, run with one call. It returns:
 
 ```json
 { "video": "video-out/orders/screen-cap/raw/demo.webm", "duration_s": 4.39,

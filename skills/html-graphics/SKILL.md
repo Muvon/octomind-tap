@@ -39,7 +39,7 @@ It does not cover logos and brand kits, video thumbnails, or slide decks.
 3. Build one HTML template. Keep copy and brand colours in CSS custom properties at the top. Size type in `vmin` (1% of the shorter side of the viewport) so it scales with the canvas. Adjust per aspect ratio with media queries on `aspect-ratio` or with container queries.
 4. Load fonts from local files through `@font-face`. Use a font whose licence allows this use, and ship the font file next to the HTML.
 5. Render every size in one `html-render shot` call. Fix every ERROR. Read every WARN and decide: fix it or keep it on purpose.
-6. Open every PNG with the `view` tool, which returns the image itself. Check the headline reads at phone size, the call to action is visible, and nothing sits where the platform overlays its own interface.
+6. Open every PNG and look at it. Check the headline reads at phone size, the call to action is visible, and nothing sits where the platform overlays its own interface.
 7. Export carousels from one HTML file with `--each`: one element per slide, one file per element.
 8. Deliver the PNGs and the HTML source. Say which findings you kept and why.
 
