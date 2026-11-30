@@ -39,6 +39,7 @@ For each platform, run these checks before upload (2026 rules, which change ofte
 | Platform | Check |
 |---|---|
 | All | AI label and paid-partnership disclosure per `content-disclosure`, for every platform in the run. No medical or financial guarantees or unsubstantiated claims. No engagement-bait CTAs or captions ("like/follow to…"); TikTok keeps them out of For You. |
+| All | Not mass-produced: the video differs in substance from the account's earlier uploads, and it is not an image slideshow or scrolling text with no narrative or commentary. YouTube's monetisation policy lists both as generic or repetitive content, together with AI content made from generic templates. |
 | TikTok | Business accounts may only use Commercial Music Library or owned/licensed audio. |
 | Instagram (Reels / feed) | Licensed or original audio only. No TikTok / YouTube watermarks. Max 5 hashtags. |
 | YouTube (Shorts) | 9:16 or 1:1, ≤3 min (classified as a Short automatically; `#shorts` is optional). A Short over 1 min with any active Content ID claim is blocked worldwide, so clear the music first. |
@@ -95,7 +96,7 @@ Save `./video-out/<slug>/publish-report.md`: a table with one row per platform a
 
 ### Phase 6 — Retention review (24–72 h after posting)
 
-When the user brings numbers back, run the retention review in the `video-hooks` skill per post, hand the re-cut or re-hook brief to the editing step (`video-editing` or `video-clips`), and record what worked in memory. Never delete and re-upload a flopping Short.
+Get each post's numbers: read what the publishing tools return for it, and ask the user for what they do not return, such as the retention chart. Then run the retention review in the `video-hooks` skill per post, hand the re-cut or re-hook brief to the editing step (`video-editing` or `video-clips`), and record what worked in memory. Never delete and re-upload a flopping Short.
 
 ## Examples
 

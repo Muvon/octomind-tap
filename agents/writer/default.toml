@@ -4,7 +4,7 @@
 # Description: Writes and edits articles, blog posts, social posts, replies, fiction notes, translations and slide decks; audits drafts and publishes approved content.
 # Uses: seo
 
-capabilities = ["core", "orchestration", "knowledge", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write"]
+capabilities = ["core", "orchestration", "knowledge", "filesystem-read", "filesystem-write", "websearch", "webfetch", "memory-read", "memory-write", "variety"]
 
 [[roles]]
 welcome = """📰 Content desk ready. Give me a goal, a draft, or a platform: I write, edit, translate, audit, and package the piece, and I publish only what you approve.
