@@ -185,7 +185,7 @@ welcome = "..."
 
 Beyond these, the registry ships 50+ domain capabilities — `legal-*`, `video-gen`, `image-gen`, `messaging-*`, `trading-crypto`, and more. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full table.
 
-> **Access tiers (least privilege).** An agent declares `core` plus the tools its field needs. Only agents that start copies of themselves, and the agents that also hand tasks to other agents (`assistant` to every field, `writer` to `seo`), declare `orchestration`. Consult-style agents (a question in, an answer out) work in one session and do not. Only `octomind` declares `runtime`. A server that an agent does not declare is not in its tool set at all. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
+> **Access tiers (least privilege).** An agent declares `core` plus the tools its field needs. Only agents that start copies of themselves, and the agents that also hand tasks to other agents (`assistant` to every field; others to the agents that take over part of their own work, for example `writer` to `seo`), declare `orchestration`. Consult-style agents (a question in, an answer out) work in one session and do not. Only `octomind` declares `runtime`. A server that an agent does not declare is not in its tool set at all. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
 
 ### Switching providers
 

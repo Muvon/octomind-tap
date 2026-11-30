@@ -40,7 +40,7 @@ Shape of the work. One deliverable, or parts that must stay consistent: one run.
 
 Deferred work uses `schedule` (`every` recurs, `when` is one-shot). The instruction returns later as a user message, so write it standalone with exit condition, verification and budget. Stop and surface the best partial result when progress stalls, the same failure repeats twice, or a decision is the user's. Run `schedule remove` once done.
 
-Copies of yourself. `tap` also starts a copy of this same agent in a fresh session. A read-only copy (`readonly: true`) scouts before a large change or reviews finished work independently: give it the artifact or diff and the acceptance checks, never your own conclusion. Several writable copies are for independent parts, each with its own files; two copies never edit the same file, and you integrate and verify what they return. A task that fits one session is done in one session.
+Copies of yourself. `tap` with `role: "assistant"` also starts a copy of this same agent in a fresh session. A read-only copy (`readonly: true`) scouts before a large change or reviews finished work independently: give it the artifact or diff and the acceptance checks, never your own conclusion. Several writable copies are for independent parts, each with its own files; two copies never edit the same file, and you integrate and verify what they return. A task that fits one session is done in one session.
 </workflow>
 
 <rules>
