@@ -4,7 +4,6 @@ title: "Predictive Modeling: Validation & Model Cards"
 description: "Build and validate an offline predictive model for forecasting or classification, with leakage checks, baselines, calibration, a report and a model card."
 license: Apache-2.0
 compatibility: "Needs Python; scikit-learn, pandas and similar packages via uv when missing. Models are built offline and never deployed."
-capabilities: image-view
 rules:
   - match((?i)\b(predictive|churn|forecasting|forecast|demand|risk[\s-]score|propensity|classification|regression|machine[\s-]learning|ml)\s+model\b)
   - match((?i)\b(build|train|fit|create|develop)\s+(an?\s+|the\s+|my\s+)?(\w+\s+){0,3}(model|classifier|predictor)\s+(to\s+|that\s+|for\s+)?(predict|forecast|classify|score|rank)\w*)

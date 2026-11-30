@@ -4,7 +4,6 @@ title: "Statistical Significance: A/B Tests and Data Analysis"
 description: "Turn messy data into a plain answer: exploratory analysis, honest statistics, A/B test reading and chart choice. Use for statistical significance."
 license: Apache-2.0
 compatibility: "Needs Python with pandas, or uv to fetch packages; Polars or DuckDB for data larger than memory."
-capabilities: image-view
 rules:
   - match((?i)\b(analy[sz]e|explore|profile|clean\s+up|clean)\s+(this|the|my|our)\s+(\w+\s+){0,2}(data|dataset|csv|survey|results|export)\b)
   - match((?i)\b(a/b\s+tests?|ab\s+tests?|split\s+tests?|statistically\s+(significant|meaningful)|p[\s-]?values?|confidence\s+intervals?|simpson'?s\s+paradox|effect\s+size|just\s+noise|real\s+(conversion\s+)?difference)\b)

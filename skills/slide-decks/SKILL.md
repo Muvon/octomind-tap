@@ -4,7 +4,7 @@ title: "Markdown Slides with Marp: Decks to PDF and PowerPoint"
 description: "Marp markdown slide decks with a bundled theme, linter and overflow check, exported to PDF, HTML or PowerPoint. Use when a deck must ship as a file."
 license: Apache-2.0
 compatibility: "Requires: python3, Node.js (npx), and Chrome, Edge, Chromium, or Firefox (the installer adds Playwright's Chromium when none is present). Editable PPTX also needs LibreOffice. macOS/Linux."
-capabilities: shell slides image-gen image-view
+capabilities: shell slides image-gen
 domains: writer founder
 rules:
   - content(deck)

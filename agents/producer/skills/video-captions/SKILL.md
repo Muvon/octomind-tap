@@ -4,7 +4,7 @@ title: "Add Captions to Video: Word-Timed TikTok-Style Subtitles"
 description: "Burned-in video captions with word-level timing from faster-whisper: pop, karaoke, box presets, SRT. Use when a video needs auto captions or subtitles."
 license: Apache-2.0
 compatibility: "Requires: python3, an ffmpeg built with libass (macOS: Homebrew ffmpeg-full), and a word-timestamp source such as whisper-ctranslate2. macOS/Linux."
-capabilities: shell captions image-view
+capabilities: shell captions
 rules:
   - content(captions)
   - content(subtitles)

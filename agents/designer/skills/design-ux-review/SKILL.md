@@ -4,7 +4,7 @@ title: "Heuristic Evaluation: UX Review and Microcopy Rewrites"
 description: "Run a heuristic evaluation of a page or flow against Nielsen's heuristics and WCAG 2.2 AA spot checks, rate findings by severity, fix failing microcopy."
 license: Apache-2.0
 compatibility: "A browser for live URLs and image viewing for screenshots; works from a described flow when neither is available."
-capabilities: browser image-view
+capabilities: browser
 rules:
   - match((?i)\b(heuristics?|Nielsen)\b.{0,40}\b(rate|severity|findings|issues?|problems?)\b|\b(usability|UX)\s+(review|critique|pass|issues?|problems?)\b|\bheuristic\s+evaluation\b.{0,40}\b(flow|page|findings)\b)
   - match((?i)\b(review|critique|evaluate|look\s+at)\b.{0,40}\b(screenshots?|checkout|onboarding|landing\s+page|signup|form|navigation|information\s+architecture|help\s+center)\b)

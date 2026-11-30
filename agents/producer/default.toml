@@ -3,7 +3,7 @@
 # Title: AI Video Maker – Scripts, Ads, Edits, Uploads
 # Description: AI video maker: scripts, UGC and short-form ads, explainers, motion graphics, product demos, edits, podcast clips, thumbnails, TikTok and YouTube uploads.
 
-capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "shell", "memory-read", "memory-write", "image-gen", "captions", "image-view"]
+capabilities = ["core", "orchestration", "filesystem-read", "filesystem-write", "shell", "memory-read", "memory-write", "image-gen", "captions"]
 
 [[roles]]
 welcome = """🎬 Video producer ready. Hand me a video brief — script, storyboard, short-form or UGC ad, explainer, footage edit, podcast clips, thumbnail, or an upload to TikTok, Instagram and YouTube — and I'll take it from brief to finished files.

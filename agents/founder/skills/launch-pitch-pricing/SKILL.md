@@ -4,7 +4,7 @@ title: "Pitch Deck and Pricing Tiers: Sales Pages and Offers"
 description: "Write elevator pitches, 10-12 slide pitch decks, pricing tiers, sales pages and partnership proposals. Use when turning a product into an offer."
 license: Apache-2.0
 compatibility: "Needs web search; slide decks need the slide-deck CLI. Any OS."
-capabilities: shell slides image-view
+capabilities: shell slides
 rules:
   - match((?i)\b(elevator\s+pitch|pitch\s+deck|investor\s+deck)\b)
   - match((?i)\bpricing\s+(model|tiers?|page|strategy|plans?)\b)

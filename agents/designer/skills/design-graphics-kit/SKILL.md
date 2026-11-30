@@ -4,7 +4,7 @@ title: "Brand Kit and Logo: SVG and PNG Assets"
 description: "Make logos, social graphics, posters, and a simple brand kit as SVG and PNG files with a usage sheet (sizes, colours, clear space). Use for brand visuals."
 license: Apache-2.0
 compatibility: "Needs a shell with an SVG renderer (rsvg-convert, magick, or inkscape) for PNG export, an image generator for text-free pictures, and web access for platform size pages."
-capabilities: shell webfetch image-gen image-view
+capabilities: shell webfetch image-gen
 rules:
   - match((?i)\b(make|design|create|draw|generate)\b.{0,25}\b(a\s+|my\s+|our\s+)?(logo|brand\s+kit|poster|flyer|social\s+(media\s+)?graphics?|banner|icon\s+set)\b)
   - match((?i)\b(brand\s+kit|logo\s+(design|concepts?|variations?|versions?)|usage\s+sheet)\b)

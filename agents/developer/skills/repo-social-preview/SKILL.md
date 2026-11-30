@@ -4,7 +4,7 @@ title: "GitHub Social Preview Card in the Repo's Brand"
 description: "Design and render a 1280x640 GitHub social preview card from the repo's brand and check the upload. Use when a repo shows GitHub's generic card."
 license: Apache-2.0
 compatibility: "Requires: python3 and typst (installed with the social-preview capability); gh, authenticated, for reading the repo and checking the upload. macOS/Linux."
-capabilities: webfetch social-preview image-view
+capabilities: webfetch social-preview
 rules:
   - match((?i)social[- ]preview)
   - match((?i)\b(og|open ?graph)[ :-]?(image|card)\b)
