@@ -16,7 +16,7 @@ ffmpeg -i raw/clip.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -12     # lou
 ffmpeg -i raw/clip.mp4 -vn -af "highpass=f=80,afftdn=nf=-25,acompressor=threshold=-18dB:ratio=3:attack=5:release=120" work/voice.wav
 ```
 
-For heavy noise or echo, ElevenLabs `isolate_audio` (voice capability) does better; it costs credits, so run it on the final selects only.
+For heavy noise or echo, a voice isolation tool does better; it costs credits, so run it on the final selects only.
 
 ## Reframe 16:9 → 9:16
 

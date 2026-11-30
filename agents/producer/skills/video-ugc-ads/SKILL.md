@@ -3,7 +3,7 @@ name: video-ugc-ads
 title: "AI UGC Ads: Avatar Talking-Head Performance Creative"
 description: "Produce avatar talking-head UGC ads for Meta and TikTok: persona, HeyGen render, voice, lipsync, b-roll, 3-5 hook variants, disclosures. Use for UGC ads."
 license: Apache-2.0
-compatibility: "Requires: ffmpeg, auto-editor; HeyGen, ElevenLabs and optional Sync.so keys; Node.js for the optional Remotion path. macOS/Linux."
+compatibility: "Requires: ffmpeg, auto-editor; HeyGen and optional Sync.so keys, an ElevenLabs account; Node.js for the optional Remotion path. macOS/Linux."
 capabilities: video-gen voice avatar lipsync music stock composition variety
 rules:
   - match((?i)\bugc\s+(ads?|videos?|creatives?|style|content)\b)
@@ -34,8 +34,8 @@ It does not cover polished cinematic ads (`video-ad-production`), long-form expl
    - Stylized, illustrated or non-human: not covered by the wired provider; say so and offer the closest HeyGen avatar.
 4. Pick the voice:
    - Avatar lines: a HeyGen voice from `get_voices` (the render needs a HeyGen voice ID).
-   - Narration over cutaways: an ElevenLabs voice via `search_voices`.
-   - Cloned founder or employee: ElevenLabs `voice_clone` (consent on file).
+   - Narration over cutaways: a voice from the ElevenLabs library.
+   - Cloned founder or employee: an ElevenLabs voice clone in the user's account (consent on file).
    - Localized: the ElevenLabs multilingual model.
 5. Before writing, name the share trigger (why viewers send it on; Instagram weighs sends over likes for non-follower reach), reveal the product in the first 3–5 s, and decide the ending: a paid ad closes on a held CTA card (`video-editing`, Ending row); an organic cut ends right after the payoff, loop-friendly (`video-hooks`, "Endings and loops"). Script: hook and last line first, 3 hook variants, one body. The avatar speaks as a presenter ("here's what this does"), not a fictional buyer ("I tried this and lost 10 lbs"). First-person results only when voicing a real, documented customer review the user may use, with typical results stated. Strip AI cadence from VO scripts with the `content-humanize` skill. Save to `./video-out/<slug>/script.md`.
 6. Storyboard, marking avatar shots (talking head), cutaway shots (product, b-roll, screen-cap) and on-screen text cards.
@@ -101,7 +101,7 @@ Burn captions on every final cut as support: audio is primary (over 75% of Reels
 
 - Fake-review and testimonial rules, AI-generated testimonials included: see the `content-disclosure` skill. The Endorsement Guides treat virtual influencers as endorsers.
 - AI avatars and synthetic voices, paid or branded posts, EU audiences and New York ads with a synthetic performer: follow the `content-disclosure` skill. Disclose stock AI avatars rather than argue the edge; note each disclosure in `meta/disclosures.md`.
-- A real person's likeness or voice (photo avatar, `voice_clone`) needs their written consent on file.
+- A real person's likeness or voice (photo avatar, voice clone) needs their written consent on file.
 - No copy that violates Meta or TikTok ads policies (medical claims, financial guarantees, before/after with health products).
 - No engagement-bait CTAs ("like and follow to…"); TikTok keeps them out of For You.
 - Don't ship a variant without the AI-generated content disclosure noted in `meta/disclosures.md`.

@@ -57,7 +57,7 @@ Timing for every language: a cue lasts at least 5/6 of a second (20 frames at 24
 
 ### Dubbing through the voice tool
 
-Use the voice capability's `text_to_speech` with a voice that supports the target language; `search_voices` lists candidates. Use `voice_clone` to carry the speaker's own voice across languages only with that speaker's consent, recorded in the publish checklist.
+Generate speech with the voice tools, in a voice that supports the target language. Carry the speaker's own voice across languages with a clone only with that speaker's consent, recorded in the publish checklist.
 
 1. Translate the script by speech segment, with the original segment's duration as the budget.
 2. Synthesize each segment and measure its duration with `ffprobe`.

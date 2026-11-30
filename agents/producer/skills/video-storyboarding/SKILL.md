@@ -82,7 +82,7 @@ Save to `./video-out/<slug>/storyboard.md`:
 - BPM: <range>
 - Energy curve: <flat | rises into offer | drops at hook then rises>
 - Mix: ducks -8 dB under VO, full at silent beats and at the offer
-- Track sources, in order of preference: ElevenLabs Music (`compose_music`) → curated stock library
+- Track sources, in order of preference: ElevenLabs Music → curated stock library
 
 ## Sound design layer
 
@@ -100,7 +100,7 @@ Save to `./video-out/<slug>/storyboard.md`:
 | F01 | 01 | still | flux | TODO |
 | C02 | 02 | clip | video-gen-i2v from F01 | TODO |
 | V01 | 01–14 | voiceover | elevenlabs | TODO |
-| M01 | full | music | elevenlabs-music | TODO |
+| M01 | full | music | elevenlabs | TODO |
 | S01 | 01,03,18,28 | sfx | local lib / freesound | TODO |
 ```
 

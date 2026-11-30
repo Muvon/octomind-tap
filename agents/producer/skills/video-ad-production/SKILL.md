@@ -55,8 +55,8 @@ For each user-picked winner:
 ### Phase 5 — Voiceover, music, sound design
 
 - Voiceover via `voice` (ElevenLabs default). One file per beat (`vo/beat-NN.mp3`); splitting per beat makes timing trivial. One voice across all beats unless the script calls for two.
-- Music via `music` (ElevenLabs Music, `compose_music`). Generate a track matching the storyboard's music brief (genre, BPM, energy curve, length).
-- Sound design: SFX from a local library (`assets/sfx/`) or generate via `text_to_sound_effects`. Whooshes on cuts, a riser at the offer, impact on stat reveals.
+- Music via `music` (ElevenLabs Music). Generate a track matching the storyboard's music brief (genre, BPM, energy curve, length).
+- Sound design: SFX from a local library (`assets/sfx/`) or generated with `music`. Whooshes on cuts, a riser at the offer, impact on stat reveals.
 
 ### Phase 6 — Stitch and mix
 

@@ -3,7 +3,7 @@ name: video-explainers
 title: "Explainer Videos: SaaS Demos and Hero Videos"
 description: "Produce 60-180s explainer, SaaS demo and landing-page hero videos with Remotion motion graphics, voiceover, screen-capture briefs and captions."
 license: Apache-2.0
-compatibility: "Requires: Node.js, ffmpeg; ElevenLabs key for voice and music; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
+compatibility: "Requires: Node.js, ffmpeg; ElevenLabs account for voice and music; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
 capabilities: video-gen voice music composition screen-recording
 rules:
   - match((?i)\bexplainer\s+(videos?|films?|animations?)\b|\bexplainers?\b.{0,40}\b(voiceover|captions?|diagrams?|animated)\b)
@@ -89,7 +89,7 @@ For the moments not covered by screen capture (hook, problem framing, transition
 
 ### Phase 5 — Music bed
 
-- A low-energy instrumental from `music` (ElevenLabs Music, `compose_music`).
+- A low-energy instrumental from `music` (ElevenLabs Music).
 - Ducks -8 to -10 dB under VO; full at silent transitions and the offer.
 - One track for the whole explainer; switching tracks mid-piece kills coherence.
 
