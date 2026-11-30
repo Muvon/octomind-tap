@@ -1,7 +1,7 @@
 name: Render smoke test
 
 # Installs the artifact CLIs from their dep scripts and renders real output
-# (deck, PDF/DOCX, resume, thumbnail, captions, social preview) on the platforms the skills support.
+# (deck, PDF/DOCX, resume, thumbnail, captions, social preview, HTML cards, screen recording) on the platforms the skills support.
 
 on:
   push:
@@ -13,8 +13,11 @@ on:
       - 'agents/producer/skills/video-thumbnails/**'
       - 'agents/producer/skills/video-captions/**'
       - 'agents/developer/skills/repo-social-preview/**'
+      - 'skills/html-graphics/**'
+      - 'agents/producer/skills/video-screen-recording/**'
       - 'deps/lib/**'
       - 'deps/muvon/**'
+      - 'deps/microsoft/playwright-chromium.*'
       - 'deps/jgm/**'
       - 'deps/typst/**'
       - 'deps/freedesktop/**'
@@ -32,8 +35,11 @@ on:
       - 'agents/producer/skills/video-thumbnails/**'
       - 'agents/producer/skills/video-captions/**'
       - 'agents/developer/skills/repo-social-preview/**'
+      - 'skills/html-graphics/**'
+      - 'agents/producer/skills/video-screen-recording/**'
       - 'deps/lib/**'
       - 'deps/muvon/**'
+      - 'deps/microsoft/playwright-chromium.*'
       - 'deps/jgm/**'
       - 'deps/typst/**'
       - 'deps/freedesktop/**'

@@ -2,7 +2,7 @@
 
 > Run a fully-configured AI agent with one command — no setup, no config files, no API plumbing.
 
-The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **34 agents**, 331 skill packs, 31 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
+The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **34 agents**, 340 skill packs, 32 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
 
 ```bash
 octomind run                   # the global assistant
@@ -84,9 +84,9 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 |-----------|---------------|-------|
 | `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 34 |
 | `capabilities/<name>/` | Capability definitions — the tools an agent needs, decoupled from how they're provided | 70+ |
-| `agents/<ns>/skills/<skill>/SKILL.md` | Owned skills: instruction packs (AgentSkills spec) that one namespace uses and that auto-activate by context | 289 |
-| `skills/<skill>/SKILL.md` | Shared skills: instruction packs used by two or more namespaces | 48 |
-| `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 31 |
+| `agents/<ns>/skills/<skill>/SKILL.md` | Owned skills: instruction packs (AgentSkills spec) that one namespace uses and that auto-activate by context | 291 |
+| `skills/<skill>/SKILL.md` | Shared skills: instruction packs used by two or more namespaces | 49 |
+| `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 32 |
 | `deps/<org>/<tool>.sh` | Dependency install scripts — auto-run before sessions, macOS + Linux | 160+ |
 | `model/` | Embedding model fine-tune powering capability auto-activation | — |
 | `bin/load` | The resolver: merges capabilities into the final manifest (stdout) | — |
@@ -119,7 +119,7 @@ The 34 agents:
 | `operator` | AI Web Scraper & UI Automation – Browser, Desktop, Mobile | Drives web pages, desktop and mobile apps for browser automation: scrapes data, fills forms, runs flows, posts approved copy, returns files and step logs. |
 | `plain` | Plain Assistant – System Prompt Baseline | Simple AI assistant with a one-line system prompt and no persona. Use it to chat with AI, run prompt testing, and compare models against a baseline. |
 | `pm` | AI Product Manager – PRDs, Roadmaps, Status Reports | Turns ideas into PRDs, stories, RICE roadmaps and OKRs, and runs delivery as an AI project manager: milestone plans, RAID logs and RAG status reports. |
-| `producer` | AI Video Maker – Scripts, Ads, Edits, Uploads | AI video producer: scripts, storyboards, UGC and short-form ads, explainers, footage edits, podcast clips, thumbnails, uploads to TikTok, Reels, YouTube. |
+| `producer` | AI Video Maker – Scripts, Ads, Edits, Uploads | AI video maker: scripts, UGC and short-form ads, explainers, motion graphics, product demos, edits, podcast clips, thumbnails, TikTok and YouTube uploads. |
 | `sales-rep` | AI Sales Assistant – B2B Outreach, Proposals & CRM | B2B sales work: cold outreach copy, lead enrichment and scoring, discovery and qualification, closing and negotiation, RFP proposals, CRM and pipeline. |
 | `security-analyst` | AI Cybersecurity Analyst – AppSec, SOC, Compliance | Defensive cybersecurity: secure code review, alert and phishing triage, incident response, GDPR and SOC 2 readiness, scam and identity-theft recovery. |
 | `seo` | AI SEO Tool – Site Audits, Keywords, AI Visibility | Audits sites for technical, on-page and link problems, plans keyword research, content clusters and link building, and diagnoses visibility in AI answers. |
@@ -219,7 +219,7 @@ octomind workflow decode        # confusing bill/lease/letter → verified plain
 octomind workflow launch        # product idea → go/no-go → go-to-market kit
 ```
 
-31 ready-made workflows ship in `workflows/` — build, content, research, and everyday-life pipelines; see [workflows/README.md](workflows/README.md) for the full list. A step names an agent and, where it needs a specialty, preloads skills: `role = "developer"`, `skills = ["spec-authoring"]`. Author your own with the `octomind-workflow` skill or the `octomind` agent.
+32 ready-made workflows ship in `workflows/` — build, content, research, and everyday-life pipelines; see [workflows/README.md](workflows/README.md) for the full list. A step names an agent and, where it needs a specialty, preloads skills: `role = "developer"`, `skills = ["spec-authoring"]`. Author your own with the `octomind-workflow` skill or the `octomind` agent.
 
 ---
 

@@ -1,0 +1,8 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Demo app</title>
+<style>body { font-family: sans-serif; padding: 40px; } input, button { font-size: 20px; padding: 8px; }</style>
+<h1>Orders</h1>
+<label>Customer name <input id="name"></label>
+<button onclick="document.getElementById('list').innerHTML += '<li>' + document.getElementById('name').value + '</li>'">Add order</button>
+<ul id="list"></ul>

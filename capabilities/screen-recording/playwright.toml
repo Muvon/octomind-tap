@@ -1,0 +1,9 @@
+# capabilities/screen-recording/playwright.toml
+# Capability: screen-recording
+# Provider: screen-record CLI — Playwright screencast frames encoded by ffmpeg, shipped with this tap
+# Title: Web App Screen Recording
+# Description: Scripted product-demo recordings of a live web app: cursor, chapter cards, zooms, MP4 and step timeline, via shell and Playwright.
+# Provides tools: (none — the `screen-record` CLI via shell; Playwright Chromium captures, ffmpeg encodes)
+
+[deps]
+require = ["muvon/screen-record", "ffmpeg/ffmpeg"]

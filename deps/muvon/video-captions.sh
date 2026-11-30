@@ -12,7 +12,7 @@ source "$DEPS_LIB/platform.sh"
 
 # The renderer is the video-captions skill's bundled script; linking it onto
 # PATH makes it callable whether or not the skill is active in the session.
-SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../skills/video-captions/scripts" && pwd)/captions.py"
+SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../agents/producer/skills/video-captions/scripts" && pwd)/captions.py"
 BIN_DIR="${HOME}/.local/bin"
 LINK="${BIN_DIR}/video-captions"
 

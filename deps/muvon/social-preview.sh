@@ -13,7 +13,7 @@ source "$DEPS_LIB/platform.sh"
 # The renderer is the repo-social-preview skill's bundled script; linking it onto
 # PATH makes it callable whether or not the skill is active in the session. The
 # script finds its Typst template through the link, so the skill dir stays the source.
-SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../skills/repo-social-preview/scripts" && pwd)/social_preview.py"
+SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../agents/developer/skills/repo-social-preview/scripts" && pwd)/social_preview.py"
 BIN_DIR="${HOME}/.local/bin"
 LINK="${BIN_DIR}/social-preview"
 

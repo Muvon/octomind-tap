@@ -4,12 +4,12 @@ title: "Explainer Videos: SaaS Demos and Hero Videos"
 description: "Produce 60-180s explainer, SaaS demo and landing-page hero videos with Remotion motion graphics, voiceover, screen-capture briefs and captions."
 license: Apache-2.0
 compatibility: "Requires: Node.js, ffmpeg; ElevenLabs key for voice and music; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
-capabilities: video-gen voice music composition
+capabilities: video-gen voice music composition browser screen-recording
 rules:
   - match((?i)\bexplainer\s+(videos?|films?|animations?)\b|\bexplainers?\b.{0,40}\b(voiceover|captions?|diagrams?|animated)\b)
   - match((?i)\b(make|create|produce|build|put together|turn|deliver)\b.{0,60}\b(explainer|walkthrough|recap video|hero (explainer|video)|pre-?roll)\b)
   - match((?i)\b(saas|product|app|software)\s+(demo|walkthrough|hero)\s+videos?\b|\b(landing[- ]page\s+)?hero\s+videos?\b|\bremotion\b)
-  - match((?i)\banimated\s+(callouts?|diagrams?|flow|architecture)|\bmotion graphics\b|\bscreen recordings?\b.{0,40}\b(walkthrough|narrat\w+|video)\b|\brecap video\b)
+  - match((?i)\banimated\s+(callouts?|diagrams?|flow|architecture)|\bscreen recordings?\b.{0,40}\b(walkthrough|narrat\w+|video)\b|\brecap video\b)
   - semantic(make a 90 second explainer video for our product with voiceover and screen recordings, 0.78)
   - semantic(produce a youtube pre-roll that explains what our software does, 0.73)
   - semantic(create a saas demo hero video with motion graphics and narration, 0.72)
@@ -26,7 +26,7 @@ Explainers are clarity-led, not hype-led. The job is to make a complex product f
 ```
 brief
   → narrative arc (AIDA: hook, problem, solution, demo, CTA)
-  → screen-capture script (what the user has to record)
+  → screen capture (scripted recording of the live web app, or a brief for the user to record)
   → motion-graphics storyboard (Remotion compositions)
   → voiceover (ElevenLabs, single voice, conversational pace ~2.5 wps)
   → music bed (ElevenLabs Music, low-energy, ducks under VO)
@@ -50,9 +50,9 @@ brief
    - 115 s–end: CTA — try free, book a demo, sign up
 4. Save the beat sheet to `./video-out/<slug>/beats.md` and wait for approval. Then save the VO script to `./video-out/<slug>/script.md` (timestamped, 2.5 wps target); the `content-humanize` skill strips AI cadence from it before render.
 
-### Phase 2 — Screen-capture brief
+### Phase 2 — Screen capture
 
-For software explainers the user records the screen; a real product UI can't be generated. Produce a precise brief and save it to `./video-out/<slug>/screen-capture-brief.md`:
+A real product UI can't be generated, so a software explainer uses recordings of the live product. Write one entry per recording and save the brief to `./video-out/<slug>/screen-capture-brief.md`:
 
 ```markdown
 # Screen Capture Brief — <product>
@@ -67,7 +67,9 @@ For software explainers the user records the screen; a real product UI can't be 
 ## Recording 2 — …
 ```
 
-Wait for the user to drop recordings into `./video-out/<slug>/screen-cap/raw/` before continuing. Never skip this step for a software product.
+A web app reachable from this machine is recorded from a script, following the `video-screen-recording` skill: walk each flow with the browser tools, write a scenario with one chapter per entry, run `screen-record run scenario.mjs -o ./video-out/<slug>/screen-cap/raw/demo.mp4 --check` and look at the PNGs, then run it again without `--check` (`screen-record --help` documents the scenario format). Each recording comes with a `steps.json` timeline; use its chapter times to place the voiceover.
+
+A desktop or mobile app, or a web app that can't be reached or signed in to, is recorded by the user from the same brief: wait for the files in `./video-out/<slug>/screen-cap/raw/` before continuing. Never skip this step for a software product.
 
 ### Phase 3 — Motion-graphics storyboard
 
@@ -128,7 +130,7 @@ Default 16:9 master (1920×1080). On request, also:
 
 - Brief received: confirm length target (60 / 90 / 120 / 180 s), primary aspect, awareness stage and screen-capture availability.
 - Beat sheet drafted: wait for explicit approval before the full VO script.
-- Screen-capture brief drafted: hand off and wait for recordings.
+- Screen-capture brief drafted: record a reachable web app from a script; hand anything else to the user and wait for recordings.
 - Render complete: show the master cut; offer 9:16, 1:1 and muted-hero variants.
 - "Iterate": treat as a copy or data update and re-render via Remotion with minimal diffs.
 - When the user cannot be asked, default to 90 s 16:9; still stop for screen-capture recordings that can't be produced.
@@ -158,7 +160,7 @@ Default 16:9 master (1920×1080). On request, also:
 ## Checklist
 
 - [ ] AIDA beat sheet approved before the VO script.
-- [ ] Screen-capture brief delivered; recordings received for software products.
+- [ ] Screen-capture brief written; recordings made from a script or received from the user for software products.
 - [ ] No fake software UI; no cinematic AI video standing in for a demo.
 - [ ] One narrator voice, one music track, music fades in after 2 s.
 - [ ] Captions burned for sound-off viewing, `.srt` sidecar shipped.
@@ -170,5 +172,6 @@ Default 16:9 master (1920×1080). On request, also:
 - `video-hooks`, `ad-frameworks` — opening beat and AIDA structure.
 - `video-spec-sheet` — 16:9, 9:16 and 1:1 specs.
 - `video-captions` — captions for every cut-down.
+- `video-screen-recording` — scripted recordings of the live web app; `video-motion-graphics` — HTML motion graphics without React.
 - `content-voice`, `content-humanize` — brand voice; stripping AI cadence.
 - `content-disclosure` — AI voice and scene disclosures.
