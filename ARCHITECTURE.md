@@ -83,6 +83,8 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 | `kubernetes`          | kubernetes       | Kubernetes CLI (kubectl, helm)                        |
 | `svelte`              | svelte           | Svelte/SvelteKit documentation MCP server             |
 | `medical-reference`   | medical          | medical references (PubMed, FDA, WHO, RxNorm)         |
+| `producthunt-research` / `uneed-research` / `devhunt-research` | official hosted MCPs | Public launch listings, competitors and channel evidence; the launch workflow preloads the research skill |
+| `publish-producthunt` | Product Hunt | Account draft edits and approved submission; separate from launch research and never preloaded by the launch workflow |
 | `market-data`         | yfinance         | financial data (Yahoo Finance)                        |
 
 ---

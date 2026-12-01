@@ -14,11 +14,12 @@ max_cost    = 10.0   # runaway guard, not a target: checked after each step
 [[steps]]
 name    = "explore"
 role    = "founder"
-skills  = ["launch-opportunity-exploration"]
+skills  = ["launch-opportunity-exploration", "launch-directory-research"]
 session = "fresh"
 prompt  = """
 Explore the market opportunity for this idea: analyze the landscape, pain points,
-sentiment, and competitors with evidence.
+sentiment, and competitors with evidence. Cite comparable launches from directories
+that fit the audience; carry the listing URLs and dates into the validation.
 
 <idea>
 {{input}}

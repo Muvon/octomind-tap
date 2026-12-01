@@ -1,0 +1,15 @@
+# Capability: uneed-research
+# Provider: uneed
+# Title: Uneed Launch Research
+# Description: Search Uneed for recent launches, competing products, alternatives and community reviews to compare positioning and directory fit before launch.
+
+[roles.mcp]
+server_refs = ["uneed"]
+allowed_tools = ["uneed:search_products", "uneed:get_product", "uneed:get_recent_launches", "uneed:get_alternatives", "uneed:get_reviews", "uneed:get_trending"]
+
+[[mcp.servers]]
+name = "uneed"
+type = "http"
+url = "https://mcp.uneed.best/mcp"
+timeout_seconds = 60
+tools = ["search_products", "get_product", "get_recent_launches", "get_alternatives", "get_reviews", "get_trending"]

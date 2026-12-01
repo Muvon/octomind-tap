@@ -1,0 +1,15 @@
+# Capability: publish-producthunt
+# Provider: producthunt
+# Title: Product Hunt Launch Submission
+# Description: Create and edit a maker's Product Hunt draft, preview submission and schedule the approved launch on the official server. Requires Product Hunt sign-in.
+
+[roles.mcp]
+server_refs = ["producthunt-publish"]
+allowed_tools = ["producthunt-publish:get_launch_context", "producthunt-publish:list_my_launches", "producthunt-publish:get_launch", "producthunt-publish:start_launch", "producthunt-publish:update_launch", "producthunt-publish:submit_launch"]
+
+[[mcp.servers]]
+name = "producthunt-publish"
+type = "http"
+url = "https://mcp.producthunt.com/mcp"
+timeout_seconds = 60
+tools = ["get_launch_context", "list_my_launches", "get_launch", "start_launch", "update_launch", "submit_launch"]

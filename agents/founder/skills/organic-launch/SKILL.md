@@ -11,7 +11,7 @@ rules:
 
 ## Overview
 
-Build an organic launch plan for an existing product. Use supplied GTM and brand decisions to select channels, sequence the work, and choose measurable milestones. If those inputs are missing, establish the product, audience and stage, and state any assumptions. Verify current platform policies and limits before applying channel guidance. Give each action a metric or decision gate, exclude paid spend, and provide requested outreach as drafts only. Follow an explicit workflow output contract when one is given.
+Build an organic launch plan for an existing product. Use supplied GTM and brand decisions to select channels, sequence the work, and choose measurable milestones. If those inputs are missing, establish the product, audience and stage, and state any assumptions. Verify current platform policies and limits before applying channel guidance. End the plan with the selected directory, positioning, canonical URL, assets, timing and budget. On a subsequent submission request, use `producthunt-submission`, `uneed-submission` or `devhunt-submission` for the named destination. A greenlight is approval to plan, not to submit. Give each action a metric or decision gate, exclude paid spend, and provide requested outreach as drafts only. Follow an explicit workflow output contract when one is given.
 
 ## Procedure
 
