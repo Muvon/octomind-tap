@@ -1,7 +1,7 @@
 ---
 name: producthunt-submission
-title: "Product Hunt Drafts and Submission"
-description: "Prepare and update a maker's draft inside Product Hunt, check the submission preview and schedule a launch only after approval of the exact side effects."
+title: "Launch on Product Hunt: A Maker’s Checklist"
+description: "Prepare your Product Hunt launch draft, review the listing and launch date, and schedule it only after the maker approves the exact submission."
 license: Apache-2.0
 capabilities: publish-producthunt
 rules:

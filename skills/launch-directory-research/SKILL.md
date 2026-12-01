@@ -1,7 +1,7 @@
 ---
 name: launch-directory-research
-title: "Launch Directory Research"
-description: "Compare real launches on Product Hunt, Uneed and DevHunt to find competitors, identify audience fit and select a launch channel with cited evidence."
+title: "Compare Startup Directories for Your Product Launch"
+description: "Compare similar launches on Product Hunt, Uneed and DevHunt. Use dated listings, reviews and audience fit to decide where to launch your product."
 license: Apache-2.0
 domains: founder marketer
 capabilities: producthunt-research uneed-research devhunt-research

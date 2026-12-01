@@ -1,7 +1,7 @@
 # Capability: uneed-research
 # Provider: uneed
-# Title: Uneed Launch Research
-# Description: Search Uneed for recent launches, competing products, alternatives and community reviews to compare positioning and directory fit before launch.
+# Title: Uneed MCP: Research Launches and Product Reviews
+# Description: Explore recent and trending products on Uneed. Read reviews and compare alternatives to see how competing products are positioned before you launch.
 
 [roles.mcp]
 server_refs = ["uneed"]

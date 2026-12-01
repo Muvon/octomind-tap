@@ -1,7 +1,7 @@
 ---
 name: uneed-submission
-title: "Uneed Listing and Submission"
-description: "Prepare a Uneed listing from the launch kit, check for an existing product and guide submission through the official form with the maker's approval."
+title: "Submit Your Product to Uneed"
+description: "Check whether your product is already on Uneed, prepare the listing and review placement and timing before submitting through the maker's account."
 license: Apache-2.0
 capabilities: uneed-research browser
 rules:

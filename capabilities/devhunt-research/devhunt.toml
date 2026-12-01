@@ -1,7 +1,7 @@
 # Capability: devhunt-research
 # Provider: devhunt
-# Title: DevHunt Launch Research
-# Description: Explore recent DevHunt launches, developer tool listings, alternatives and top launches to evaluate a developer audience and comparable products.
+# Title: DevHunt MCP: Research Developer Tools
+# Description: Search DevHunt for developer tools, compare alternatives and check recent or top launches to see which products are reaching a developer audience.
 
 [roles.mcp]
 server_refs = ["devhunt"]

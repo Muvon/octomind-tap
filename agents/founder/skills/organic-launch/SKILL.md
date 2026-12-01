@@ -1,7 +1,7 @@
 ---
 name: organic-launch
-title: "Zero-Budget Organic Launch Planning"
-description: "Plan an organic launch on zero budget with audience-fit channels, community participation, credible proof, and a sequenced first-user playbook."
+title: "Product Launch Checklist for a Zero-Budget Launch"
+description: "Build a product launch plan without paid promotion. Choose channels, check Show HN readiness and map launch-week tasks to measurable first-user goals."
 license: Apache-2.0
 rules:
   - match((?i)\b(zero[ -]budget|no[ -]budget|without (spending|paid ads))\b.{0,50}\b(launch|organic growth|first users)\b)

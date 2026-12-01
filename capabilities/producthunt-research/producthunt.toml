@@ -1,7 +1,7 @@
 # Capability: producthunt-research
 # Provider: producthunt
-# Title: Product Hunt Launch Research
-# Description: Research public Product Hunt launches, alternatives, leaderboard positions and comment threads to compare competitors and assess audience fit.
+# Title: Product Hunt MCP: Leaderboards and Alternatives
+# Description: Research competing launches with the Product Hunt MCP. Compare profiles, check leaderboard positions and read comment threads for audience feedback.
 
 [roles.mcp]
 server_refs = ["producthunt"]

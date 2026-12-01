@@ -1,7 +1,7 @@
 ---
 name: devhunt-submission
-title: "DevHunt Listing and Submission"
-description: "Prepare a developer tool for DevHunt, verify the listing and launch-week options, and guide submission through the maker's account after approval."
+title: "List Your Developer Tool on DevHunt"
+description: "Prepare a DevHunt listing with a demo and developer use case. Compare a free listing with a paid launch week before approving the maker's submission."
 license: Apache-2.0
 capabilities: devhunt-research browser
 rules:

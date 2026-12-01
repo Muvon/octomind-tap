@@ -1,7 +1,7 @@
 ---
 name: betalist-submission
-title: "BetaList Draft and Founder Handoff"
-description: "Prepare a BetaList startup listing and create an approved draft through the Agent API. Hand the founder a private claim link for review and payment."
+title: "Submit Your Startup to BetaList"
+description: "Prepare a BetaList listing and create a draft after approval. The founder gets a private link to claim it, choose a plan and pay before editorial review."
 license: Apache-2.0
 compatibility: "Python 3 and network access to betalist.com for remote drafts."
 capabilities: shell
