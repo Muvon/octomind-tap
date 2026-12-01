@@ -1,6 +1,6 @@
 # Open Graph card layouts
 
-Two worked layouts for a website link preview, both 1200x630 (1.91:1), one self-contained HTML file each:
+Two worked layouts for a website link preview, both 1200x630 (1.91:1), one HTML file per layout plus the sibling SVG assets:
 
 | File | Lead | Use it when |
 |------|------|-------------|
@@ -33,9 +33,9 @@ Both layouts keep all text and the mark inside the 6vmin margin and the 2:1 band
 ## Render
 
 ```bash
-html-render shot og-card-headline.html -o out --size 1200x630 --size 600x315
-html-render shot og-card-product.html  -o out --size 1200x630 --size 600x315
-html-render shot og-card-headline.html -o out/guides --size 1200x630 --style '.crop-guide{display:block}'
+html-render shot og-card-headline.html -o out --scale 1 --size 1200x630 --size 600x315
+html-render shot og-card-product.html  -o out --scale 1 --size 1200x630 --size 600x315
+html-render shot og-card-headline.html -o out/guides --scale 1 --size 1200x630 --style '.crop-guide{display:block}'
 ```
 
 `600x315` is the feed check: the layouts size type in `vmin`, so that render is the 1200x630 card at half size. `--style` reveals the crop guide: green is the centre 630x630 square, blue the 2:1 band an X large card shows.

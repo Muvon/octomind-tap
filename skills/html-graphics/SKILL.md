@@ -99,7 +99,7 @@ Crops:
 
 | Surface | What is shown | What must survive |
 |---------|---------------|-------------------|
-| Facebook Feed, LinkedIn | 1.91:1, uncropped at this ratio | The whole card, inside the 6vmin margin |
+| Facebook Feed, LinkedIn | Start with a 1.91:1 composition; verify the actual placement | The whole card, inside the 6vmin margin |
 | X `summary_large_image` | 2:1: a 1200x630 card loses about 15 px at top and bottom | The brand row and the footer, which sit inside the 2:1 band |
 | X `summary`, chat thumbnails | A small square or near-square crop of the centre | Nothing readable: put the card's meaning in the artwork, and prefer `summary_large_image` |
 
@@ -109,18 +109,19 @@ Render at the upload size and at feed size, from the copied files:
 
 ```bash
 mkdir -p graphics-out/og-ab/src
-html-render shot graphics-out/og-ab/src/og-card-headline.html -o graphics-out/og-ab --size 1200x630 --size 600x315
-html-render shot graphics-out/og-ab/src/og-card-product.html  -o graphics-out/og-ab --size 1200x630 --size 600x315
-html-render shot graphics-out/og-ab/src/og-card-headline.html -o graphics-out/og-ab/guides --size 1200x630 \
+html-render shot graphics-out/og-ab/src/og-card-headline.html -o graphics-out/og-ab --scale 1 --size 1200x630 --size 600x315
+html-render shot graphics-out/og-ab/src/og-card-product.html  -o graphics-out/og-ab --scale 1 --size 1200x630 --size 600x315
+html-render shot graphics-out/og-ab/src/og-card-headline.html -o graphics-out/og-ab/guides --scale 1 --size 1200x630 \
   --style '.crop-guide{display:block}'
 ```
 
-`600x315` is the feed check: type is sized in `vmin`, so this render is the 1200x630 card at half size. Open both heads at 100% and decide then; a headline that needs enlarging at 600 wide is too long. Upload the 1200x630 PNG and point the page at it with an absolute URL:
+`--scale 1` makes the exported PNG dimensions match the CSS viewport and the declared metadata. `600x315` is the feed check: type is sized in `vmin`, so this render is the 1200x630 card at half size. Open both feed renders at 100% and decide then; a headline that needs enlarging at 600 wide is too long. Upload the 1200x630 PNG and point the page at it with an absolute URL:
 
 ```html
 <meta property="og:image" content="https://example.com/og/corvid.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Corvid’s ‘Every decision, out of the chat log’ headline beside a table of decisions, owners and status.">
 <meta name="twitter:card" content="summary_large_image">
 ```
 
