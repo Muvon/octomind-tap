@@ -85,10 +85,10 @@ The card a website shows when its URL is shared is the page's `og:image`: 1200x6
 
 | Layout | What leads | Use it when |
 |--------|-----------|-------------|
-| `assets/og-cards/headline.html` | One claim, set large over a dark field | The claim is the differentiator, or the product would not be recognised from a screenshot out of context |
-| `assets/og-cards/product.html` | A light product window bleeding off the right and bottom edges | The interface is the proof: a dashboard, editor, map or timeline |
+| `assets/og-card-headline.html` | One claim, set large over a dark field | The claim is the differentiator, or the product would not be recognised from a screenshot out of context |
+| `assets/og-card-product.html` | A light product window bleeding off the right and bottom edges | The interface is the proof: a dashboard, editor, map or timeline |
 
-Both use the same fictional brand and claim, so a side-by-side render compares artwork, not copy. Edit the text in the markup, the colours in `:root`, the mark in `img/mark.svg`, and in the product layout the screenshot in `img/product-ui.svg`. The assets are original and Apache-2.0; `assets/og-cards/README.md` records that and the replacement steps.
+Both use the same fictional brand and claim, so a side-by-side render compares artwork, not copy: run them as one A/B pair and change nothing else between them. Edit the text in the markup, the colours in `:root`, the mark in `og-card-mark.svg`, and in the product layout the screenshot in `og-card-product-ui.svg`. The files are listed under Skill Resources with absolute paths; copy the two layouts and both SVGs into `graphics-out/og-ab/src/` before editing. They are original and Apache-2.0; `assets/og-card-notes.md` records that and the replacement steps.
 
 - Headline: two or three lines, at 12.4vmin in the headline layout or 6.6vmin in the product layout's 40% text column. Both examples are deliberately long: shorten the copy rather than shrink the type.
 - Supporting line: one sentence, at most two lines. The footer carries the domain and one short qualifier, not a call to action.
@@ -105,12 +105,13 @@ Crops:
 
 `.crop-guide` in both files draws those bounds: green is the centre 630x630 square, blue the 2:1 band. Reveal it with `--style '.crop-guide{display:block}'`, render, and move anything readable that falls outside the blue frame. Platform crops and caches change: re-check the live unfurl in each platform's debugger after publishing.
 
-Render at the upload size and at feed size:
+Render at the upload size and at feed size, from the copied files:
 
 ```bash
-html-render shot assets/og-cards/headline.html -o graphics-out/og-ab --size 1200x630 --size 600x315
-html-render shot assets/og-cards/product.html  -o graphics-out/og-ab --size 1200x630 --size 600x315
-html-render shot assets/og-cards/headline.html -o graphics-out/og-ab/guides --size 1200x630 \
+mkdir -p graphics-out/og-ab/src
+html-render shot graphics-out/og-ab/src/og-card-headline.html -o graphics-out/og-ab --size 1200x630 --size 600x315
+html-render shot graphics-out/og-ab/src/og-card-product.html  -o graphics-out/og-ab --size 1200x630 --size 600x315
+html-render shot graphics-out/og-ab/src/og-card-headline.html -o graphics-out/og-ab/guides --size 1200x630 \
   --style '.crop-guide{display:block}'
 ```
 
