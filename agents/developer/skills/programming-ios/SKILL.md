@@ -1,7 +1,7 @@
 ---
 name: programming-ios
-title: "iOS Development Best Practices"
-description: "iOS app practices: state ownership, SwiftUI and UIKit integration, persistence, lifecycle, platform services. Use when building or reviewing iPhone apps."
+title: "iOS App Development with SwiftUI and UIKit"
+description: "Build and review iPhone and iPad apps with SwiftUI and UIKit. Test state restoration, persistence and performance on the devices your app supports."
 license: Apache-2.0
 compatibility: "Requires Xcode and the project's supported iOS SDK/deployment target; newer frameworks require availability checks."
 capabilities: programming-swift

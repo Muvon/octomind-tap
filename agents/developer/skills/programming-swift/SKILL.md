@@ -1,7 +1,7 @@
 ---
 name: programming-swift
-title: "Swift Development Best Practices"
-description: "Swift practices: value semantics, API design, actor isolation, task ownership, package compatibility. Use when writing or reviewing Swift code."
+title: "Swift Programming: Concurrency and Packages"
+description: "Review Swift concurrency, actor isolation and task ownership. Check API design and Swift Package Manager compatibility against your supported toolchain."
 license: Apache-2.0
 compatibility: "Requires the project's Swift toolchain; newer features are gated by compiler, language mode, and target platform."
 capabilities: programming-swift

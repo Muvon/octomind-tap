@@ -1,7 +1,7 @@
 ---
 name: programming-osx
-title: "macOS App Development Best Practices"
-description: "macOS app practices: window and command ownership, AppKit and SwiftUI, sandboxed file access, distribution. Use when building or reviewing Mac apps."
+title: "macOS App Development with SwiftUI and AppKit"
+description: "Build native Mac apps with SwiftUI and AppKit. Review window restoration, keyboard commands, sandboxed file access and distribution before release."
 license: Apache-2.0
 compatibility: "Requires Xcode and the project's supported macOS SDK/deployment target; signing tools for distribution."
 capabilities: programming-swift

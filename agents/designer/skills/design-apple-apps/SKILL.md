@@ -1,7 +1,7 @@
 ---
 name: design-apple-apps
-title: "Native Apple App Design: iPhone, iPad and Mac"
-description: "Design and review native iOS, iPadOS and macOS app flows against Apple’s Human Interface Guidelines, with input, layout and acceptance tests."
+title: "iOS App Design: iPhone, iPad and Mac"
+description: "Review native app flows against Apple Human Interface Guidelines. Check touch targets on iPhone, resizable iPad layouts and keyboard focus on Mac."
 license: Apache-2.0
 rules:
   - match((?i)\b(?:design|redesign|prototype|review|critique|adapt)\b.{0,45}\b(?:app|flow|screen|layout|interface|navigation|toolbar|ui|ux)\s+(?:for|on|to)\s+(?:the\s+)?(?:iphone|ipad|ios|ipados|mac|macos)\b)
