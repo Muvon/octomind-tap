@@ -21,17 +21,17 @@ rules:
 
 ## Overview
 
-A landing page has one job: turn a stranger into a buyer or trial user; everything else is decoration. This skill covers a token-level design system with automatic dark/light mode, a section order that walks visitors to the buy decision, copy rules against AI-generic language, and the SEO/structured-data baseline.
+Build for one stated visitor decision: buy, try, book, register or investigate. Use the approved visual direction; the software sales page below is a worked example, not a template for every brand. For art direction and motion choices, use `landing-page-design`.
 
 Pair with `content-voice`, which owns how the words sound; this skill owns structure, design system and conversion mechanics.
 
 ## Tech Stack Baseline
 
-Use the lightest stack: heavy frameworks slow time-to-interactive, hurt SEO and add maintenance to what should be ~80% prerendered HTML.
+Keep the site's existing stack. Serve the offer, proof and CTA in the initial HTML; hydrate only interactions that need it.
 
-Recommended: SvelteKit + adapter-static (or Astro) for prerendered HTML (zero JS on most pages, full SEO, instant LCP); plain CSS custom properties + `prefers-color-scheme` for free theming; system font stack `system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` (zero font load, native feel); TypeScript in `<script>`; Vite; Cloudflare Pages or Vercel (static + edge functions).
+Recommended: SvelteKit + adapter-static (or Astro) for prerendered HTML (supports static HTML with little client JavaScript); plain CSS custom properties + `prefers-color-scheme` for free theming; system font stack `system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` (zero font load, native feel); TypeScript in `<script>`; Vite; Cloudflare Pages or Vercel (static + edge functions).
 
-Avoid unless needed: React + Next.js for a marketing site (hydration cost); Tailwind for a single-domain landing (class soup, scattered tokens); GSAP or Framer Motion for fade-ins (CSS does it in 4 lines); web fonts (system fonts beat 90% of imports on Apple devices); Radix, shadcn and other component libraries (landing pages need brand-specific UI).
+Don't introduce a framework or animation library for a single reveal. If display type is essential to the direction, subset the licensed font, provide a metrically suitable fallback and check layout shift.
 
 ## Design System (Single Source of Truth)
 
@@ -41,7 +41,8 @@ All tokens live in one CSS file as `:root` custom properties read via `var(--tok
 
 ```css
 :root {
-  /* Neutrals — Apple-style cold grays */
+  /* Example palette; replace with the approved direction. */
+  --white: #ffffff;
   --gray-50: #fbfbfd;
   --gray-100: #f5f5f7;
   --gray-200: #e8e8ed;
@@ -58,8 +59,8 @@ All tokens live in one CSS file as `:root` custom properties read via `var(--tok
   --accent-100: #dbe4ff;
   --accent-200: #bfcfff;
   --accent-400: #6d8aff;
-  --accent-500: #4a6cf7;  /* primary — buttons, links */
-  --accent-600: #3451d1;  /* hover */
+  --accent-500: #3451d1;  /* primary — buttons, links */
+  --accent-600: #293fa4;  /* hover */
 
   /* Semantic — what components reference */
   --bg: var(--white);
@@ -67,10 +68,10 @@ All tokens live in one CSS file as `:root` custom properties read via `var(--tok
   --card-bg: var(--white);
   --text-primary: var(--gray-900);
   --text-secondary: var(--gray-600);
-  --text-muted: var(--gray-500);
+  --text-muted: var(--gray-600);
   --border: var(--gray-200);
   --border-light: var(--gray-100);
-  --on-accent: #ffffff;  /* does NOT invert */
+  --on-accent: #ffffff;  /* pair with the fill, not the page */
   --nav-bg: rgba(255, 255, 255, 0.72);
 
   --green-500: #30d158;  /* privacy/security trust signals */
@@ -104,7 +105,7 @@ All tokens live in one CSS file as `:root` custom properties read via `var(--tok
 
 ## Automatic Dark/Light Mode
 
-Non-negotiable. Implement once at the token level — components shouldn't know which mode they're in.
+For each supported theme, define paired foreground/background tokens; keep the chosen brand direction rather than automatically inverting photographs.
 
 ```css
 @media (prefers-color-scheme: dark) {
@@ -114,11 +115,13 @@ Non-negotiable. Implement once at the token level — components shouldn't know 
     --card-bg: #111113;
     --text-primary: #f5f5f7;
     --text-secondary: #a1a1a6;
-    --text-muted: #6e6e73;
+    --text-muted: #a1a1a6;
     --border: #2a2a2e;
     --border-light: #1c1c1f;
     --nav-bg: rgba(0, 0, 0, 0.72);
-    --accent-500: #6d8aff;  /* brighter for contrast */
+    --accent-500: #a7b7ff;
+    --accent-600: #bcc8ff;
+    --on-accent: #14172a;
     --shadow-md: 0 4px 12px rgba(0,0,0,0.4);  /* heavier on dark */
     --shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
   }
@@ -127,7 +130,7 @@ Non-negotiable. Implement once at the token level — components shouldn't know 
 
 Rules:
 - Never hardcode colors in components.
-- `--on-accent` does NOT invert — text on a colored button stays white in both modes.
+- Test `--on-accent` against the actual button fill in every theme and state; white on a light accent can fail.
 - Test both modes; dark reveals contrast bugs. Component-specific values (e.g. a `rgba(0,0,0,0.4)` overlay) need dark overrides inside the component.
 - Match the OS chrome:
   ```html
@@ -139,11 +142,11 @@ Rules:
 
 ## Section Anatomy (Top to Bottom)
 
-The page is a sales conversation; each section answers the next objection.
+Example: a downloadable software product. Select sections by the visitor's unanswered questions rather than building all fourteen. A service may need just a claim, one case, terms and booking; a launch may need one proof frame and a date.
 
 1. Nav — fixed, ~56px; logo + 1–3 links + one accent CTA pill; `backdrop-filter: blur(20px)` on a translucent background; border/shadow appears on scroll. Mobile: smaller paddings, no hamburger unless > 5 items.
 
-2. Hero — conversion is decided here.
+2. Hero — establish the offer and the next step.
    - Badge above headline: tiny, uppercase, muted context tag ("macOS 14+ · Apple Silicon").
    - Headline: `clamp(2.5rem, 6vw, 3.5rem)`, weight 700, letter-spacing -0.035em, line-height 1.08, `text-wrap: balance` (Baseline 2024) instead of `<br>`.
    - Subtitle: one sentence, ≤ ~30 words, `--text-lg`, `--text-secondary`, naming 2–3 features.
@@ -161,7 +164,7 @@ The page is a sales conversation; each section answers the next objection.
 
 7. Pricing — two+ cards: yours (highlighted, "Best Value" badge) vs the alternative (cloud subscription): price (`--text-4xl`), period ("once" vs "/month"), year-2 cost line (the kicker), checkmarks (you) vs X marks (them).
 
-8. Competitor table — feature-by-feature vs named competitors, your column on `--accent-50`, strikethrough promo prices, cost-after-2-years row in a heavier border. Often the highest-converting section.
+8. Competitor table — feature-by-feature vs named competitors, your column on `--accent-50`, strikethrough promo prices, cost-after-2-years row in a heavier border. Use only when comparisons help the decision and the underlying terms are verifiable.
 
 9. Stats (if applicable) — one big number ("150x realtime") with a simple you-vs-them bar chart.
 
@@ -169,7 +172,7 @@ The page is a sales conversation; each section answers the next objection.
 
 11. About / made by — "Built by [team] in [city]. Selectively shipped." plus company link.
 
-12. FAQ — 8–12 questions in `<details name="faq">`: zero JS, accessible, exclusive accordion via shared `name` (Baseline 2024). Animating open state (`::details-content` + `interpolate-size`) isn't cross-browser in 2026 — enhancement only. Cover: what it is (headline echoed differently), privacy/data, platform/requirements, free trial, pricing, how each major feature works, objections ("What if X doesn't work?"), refund/cancellation.
+12. FAQ — actual unanswered questions in `<details name="faq">`: zero JS, accessible, exclusive accordion via shared `name` (Baseline 2024). Animating open state (`::details-content` + `interpolate-size`) isn't cross-browser in 2026 — enhancement only. Cover: what it is (headline echoed differently), privacy/data, platform/requirements, free trial, pricing, how each major feature works, objections ("What if X doesn't work?"), refund/cancellation.
 
 13. Footer CTA — same CTA and trust line under a different, summarizing headline ("Local. Fast. Yours.").
 
@@ -179,7 +182,7 @@ The page is a sales conversation; each section answers the next objection.
 
 One primary action, zero or one secondary; equal-weight CTAs = no CTA.
 
-1. Primary — accent-filled pill, white text, for the conversion goal (Download, Buy, Sign up); same label and color in Nav, Hero and Footer CTA.
+1. Primary — high-contrast action in the chosen style, for the conversion goal (Download, Buy, Sign up); same label and color in Nav, Hero and Footer CTA.
 2. Secondary — outline pill (accent border + text) for alternate paths (Learn more, Buy after free trial), different label.
 3. Tertiary — text links, underline on hover.
 
@@ -194,8 +197,8 @@ Rules:
 - Compare against the alternative (subscription vs one-time, tool vs status quo, you vs named competitors) with visible math: "$49 vs $200 over 2 years".
 - Specific over abstract: "150x realtime" beats "blazingly fast", "$24.50 with VEXT50" beats "Save big". Every claim should be checkable.
 - Layer trust throughout: requirements badge in hero, "No credit card" in trial copy, privacy section mid-page, real screenshots, company name + jurisdiction in footer.
-- Explicit trial limits: "100 dictations, 50 notes, 10 meeting recordings — no credit card" outperforms "Try free".
-- Real urgency only (pulsing dot pill, deadline date, strikethrough price). Fake countdowns or deadlines kill trust, and regulators treat fake scarcity as a deceptive dark pattern.
+- Explicit trial limits: "100 dictations, 50 notes, 10 meeting recordings — no credit card" sets clearer expectations than "Try free"; measure completion rather than assuming uplift.
+- Real urgency only (a verified deadline or a documented price change). Fake countdowns or deadlines kill trust, and regulators treat fake scarcity as a deceptive dark pattern.
 
 ## Copy Rules (on top of `content-voice`)
 
@@ -272,39 +275,23 @@ One error component (`+error.svelte`, `error.tsx` or equivalent) branching on `s
 - Static sites emit `404.html` from the same component (SvelteKit: `adapter({ fallback: '404.html' })`); Cloudflare Pages, Netlify, Vercel and S3 serve it for unknown routes.
 - Don't: timed auto-redirects, a search box with no backend, stock "lost robot" art, blaming the user ("You typed the wrong URL").
 
-## Animation (Restrained)
+## Animation (Progressive Enhancement)
 
-Default to none; add only when it serves communication.
-
-```js
-const observer = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
-  { threshold: 0.1 }
-);
-document.querySelectorAll('.animate-on-scroll').forEach((el) => observer.observe(el));
-```
+Keep the hero, offer and final state visible before scripts run. For a below-fold diagram, motion can connect two visible steps without hiding either. This example animates only a decorative connector in response to user intent; the labels and link always work:
 
 ```css
-.animate-on-scroll { opacity: 0; transform: translateY(20px);
-  transition: opacity 0.6s ease, transform 0.6s ease; }
-.animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) {
-  .animate-on-scroll { opacity: 1; transform: none; transition: none; }
+.step-link .arrow { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .step-link .arrow { transition: transform 160ms ease-out; }
+  .step-link:is(:hover, :focus-visible) .arrow { transform: translateX(.2em); }
 }
-@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.4); } }
-.dot { animation: pulse 1.6s ease-in-out infinite; }  /* live indicators: recording, launch promo */
 ```
 
-Rules:
-- Use sparingly — every section animating is annoying.
-- Never animate above-the-fold content, and never start the LCP element at `opacity: 0`.
-- Same-document View Transitions are Baseline since Oct 2025, fine for state changes. Scroll-driven animations (`animation-timeline`) lack stable Firefox in 2026: only inside `@supports (animation-timeline: view())`, IntersectionObserver as default.
-- Honour `prefers-reduced-motion: reduce`.
-- Hover: buttons `translateY(-1px)` + accent shift; cards `translateY(-2px)` + shadow upgrade; links color shift only, no underline-fade gimmicks.
+Keep the arrow out of the accessible name with `aria-hidden="true"`. For a state change, update content and focus even if `document.startViewTransition` is absent or motion is reduced. For scroll-linked decoration, feature-detect the timeline used and keep native scrolling; don't hide elements waiting for IntersectionObserver. Verify the CTA with JS off and motion reduction on. For a demo, prefer a poster and user-initiated playback; provide a visible keyboard-operable pause control and the same information in text or stills.
 
 ## Responsive Rules
 
-Two breakpoints cover ~95% of cases: `@media (max-width: 768px)` (tablet) and `@media (max-width: 640px)` (mobile).
+Add a breakpoint where the content stops working: a headline clips, a comparison loses its labels or navigation wraps into the CTA. Check between breakpoints with long real content.
 
 - 3-column grids → 1 column on mobile, max-width 480px centered; 2-column feature blocks stack on tablet, both full-width.
 - Components living in different column widths (pricing cards, feature blocks) can use container queries (`@container`, Baseline since 2023).
@@ -324,7 +311,7 @@ Google judges Core Web Vitals on field data at p75, mobile and desktop separatel
 
 ## Accessibility (WCAG 2.2 AA)
 
-WCAG 2.2 AA is the bar; the EU European Accessibility Act has effectively required it for consumer e-commerce and services since 28 June 2025.
+Use WCAG 2.2 AA as a design target. A spot check does not establish conformance or determine which laws apply.
 
 - Contrast: 4.5:1 body text, 3:1 large text and UI boundaries, in both themes.
 - Focus: visible ring on every interactive element, never hidden behind the sticky nav (2.4.11) — set `scroll-padding-top: var(--nav-height)` on `html`.
@@ -352,7 +339,7 @@ Every field costs conversions; ask only what the next step needs — usually jus
 - CTA buried below 4 sections
 - AI-sounding copy (see `content-voice`)
 - Scroll-jacking the wheel event; hiding nav on scroll (visitors lose orientation)
-- Non-essential analytics cookies — cookieless analytics avoids the EU consent banner; otherwise consent comes first
+- Non-essential tracking before resolving the site's privacy and consent requirements; a cookieless implementation is not a legal determination
 
 ## When to Break the Rules
 
@@ -384,14 +371,14 @@ Comparison row:
 ## Pre-Ship Checklist
 
 - [ ] Hero passes the 3-second test: what it is and what to do
-- [ ] Primary CTA visible without scrolling on a 13" laptop
+- [ ] The next action is identifiable on desktop and mobile without hiding essential terms
 - [ ] Dark mode tested — no contrast bugs
-- [ ] Mobile tested at 375px and 414px
+- [ ] Reflow at 320 CSS px, long copy, touch and intermediate widths checked
 - [ ] All copy passes `content-voice` rules (no dead vocabulary)
 - [ ] New-tab links use `target="_blank"` (`noopener` is now default; `rel="noreferrer"` only to hide the referrer)
-- [ ] Every image has descriptive `alt`
+- [ ] Informative images have descriptive `alt`; decorative images use empty `alt`
 - [ ] Published URL passes the bundled preview check; actual platform preview checked for crop and stale content, or explicitly marked pending
-- [ ] Lighthouse lab: Performance ≥ 95, SEO 100, Accessibility 100; field data (when available) passes LCP, INP and CLS at p75
+- [ ] Lab trace recorded; report field LCP, INP and CLS at p75 when available. Automated scores do not establish accessibility or conversion
 - [ ] Keyboard-only pass: every control reachable, focus visible and never under the sticky nav; usable at 200% zoom
 - [ ] Tested on an actual mobile device (not just DevTools)
 - [ ] No console errors in production build
@@ -399,4 +386,4 @@ Comparison row:
 - [ ] 404 page exists and matches brand
 - [ ] Sitemap.xml lists every page
 - [ ] Canonical URL set on every page
-- [ ] At least one trust signal in hero, one mid-page, one footer
+- [ ] Proof is real, attributable and close to the claim it supports
