@@ -6,9 +6,10 @@ license: Apache-2.0
 compatibility: "Requires Xcode and the project's supported iOS SDK/deployment target; newer frameworks require availability checks."
 capabilities: programming-swift
 rules:
-  - content(uikit)
-  - match((?i)(^|\b(please|you|lets|let's|to|and|then)\s+)(implement|refactor)\w*\b|\b(compil(e|es|ed|er|ing|ation)|build\s+(error|fail\w*|break\w*)|panic\w*|stack\s*trace|traceback|segfault|unit\s+tests?|(fix|debug)\s+(the\s+|this\s+|a\s+)?(bug|build|crash|error|test|failure)s?|write\s+(a\s+|the\s+)?(function|test|module|class|method|struct)|add\s+(a\s+|an\s+)?(function|method|endpoint|field|test)|\w+\.(swift))\b) file(*.xcodeproj)
-  - match((?i)\b(ios|iphone|ipad)\b.{0,30}\b(apps?|sdk|simulator|xcode|testflight|app\s+store)\b)
+  - match((?i)\b(?:build|implement|develop|debug|fix|test|profile|review|port|ship|create|make|update|write|optimi[sz]e)\b.{0,65}\b(?:ios|ipados|iphone|ipad)\s+(?:(?:native|mobile|swiftui)\s+)?(?:app(?:lication)?s?|screens?|widgets?|views?|simulator|windows?)\b)
+  - match((?i)\b(?:build|implement|develop|debug|test|port|ship|create|make|write|adapt)\b.{0,45}\b(?:apps?|screens?|views?|widgets?)\s+(?:for|to|on)\s+(?:the\s+)?(?:ios|ipados|iphone|ipad)\b)
+  - match((?i)\buikit\b.{0,45}\b(?:views?|controllers?|layout|integration|bug|tests?|crash|focus|window|refactor)\b|\b(?:implement|debug|fix|migrate|bridge|refactor)\b.{0,50}\buikit\b)
+  - match((?i)\b(?:ios|ipados|iphone|ipad)\s+(?:app\s+)?(?:development|implementation|lifecycle|deployment|sdk|crash|migration|performance|restoration)\b)
 ---
 
 ## Overview
@@ -21,7 +22,7 @@ Views render state; owners decide its lifetime. Durable data, scene state, and t
 
 ## Platform gate
 
-As of 2026-11: Xcode 27 (Swift 6.4 compiler, iOS 27 SDK, requires macOS Tahoe 26.6+) is the stable release; Xcode 27.2 (released 2026-10-29) is the current point release and 27.3 is in beta. Check the selected Xcode, language/isolation settings, minimum OS, entitlements, and framework availability before adding APIs. Treat iOS 27-only APIs as gated by `#available` unless the deployment target is 27.
+December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and iOS and iPadOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `IPHONEOS_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. Gate the actual symbol, including minor versions, and exercise the fallback on the oldest supported runtime.
 
 Observation and SwiftData require iOS 17+; NavigationStack requires iOS 16+. Use `#available` only where supported older systems need a deliberate compatible implementation. Do not add speculative fallback trees for unsupported OS versions, or raise minimum deployment versions as incidental cleanup. Recheck Apple's live SDK submission requirements when preparing a release.
 
@@ -50,6 +51,13 @@ Observation and SwiftData require iOS 17+; NavigationStack requires iOS 16+. Use
 - App Intents and widgets run with their own lifecycle constraints. Revalidate authorization and durable state; don't depend on an open app scene or in-memory singleton.
 - Request permissions at the relevant user action. Handle denial explicitly and store secrets in Keychain; inspect required-reason APIs and SDK privacy manifests for the actual dependencies.
 - Use existing unit tests for state transitions and focused UI tests for user flows. Previews aid inspection but are not assertions. Verify device-only integration separately from simulator behavior.
+
+## Prove the primary flow
+
+- For a primary/detail layout that must survive rotation or iPad window resizing, consider [ArrangementView](https://developer.apple.com/documentation/swiftui/arrangementview) on iOS/iPadOS 27.1+. Keep a working split/stack layout below that version. Resize mid-edit: selection, draft text and the keyboard focus should survive. A custom toolbar must not obscure a system-reserved region.
+- Test one complete journey from a fresh install and one after upgrading a populated store. Cover interrupted edits, denied permissions, offline retry and relaunch. Run the relevant scheme on both the minimum supported simulator and a current runtime; distinguish those results from a real-device pass.
+- Pick a measurable user symptom (cold launch to first interaction, scrolling hitches, or battery use). Establish a baseline in a release configuration on representative hardware. Use Instruments to locate the bottleneck, replay the same workload and record the before/after result; simulator timing alone is not device evidence.
+- Before a TestFlight or App Store handoff, check the [current upload requirements](https://developer.apple.com/support/upcoming-requirements/), archive the intended scheme and review privacy declarations against actual data collection. Keep archive validation, on-device checks and uploading separate.
 
 ## Example
 
@@ -86,6 +94,7 @@ Creating `Draft()` inside `body` would lose the intended owner and stable lifeti
 
 ## References
 
+- [Apple release feed](https://developer.apple.com/news/releases/rss/), [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) and [measuring app performance](https://developer.apple.com/documentation/xcode/improving-your-app-s-performance).
 - [Xcode/SDK matrix](https://developer.apple.com/xcode/system-requirements)
 - [Observation migration](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro)
 - [Task cancellation](https://developer.apple.com/documentation/swift/task/cancel())

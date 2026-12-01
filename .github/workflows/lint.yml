@@ -42,6 +42,9 @@ jobs:
       - name: Lint all skills
         run: bash scripts/lint-skills.sh
 
+      - name: Test native Apple app skill routing
+        run: python3 scripts/test-apple-skill-routing.py
+
       - name: Lint all dep scripts
         run: bash scripts/lint-deps.sh
 

@@ -6,9 +6,10 @@ license: Apache-2.0
 compatibility: "Requires Xcode and the project's supported macOS SDK/deployment target; signing tools for distribution."
 capabilities: programming-swift
 rules:
-  - content(appkit)
-  - content(cocoa)
-  - match((?i)\b(mac|macos|osx)\b.{0,30}\b(apps?|sdk|menu\s*bar|notariz\w*|sandbox\w*)\b)
+  - match((?i)\b(?:build|implement|develop|debug|fix|test|profile|review|port|ship|create|make|update|write|optimi[sz]e)\b.{0,65}\b(?:mac|macos|osx|mac\s+os)\s+(?:(?:native|desktop|swiftui|menu[- ]bar)\s+)?(?:app(?:lication)?s?|screens?|widgets?|views?|windows?)\b)
+  - match((?i)\b(?:build|implement|develop|debug|test|port|ship|create|make|write|adapt)\b.{0,45}\b(?:apps?|screens?|views?|widgets?|windows?)\s+(?:for|to|on)\s+(?:the\s+)?(?:mac|macos|osx|mac\s+os)\b)
+  - match((?i)\bappkit\b.{0,45}\b(?:views?|controllers?|layout|integration|bug|tests?|crash|focus|window|refactor)\b|\b(?:implement|debug|fix|migrate|bridge|refactor)\b.{0,50}\bappkit\b)
+  - match((?i)\b(?:mac|macos|osx|mac\s+os)\s+(?:app\s+)?(?:development|implementation|lifecycle|deployment|sdk|crash|migration|performance|restoration)\b)
 ---
 
 ## Overview
@@ -21,7 +22,7 @@ A Mac app may have many independently focused windows and continue running with 
 
 ## Platform gate
 
-As of 2026-11: Xcode 27 (Swift 6.4 compiler, macOS 27 SDK, runs on macOS Tahoe 26.6+) is the stable release; Xcode 27.2 (released 2026-10-29) is the current point release and 27.3 is in beta. Bundled helpers built with non-Apple toolchains carry their own minimum macOS (for example, Go 1.27 binaries require macOS 13+); check it against the app's deployment target. Apple's compatibility table distinguishes compiler, build SDK, host OS, and deployment target. Check these independently before adopting APIs; use actual symbol availability, not the installed machine's OS, as the minimum-version contract.
+December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and macOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `MACOSX_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. Gate the actual symbol, including minor versions, and exercise the fallback on the oldest supported runtime.
 
 MenuBarExtra, NavigationSplitView, and SMAppService are available from macOS 13; Observation and SwiftData from macOS 14. Keep a supported AppKit implementation when it fits. Avoid speculative compatibility layers or raising deployment targets just to use a newer spelling.
 
@@ -50,6 +51,12 @@ MenuBarExtra, NavigationSplitView, and SMAppService are available from macOS 13;
 - Don't add privileged helpers or system extensions unless the requested feature requires their privileges. Entitlement eligibility and approval flow must be verified for the actual extension type.
 - For direct distribution, follow Developer ID signing, hardened runtime, notarization, and ticket stapling requirements for the artifact. Sign nested code correctly and test the delivered package on a clean machine; local development launch does not prove Gatekeeper behavior.
 - Preserve the existing update channel. If updates are part of the task, verify authenticity, compatibility, and recoverable failure; don't add an updater dependency solely as a best-practice recommendation.
+
+## Prove the desktop workflow
+
+- For large file-backed documents consider [ReadableDocument](https://developer.apple.com/documentation/swiftui/readabledocument) on macOS 27+, rather than copying an entire file into memory on open. Choose by measured need; keep the supported document model on older targets. Verify that opening, canceling and reopening a representative large file preserves its contents.
+- Exercise two windows on different documents. Switch focus, invoke a menu command, undo, close one window and restore the other. Repeat keyboard-only and with VoiceOver; a passing single-window screenshot cannot establish correct command routing.
+- Measure time to first editable window and peak memory during a representative open/save using Instruments in a release configuration. Record hardware, dataset, baseline and result. Check the app's supported architectures and the minimum OS of bundled helpers in the delivered artifact, not just the app target.
 
 ## Example
 
@@ -83,6 +90,7 @@ This helper is for security-scoped URLs; ordinary container URLs use their norma
 
 ## References
 
+- [Apple release feed](https://developer.apple.com/news/releases/rss/), [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) and [measuring app performance](https://developer.apple.com/documentation/xcode/improving-your-app-s-performance).
 - [Xcode/SDK matrix](https://developer.apple.com/xcode/system-requirements)
 - [Security-scoped access](https://developer.apple.com/documentation/foundation/url/startaccessingsecurityscopedresource())
 - [SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice)

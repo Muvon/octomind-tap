@@ -20,7 +20,7 @@ Value semantics control mutation; actor isolation controls access; task structur
 
 ## Version and isolation gate
 
-As of 2026-10: Swift 6.4 is the current release (September 2026, shipped in Xcode 27). Check the repository's toolchain, `swift-tools-version`, language mode, upcoming-feature flags, default isolation, and deployment targets separately. A Swift 6 compiler can compile in Swift 5 language mode.
+Swift 6.4 is a released toolchain, not a minimum requirement. Record `swift --version` (use `xcrun swift --version` for the selected Xcode), `swift-tools-version`, language mode, upcoming-feature flags, default isolation and deployment targets separately. A Swift 6 compiler can compile in Swift 5 language mode. Recheck Swift.org before calling any release current.
 
 - Swift 6 language mode enables data-race safety checks. Migrate boundaries deliberately; don't assume a toolchain upgrade changes the package's language mode.
 - Swift 6.2 adds opt-in default MainActor isolation and `NonisolatedNonsendingByDefault`, under which nonisolated async functions inherit caller isolation. Read actual settings before inferring where a function runs. `async` does not mean background execution.
