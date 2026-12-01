@@ -45,6 +45,11 @@ jobs:
       - name: Test native Apple app skill routing
         run: python3 scripts/test-apple-skill-routing.py
 
+      - name: Test website Open Graph checks and skill routing
+        run: |
+          python3 scripts/test-og-skill-routing.py
+          python3 agents/developer/skills/markup-landing-page/scripts/test_check_og.py
+
       - name: Lint all dep scripts
         run: bash scripts/lint-deps.sh
 

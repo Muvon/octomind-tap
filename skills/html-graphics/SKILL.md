@@ -67,7 +67,7 @@ Sizes below were read from each platform's page on 2026-11-30. Re-check before a
 | Instagram feed carousel | at least 1080x1080, images 4:5, 2 to 10 cards | facebook.com/business/ads-guide/carousel/instagram-feed |
 | LinkedIn single image ad | 1200x628, 1200x1200, or 720x900 (mobile only); 5 MB limit | linkedin.com/help/lms/answer/a426534 |
 | Pinterest image pin | 1000x1500, 2:3 | help.pinterest.com/en/business/article/pinterest-product-specs |
-| Link preview (Open Graph) | at least 1200x630, about 1.91:1, minimum 200x200 | developers.facebook.com/docs/sharing/webmasters/images |
+| Link preview (Open Graph) | 1200x630, 1.91:1; minimum 200x200 | developers.facebook.com/docs/sharing/webmasters/images |
 | Instagram Stories | 9:16 recommended | developers.secure.facebook.com/documentation/ads-commerce/instagram/ads-api/reference/media-requirements |
 | Instagram Reels ad | 9:16 recommended | facebook.com/business/ads/facebook-instagram-reels-ads |
 
@@ -78,6 +78,50 @@ For Stories and Reels the pages read did not give pixel sizes or safe-zone margi
 1. A public page: capture it with `html-render shot <url> -o <dir> --size WxH --style '<css>'`. The CSS hides cookie banners and blurs personal data, for example `--style '#cookie{display:none} .email{filter:blur(8px)}'`. Scale 2 is the default.
 2. A page behind a login is not captured by this command. Ask the user for a screenshot taken at 2x, and mask personal data in it before framing.
 3. Build a second HTML page with the capture as an `<img>` inside a CSS frame: a browser bar, rounded corners, a shadow and a background. Render that page at the placement size.
+
+### Website Open Graph cards
+
+The card a website shows when its URL is shared is the page's `og:image`: 1200x630 (1.91:1), PNG or JPEG. Two editable layouts ship with this skill. Both are 1200x630, use no web fonts and fetch nothing, so they render offline and inside a sandbox.
+
+| Layout | What leads | Use it when |
+|--------|-----------|-------------|
+| `assets/og-cards/headline.html` | One claim, set large over a dark field | The claim is the differentiator, or the product would not be recognised from a screenshot out of context |
+| `assets/og-cards/product.html` | A light product window bleeding off the right and bottom edges | The interface is the proof: a dashboard, editor, map or timeline |
+
+Both use the same fictional brand and claim, so a side-by-side render compares artwork, not copy. Edit the text in the markup, the colours in `:root`, the mark in `img/mark.svg`, and in the product layout the screenshot in `img/product-ui.svg`. The assets are original and Apache-2.0; `assets/og-cards/README.md` records that and the replacement steps.
+
+- Headline: two or three lines, at 12.4vmin in the headline layout or 6.6vmin in the product layout's 40% text column. Both examples are deliberately long: shorten the copy rather than shrink the type.
+- Supporting line: one sentence, at most two lines. The footer carries the domain and one short qualifier, not a call to action.
+- Keep every element that must be read at least 6vmin from the edge. Art may bleed; text may not.
+- Change one thing per variant. Copy, artwork and colour are three separate tests.
+
+Crops:
+
+| Surface | What is shown | What must survive |
+|---------|---------------|-------------------|
+| Facebook Feed, LinkedIn | 1.91:1, uncropped at this ratio | The whole card, inside the 6vmin margin |
+| X `summary_large_image` | 2:1: a 1200x630 card loses about 15 px at top and bottom | The brand row and the footer, which sit inside the 2:1 band |
+| X `summary`, chat thumbnails | A small square or near-square crop of the centre | Nothing readable: put the card's meaning in the artwork, and prefer `summary_large_image` |
+
+`.crop-guide` in both files draws those bounds: green is the centre 630x630 square, blue the 2:1 band. Reveal it with `--style '.crop-guide{display:block}'`, render, and move anything readable that falls outside the blue frame. Platform crops and caches change: re-check the live unfurl in each platform's debugger after publishing.
+
+Render at the upload size and at feed size:
+
+```bash
+html-render shot assets/og-cards/headline.html -o graphics-out/og-ab --size 1200x630 --size 600x315
+html-render shot assets/og-cards/product.html  -o graphics-out/og-ab --size 1200x630 --size 600x315
+html-render shot assets/og-cards/headline.html -o graphics-out/og-ab/guides --size 1200x630 \
+  --style '.crop-guide{display:block}'
+```
+
+`600x315` is the feed check: type is sized in `vmin`, so this render is the 1200x630 card at half size. Open both heads at 100% and decide then; a headline that needs enlarging at 600 wide is too long. Upload the 1200x630 PNG and point the page at it with an absolute URL:
+
+```html
+<meta property="og:image" content="https://example.com/og/corvid.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+```
 
 ### Checks and files
 
@@ -92,7 +136,9 @@ For Stories and Reels the pages read did not give pixel sizes or safe-zone margi
 
 Bad: a request for an ad in three sizes, answered with one 1080x1080 file and the text drawn by an image generator.
 
-Good: one template, three renders, text as HTML:
+Bad: a 1200x630 card approved from its 1200 px render, with a headline that dies at 400 px and a screenshot showing a customer's email address.
+
+Good: the same claim in both bundled Open Graph layouts, rendered at 600x315 and compared at 100%, with the crop guide checked, the placeholder mark replaced and the screenshot masked. One template, three renders, text as HTML:
 
 ```html
 <!doctype html>
@@ -132,6 +178,9 @@ html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size
 - [ ] Text is HTML text; no image model drew words.
 - [ ] Screenshots have personal data masked.
 - [ ] PNGs and the HTML source are in `./graphics-out/<slug>/`.
+- [ ] An Open Graph card was read at 600x315 and 400x210, not only at 1200 wide.
+- [ ] The 2:1 crop was checked with `.crop-guide`; nothing readable sits outside it.
+- [ ] The placeholder mark and screenshot were replaced, or kept on purpose with their licence known.
 
 ## Composition / References
 
@@ -139,4 +188,7 @@ html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size
 - [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): the 4.5:1 and 3:1 thresholds.
 - [Playwright screenshots](https://playwright.dev/docs/screenshots): scale, animations and element capture.
 - [Open Graph protocol](https://ogp.me/): `og:image` tags for link previews.
+- [Facebook sharing images](https://developers.facebook.com/docs/sharing/webmasters/images): 1.91:1 and the minimum sizes.
+- [X Cards markup](https://developer.x.com/en/docs/x-for-websites/cards/overview/markup): card types and the 2:1 image.
+- [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/): re-scrape a cached card.
 - `html-render --help` lists every option.

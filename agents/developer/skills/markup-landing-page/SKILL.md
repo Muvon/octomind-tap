@@ -3,11 +3,12 @@ name: markup-landing-page
 title: "Landing Page Craft: UI, Conversion, and System Patterns"
 description: "Build lightweight landing pages: dark/light theming via CSS variables, section anatomy, conversion copy, SEO and JSON-LD. Use when drafting a landing page."
 license: Apache-2.0
-compatibility: "Stack-agnostic — examples use SvelteKit + plain CSS but rules apply to any HTML/CSS framework."
+compatibility: "Any HTML/CSS stack. The published-preview check requires Python 3 and network access to the public page and its image."
 rules:
   - content(landing page)
   - content(landing-page)
   - content(marketing site)
+  - match((?i)\b(?:website|webpage|web page|blog post|article|homepage|github pages|published (?:page|url))\b) match((?i)\b(?:open\s?graph|og:image|og (?:card|image|tags)|link[- ]preview|social[- ]preview|share card)\b)
   - content(product page)
   - match(\blanding\s+page\b)
   - match(\bbuild.*landing\b)
@@ -220,6 +221,7 @@ Every page sets:
 <meta property="og:image" content="https://domain.com/og/page.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Two calendars side by side with their overlapping appointments highlighted" /> <!-- describe the actual image -->
 <meta property="og:site_name" content="Brand" />
 
 <meta name="twitter:card" content="summary_large_image" />
@@ -229,7 +231,12 @@ Every page sets:
 <meta name="twitter:site" content="@handle" />
 ```
 
-OG images: build-time 1200×630 SVG → PNG per page (`@resvg/resvg-js` or similar); PNG only, since Facebook, Slack and LinkedIn don't render SVG. Layout: dark background, accent gradient bar top/bottom, logo top-left, headline center-left, domain footer; titles auto-wrap with dynamic sizing (80 → 64 → 52px). Gitignore the generated files.
+Use the site's existing generator or the PNG from the design handoff. Start with a 1200×630 canvas, not a guarantee of identical crops. Give each page a representative image and an absolute public image URL. In the [Open Graph protocol](https://ogp.me/#structured), `og:image:alt` describes what the image shows, not a caption or a keyword list.
+
+Website preview acceptance:
+1. For a changed public title or description, use a fresh DataForSEO lookup within the approved budget for the intended market and language. Compare the wording to the page's purpose; record the query, locale and result separately from image review. No live result means the keyword check is pending, not passed.
+2. After deployment, run the bundled `scripts/check_og.py` with Python 3 and the published page URL as its positional argument. Use the absolute script path listed when this skill loads. Check the initial HTML without JavaScript, compare the returned copy to the approved copy, and confirm the fetched image and its dimensions. Read the alt text against the picture: a nonempty string alone cannot establish accuracy.
+3. Inspect that same public URL in the target platform's official preview, e.g. [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or [Meta Sharing Debugger](https://developers.facebook.com/tools/debug/). Compare the selected image, crop and visible headline at feed size; refresh a stale preview and record platform, URL, date and outcome. If access or deployment is unavailable, mark platform preview pending. A successful HTTP check is not a platform preview.
 
 JSON-LD for a software product:
 
@@ -383,7 +390,7 @@ Comparison row:
 - [ ] All copy passes `content-voice` rules (no dead vocabulary)
 - [ ] New-tab links use `target="_blank"` (`noopener` is now default; `rel="noreferrer"` only to hide the referrer)
 - [ ] Every image has descriptive `alt`
-- [ ] OG image renders in https://www.opengraph.xyz preview
+- [ ] Published URL passes the bundled preview check; actual platform preview checked for crop and stale content, or explicitly marked pending
 - [ ] Lighthouse lab: Performance ≥ 95, SEO 100, Accessibility 100; field data (when available) passes LCP, INP and CLS at p75
 - [ ] Keyboard-only pass: every control reachable, focus visible and never under the sticky nav; usable at 200% zoom
 - [ ] Tested on an actual mobile device (not just DevTools)

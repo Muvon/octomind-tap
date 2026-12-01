@@ -6,14 +6,16 @@ license: Apache-2.0
 compatibility: "Requires: python3 and typst (installed with the social-preview capability); gh, authenticated, for reading the repo and checking the upload. macOS/Linux."
 capabilities: webfetch social-preview
 rules:
-  - match((?i)social[- ]preview)
-  - match((?i)\b(og|open ?graph)[ :-]?(image|card)\b)
-  - semantic(make a social preview image for this github repo, 0.72)
-  - semantic(our repo link shows a generic card when shared, 0.72)
-  - semantic(design the share card image for this repository, 0.72)
+  - match((?i)\b(?:github\s+repo(?:sitory)?|repo(?:sitory)?\s+on\s+github|github\.com/[\w.-]+/[\w.-]+)\b) match((?i)\b(?:social[- ]preview|(?:og|open\s?graph|share)[ :-]?(?:image|card))\b)
+  - match((?i)\bgithub(?:'s)?\s+(?:social[- ]preview|repository card)\b)
+  - match((?i)\b(?:github\s+repo(?:sitory)?|repo(?:sitory)?\s+on\s+github|github\.com/[\w.-]+/[\w.-]+)\b) semantic(make a social preview image for this github repo, 0.72)
+  - match((?i)\b(?:github\s+repo(?:sitory)?|repo(?:sitory)?\s+on\s+github|github\.com/[\w.-]+/[\w.-]+)\b) semantic(our repo link shows a generic card when shared, 0.72)
+  - match((?i)\b(?:github\s+repo(?:sitory)?|repo(?:sitory)?\s+on\s+github|github\.com/[\w.-]+/[\w.-]+)\b) semantic(design the share card image for this repository, 0.72)
 ---
 
 ## Overview
+
+Use this only for the preview of a GitHub repository URL. A website served by GitHub Pages is a website: check its HTML and published image, not the repository settings.
 
 A repository link shared anywhere unfurls into a card. Without a custom image GitHub generates one from the owner avatar, name, and description, which only works for brands people already know. A project still earning its audience needs the card to say what it is. This skill reads the brand from the repository, writes the card's copy, renders it with the `social-preview` command, checks it at the size people see it, and hands over the upload.
 
