@@ -6,12 +6,13 @@ license: Apache-2.0
 rules:
   - match((?i)\b(zero[ -]budget|no[ -]budget|without (spending|paid ads))\b.{0,50}\b(launch|organic growth|first users)\b)
   - match((?i)\b(launch|first users)\b.{0,50}\b(zero[ -]budget|no[ -]budget)\b)
+  - match((?i)\b(check|assess|review)\b.{0,35}\bshow\s+hn\s+readiness\b|\bready\s+for\s+show\s+hn\b)
   - content(organic) match((?i)\b(plan|prepare|playbook)\b.{0,35}\b(product hunt|show hn)\b)
 ---
 
 ## Overview
 
-Build an organic launch plan for an existing product. Use supplied GTM and brand decisions to select channels, sequence the work, and choose measurable milestones. If those inputs are missing, establish the product, audience and stage, and state any assumptions. Verify current platform policies and limits before applying channel guidance. End the plan with the selected directory, positioning, canonical URL, assets, timing and budget. On a subsequent submission request, use `producthunt-submission`, `uneed-submission` or `devhunt-submission` for the named destination. A greenlight is approval to plan, not to submit. Give each action a metric or decision gate, exclude paid spend, and provide requested outreach as drafts only. Follow an explicit workflow output contract when one is given.
+Build an organic launch plan for an existing product. Use supplied GTM and brand decisions to select channels, sequence the work, and choose measurable milestones. If those inputs are missing, establish the product, audience and stage, and state any assumptions. Verify current platform policies and limits before applying channel guidance. End the plan with the selected directory, positioning, canonical URL, assets, timing and budget. On a subsequent submission request, use `producthunt-submission`, `uneed-submission` or `devhunt-submission` for the named destination. BetaList requires payment before review: exclude it from the zero-budget plan. If the founder separately chooses that paid route, hand the kit to `betalist-submission`. A greenlight is approval to plan, not to submit. Give each action a metric or decision gate, exclude paid spend, and provide requested outreach as drafts only. Follow an explicit workflow output contract when one is given.
 
 ## Procedure
 
@@ -43,6 +44,12 @@ Memory: before starting, `memory(action="search", query=["launch strategy", "gro
 6. Cold outreach — high effort, direct but doesn't scale
 7. Partnerships/integrations — medium effort, borrows others' audiences
 8. Free tool / calculator — high effort, great for SEO + virality
+
+### Show HN readiness (maker posts)
+
+- Try the public demo or installation path as a new visitor. Record what you could actually do and whether signup, an email gate or a broken install hides the product. A waitlist alone isn't ready; for hardware, a video or detailed demonstration can qualify.
+- Check that the maker built the project, can explain a concrete design decision and can be present to answer questions. Return a readiness verdict and blockers, not suggested wording.
+- The maker writes and submits the title, post and replies. Don't generate or AI-edit any HN text, post on their behalf, or ask friends to vote or comment. See the [Show HN guidelines](https://news.ycombinator.com/showhn.html) and [HN guidelines](https://news.ycombinator.com/newsguidelines.html).
 
 ### Social Proof With Zero Users
 - Beta testers — state the true count ("12 teams in beta"); small honest numbers beat inflated ones
@@ -105,6 +112,7 @@ Save all deliverables as Markdown in the working directory.
 
 ## Checklist
 
+- [ ] For Show HN, the demo and signup friction were checked or marked unverified; all HN writing and posting stays with the maker.
 - [ ] Paid spend is zero and claims, proof, and venue rules are verified.
 - [ ] Each channel serves the audience and has a measurable next action.
 - [ ] Outreach remains a draft and no engagement, reviews, or endorsements are fabricated.
