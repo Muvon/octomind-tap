@@ -20,7 +20,7 @@ Start with the user's content, input method and available window space, not devi
 
 ## Rules
 
-1. Name one task and success condition (for example, “resume editing the same document after reopening”). Record supported systems and the evidence available. Consult the current platform HIG; don't infer a shipping feature from a keynote or a beta screenshot.
+1. Name one task and success condition (for example, “resume editing the same document after reopening”). Record supported systems and the evidence available. Read the relevant platform HIG section and cite its URL alongside the decision it supports. When the page needs JavaScript, read Apple's DocC JSON for that page (for example, [Designing for iOS](https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-ios.json)). Distinguish Apple's guidance from your recommendation and from behavior observed in the supplied build. Don't infer a shipping feature from a keynote or a beta screenshot.
 2. Map entry, primary action, feedback, interruption and recovery. Show the first-use/empty, loading, populated, denied/offline, and destructive/undo states that change that path. Ask for permission at the action that needs it; show how to continue without it.
 3. Specify what adapts:
 
@@ -39,7 +39,7 @@ A swipe-only delete in a phone list doesn't become a Mac interaction by making t
 
 ## Checklist
 
-Deliver a flow or annotated screens, the platform differences, and a short list of acceptance tests. For each blocker name the affected task, evidence, smallest fix and how to retest. Label checks needing a runnable build instead of reporting them as passed.
+Deliver a flow or annotated screens, the platform differences, and a short list of acceptance tests. For each blocker name the affected task, evidence, smallest fix and how to retest. For implementation, hand back platform, task, selected interaction, evidence and a pass/fail scenario (starting state, action, expected result). If the source or artifact is unavailable, say which recommendation is not grounded; label device checks not run separately.
 
 ## References
 

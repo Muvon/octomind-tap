@@ -22,7 +22,7 @@ Views render state; owners decide its lifetime. Durable data, scene state, and t
 
 ## Platform gate
 
-December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and iOS and iPadOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `IPHONEOS_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. Gate the actual symbol, including minor versions, and exercise the fallback on the oldest supported runtime.
+December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and iOS and iPadOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `IPHONEOS_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. For an adoption decision, cite the Apple symbol page and its availability on this platform (DocC JSON under `metadata.platforms` when the page requires JavaScript). Compare it with the project target, not the host OS. Record the scheme, build configuration and test destination; a successful build with a new SDK is not a successful run on the oldest supported OS. If no matching SDK or runtime is available, report documented availability separately from checks not run.
 
 Observation and SwiftData require iOS 17+; NavigationStack requires iOS 16+. Use `#available` only where supported older systems need a deliberate compatible implementation. Do not add speculative fallback trees for unsupported OS versions, or raise minimum deployment versions as incidental cleanup. Recheck Apple's live SDK submission requirements when preparing a release.
 
@@ -93,6 +93,8 @@ Creating `Draft()` inside `body` would lose the intended owner and stable lifeti
 - [ ] Accessibility and relevant checks were verified when authorized; limits are stated.
 
 ## References
+
+- For language-mode and actor-isolation questions, use the [Swift language guidance](../programming-swift/SKILL.md).
 
 - [Apple release feed](https://developer.apple.com/news/releases/rss/), [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) and [measuring app performance](https://developer.apple.com/documentation/xcode/improving-your-app-s-performance).
 - [Xcode/SDK matrix](https://developer.apple.com/xcode/system-requirements)

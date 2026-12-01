@@ -7,7 +7,7 @@ compatibility: "Requires the project's Swift toolchain; newer features are gated
 capabilities: programming-swift
 rules:
   - match((?i)(^|\b(please|you|lets|let's|to|and|then)\s+)(implement|refactor)\w*\b|\b(compil(e|es|ed|er|ing|ation)|build\s+(error|fail\w*|break\w*)|panic\w*|stack\s*trace|traceback|segfault|unit\s+tests?|(fix|debug)\s+(the\s+|this\s+|a\s+)?(bug|build|crash|error|test|failure)s?|write\s+(a\s+|the\s+)?(function|test|module|class|method|struct)|add\s+(a\s+|an\s+)?(function|method|endpoint|field|test)|\w+\.(swift))\b) file(Package.swift)
-  - content(swift)
+  - match((?i)\b(?:swift\s+(?:code|packages?|compiler|language|concurrency|actors?|tests?|toolchain|functions?|types?|structs?|protocols?|modules?|\d+(?:\.\d+)*|on\s+linux)|(?:write|debug|compile|refactor|migrate|implement|fix|review|build)\b.{0,40}\b(?:in|using)\s+swift|\w+\.swift)\b)
 ---
 
 ## Overview
@@ -20,7 +20,7 @@ Value semantics control mutation; actor isolation controls access; task structur
 
 ## Version and isolation gate
 
-Swift 6.4 is a released toolchain, not a minimum requirement. Record `swift --version` (use `xcrun swift --version` for the selected Xcode), `swift-tools-version`, language mode, upcoming-feature flags, default isolation and deployment targets separately. A Swift 6 compiler can compile in Swift 5 language mode. Recheck Swift.org before calling any release current.
+Swift 6.4 is a released toolchain, not a minimum requirement. Record `swift --version` (use `xcrun swift --version` for the selected Xcode), `swift-tools-version`, language mode, upcoming-feature flags, default isolation and deployment targets separately. A Swift 6 compiler can compile in Swift 5 language mode. Use the linked Swift.org release notes for shipped features, not an accepted proposal alone. For a version-sensitive change, cite the release or language reference and the project setting that enables it. Compile a minimal use in the affected target; if the matching toolchain is unavailable, distinguish documented support from a build not run.
 
 - Swift 6 language mode enables data-race safety checks. Migrate boundaries deliberately; don't assume a toolchain upgrade changes the package's language mode.
 - Swift 6.2 adds opt-in default MainActor isolation and `NonisolatedNonsendingByDefault`, under which nonisolated async functions inherit caller isolation. Read actual settings before inferring where a function runs. `async` does not mean background execution.

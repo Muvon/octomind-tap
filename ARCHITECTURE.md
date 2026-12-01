@@ -149,6 +149,8 @@ Each specialty procedure (QA test planning, contract review for one jurisdiction
 
 A skill can bring tools with it: `capabilities:` in its frontmatter loads them on activation. A tool that only one specialty needs is declared by that skill, not by the agent.
 
+For example, `designer` owns `design-apple-apps` for native interaction design; `developer` owns `programming-ios`, `programming-osx` and `programming-swift` for implementation. Both base agents already have `webfetch` for primary sources. Only the engineering skills request the Swift toolchain; it does not supply a full Xcode installation, Apple SDKs or a simulator. An independent design review uses the existing `developer` → `designer` handoff, not a second Apple agent or a reverse delegation.
+
 `session(<word>)` rule checks exist in Octomind, but a tap-run session is named `tap-<agent name>-<hex>`, so they cannot tell specialties apart. Tap skills use message checks.
 
 ### Delegation

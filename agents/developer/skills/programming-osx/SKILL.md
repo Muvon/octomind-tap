@@ -22,7 +22,7 @@ A Mac app may have many independently focused windows and continue running with 
 
 ## Platform gate
 
-December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and macOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `MACOSX_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. Gate the actual symbol, including minor versions, and exercise the fallback on the oldest supported runtime.
+December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and macOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `MACOSX_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. For an adoption decision, cite the Apple symbol page and its availability on this platform (DocC JSON under `metadata.platforms` when the page requires JavaScript). Compare it with the project target, not the host OS. Record the scheme, build configuration and test destination; a successful build with a new SDK is not a successful run on the oldest supported OS. If no matching SDK or runtime is available, report documented availability separately from checks not run.
 
 MenuBarExtra, NavigationSplitView, and SMAppService are available from macOS 13; Observation and SwiftData from macOS 14. Keep a supported AppKit implementation when it fits. Avoid speculative compatibility layers or raising deployment targets just to use a newer spelling.
 
@@ -89,6 +89,8 @@ This helper is for security-scoped URLs; ordinary container URLs use their norma
 - [ ] Relevant sandbox, UI, and distribution checks ran when authorized; limits are stated.
 
 ## References
+
+- For language-mode and actor-isolation questions, use the [Swift language guidance](../programming-swift/SKILL.md).
 
 - [Apple release feed](https://developer.apple.com/news/releases/rss/), [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) and [measuring app performance](https://developer.apple.com/documentation/xcode/improving-your-app-s-performance).
 - [Xcode/SDK matrix](https://developer.apple.com/xcode/system-requirements)
