@@ -17,7 +17,7 @@ rules:
 
 ## Overview
 
-Two sets of rules change what a candidate can ask and expect: laws that make employers show a pay range, and laws that regulate software that screens or ranks applicants. Both differ by state and country and change every year. This skill holds them in one dated table so the career, negotiation and interview coaches, and the `ats-optimization` skill, point to one place instead of each carrying a copy.
+Two sets of rules change what a candidate can ask and expect: laws that make employers show a pay range, and laws that regulate software that screens or ranks applicants. Both differ by state and country and change every year. This skill holds them in one dated table.
 
 It is information, not legal advice. A dispute with an employer, or a question about whether a law applies to a specific job, goes to an employment lawyer.
 

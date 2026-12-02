@@ -45,7 +45,7 @@ Two providers exist. The unsame server matches each input to a fitting approach 
 1. Pick a scope label once, tell the user what it is, and reuse it for every piece in the job. Ask the user for it if the account or channel is unclear.
 2. Get the protocol before drafting each piece, not once per batch. This is a house drafting rule, not a guarantee against repeated wording.
 3. Follow the protocol as given. Do not soften the opening, add a closing line it did not ask for, or merge two forms.
-4. Keep the user's voice and facts. The approach decides the shape, not the content. Never invent a story, number, quote, or result to fit an approach (Reuters Handbook of Journalism: accuracy and attribution).
+4. Keep the user's voice and facts. For a closer style match, tune the wording against supplied samples without changing the chosen structure. The approach decides the shape, not the content. Never invent a story, number, quote, or result to fit an approach (Reuters Handbook of Journalism: accuracy and attribution).
 5. If a local pick does not fit, ask again with the rejected id in `avoid`. For a hosted draw that has no fitting approach, report the mismatch; `avoid` is a local argument. Do not bend the facts.
 6. With the local server, show the draft only after `variety_check` passes.
 
@@ -79,7 +79,3 @@ Weekly update emails. Scope "founder-update". With unsame, call `advise` with th
 - [ ] Local server: `variety_check` ran on the final text and every issue is fixed.
 - [ ] Unsame: `report` was called only for results the user actually gave.
 - [ ] Local rejected approaches were retried with `avoid`, not forced; hosted draws used no local-only arguments.
-
-## Composition
-
-Pair with a voice or humanizing skill when the user wants a stricter match to their own style. This skill decides the shape of each piece; those decide the wording inside it.

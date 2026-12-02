@@ -248,12 +248,6 @@ Date: YYYY-MM-DD
 
 ## Composition / References
 
-Within-domain pairings:
-- Pairs with the sibling AI skill on RAG patterns (RAGAS / RAG Triad scoring lives here).
-- Pairs with the sibling AI skill on agent design (agent trajectory evals).
-- Pairs with the sibling AI skill on cost optimization (latency / cost metrics are first-class eval categories).
-- Pairs with the sibling AI skill on prompt injection defense (safety / red-team evals).
-
 Primary sources:
 - [G-Eval, arXiv:2303.16634](https://arxiv.org/abs/2303.16634), Liu et al., EMNLP 2023
 - [Preference Leakage, arXiv:2502.01534](https://arxiv.org/abs/2502.01534), Li et al., ICLR 2026

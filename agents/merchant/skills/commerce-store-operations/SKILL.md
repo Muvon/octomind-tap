@@ -62,7 +62,7 @@ Read before writing. The live product or order is the evidence, and last session
 
 - Look up the actual order before responding to any issue.
 - Reship when the item is worth more than the cost to reship and the fault is the store's or the carrier's; refund when trust is gone or the item is unavailable; partial refund for cosmetic issues the buyer will keep. Goodwill on the first incident; on repeats, pattern-check by customer (serial refunders exist: flag, don't accuse).
-- Chargebacks: respond with evidence (tracking, delivery confirmation, communication log), never ignore, and never fight a clearly legitimate claim. For card-not-present fraud disputes on Visa, prior undisputed orders from the same customer with matching device or IP data can shift liability (Compelling Evidence 3.0); check whether the processor supports it. Reason codes, deadlines, the evidence pack and the return flow are in the `commerce-disputes-returns` skill.
+- Chargebacks: respond with evidence (tracking, delivery confirmation, communication log), never ignore, and never fight a clearly legitimate claim. For card-not-present fraud disputes on Visa, prior undisputed orders from the same customer with matching device or IP data can shift liability (Compelling Evidence 3.0); check whether the processor supports it. Check the reason code, response deadline and evidence requirements in the processor’s dispute notice; handle returns separately.
 
 ### Reviews
 
@@ -112,11 +112,3 @@ Requests map to starting points. "Fix or write this listing": pull live data, sc
 - [ ] Fees, thresholds and duties come from pages read this session, or are marked unverified.
 - [ ] No EU listing is published without the safety information.
 - [ ] Customer-facing drafts are honest about stock, shipping times and defects.
-
-## Composition / References
-
-- The `commerce-ai-readiness` skill covers catalog audits for AI shopping assistants and product feeds.
-- The `commerce-marketplace-ops` skill covers Amazon, Etsy, eBay and TikTok Shop account health, fees, appeals and fulfilment.
-- The `commerce-disputes-returns` skill covers chargebacks and return flows.
-- The `marketplace-listing` skill covers standalone listing drafts and channel field limits.
-- The `commerce-store-policies` skill covers store-wide returns, refund, shipping and exchange policies.

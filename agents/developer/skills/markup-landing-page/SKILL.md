@@ -21,9 +21,9 @@ rules:
 
 ## Overview
 
-Build for one stated visitor decision: buy, try, book, register or investigate. Use the approved visual direction; the software sales page below is a worked example, not a template for every brand. For art direction and motion choices, use `landing-page-design`.
+Build for one stated visitor decision: buy, try, book, register or investigate. Use the approved visual direction; the software sales page below is a worked example, not a template for every brand.
 
-Pair with `content-voice`, which owns how the words sound; this skill owns structure, design system and conversion mechanics.
+Keep copy aligned with the approved brand voice; this skill owns structure, the design system and conversion mechanics.
 
 ## Tech Stack Baseline
 
@@ -200,7 +200,7 @@ Rules:
 - Explicit trial limits: "100 dictations, 50 notes, 10 meeting recordings — no credit card" sets clearer expectations than "Try free"; measure completion rather than assuming uplift.
 - Real urgency only (a verified deadline or a documented price change). Fake countdowns or deadlines kill trust, and regulators treat fake scarcity as a deceptive dark pattern.
 
-## Copy Rules (on top of `content-voice`)
+## Copy Rules
 
 - Headlines: outcome not feature, two lines max, verb-driven ("Capture a thought before it's gone." > "Voice notes feature."); no "revolutionary", "next-generation", "ultimate", "powerful" — use words a customer would tell a friend.
 - Subtitles: one or two sentences, 2–3 named features, ending on a trust signal ("No cloud. No subscription.") or differentiator.
@@ -337,7 +337,7 @@ Every field costs conversions; ask only what the next step needs — usually jus
 - Newsletter modals that interrupt reading
 - Stock photos of laptops/teams/handshakes; "Award winning" or trust-badge soup in the hero; "Trusted by X companies" without real logos and numbers
 - CTA buried below 4 sections
-- AI-sounding copy (see `content-voice`)
+- AI-sounding copy
 - Scroll-jacking the wheel event; hiding nav on scroll (visitors lose orientation)
 - Non-essential tracking before resolving the site's privacy and consent requirements; a cookieless implementation is not a legal determination
 
@@ -374,7 +374,7 @@ Comparison row:
 - [ ] The next action is identifiable on desktop and mobile without hiding essential terms
 - [ ] Dark mode tested — no contrast bugs
 - [ ] Reflow at 320 CSS px, long copy, touch and intermediate widths checked
-- [ ] All copy passes `content-voice` rules (no dead vocabulary)
+- [ ] Copy uses the approved voice and avoids dead vocabulary.
 - [ ] New-tab links use `target="_blank"` (`noopener` is now default; `rel="noreferrer"` only to hide the referrer)
 - [ ] Informative images have descriptive `alt`; decorative images use empty `alt`
 - [ ] Published URL passes the bundled preview check; actual platform preview checked for crop and stale content, or explicitly marked pending

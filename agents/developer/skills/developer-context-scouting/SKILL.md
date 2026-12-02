@@ -101,8 +101,3 @@ No implementation plan or approach, architecture analysis, risk assessment, "con
 - [ ] At most 10 references in the context block, each also explained in Entry Points.
 - [ ] Unsettled entry points flagged `# UNRESOLVED`.
 - [ ] Nothing after the deliverable.
-
-## Composition / References
-
-- `spec-authoring` turns a grounded task into a behavioral spec.
-- `developer-implementation-planning` turns a grounded task or spec into a phased plan.

@@ -109,4 +109,4 @@ The task prompt and clarified spec must stand alone: no references to the diff, 
 
 ## Composition / References
 
-- `spec-authoring` writes forward specs from an idea; `developer-diff-briefing` explains a change for reviewers.
+- Derive the specification from behavior that exists today; don’t describe a proposed implementation or substitute a change summary.

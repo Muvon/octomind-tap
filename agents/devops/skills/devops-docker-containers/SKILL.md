@@ -77,7 +77,7 @@ CMD ["node", "dist/index.js"]
 - Use a numeric non-root `USER` (for example 10001) so Kubernetes `runAsNonRoot` can verify it, and no SUID or SGID binaries in custom layers. At runtime: `--read-only`, `--cap-drop ALL`, `--security-opt no-new-privileges`, then add back only what is needed.
 - HEALTHCHECK must use a binary the image contains (curl is absent from distroless and hardened images). Set `--start-period` for slow starters.
 - Attach attestations: `docker buildx build --sbom=true --provenance=mode=max --push`. Sign and deploy by digest.
-- Scan with `docker scout cves` or Trivy. For pinning scanners and CI actions, token permissions and OIDC, use the `ci-cd-pipelines` skill.
+- Scan with `docker scout cves` or Trivy. Pin scanners and CI actions, grant only required token permissions, and use OIDC where CI needs cloud access.
 - Multi-arch: `docker buildx build --platform linux/amd64,linux/arm64`.
 
 ### Compose
@@ -126,9 +126,3 @@ Report in the fewest words that carry the evidence: for example "Image built. 3 
 - [ ] `.dockerignore` exists beside the Dockerfile.
 - [ ] Image scan result is reported.
 - [ ] Destructive cleanup commands were proposed, not run.
-
-## Composition / References
-
-- `infrastructure-change` covers the shared plan-and-verify procedure.
-- `ci-cd-pipelines` covers pinning scanners and CI trust setup.
-- `devops-kubernetes-operations` covers running the image on a cluster.

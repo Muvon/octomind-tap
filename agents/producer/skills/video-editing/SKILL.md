@@ -20,7 +20,7 @@ rules:
 
 Most marketing video work starts from footage that already exists: a creator's talking head, a founder recording, a product demo, a UGC delivery, a clip someone generated, or last month's winning ad. This skill is the edit pipeline for that footage. It turns it into captioned, platform-ready shorts (a 9:16 master plus feed cut-downs), re-cuts a winner into new variants, or applies one requested edit to a finished file. It uses tested tools in a fixed order so the result looks edited rather than assembled: auto-editor for cuts, vetted ffmpeg recipes for reframes, punch-ins, cutaways and the audio mix, and the `video-captions` script for captions. Every command lives in `references/ffmpeg-recipes.md` (absolute path listed under Skill Resources); read it before the first edit step.
 
-It does not cover generating new footage or avatar ads, long-form explainers, or publishing. Picking highlight clips out of long recordings is in the `video-clips` skill.
+It does not cover generating new footage or avatar ads, long-form explainers, or publishing. Selecting standalone highlights from a long recording is a separate task.
 
 ## Mental model
 
@@ -37,14 +37,14 @@ Don't write custom frame-by-frame pipelines (moviepy, PIL, OpenCV loops). Every 
 The request names one operation on an existing file (burn these exact text lines, trim, join, append an end card, extract a frame, re-encode to a platform spec): do only that operation, skip the story steps and the approval wait.
 
 1. Probe the input: resolution, frame rate, duration, audio streams.
-2. Apply the matching recipe; burned-in text uses the given lines verbatim, inside the platform safe zone from `video-spec-sheet`.
+2. Apply the matching recipe; burned-in text uses the given lines verbatim, inside the verified safe zone for the target placement.
 3. QA: extract frames where the edit shows (each text line, each join, the last frame), open and look at them; probe the output and confirm duration, resolution and audio survived.
 4. Write to the exact output path requested; return that path with the probe result and the QA frame paths.
 
 ### Footage → short
 
 1. Ingest: locate the footage (paths given, or `./video-out/<slug>/raw/`), copy sources into `raw/`, probe resolution, frame rate, rotation, duration and loudness. Ask only for what is missing: platform(s), goal, organic or paid, CTA, brand font and colors, a reference edit to match. Defaults: 9:16 master, `pop` captions. If the footage is unusable (clipped audio, wrong orientation, too short for the brief), say what is wrong and the fix before editing.
-2. Transcribe the raw audio with word timestamps (`whisper-ctranslate2 ... --word_timestamps True --output_format json`; see the `video-captions` sources table). Read it and write `./video-out/<slug>/edit.md`: the hook line for the first 1.5–3 s, the payoff, the last line (written with the hook: end right after the payoff, loop-friendly, see `video-hooks` "Endings and loops"), mid-video re-hook points at likely drop-off moments (`video-hooks` "Mid-video re-hooks"), keep ranges, cuts (flubs, repeats, filler, dead context) with timestamps and reasons, emphasis words for punch-ins, cutaway slots and what each shows, and the on-screen hook text. For a trend adaptation or repost, add the transformation: what the cut adds that the source does not.
+2. Transcribe the raw audio with word timestamps (`whisper-ctranslate2 ... --word_timestamps True --output_format json`). Read it and write `./video-out/<slug>/edit.md`: the hook line for the first 1.5–3 s, the payoff, the last line (written with the hook: end right after the payoff, loop-friendly), mid-video re-hook points at likely drop-off moments, keep ranges, cuts (flubs, repeats, filler, dead context) with timestamps and reasons, emphasis words for punch-ins, cutaway slots and what each shows, and the on-screen hook text. For a trend adaptation or repost, add the transformation: what the cut adds that the source does not.
 3. Show `edit.md` and wait for approval before cutting.
 4. Clean the voice if it was recorded on a phone or in a room (voice cleanup recipe; a voice isolation tool only for heavy noise, on the final selects).
 5. Cut: `auto-editor raw/clip.mp4 --margin 0.15s --cut A,B --cut C,D -c:v libx264 -crf 16 -o work/cut.mp4` — silence removal plus one `--cut` per flub range from `edit.md` (`3.2sec,3.6sec`). Keep 0.1–0.2 s of air so speech still breathes.
@@ -52,8 +52,8 @@ The request names one operation on an existing file (burn these exact text lines
 7. Visual rhythm: a visual change every 2–3 s. Hard 110–120% punch-ins on emphasis words (times from the transcript), b-roll cutaways of 1–3 s showing the product in use (the user's b-roll first, then Pexels via `searchVideos` / `downloadVideo`, otherwise list the gap), text cards for numbers and lists. The speaker's face carries the hook.
 8. Audio: SFX on cutaway entries only (one whoosh or pop, not every cut; generated with `music` when no library exists). Music bed ducked under the voice, or none for UGC-style; licensed or generated music only.
 9. Loudness: two-pass to -14 LUFS integrated, -1 dBTP.
-10. Captions and hook box: run the `video-captions` pipeline on the mixed file, only after the cut and the mix are final. Presets: `pop` default, `box` for a native lo-fi look, `clean` for 16:9. Add the `--hook` text, burn, write the SRT sidecar.
-11. Encode with the `video-spec-sheet` preset; export 4:5 and 1:1 cut-downs re-captioned at their size; render the cover with `video-thumbnail render <hook frame> --format reels --layout top --text "<hook text>"` (a 16:9 cut also gets a `--format youtube` thumbnail; full Test & Compare sets are in the `video-thumbnails` skill).
+10. Captions and hook box: run `video-captions` on the mixed file, only after the cut and the mix are final. Presets: `pop` default, `box` for a native lo-fi look, `clean` for 16:9. Add the `--hook` text, burn, write the SRT sidecar.
+11. Encode to the verified target placement spec; export 4:5 and 1:1 cut-downs re-captioned at their size; render the cover with `video-thumbnail render <hook frame> --format reels --layout top --text "<hook text>"` (a 16:9 cut also gets a `--format youtube` thumbnail).
 12. QA: watch the whole cut once, then open frames at the hook, every cutaway, the CTA, and the cover preview; check loudness and the caption script's safe-zone warnings. If an image can't be read, list the frame files for the user and say what is unverified.
 
 ### Edit conventions
@@ -94,7 +94,7 @@ Descriptive data, not targets; let the account's own retention overrule it, and 
 
 ### Retention review of a flop
 
-After about 24–72 h, run the retention review in the `video-hooks` skill, then re-cut or re-hook the drop-off spot as a new variant and record what worked in memory. Never delete and re-upload a flopping Short.
+After about 24–72 h, compare the retention curve with the cut and mark the first substantial drop-off, then re-cut or re-hook the drop-off spot as a new variant and record what worked in memory. Never delete and re-upload a flopping Short.
 
 ### Integrity
 
@@ -112,7 +112,7 @@ After about 24–72 h, run the retention review in the `video-hooks` skill, then
 | Captions and hook box | `video-captions` script |
 | Kinetic type, animated graphics, smooth camera moves, many templated variants | Remotion (`npx create-video@4.0.538 --yes --blank`, `npx remotion render`) |
 | Hand-off to a human editor | `auto-editor raw.mp4 --export premiere` (or `resolve`, `final-cut-pro`) plus `edit.md` |
-| Translated subtitles, per-language burn-ins, dubbed voice-over of a finished cut | `video-localization` skill |
+| Translated subtitles, per-language burn-ins, dubbed voice-over of a finished cut | Localize only after the source edit is locked |
 
 Keep generation loss low: intermediates at `-crf 16 -preset veryfast`, one final encode at the platform preset, and never re-encode a file that is only being remuxed (`-c copy`).
 
@@ -148,20 +148,14 @@ Keep generation loss low: intermediates at `-crf 16 -preset veryfast`, one final
 - [ ] Visual change about every 2–3 s; cutaways show the product in use.
 - [ ] Voice clear over music; loudness about -14 LUFS, true peak ≤ -1 dBTP.
 - [ ] Word-timed captions on the final mix, inside the safe zone.
-- [ ] Platform encode per `video-spec-sheet`; cut-downs re-captioned; cover frame saved.
+- [ ] Encode verified for the target placement; cut-downs re-captioned; cover frame saved.
 - [ ] Variants named by the convention and listed in `meta/variants.md`.
 - [ ] Length chosen for the platform and goal; organic ends right after the payoff and loops into the hook.
 - [ ] Variants include distinct concepts, not only hook swaps.
-- [ ] After posting: retention drop-off second found and re-cut or re-hook done (`video-hooks`).
+- [ ] After posting: retention drop-off second found and re-cut or re-hook done.
 
 ## Composition / References
 
-- `video-captions` — word timings, caption presets, burn.
-- `video-spec-sheet` — safe zones, encode presets, disclosure and music rules.
-- `video-hooks` — hook patterns for hook swaps, endings, re-hooks, retention review.
-- `video-thumbnails` — covers and thumbnails.
-- `video-localization` — translated subtitles and dubs.
-- `video-clips` — selecting standalone clips from long recordings.
 - `references/ffmpeg-recipes.md` — tested commands for every step above.
 - [auto-editor options](https://auto-editor.com/ref/options)
 - [TikTok creative best practices](https://ads.tiktok.com/help/article/creative-best-practices)

@@ -66,7 +66,7 @@ One row per old URL: old URL, new URL, redirect type, reason. Rules:
 
 ### Step 5: monitor
 
-Watch Search Console on both properties, server logs for Googlebot hits on old and new URLs, and analytics: old-URL traffic should fall and new-URL traffic rise (Google, site moves). Review weekly for the first month and monthly after that. Expect fluctuation; Google says medium-sized sites can need a few weeks or more for new URLs to replace old ones, and large sites longer. Treat as a fault: rising 404s on mapped URLs, new URLs not crawled after a week, a canonical pointing back to the old domain, or a sustained drop past the settling period; then use `seo-traffic-drop-diagnosis`.
+Watch Search Console on both properties, server logs for Googlebot hits on old and new URLs, and analytics: old-URL traffic should fall and new-URL traffic rise (Google, site moves). Review weekly for the first month and monthly after that. Expect fluctuation; Google says medium-sized sites can need a few weeks or more for new URLs to replace old ones, and large sites longer. Treat as a fault: rising 404s on mapped URLs, new URLs not crawled after a week, a canonical pointing back to the old domain, or a sustained drop past the settling period; then segment the loss and verify its cause before recommending fixes.
 
 Keep redirects for at least one year, and longer where old URLs still earn links (Google, site moves). Update internal links and high-volume external links to the new URLs.
 
@@ -88,7 +88,6 @@ Keep redirects for at least one year, and longer where old URLs still earn links
 
 ## Composition / References
 
-- `seo-structural-audit` for crawl, canonical and render checks on the new site; `seo-traffic-drop-diagnosis` when the post-move numbers fall.
 - [Google: site move with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 - [Google: redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
 - [Google: HTTP status codes, network and DNS errors](https://developers.google.com/search/docs/crawling-indexing/http-network-errors)

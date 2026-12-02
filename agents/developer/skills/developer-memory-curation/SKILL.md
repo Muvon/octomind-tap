@@ -108,4 +108,4 @@ No prose essays, no restating code.
 
 ## Composition / References
 
-- `developer-context-scouting` produces a task-specific map of entry points; this skill stores durable project knowledge.
+- Store durable project knowledge, not a task-specific map of entry points.

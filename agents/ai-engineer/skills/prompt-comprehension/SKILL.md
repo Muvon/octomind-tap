@@ -142,4 +142,4 @@ Ledger line: `t1 i1 alibaba:glm-5.3 5/6 OMIT 2 a:A!=B`
 
 ## Composition / References
 
-- `ai-evals-design` covers statistical eval suites; this skill is the quick pass/fail check on how wording is read.
+- A quick pass/fail check on how wording is read is not a substitute for a statistical evaluation suite.

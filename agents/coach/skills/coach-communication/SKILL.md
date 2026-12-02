@@ -104,4 +104,3 @@ Save to `talk-[topic-slug].md` in the working directory only if asked.
 
 - Minto, The Pyramid Principle; Duarte, Resonate; Reynolds, Presentation Zen; Anderson, TED Talks.
 - Brooks (2014), Get Excited: Reappraising Pre-Performance Anxiety as Excitement.
-- `coaching-frameworks` skill for questioning and accountability.

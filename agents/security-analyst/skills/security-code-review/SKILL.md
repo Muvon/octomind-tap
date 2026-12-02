@@ -44,10 +44,10 @@ Security-first development: defense in depth, least privilege, secure and fail-c
 |----|----------|----------|-----|
 | A01 | Broken Access Control (now includes SSRF) | Missing object- or function-level checks (IDOR), privilege escalation, CORS misconfig, server fetching user-supplied URLs | Deny by default; authorize every request server-side against the object's owner; URL allowlists and egress limits for server-side fetches |
 | A02 | Security Misconfiguration | Default creds, debug on, verbose errors, permissive cloud/IAM, XXE-enabled parsers, missing headers | Hardened repeatable config, IaC review, unused features removed |
-| A03 | Software Supply Chain Failures | Unpinned or unvetted dependencies, typosquats, hijacked maintainers and self-spreading npm worms, over-privileged CI tokens, no SBOM | Lockfiles, SBOM, provenance and signing (SLSA, Sigstore), a short cooldown before adopting fresh releases; CI hardening (commit-SHA action pins, least-privilege tokens and secrets) per the `ci-cd-pipelines` skill |
+| A03 | Software Supply Chain Failures | Unpinned or unvetted dependencies, typosquats, hijacked maintainers and self-spreading npm worms, over-privileged CI tokens, no SBOM | Lockfiles, SBOM, provenance and signing (SLSA, Sigstore), a short cooldown before adopting fresh releases; CI hardening (commit-SHA action pins, least-privilege tokens and secrets) |
 | A04 | Cryptographic Failures | Weak or legacy algorithms, hardcoded secrets, plaintext sensitive data, home-made crypto | Vetted libraries, TLS everywhere, KMS or secret manager, Argon2id/scrypt/bcrypt for passwords |
 | A05 | Injection (incl. XSS) | SQL/NoSQL/OS/LDAP/template injection, XSS | Parameterized queries, context-aware output encoding, CSP, no shell string interpolation |
-| A06 | Insecure Design | Business-logic flaws, no rate limits on sensitive flows, trust-boundary violations | Threat model before building, using the `threat-modeling` skill; abuse cases as tests |
+| A06 | Insecure Design | Business-logic flaws, no rate limits on sensitive flows, trust-boundary violations | Threat model before building; abuse cases as tests |
 | A07 | Authentication Failures | Credential stuffing, weak recovery flows, session fixation, missing MFA | Passkeys or other phishing-resistant MFA; NIST SP 800-63B-4 passwords (length over composition, breached-password check, no forced rotation); rate limits; secure sessions |
 | A08 | Software or Data Integrity Failures | Unsigned updates, insecure deserialization, trusting unverified data | Signature verification, safe deserialization, integrity checks |
 | A09 | Security Logging and Alerting Failures | Security events unlogged, secrets in logs, logs nobody alerts on | Log authn/authz/admin events without sensitive data, alert on them, tamper-resistant storage |
@@ -57,7 +57,7 @@ Security-first development: defense in depth, least privilege, secure and fail-c
 
 - ASVS 5.0 (May 2025): requirement-level verification at levels 1-3. Use it when the user wants a verifiable checklist rather than a risk list.
 - API Security Top 10 (2023), for APIs: broken object-level and property-level authorization, unrestricted resource consumption, unrestricted access to sensitive business flows.
-- LLM Top 10 (2026 edition, published August 2026), for LLM features: prompt injection, excessive agency, improper output handling; treat model output as untrusted input. The `ai-prompt-injection-defense` skill holds the ID table; always write the edition with the ID (LLM03:2026).
+- LLM Top 10 (2026 edition, published August 2026), for LLM features: prompt injection, excessive agency, improper output handling; treat model output as untrusted input. Verify the ID in the official list and always write the edition with the ID (LLM03:2026).
 
 ### Security review checklist
 
@@ -126,7 +126,4 @@ Each finding: location, category (OWASP ID), the demonstrated flaw, and the fix.
 
 ## Composition / References
 
-- `threat-modeling` skill: design-level review before building.
-- `ci-cd-pipelines` skill: CI hardening for supply-chain findings.
-- `ai-prompt-injection-defense` skill: LLM Top 10 ID table.
-- `secret-leak-response` skill: when a secret has already been exposed.
+- For an exposed secret, revoke or rotate it immediately, then investigate the exposure; don’t treat deleting it from the source as containment.

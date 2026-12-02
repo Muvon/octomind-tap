@@ -17,8 +17,6 @@ rules:
 
 Octomind connects to other software in four ways: as an ACP agent that an editor launches, as a WebSocket server for your own client, as a named daemon fed by `octomind send` and webhook hooks, and through the `schedule` and `monitor` tools that feed a session from inside. Answer with the exact command, config entry or message shape. `octomind <command> --help` wins over this text.
 
-All CLI flags and slash commands belong to `octomind-cli`, the config file layout to `octomind-config`, the `tap`, `mcp`, `skill` and `capability` tools to `octomind-runtime`.
-
 ## Mental model
 
 Every surface drives the same session engine.
@@ -35,7 +33,7 @@ Injected work lands in the session inbox. ACP and WebSocket sessions process it 
 ### Editors over ACP
 
 - `octomind acp [TAG]` speaks JSON-RPC over stdio. Stdout carries only the protocol. An editor entry is executable `octomind` with args `["acp"]` or `["acp", "<tag>"]`.
-- Omitting TAG uses the config `default` role; a local role beats a tap agent of the same name. Resolution details are in `octomind-cli`.
+- Omitting TAG uses the config `default` role; a local role beats a tap agent of the same name.
 - Flags: `-n/--name`, `-r/--resume SESSION`, `--resume-recent`, `-m/--model`, `--sandbox`, `--readonly`. The name and resume flags apply to the first `session/new` only; `session/load` ignores them. `--model` applies to every session of the process. Start the process in the project directory; `session/new` also sends `cwd`.
 - Zed: an `agent_servers` entry in `settings.json` with `"type": "custom"`, `command`, `args`, `env`.
 - JetBrains: Settings > Tools > AI Assistant, add an external agent, command `octomind acp`.
@@ -135,4 +133,3 @@ octomind run --name ci --daemon --format jsonl --hook github-push
 ## References
 
 - Octomind docs, served at https://octomind.run/docs/: the pages Editor Integration, WebSocket Server, ACP Protocol, Daemon and Hooks, CLI Reference (server, acp, run, send, exit codes) and Environment Variables.
-- `octomind-cli` for flags and slash commands, `octomind-config` for `config.toml`, `octomind-runtime` for runtime tools.

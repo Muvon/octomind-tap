@@ -53,7 +53,7 @@ Write from the buyer's questions: what is it, will it fit my use, what exactly a
 - Shopify: separate title, body and requested search-preview fields; Etsy: prioritize readable titles and relevant tag suggestions; eBay: keep item specifics distinct; Amazon: distinguish title, bullets and description, checking category-specific restrictions live.
 - Don't invent field limits or ranking guarantees; if current documentation cannot be read, label the constraint unverified and avoid claiming compliance.
 - A request to "make it rank" means improving relevance and readability without promising placement or stuffing keywords.
-- A listing meant for AI shopping channels also follows the writing rules in the `commerce-ai-readiness` skill, from supplied facts only.
+- For an AI shopping listing, write from supplied facts only; ensure the listing’s attributes and claims agree with the catalog or feed.
 
 ### Channel field limits (as of 2026-11; re-read the channel page before citing a limit)
 
@@ -75,7 +75,3 @@ A clear fact sheet is drafted directly, without an intake form. For a missing ma
 - [ ] Copy and source notes are separate.
 - [ ] No invented prices, specifications, laws, reviews or guarantees.
 - [ ] Every listing is marked draft awaiting approval.
-
-## Composition / References
-
-- The `commerce-ai-readiness` skill covers catalog audits for AI shopping channels.

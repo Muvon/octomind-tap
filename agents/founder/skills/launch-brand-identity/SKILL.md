@@ -218,8 +218,3 @@ Naming exploration, saved as `naming-[category].md`:
 - [ ] Names passed the say-it, spell, search, knockout and global tests, and are labelled a risk screen rather than legal clearance?
 - [ ] Hero headline literal, with wordplay confined to tagline options?
 - [ ] Files saved under the names above?
-
-## Composition / References
-
-- `launch-pitch-pricing` skill: sales pages, pricing and pitch decks that sit on top of this identity.
-- `launch-gtm-plan` skill: supplies the segment and positioning assumption this identity works from.

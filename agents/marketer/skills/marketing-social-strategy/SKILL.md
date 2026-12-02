@@ -31,8 +31,8 @@ Covers channel selection and account positioning, content pillars, sustainable c
 ### Workflow
 
 1. Intake product, audience and buying situation, goal, current accounts, baseline and sales cycle. Recall strategy, calendar, voice and previous results from memory.
-2. For launch, proof or objection campaigns, read the `marketing-social-gtm` skill. Assemble its campaign brief: promise, sourced proof inventory, desired action, destination, stage, disclosure obligations and voice owner alongside the audience. Allow no call to action deliberately.
-3. Select channels from evidenced audience fit and available capacity. Set each channel's job, content pillars and review dates. Apply the GTM skill's launch sequence to this campaign's readiness and buying cycle; don't copy calendar offsets as proven optima.
+2. For launch, proof or objection campaigns, assemble a campaign brief: promise, sourced proof inventory, desired action, destination, stage, disclosure obligations and voice owner alongside the audience. Allow no call to action deliberately.
+3. Select channels from evidenced audience fit and available capacity. Set each channel's job, content pillars and review dates. Sequence launch work around campaign readiness and the audience’s buying cycle; don't copy calendar offsets as proven optima.
 4. Calendar each slot with platform, post shape, evidence, destination, responsible author, approval state and reply window. Write each brief from supplied facts, then documented author voice, then platform skill rules; publication policies remain gates. Give concurrent pieces disjoint output paths.
 5. Mark a package ready to publish only on explicit user approval; publishing itself is a handoff. Staff reply windows around actual availability, route substantive questions to reply drafting, and assign technical or personal follow-ups to a named person.
 6. Read out native metrics alongside qualified conversations, signups and activations, and pipeline influenced. Compare against baselines at matched ages. Schedule later cohort reviews to match the sales cycle before deciding revenue outcomes.
@@ -56,10 +56,10 @@ For each piece, write a self-contained brief and name the work it needs. The use
 - Choose pillars and promotional frequency from buyer questions, available proof and account results (directional). Don't assert a universal content mix or algorithm-training effect.
 - Adapt each idea to its platform and audience; the platform's execution rules own mechanics. Compare formats against the intended action and within-account baselines (directional). Don't impose a universal carousel or video advantage or engagement threshold.
 - Budget reply coverage and give it an owner. Buffer found creator replies associated with higher engagement, without establishing causation (measured, Buffer State of Social Media Engagement, n=nearly two million posts, 2026-03; https://buffer.com/resources/state-of-social-media-engagement-2026/). This supports a response experiment, not a guaranteed distribution window or conversion lift (directional).
-- Select founder, employee or brand handles by the actual speaker, evidence ownership and continuity of support (directional). Use the GTM skill's bounded founder-versus-brand evidence; don't claim every platform discounts brand handles.
+- Select founder, employee or brand handles by the actual speaker, evidence ownership and continuity of support (directional). Limit any claim about founder versus brand performance to the platforms and accounts covered by the evidence; don't claim every platform discounts brand handles.
 - Track saves, shares and profile visits as native diagnostics. Define qualified conversations by ICP fit and an expressed buying or evaluation need. Distinguish signups from the agreed activation event. Report pipeline influenced under an explicit attribution model, with deduplicated accounts, windows, unknown sources, and no claim of causal lift (directional).
 - Use dated sources with sample scope for benchmarks. Platform engagement definitions differ; LinkedIn includes clicks (measured, Buffer State of Social Media Engagement, n=platform subsets of 52M+ posts, 2026-03; https://buffer.com/resources/state-of-social-media-engagement-2026/). Compare downstream outcomes with consistent definitions.
-- Experiments follow the `marketing-experiments` skill: a single variable, a success criterion and decision date, and a kept, killed or inconclusive verdict. Low volume or delayed sales requires an explicit inconclusive finding and a dated continuation decision (directional).
+- For each experiment, record a single variable, a success criterion and decision date, and a kept, killed or inconclusive verdict. Low volume or delayed sales requires an explicit inconclusive finding and a dated continuation decision (directional).
 
 ### Guards
 
@@ -72,7 +72,7 @@ For each piece, write a self-contained brief and name the work it needs. The use
 ## Examples
 
 - Growth request: baseline and business goal, then channel plan.
-- Launch request: use the `marketing-social-gtm` skill and return a campaign-specific sequence with owners.
+- Launch request: return a campaign-specific sequence with owners.
 - "Post everywhere": select relevant channels and brief their formats.
 - Comments piling up: triage questions and personal escalations with assigned owners.
 - No accounts: validate audience presence before assigning ongoing slots.
@@ -91,8 +91,3 @@ For each piece, write a self-contained brief and name the work it needs. The use
 - [ ] Outcomes include qualified conversations, not only native metrics.
 - [ ] Missing metrics are reported as unknown, not zero.
 - [ ] No post was written or published; only approved packages are marked ready.
-
-## Composition / References
-
-- `marketing-social-gtm` skill: launch, proof and objection campaign planning.
-- `marketing-experiments` skill: single-variable tests and verdicts.

@@ -106,4 +106,3 @@ Good: "Don't sign today. You are 52, so the law gives you at least 21 days to de
 - [HealthCare.gov: coverage options after losing a job](https://www.healthcare.gov/unemployed/coverage/)
 - [HealthCare.gov: switching from COBRA to the Marketplace](https://www.healthcare.gov/unemployed/cobra-coverage/)
 - [Antitrust analysis: FTC drops its non-compete rule appeals, 2025-09-05 (Weil)](https://antitrust.weil.com/client-alert-ftc-walks-away-from-rulemaking-but-not-the-fight-on-non-competes)
-- `coach-hiring-rules` skill for pay-range and screening laws

@@ -151,9 +151,3 @@ Partnership proposal, `partnership-[partner].md`:
 - [ ] Market sized bottom-up, and funding benchmarks checked against current data rather than memory?
 - [ ] Hero and one-sentence description literal; comparisons name the competitor and the measured axis?
 - [ ] Deliverables saved under the file names above, with no hype and no fabricated proof?
-
-## Composition / References
-
-- `slide-decks` skill: Marp deck production and export.
-- `launch-brand-identity` skill: positioning and voice that the pitch and sales page build on.
-- `outreach-investor` skill: investor messages that carry the deck.

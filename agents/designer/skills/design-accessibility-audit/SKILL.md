@@ -105,5 +105,4 @@ Save as `a11y-audit-[product].md`:
 
 ## Composition / References
 
-- The `design-ux-review` skill covers quick heuristic reviews and microcopy.
 - Sources: WCAG 2.2, EN 301 549, WebAIM Million 2026, DOJ ADA web guidance.

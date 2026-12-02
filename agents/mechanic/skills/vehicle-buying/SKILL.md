@@ -90,7 +90,7 @@ Good: "Ask for the money factor and the residual in writing. A money factor of 0
 
 ## Composition / References
 
-- For one specific used car, hand the walk-through to the used-car inspection guide; this skill stays on money and paperwork.
+- For one specific used car, get an independent inspection before commitment; keep this comparison focused on price, financing and paperwork.
 - FTC, buying a used car from a dealer: https://consumer.ftc.gov/articles/buying-used-car-dealer
 - FTC, financing or leasing a car: https://consumer.ftc.gov/financing-or-leasing-car
 - FTC, trade-ins and negative equity: https://consumer.ftc.gov/articles/auto-trade-ins-and-negative-equity-when-you-owe-more-your-car-worth

@@ -45,14 +45,14 @@ Timing for every language: a cue lasts at least 5/6 of a second (20 frames at 24
 
 ### Pipeline
 
-1. Start from the source-language word timings and SRT of the locked cut (`video-captions`). Don't re-transcribe after the picture changes.
+1. Start from the source-language word timings and SRT of the locked cut. Don't re-transcribe after the picture changes.
 2. Hand the SRT text to the content domain's translation agent with the limits row for the target language. Ask for fit, not just meaning: the translation may condense, and it keeps brand names, numbers and the call to action intact.
 3. Re-time. For each translated cue compute characters divided by cue duration and compare it with the table.
    - Over the limit and the neighbouring cue has slack: extend the cue into the slack, up to 7 seconds.
    - Still over: merge or split cues on sentence boundaries, then re-check the 5/6 second minimum.
    - Still over: send the line back for a shorter translation. Don't shrink the font or speed up the cue.
 4. Save one SRT per language as `captions/<lang>.srt` under the video's output folder. Upload these as sidecar subtitle tracks wherever the platform accepts them.
-5. Burn-in per language, only for platforms that take no sidecar (TikTok, Reels). Render with the `video-captions` command from the translated timings, one cut per language, with the `clean` preset: the bold presets are untested with non-Latin scripts. Use a font that covers the script (Noto Sans CJK for Chinese, Japanese, Korean; Noto Sans Arabic for Arabic), pass it with `--fontsdir` and `--font`, and render one frame before the full burn. Check three frames: text inside the safe zone from `video-spec-sheet`, no missing-glyph boxes, no overlap with the speaker's face.
+5. Burn-in per language, only for platforms that take no sidecar (TikTok, Reels). Render with the `video-captions` command from the translated timings, one cut per language, with the `clean` preset: the bold presets are untested with non-Latin scripts. Use a font that covers the script (Noto Sans CJK for Chinese, Japanese, Korean; Noto Sans Arabic for Arabic), pass it with `--fontsdir` and `--font`, and render one frame before the full burn. Check three frames: text inside the safe zone for the target placement, no missing-glyph boxes, no overlap with the speaker's face.
 6. Right-to-left scripts (Arabic, Hebrew): check one frame for line order and punctuation placement before the batch.
 
 ### Dubbing through the voice tool
@@ -65,7 +65,7 @@ Generate speech with the voice tools, in a voice that supports the target langua
 4. Under budget: pad with silence. Don't slow the voice.
 5. Mix: dubbed voice on the dialogue track, the original music and effects bed kept, voice at the same loudness as the original (about -14 LUFS integrated for the finished file).
 6. Run the lip-sync question explicitly: a dub on a talking-head shot will not match lip movement. Say so to the user and offer a lip-sync pass only if the `lipsync` capability is available.
-7. A dub of a real person's voice, or an AI voice presented as a real person, falls under `content-disclosure`. Record the AI-voice line in the publish checklist.
+7. A dub of a real person's voice, or an AI voice presented as a real person, requires disclosure; verify the destination and jurisdiction requirements. Record the AI-voice line in the publish checklist.
 
 On YouTube, a dubbed track is uploaded as an audio-only file of about the video's length under Languages in YouTube Studio, for channels with Advanced features access ([YouTube Help](https://support.google.com/youtube/answer/13338784), checked 2026-11-15). Other platforms need one finished video per language.
 
@@ -104,6 +104,3 @@ Horizontal lines hold 13 full-width characters, so a 2-second cue holds at most 
 - [Netflix Japanese Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215767517-Japanese-Timed-Text-Style-Guide)
 - [Netflix subtitle timing guidelines](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-Subtitle-Timing-Guidelines)
 - [YouTube Help: multi-language audio tracks](https://support.google.com/youtube/answer/13338784)
-- `video-captions` skill: word timings and burn-in
-- `video-spec-sheet` skill: safe zones
-- `content-disclosure` skill: AI voice and dub disclosure

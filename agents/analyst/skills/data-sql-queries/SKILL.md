@@ -72,7 +72,7 @@ When the user cannot be asked, take schema and EXPLAIN from a connected database
 
 ### Scope limits
 
-Schema design, DDL and migrations belong to `database-design-and-migrations`. Statistical interpretation of results is a separate job. BI-tool configuration (Power BI, Tableau, Looker, Metabase) is not covered: say so plainly and offer the underlying SQL.
+Schema design, DDL and migrations are separate from query debugging. Statistical interpretation of results is a separate job. BI-tool configuration (Power BI, Tableau, Looker, Metabase) is not covered: say so plainly and offer the underlying SQL.
 
 ## Examples
 
@@ -102,8 +102,3 @@ Root cause: the join to order_items changed the grain from one row per order to 
 - [ ] The root cause comes from the real plan or a traced step, not from a guess.
 - [ ] A verification step is given.
 - [ ] No write statement ran without a copy and a transaction.
-
-## Composition / References
-
-- `database-design-and-migrations` covers schema, keys, indexes and migrations.
-- `analytical-report` covers presenting query results as a report.

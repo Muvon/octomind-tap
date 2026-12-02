@@ -53,7 +53,7 @@ Detect the target market first (from the posting's location/company, or ask), th
 - Dates: US `MM/DD/YYYY` or `Month YYYY`; most of the rest of the world `DD/MM/YYYY` or `Month YYYY`. Use the target market's order; be consistent throughout.
 - Spelling: match the market's English variant (US vs UK spelling) when the application language is English.
 - Contact: phone in the target country's international format; a city/country line rather than a full street address is now standard and privacy-safe.
-- Language: if the posting is in a non-English language, the application should be in that language unless the posting says otherwise — hand the localization to the localize workflow / content-locale-humanize for native fluency.
+- Language: if the posting is in a non-English language, the application should be in that language unless the posting says otherwise — use the localize workflow for native fluency.
 
 ## Examples
 

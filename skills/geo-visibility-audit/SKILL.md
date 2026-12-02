@@ -94,4 +94,4 @@ House reporting gate: select the requested mode; link findings to dated captures
 
 ## Composition / References
 
-Use `reference/audit-contract.md` for discovery, audit, planning, monitoring and retest records. Use `geo-source-actions` for follow-up plans and the content or structural audit only for a substantiated issue. The named sources in each family supply its factual basis; sampling, priorities, taxonomy and report fields are house procedure.
+Use `reference/audit-contract.md` for discovery, audit, planning, monitoring and retest records. For a follow-up plan, tie each proposed action to a finding, a responsible owner and a success check. Broaden into a content or technical audit only for a substantiated issue. The named sources in each family supply its factual basis; sampling, priorities, taxonomy and report fields are house procedure.

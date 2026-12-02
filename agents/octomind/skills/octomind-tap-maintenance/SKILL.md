@@ -19,7 +19,7 @@ rules:
 
 A tap registry holds agent manifests (`agents/<name>/default.toml`), capabilities with the dep scripts behind them (`capabilities/<name>/`, `deps/<org>/<tool>.sh`), and skills: owned skills under their agent (`agents/<name>/skills/<skill>/SKILL.md`) and shared skills (`skills/<skill>/SKILL.md`). This skill is the working method for creating and maintaining them so that everything shipped is lint-clean and resolves with `bin/load`.
 
-The authoring specifications are the `tap-agent-authoring`, `tap-capability-authoring`, `tap-deps-authoring` and `tap-skill-authoring` skills; this skill adds the surrounding procedure and checks. The local `config.toml`, workflow pipelines and AGENTS.md files are outside it.
+Use the matching artifact template and validation script. The local `config.toml`, workflow pipelines and AGENTS.md files are outside it.
 
 ## Mental model
 
@@ -34,7 +34,7 @@ Work in the current directory when it is a tap (it has `agents/` or `capabilitie
 ### Working sequence
 
 1. Read the repo's AGENTS.md and look at two or three existing entities of the same kind before writing.
-2. Load the authoring skill for the entity and follow it: the `tap-agent-authoring` skill for agents, `tap-capability-authoring` for capabilities, `tap-deps-authoring` for dep scripts, `tap-skill-authoring` for skills. Changing capability triggers or skill `semantic()` phrases also means the `tap-model-training` skill, and so does anything under `model/`: weights, the embed pipeline and a release only count once `MODEL_REVISION` in octomind names the new hub commit and the calibrated thresholds ship with it.
+2. Changing capability triggers or skill `semantic()` phrases changes the embedding corpus. Rebuild and evaluate it; a new model release takes effect only once `MODEL_REVISION` in octomind names the new hub commit and the calibrated thresholds ship with it.
 3. Reuse before creating: check `capabilities/` for an existing capability or provider before adding one, and `skills/` and `agents/*/skills/` before writing a skill, since a skill name exists once in the tap.
 4. Write the smallest correct change, then run the checks below for everything you touched and fix every failure before reporting.
 
@@ -76,7 +76,7 @@ Agents declare capabilities, never MCP servers. At runtime octomind resolves eac
 
 ### Manifests
 
-Required: `# Agent:`, `# Title:` and `# Description:` headers, top-level `capabilities`, and one `[[roles]]` with `system` and `welcome`. Forbidden: `name`, `[deps]`, `[roles.mcp]`, `[[mcp.servers]]`, and sampling parameters (`temperature`, `top_p`, `top_k`). The system prompt uses XML blocks in canonical order with no `{{CWD}}`, `{{DATE}}` or `{{SYSTEM}}`; those belong in `welcome`. Behaviour comes from the prompt. The full specification is in the `tap-agent-authoring` skill.
+Required: `# Agent:`, `# Title:` and `# Description:` headers, top-level `capabilities`, and one `[[roles]]` with `system` and `welcome`. Forbidden: `name`, `[deps]`, `[roles.mcp]`, `[[mcp.servers]]`, and sampling parameters (`temperature`, `top_p`, `top_k`). The system prompt uses XML blocks in canonical order with no `{{CWD}}`, `{{DATE}}` or `{{SYSTEM}}`; those belong in `welcome`. Behaviour comes from the prompt.
 
 Multi-step pipelines are not manifest content: they are `workflows/*.toml` run by `octomind workflow`. `[[commands]]` exists only in a user's local config.
 
@@ -91,9 +91,3 @@ Multi-step pipelines are not manifest content: they are `workflows/*.toml` run b
 - [ ] The manifest has no `[deps]`, `[roles.mcp]`, `[[mcp.servers]]`, `name` or sampling parameters.
 - [ ] Every lint for the touched entity type passes and `bin/load` resolves the agent.
 - [ ] Capability or trigger changes were checked against the model training procedure.
-
-## Composition / References
-
-- The `tap-agent-authoring`, `tap-capability-authoring`, `tap-deps-authoring` and `tap-skill-authoring` skills hold the authoring specifications.
-- The `tap-model-training` skill covers trigger and embedding model changes.
-- The `octomind-workflow-engineering` skill covers workflow pipelines.

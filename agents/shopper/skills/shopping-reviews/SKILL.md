@@ -100,5 +100,4 @@ Conflicting reports:
 
 ## Composition / References
 
-- `shopping-gifts` handles recipient-led gift ideas; use it before analyzing reviews of a chosen gift.
 - Recalls and safety notices: link the current regulator page for the buyer's country.

@@ -186,7 +186,6 @@ html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size
 
 ## Composition / References
 
-- The platform's ad or social skill, when one is loaded: copy limits, truncation and placement rules.
 - [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): the 4.5:1 and 3:1 thresholds.
 - [Playwright screenshots](https://playwright.dev/docs/screenshots): scale, animations and element capture.
 - [Open Graph protocol](https://ogp.me/): `og:image` tags for link previews.

@@ -17,7 +17,7 @@ rules:
 
 ## Overview
 
-Prepare a US borrower or family for a repayment choice, a servicer notice or an aid application. Compare the plans a borrower can choose, build the deadline calendar and the document checklist, and explain how credit scores respond to what they do. The user submits and signs in; this skill prepares. It gives information, not personalized financial advice. It does not cover budgeting and priorities (see the companion skill), tax on forgiven debt and the student-loan interest deduction (a tax topic), refinancing federal loans into a private loan (information only: it ends federal protections; a fee-only fiduciary adviser decides), bankruptcy and collection lawsuits (a consumer-law attorney or legal aid), college admissions essays and test prep, or non-US loans.
+Prepare a US borrower or family for a repayment choice, a servicer notice or an aid application. Compare the plans a borrower can choose, build the deadline calendar and the document checklist, and explain how credit scores respond to what they do. The user submits and signs in; this skill prepares. It gives information, not personalized financial advice. It does not cover budgeting and debt-payoff priorities, tax on forgiven debt and the student-loan interest deduction (a tax topic), refinancing federal loans into a private loan (information only: it ends federal protections; a fee-only fiduciary adviser decides), bankruptcy and collection lawsuits (a consumer-law attorney or legal aid), college admissions essays and test prep, or non-US loans.
 
 ## Mental model
 
@@ -92,4 +92,3 @@ Working files as Markdown when asked: `loan-plan.md` (current state, the plan co
 
 - Official source: https://studentaid.gov
 - Free credit reports: https://www.annualcreditreport.com
-- Same-domain companions: `finance-budget-debt-payoff` skill for budget and payoff order, `finance-tax-year-anchors` skill for dated figures.

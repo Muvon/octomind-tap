@@ -48,7 +48,7 @@ An EV's value sits in its battery, so check the battery before the paint. Real r
 ### Range planning numbers
 
 - Advertised range is a test figure. Cold lowers it: at 20 F (about -7 C), AAA (2019) and fueleconomy.gov report about 41% less range with cabin heating on, and fueleconomy.gov about 12% less with the heater off; AAA's 2026 testing reports about 39% less. DOE (2024) reports heat pumps cut the heating draw by about 38% at 20 F.
-- Plan with a lower usable range than advertised: in cold weather use the 20 F figures above; for road trips use the `travel-road-trip` skill's reserve and charging rules.
+- Plan with a lower usable range than advertised: in cold weather use the 20 F figures above; for road trips plan each leg against conservative range. In mild weather, use about 70–80% of advertised range as a planning convention. Verify charger compatibility, access and hours, leave at least 10–15% battery on arrival, and identify a reachable backup.
 - DC fast charging slows as the battery fills; plan stops that charge to about 80% rather than 100%, and arrive at the next charger with a stated reserve.
 - Frequent heavy fast charging goes with faster battery loss (Geotab figures above), so use home or lower-power charging for daily needs.
 
@@ -77,7 +77,7 @@ Good: "The federal credit ended for cars acquired after 30 Sep 2025 (IRS). Check
 
 ## Composition / References
 
-- Pairs with `travel-road-trip` for EV trips and with the used-car inspection guide for the walk-through of one listing.
+- Full trip routing and walk-throughs of individual used listings are separate from these ownership checks.
 - IRS FAQ on credit changes: https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb
 - Fuel economy in cold weather: https://www.fueleconomy.gov/feg/coldweather.shtml
 - AAA 2026 temperature study: https://newsroom.aaa.com/2026/05/aaa-study-reveals-temperature-impacts-on-ev-and-hybrid-performance-efficiency-and-costs/

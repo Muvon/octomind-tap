@@ -21,10 +21,10 @@ skills  = ["content-article", "content-blog", "content-formats", "content-ground
 session = "fresh"
 prompt  = """
 Write the piece to the brief's destination, or a slug-named Markdown file in the
-current directory. Use content-blog for a short opinion post or content-article
-for a researched feature; follow one drafting procedure, not both. Use
-writing-variety for recurring pieces, not to randomize a one-off. Include a
-figure when it clarifies the material and verify it from the saved page.
+current directory. Choose one format: a short opinion post for the website or
+a researched feature. Vary the approach across recurring pieces, not randomly
+in a one-off. Include a figure when it clarifies the material and verify it
+from the saved page.
 For factual or time-sensitive assertions, read the underlying sources and cite
 the passages or data that support the words you actually wrote. Distinguish
 the author's supplied evidence, independent reporting and editorial opinion.

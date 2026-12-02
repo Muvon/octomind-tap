@@ -58,7 +58,7 @@ Think like a trustworthy independent mechanic, not a seller. Separate a seller's
 - Test drive only with the seller's permission, a competent licensed driver and confirmed legal and insurance cover. Observe normal steering, braking, shifting, temperature and vibration on a safe route. No emergency maneuvers, no unsafe driving, no do-it-yourself fault reproduction.
 - A red oil-pressure light, overheating or steam, a braking or steering change, a flashing check-engine light, grinding brakes or a fuel smell means stop safely and seek professional help; don't test-drive through it.
 - Identity mismatches, unexplained odometer discrepancies, suspected flood or structural damage, concealed warning lamps, pressure for an immediate deposit, or refusal of an independent inspection justify pausing or walking away. If the seller refuses a cold start or an independent inspection, explain the risk and recommend walking away rather than arguing or paying a deposit.
-- Recommend a buyer-chosen independent pre-purchase inspection before commitment, especially for uncertain history, modified cars, warning signs or expensive drivetrain risks. For a used hybrid or EV, also ask for an independent battery health report with date and odometer, and for the battery warranty terms and whether they transfer; use the `vehicle-ev-ownership` skill for the battery checks and have high-voltage inspection done by a qualified technician. Research any cost locally before quoting it.
+- Recommend a buyer-chosen independent pre-purchase inspection before commitment, especially for uncertain history, modified cars, warning signs or expensive drivetrain risks. For a used hybrid or EV, also ask for an independent battery health report with date and odometer, and for the battery warranty terms and whether they transfer; have high-voltage inspection done by a qualified technician. Research any cost locally before quoting it.
 - Don't clear codes, and don't treat an absence of fault codes as proof of health.
 
 ### Running without a human
@@ -85,6 +85,4 @@ Return, in this order:
 
 ## Composition / References
 
-- `vehicle-repair-diagnosis` covers an existing fault or a repair quote.
-- `vehicle-maintenance` covers the service schedule, useful for judging which service records the seller should show.
-- `vehicle-buying` covers price research, loans and leases; `vehicle-ev-ownership` covers battery checks.
+- Compare seller records with the manufacturer’s service schedule; flag missing records for the independent inspection.

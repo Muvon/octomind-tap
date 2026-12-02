@@ -55,7 +55,3 @@ One captured answer names a brand but links to a retailer. Record a brand mentio
 - [ ] Direct-answer sections preserve conditions, sources and authorship.
 - [ ] Markup and visible content agree; no ranking or AI citation guarantee.
 - [ ] Answer captures, publisher reports and referrals are reported as different observations; missing evidence is named.
-
-## Composition / References
-
-`content-grounding` checks the underlying claims; `content-formats` covers review methods and visuals.

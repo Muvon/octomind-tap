@@ -15,14 +15,14 @@ rules:
 
 ## Overview
 
-This skill turns a brief or a finished script into a frame-accurate storyboard: shot list, framing, motion, on-screen text positions, audio bed, transitions, and an asset checklist, with optional generated reference frames per beat. It produces plans and reference frames, never finished video. It does not write the script (`video-script-writing`), generate clips, voice or music, stitch, or publish.
+This skill turns a brief or a finished script into a frame-accurate storyboard: shot list, framing, motion, on-screen text positions, audio bed, transitions, and an asset checklist, with optional generated reference frames per beat. It produces plans and reference frames, never finished video. It does not write the script, generate clips, voice or music, stitch, or publish.
 
 ## Rules
 
 ### Workflow
 
 1. Intake. Read the script at `./video-out/<slug>/script.md` if one exists. If not, ask for the brief (product, audience, platform, length, framework, hooks), or ask the user to provide or generate the script first. Recall brand voice and tone notes from memory.
-2. Apply `video-hooks` to the first beat, `video-spec-sheet` for aspect, fps, safe zones and caption positions, and `ad-frameworks` so pacing matches the framework (an HSO body is longer than a PAS body). Tone notes from the `content-voice` skill carry into voiceover direction.
+2. Use the first beat to show or state the concrete hook. Verify aspect, fps, safe zones and caption position for the placement. Match pacing to the script’s framework (an HSO body is longer than a PAS body), and carry the approved tone into the voiceover direction.
 3. Decompose the script into discrete beats. One beat = one camera setup or one cut; if you write "and then…" inside a beat, it's two beats. Typical short-form: 8–18 beats per 30 s; long-form: about 15–30 beats per minute. Self-correct: fewer than 8 beats in 30 s means stretch one or two; more than 18 means collapse adjacent ones.
 4. Design each beat: framing (close / medium / wide), motion (static, zoom-in, push-in, whip-pan, handheld, dolly), subject, on-screen text and position, transition into the next beat, audio cue. Present the beat list and wait for sign-off before generating frames.
 5. Music and sound design: brief the soundtrack (genre / BPM / mood / where it ducks) and the SFX layer (whooshes on cuts, risers on the offer, impacts on stat reveals).
@@ -45,7 +45,7 @@ This skill turns a brief or a finished script into a frame-accurate storyboard: 
 
 - Don't generate frames before the beat list is approved.
 - Don't mix aspect ratios across beats; pick one and hold it.
-- Don't place critical text in a platform's UI bands (outside the safe zone; see `video-spec-sheet`).
+- Don't place critical text in a platform's UI bands (outside the safe zone).
 - The asset checklist is the source of truth: no asset is "remembered" outside it.
 - Flag anything AI-generated in each beat's generation source, for the disclosure step at publish.
 - Save outputs to `./video-out/<slug>/` only.
@@ -114,11 +114,3 @@ Save the asset checklist as a standalone file too: `./video-out/<slug>/asset-che
 - [ ] Beat list approved before any frame generation.
 - [ ] Music brief, sound design layer and asset checklist complete; AI-generated sources flagged.
 - [ ] `storyboard.md` and `asset-checklist.md` saved.
-
-## Composition / References
-
-- `video-script-writing` — the script a storyboard starts from.
-- `video-hooks` — hook beats.
-- `video-spec-sheet` — aspect, fps, safe zones, caption positions.
-- `ad-frameworks` — pacing by framework.
-- `content-voice` — tone notes for voiceover direction.

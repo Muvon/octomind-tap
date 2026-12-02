@@ -64,7 +64,7 @@ Good: "ESTA is USD 40.62 as of 2026-11, applied for only at esta.cbp.dhs.gov. A 
 
 ## Composition / References
 
-- Pairs with `travel-packing` (documents section) and `travel-road-trip` (border and toll guidance).
+- Record required documents, border steps and fees in the itinerary; for driving legs, account separately for tolls.
 - EES: https://home-affairs.ec.europa.eu/news/main-differences-between-ees-and-etias-what-travellers-need-know-2026-04-28_en (28 Apr 2026)
 - EES exceptions: https://travel-europe.europa.eu/ees/whom-does-ees-not-apply_en ; https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/ees-le-nouveau-systeme-europeen-de-gestion-des-frontieres-entre-en-service-le-10-avril-2026
 - ETIAS: https://travel-europe.europa.eu/etias_en ; https://www.euronews.com/2026/08/12/europe-has-officially-delayed-the-roll-out-of-the-etias-travel-permit-indefinitely (12 Aug 2026)

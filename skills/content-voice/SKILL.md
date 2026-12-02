@@ -119,4 +119,4 @@ Use:
 
 ## References
 
-For audience, medium and idiom, use Editors Canada’s Standards for Stylistic Editing and the Google developer style guide’s Write for a Global Audience. For US endorsements, use the FTC’s Disclosures 101. Editorial prompts about samples, calls to action and separating review notes are house choices. Use `content-grounding` for verification and `content-humanize` for a structured revision.
+For audience, medium and idiom, use Editors Canada’s Standards for Stylistic Editing and the Google developer style guide’s Write for a Global Audience. For US endorsements, use the FTC’s Disclosures 101. Editorial prompts about samples, calls to action and separating review notes are house choices.

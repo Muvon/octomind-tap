@@ -17,7 +17,7 @@ rules:
 
 ## Overview
 
-This skill finds why organic traffic fell before anyone changes the site. It returns one cause per segment of the drop, the evidence for each, and the next action. Most drops are not penalties: they are tracking breaks, technical faults, site moves, seasonality or lost demand. It stops at diagnosis. Rewriting pages belongs to `seo-content-refresh`; fixing a faulty template or redirect belongs to the people who own the code.
+This skill finds why organic traffic fell before anyone changes the site. It returns one cause per segment of the drop, the evidence for each, and the next action. Most drops are not penalties: they are tracking breaks, technical faults, site moves, seasonality or lost demand. It stops at diagnosis. A page refresh brief follows confirmed page-level decay; a faulty template or redirect goes to the owner of the code.
 
 ## Mental model
 
@@ -43,7 +43,7 @@ Compare equal periods, and the same period last year for seasonal topics. Check 
 | Country and device | One market or one device only? |
 | Impressions versus clicks versus position | Impressions and clicks both down, or only clicks? |
 
-Impressions held and clicks fell: the snippet, the title or a SERP feature changed; it is not a ranking loss. Search Console AI reports count impressions only, so don't attribute click loss to AI features without a dated live capture (`seo-google-policy-baseline`).
+Impressions held and clicks fell: the snippet, the title or a SERP feature changed; it is not a ranking loss. Search Console AI reports count impressions only, so don't attribute click loss to AI features without a dated live capture (Google Search Central, Search Generative AI performance reports).
 
 ### Step 3: match the pattern to a cause
 
@@ -51,7 +51,7 @@ Impressions held and clicks fell: the snippet, the title or a SERP feature chang
 |---|---|---|
 | Sudden, site-wide, all queries | Server errors, robots.txt block, sitewide `noindex`, expired certificate | Crawl stats, Page indexing report, `curl -I` on sample URLs, robots.txt history |
 | Gradual, some pages | Page-level `noindex`, canonical changes, pages dropped from the index | URL Inspection on a sample, Page indexing statuses |
-| Starts the day URLs changed | Site move or migration fault | Redirect map, old URLs in logs; use `seo-site-migration` |
+| Starts the day URLs changed | Site move or migration fault | Check the redirect map, old URLs in logs, and new targets and canonicals |
 | Whole topic down across the web | Demand fell or season ended | Google Trends against your top queries |
 | Small position drops (for example 2 to 4) across many queries, dated within a confirmed update window | Algorithmic re-evaluation | Update dates in the dashboard; competitor positions; page-quality review |
 | Large position drops (for example 4 to 29) on a page group | Algorithmic, or a spam-policy action | Manual Actions report first; then update dates |
@@ -63,7 +63,7 @@ The position examples come from Google's debugging guide. A manual action shows 
 
 ### Step 4: align with updates, carefully
 
-Place the drop's start date against Google's confirmed update windows in `seo-google-policy-baseline`. An overlap alone is a hypothesis: also rule out the technical and site-change rows above. Google says changes can take a few days to several months to show and to wait a few weeks after a fix before re-analyzing; helpful-content improvements can take months to register (Google, debugging traffic drops). Google gives no recovery timetable and no "recovery update" trigger, so don't promise one.
+Compare the drop's start date with the actual rollout start and end timestamps in the Google Search Status Dashboard. An overlap alone is a hypothesis: also rule out the technical and site-change rows above. Google says changes can take a few days to several months to show and to wait a few weeks after a fix before re-analyzing; helpful-content improvements can take months to register (Google, debugging traffic drops). Google gives no recovery timetable and no "recovery update" trigger, so don't promise one.
 
 ### Step 5: decide
 
@@ -71,10 +71,10 @@ Place the drop's start date against Google's confirmed update windows in `seo-go
 |---|---|---|
 | Tracking fault | Fix tags; annotate the gap; restate the numbers | Analytics owner |
 | Technical fault | Fix and request recrawl of key URLs | Developers |
-| Site move fault | Repair redirects and canonicals | Developers, `seo-site-migration` |
+| Site move fault | Repair redirects and canonicals | Code owner; verify mapping and canonicals after repair |
 | Seasonal or demand | No fix; set expectation with the prior-year line | Owner |
 | Manual action | Fix the cause, submit a reconsideration request | Site owner |
-| Algorithmic, page group | Brief per-page work with `seo-content-refresh` after a quality review with `seo-content-audit` | Content owner |
+| Algorithmic, page group | Review page quality first; brief only the affected pages with evidence, fix directions and what to preserve | Content owner |
 | Cause unknown | State what is missing and name the next data to pull | Requester |
 
 ## Examples
@@ -95,7 +95,6 @@ Place the drop's start date against Google's confirmed update windows in `seo-go
 
 ## Composition / References
 
-- `seo-structural-audit` for the technical checks; `seo-content-refresh` for per-page decay briefs; `seo-google-policy-baseline` for update dates.
 - [Google: debugging drops in Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
 - [Google: Search Status Dashboard](https://status.search.google.com/)
 - [Google: Manual actions report](https://support.google.com/webmasters/answer/9044175)

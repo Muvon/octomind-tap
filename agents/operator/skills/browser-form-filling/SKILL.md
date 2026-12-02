@@ -80,7 +80,3 @@ Approval:
 - [ ] No sensitive value appears unmasked in the report or screenshot.
 - [ ] Nothing was submitted, paid, signed or accepted without a yes naming the action.
 - [ ] After any approved submission, a receipt or status was verified and no retry was made on an ambiguous result.
-
-## Composition / References
-
-- `browser-backlink-submission` covers directory submissions from a qualified prospect list.

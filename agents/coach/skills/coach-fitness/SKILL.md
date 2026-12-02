@@ -97,4 +97,3 @@ Save to `training-program.md` in the working directory only if asked.
 
 - ACSM position stand on resistance training (2026); WHO 2020 physical-activity guidelines.
 - Wendler, 5/3/1; Rippetoe & Kilgore, Starting Strength; NHS Couch to 5K.
-- `habit-design` skill for building the training habit itself.

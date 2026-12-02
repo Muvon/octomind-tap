@@ -42,9 +42,8 @@ This skill designs the systems that generate pipeline: enrichment workflows, sig
 ### Design rules
 
 - A funding round, a job post naming the problem, or a competitor install beats any purchased list.
-- Quality gates before volume: verified emails only, sending domains separate from the primary domain, authentication in place and domains warmed before campaign traffic, volume capped per mailbox, and complaint rate watched as the stop signal. A complaint spike kills the domain, not just the campaign. The thresholds, mailbox-provider rules and warmup schedule come from the `outreach-deliverability` skill; copy them into the spec from there.
+- Quality gates before volume: verified emails only, sending domains separate from the primary domain, authentication in place and domains warmed before campaign traffic, volume capped per mailbox, and complaint rate watched as the stop signal. A complaint spike kills the domain, not just the campaign. Record the complaint stop threshold, current mailbox-provider limits and warmup schedule in the spec.
 - Measure replies and meetings booked. Opens and clicks are diagnostics, never targets.
-- For the deliverability setup and consent flags in a spec, apply the `outreach-deliverability` and `outreach-compliance` skills instead of restating them.
 - Tool-agnostic specs: name the category (enrichment platform, sequencer, CRM, intent provider), list current examples, never hard-wire one vendor into the design.
 
 | Signal type | Typical source | Strength |
@@ -57,7 +56,7 @@ This skill designs the systems that generate pipeline: enrichment workflows, sig
 
 ### Guards
 
-Don't design spray-and-pray volume, recommend buying email lists, automate LinkedIn actions (bots for invites or messages violate its User Agreement §8.2), or skip opt-out and lawful-basis handling. Flag jurisdiction for legal review rather than guessing. Canada (CASL) and Germany need consent even for B2B email; don't spec cold email to them without it. Put the region rules from the `outreach-compliance` skill (email consent by country, calls, texts, call recording) into each play's spec.
+Don't design spray-and-pray volume, recommend buying email lists, automate LinkedIn actions (bots for invites or messages violate its User Agreement §8.2), or skip opt-out and lawful-basis handling. Flag jurisdiction for legal review rather than guessing. Canada (CASL) and Germany need consent even for B2B email; don't spec cold email to them without it. Include consent flags and verified rules for email by country, calls, texts and call recording in each play's spec.
 
 Do keep every play runnable from the spec alone, and kill plays that miss their threshold by the kill date.
 
@@ -96,12 +95,6 @@ Save as `gtm-system-[company].md`:
 
 - [ ] Every play has trigger, source, enrichment, score and route, sequence, owner and metric?
 - [ ] Every play starts from a signal, not a list?
-- [ ] Deliverability thresholds copied from the deliverability skill, consent flags per region?
+- [ ] Complaint stop threshold and current provider limits recorded, with consent flags per region?
 - [ ] Success threshold and kill date set per play?
 - [ ] Spec is tool-agnostic and runnable without the author?
-
-## Composition / References
-
-- `outreach-deliverability` skill: authentication, mailbox-provider limits, warmup schedule.
-- `outreach-compliance` skill: consent by region, calls, texts, call recording.
-- `sales-outbound` skill: sequence copy and cadence coaching for the plays.

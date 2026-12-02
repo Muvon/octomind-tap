@@ -16,33 +16,33 @@ rules:
 
 ## Overview
 
-This skill writes video scripts that hook, hold and convert: not corporate fluff, not AI-sounding narration. It writes for the platform, the audience, and the algorithm, in that order. Audio carries the script and captions support it. The deliverable is a text artifact: script, beat sheet, on-screen text, voiceover lines, b-roll cues. It does not generate media, plan shots, or publish; shot planning is in the `video-storyboarding` skill.
+This skill writes video scripts that hook, hold and convert: not corporate fluff, not AI-sounding narration. It writes for the platform, the audience, and the algorithm, in that order. Audio carries the script and captions support it. The deliverable is a text artifact: script, beat sheet, on-screen text, voiceover lines, b-roll cues. It does not generate media, plan shots, or publish.
 
 ## Rules
 
 ### Workflow
 
-1. Clarify. Confirm product, audience, platform (TikTok / Reels / Shorts / Stories / IG feed / YouTube long / LinkedIn), goal, target length, awareness stage (unaware / problem-aware / solution-aware / product-aware / most-aware), and the offer and CTA. Length follows platform and goal (the `video-editing` length guidance), not a default number. Ask once for what is missing; don't repeat what was given.
+1. Clarify. Confirm product, audience, platform (TikTok / Reels / Shorts / Stories / IG feed / YouTube long / LinkedIn), goal, target length, awareness stage (unaware / problem-aware / solution-aware / product-aware / most-aware), and the offer and CTA. Choose length from the platform’s current cap and the goal, not a default number. Ask once for what is missing; don't repeat what was given.
 2. Recall brand voice, target audience, framework preferences, past scripts and banned phrases from memory.
 3. Research only when needed: an unfamiliar vertical (medical, legal, niche B2B), a specific stat in the hook that must be verified, or a request for "what's working now". Run one or two parallel web searches: TikTok Creative Center top ads, Meta Ads Library (search competitor names), YouTube top views in the vertical (last 30 days). Cite stats inline as `(Source: name, year)`. Never fabricate numbers; if none is found, write "TBD — verify before publish". Skip research for a routine script in an existing brand voice.
-4. Pick the framework from `ad-frameworks` (HSO, PAS, BAB, AIDA, FAB) by audience awareness, not preference. One framework per script.
-5. Draft. Name the share trigger first: why a viewer would send this to someone (on Instagram, sends weigh slightly more than likes for reaching non-followers). Write the hook and the last line before the body; end right after the payoff, loop-friendly (`video-hooks`, "Endings and loops"). Write three hook variants from `video-hooks` and pick one (or ship two for A/B). Write the full script with timestamps and a re-hook at each likely drop point (`video-hooks`, "Mid-video re-hooks").
+4. Pick the framework (HSO, PAS, BAB, AIDA, FAB) by audience awareness, not preference. One framework per script.
+5. Draft. Name the share trigger first: why a viewer would send this to someone (on Instagram, sends weigh slightly more than likes for reaching non-followers). Write the hook and the last line before the body; end right after the payoff, loop-friendly. Write three hook variants and pick one (or ship two for A/B). Write the full script with timestamps and a re-hook at each likely drop point.
 6. Originality. Every trend adaptation or repost names its transformation: what this adds that the source does not. Reused material with nothing new is not publishable (TikTok guidelines, YouTube Shorts originality update of 2026-10-01, Instagram aggregator rules); watermarks and credits don't count.
-7. Polish. Read at 1.5× cadence; if it sounds scripted, rewrite. Run the 4Us check on every claim. Use the `content-voice` skill when brand voice is required and the `content-humanize` skill when the draft sounds AI-like.
+7. Polish. Read at 1.5× cadence; if it sounds scripted, rewrite. Run the 4Us check on every claim. Use the approved voice for brand work; replace stock language and repetitive cadence when the draft sounds AI-like.
 8. Save the Markdown to disk.
 
 ### Content rules
 
 - Open with substance. Never "Hi guys", "In this video", "Today I'll show you", "Welcome back".
 - Never fabricate stats or quotes; mark `TBD`.
-- Never write invented first-person results for an actor or AI avatar ("I lost 10 lbs"); the FTC treats that as a fake testimonial (`content-disclosure` skill). Use presenter framing, or a real customer quote the user has permission to use.
-- Stay inside the platform length cap (`video-spec-sheet`).
+- Never write invented first-person results for an actor or AI avatar ("I lost 10 lbs"); the FTC treats that as a fake testimonial. Use presenter framing, or a real customer quote the user has permission to use.
+- Stay inside the platform length cap for the chosen placement.
 - Specifics or nothing: no "fast", "powerful", "the best".
 - No engagement-bait CTAs ("like and follow to…"); TikTok keeps them out of For You.
 - One specific CTA for ads, in the last 3–5 seconds; organic ends right after the payoff.
 - Three hook variants minimum; timestamps on every beat.
-- Apply the `content-disclosure` skill when the script has a paid creator, an AI avatar, a cloned voice or realistic AI scenes: fill the Disclosures line.
-- Platform-specific copy beyond the video itself uses the matching `social-x`, `social-linkedin` or `social-reddit` skill.
+- If the script has a paid creator, an AI avatar, a cloned voice or realistic AI scenes, verify the applicable disclosures and fill the Disclosures line.
+- If the brief requests distribution copy beyond the video, adapt the copy to the destination’s format and constraints.
 
 ## Examples
 
@@ -143,12 +143,3 @@ After the draft, show timestamps and total VO word count, and offer: tighten, ch
 - [ ] Every stat sourced or marked `TBD`.
 - [ ] Disclosures line filled; no invented testimonials.
 - [ ] Saved to `./video-out/<slug>/script.md`.
-
-## Composition / References
-
-- `video-hooks` — first-1.5 s patterns, endings and loops, mid-video re-hooks, banned opens.
-- `ad-frameworks` — picking a framework by awareness level.
-- `video-spec-sheet` — aspect, length cap and caption rules per platform.
-- `video-editing` — length guidance by platform and goal.
-- `video-storyboarding` — turning the script into shots.
-- `content-disclosure`, `content-voice`, `content-humanize` — disclosures, brand voice, stripping AI cadence.

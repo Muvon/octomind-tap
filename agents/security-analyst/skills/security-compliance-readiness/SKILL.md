@@ -97,4 +97,4 @@ Answer what is true today: "No, planned for Q3" beats a yes that a breach later 
 
 ## Composition / References
 
-- `threat-modeling` skill: design-level security analysis that feeds a DPIA's risk section.
+- For a DPIA risk section, identify design-level trust boundaries and document likely harms and mitigations.

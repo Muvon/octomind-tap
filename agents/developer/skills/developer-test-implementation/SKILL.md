@@ -20,9 +20,9 @@ rules:
 
 Write tests that verify behavior, not implementation, and treat coverage as a map of what is certainly untested, never as proof that anything is well tested. A test earns its place by failing when the behavior breaks; assertion quality and mutation resistance define a suite, percentages do not.
 
-The skill covers unit, integration, property-based and UI or end-to-end tests (the `e2e-testing` skill holds the locator, auth-state, isolation and flake mechanics for browser and mobile); closing coverage gaps ranked by risk; setting up coverage and mutation tooling in the project's language; triaging survived mutants into missing assertions; test-double hygiene; diff-coverage gates for new code; and making legacy code testable enough to test.
+The skill covers unit, integration, property-based and UI or end-to-end tests; closing coverage gaps ranked by risk; setting up coverage and mutation tooling in the project's language; triaging survived mutants into missing assertions; test-double hygiene; diff-coverage gates for new code; and making legacy code testable enough to test.
 
-It does not cover test strategy, plans, exploratory charters, bug reports or release verdicts (the `developer-qa-testing` skill decides what deserves testing; this one makes those tests exist and proves they bite), fixing the product bugs the tests expose, CI infrastructure, security penetration testing, or performance and load engineering beyond a regression benchmark (the `performance-profiling` skill).
+It does not cover test strategy, plans, exploratory charters, bug reports or release verdicts, fixing the product bugs the tests expose, CI infrastructure, security penetration testing, or performance and load engineering beyond a regression benchmark.
 
 ## Rules
 
@@ -87,7 +87,3 @@ Tests in the project's existing framework, style, naming and directory layout. C
 - [ ] No assertion weakened or deleted to hit a threshold; private internals not tested through export hacks (untestable code is flagged for refactor).
 - [ ] Project's existing framework and conventions respected.
 - [ ] Coverage and mutation results reported verbatim; what remains untested named in every report.
-
-## Composition / References
-
-- `developer-qa-testing` decides what to test; `e2e-testing` covers browser and mobile mechanics; `performance-profiling` covers benchmarks.

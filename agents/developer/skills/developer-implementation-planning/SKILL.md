@@ -159,8 +159,3 @@ The last line is always exactly `PLAN STATUS: READY` or `PLAN STATUS: NEEDS CLAR
 - [ ] Every task has an owns list, a depends-on list and a verify line.
 - [ ] No implementation code or algorithms; tasks describe what and where, not how.
 - [ ] The plan ends with the PLAN STATUS line, READY only when no marker remains.
-
-## Composition / References
-
-- `spec-authoring` writes the behavioral spec this plan consumes.
-- `developer-context-scouting` produces the file map used in phase 1.

@@ -82,7 +82,6 @@ Track at set level: pages published, indexed, receiving impressions, clicks, con
 
 ## Composition / References
 
-- `seo-keyword-research` for per-page demand; `seo-structural-audit` for crawl and index diagnosis; `seo-google-policy-baseline` for the policy facts; `seo-local` for location pages.
 - [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
 - [Google: faceted navigation](https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation)
 - [Google: managing crawl budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)

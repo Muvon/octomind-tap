@@ -104,5 +104,5 @@ Save as `synthesis-[study].md`:
 
 ## Composition / References
 
-- The `design-ux-review` skill covers heuristic evaluation of an interface; this skill covers evidence from people.
+- Draw conclusions from evidence from people; a heuristic evaluation alone is not user research.
 - Sources: Hennink and Kaiser (2022) on saturation, Nielsen Norman Group sample-size guidance, MeasuringU on SUS.

@@ -88,6 +88,6 @@ Good: "Allowance unconfirmed for this fare: traveler must confirm. Known subtota
 
 ## Composition / References
 
-- Starts from the itinerary in the session; hand the trip budget to `travel-budget` and driving legs to `travel-road-trip`.
+- Start from the itinerary in the session. Keep trip budgeting and driving-leg planning separate from the packing list.
 - Sources are the carrier's own baggage pages, airport or authority restricted-item pages, and a current meteorological forecast.
-- Baseline rules: https://www.tsa.gov/travel/security-screening/liquids-rule ; https://www.faa.gov/hazmat/packsafe/lithium-batteries. Entry documents and fees are in `travel-entry-rules`.
+- Baseline rules: https://www.tsa.gov/travel/security-screening/liquids-rule ; https://www.faa.gov/hazmat/packsafe/lithium-batteries. Verify entry documents and fees for the itinerary separately.

@@ -103,5 +103,5 @@ Situations:
 
 ## Composition / References
 
-- The `home-repair-diy` skill covers repairs; a tenant's repair request is drafted here, the repair itself there.
+- Draft a tenant’s repair request here; diagnosing or carrying out the repair is a separate job.
 - CFPB, HUD, FCA and OSFI pages named in the rules, re-read before quoting a figure.

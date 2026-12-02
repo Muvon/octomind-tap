@@ -114,6 +114,4 @@ When the user cannot be asked, state the assumptions about markets and roles in 
 
 ## Composition / References
 
-- The `ai-evals-design` skill covers the measurement evidence that monitoring duties ask for.
-- The `ai-prompt-injection-defense` skill covers adversarial testing evidence.
 - Sources: Regulation (EU) 2024/1689 and its 2026 amendment, NIST AI RMF 1.0 and AI 600-1, ISO/IEC 42001:2023.

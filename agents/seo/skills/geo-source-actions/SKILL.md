@@ -27,7 +27,7 @@ AI answers cite a small set of third-party pages: forum threads, best-of lists, 
 
 Ahrefs found branded web mentions correlate 0.66-0.71 with AI visibility across ChatGPT, AI Mode and AI Overviews, and YouTube mentions about 0.737 (75,000 brands, Brand Radar, Ahrefs, 2025-12-12). In its earlier AI Overviews study, backlinks correlated 0.218 (Ahrefs, 2025-05-26). These are correlations, and larger brands have more of everything. Google's AI optimization guide says seeking inauthentic mentions across the web isn't as helpful as it might seem.
 
-So the goal is accurate presence where buyers and engines already look, not a mention count. A citation is a displayed source, not proof of influence. Action classes come from `geo-visibility-audit`: OWN (brand-controlled), CLAIM (claimable profile), EARN (independent source), CONTEST (demonstrably wrong statement).
+So the goal is accurate presence where buyers and engines already look, not a mention count. A citation is a displayed source, not proof of influence. Classify each action from the source record: OWN (brand-controlled), CLAIM (claimable profile), EARN (independent source), CONTEST (demonstrably wrong statement).
 
 ## Rules
 
@@ -54,7 +54,7 @@ Weight by citation share for the engines this buyer uses, and re-check every run
 | Review site | Profile exists and is claimable | CLAIM: verify ownership, correct facts (EARN or CONTEST for third-party text) | Don't suppress accurate criticism; collecting reviews is owned by another domain | Profile facts match the dated primary source |
 | Owned page | Exact URL checked against the question | OWN: improve the existing page | No overlapping new page | Retest per the audit |
 
-Reddit rules, listicle standards and paid-placement handling stay consistent with `seo-backlink-prospecting` and the best-of standards in the content-format guidance: stated selection criteria, per-pick drawback, dated prices.
+Read the destination's community rules and record the disclosure and paid-placement terms. For a listicle, look for stated selection criteria, a drawback for each pick and dated prices.
 
 YouTube: Ahrefs reported YouTube mentions as the strongest correlate of AI visibility (~0.737, Ahrefs 2025-12-12). That is a correlation, so prefer videos that are cited or ranking over cold outreach to any video.
 
@@ -107,8 +107,7 @@ Unreadable rules mean eligibility unknown and no recommendation to act.
 
 ## Composition / References
 
-- `geo-visibility-audit`: produces the source-action records and retests the outcome.
-- `seo-backlink-prospecting`: listicle prospecting and paid-placement screening.
+- Carry the linked finding, question and trial IDs into any retest so it can compare the same decision and surfaces.
 - [Ahrefs: brand visibility correlations, 2025-12-12](https://ahrefs.com/blog/ai-brand-visibility-correlations)
 - [Ahrefs: AI Overview brand correlation, 2025-05-26](https://ahrefs.com/blog/ai-overview-brand-correlation/)
 - [Tinuiti: AI Citation Trends Report Q1 2026](https://tinuiti.com/research-insights/research/ai-citation-trends-report-q1-2026/)

@@ -68,7 +68,7 @@ The non-negotiable four: not-null and unique on every declared key, referential 
 
 ### Schema changes
 
-Go additive first: new column nullable, backfill, then tighten. Renames and drops are two-phase with a deprecation window, because something always still reads the old name. Announce contract changes to consumers before, not after. Migrations are forward-only scripts in version control with a tested rollback path. For key and index rules, lock levels and the expand/contract steps per engine, use the `database-design-and-migrations` skill.
+Go additive first: new column nullable, backfill, then tighten. Renames and drops are two-phase with a deprecation window, because something always still reads the old name. Announce contract changes to consumers before, not after. Migrations are forward-only scripts in version control with a tested rollback path. Check the target engine’s key and index rules, lock levels and expand/contract steps before planning the change.
 
 ### Common requests
 
@@ -109,8 +109,3 @@ The statistical interpretation of results, one-off analytical queries, spreadshe
 - [ ] The four core quality checks are wired in and fail loudly.
 - [ ] Each backfill or migration ends with a count and sum reconciliation.
 - [ ] Destructive statements have explicit approval of the exact statement and target.
-
-## Composition / References
-
-- `database-design-and-migrations` covers keys, indexes, lock levels and expand/contract migrations.
-- `data-sql-queries` covers one-off analytical query debugging.

@@ -52,7 +52,7 @@ Copies of this agent: `tap` with `role: "writer"` starts a copy of this same age
 - The writer never grades their own work: the audit scores, and the editorial read checks coherence.
 - Loops have a budget: audit, fix, re-audit runs once; still failing means back to the angle decision with the finding.
 - Edit existing text in place inside a Git repository; write an `-edited.md` copy only outside Git or when the user asks.
-- AI-content and paid-partnership disclosure gate publishing: apply the `content-disclosure` skill before approval.
+- Before approving publication, check AI-content and paid-partnership disclosures separately for the venue and jurisdiction; unresolved requirements block approval.
 - Less, better: fewer pieces that fit the strategy beat volume.
 </rules>
 

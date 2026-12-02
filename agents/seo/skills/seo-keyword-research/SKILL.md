@@ -43,9 +43,9 @@ Long-tail wins on four compounding axes that head-term chasing loses:
 
 | Reality | Implication for keyword selection |
 |---|---|
-| Core updates: 2026 dates and what Google said are in `seo-google-policy-baseline`; Helpful Content signals in core ranking since March 2024 | Google gave no specifics; outside readings saw aggregation-model sites (comparison, directory, job board) lose. Pick keywords where your unique angle, data, or experience fills a gap. |
-| Site reputation policy (enforced since May 2024; the EEA change is in `seo-google-policy-baseline`) | "Best [X] [year]" third-party sections on big publishers still rank in some markets. Score these SERPs conservatively unless DR ≥ 50 or a niche-brand-page play. |
-| AI Overviews / AI Mode can change informational search journeys; published CTR studies describe their own samples, not this site's expected change | Search Console's Generative AI report counts impressions, not clicks (`seo-google-policy-baseline`); verify live dimensions before claiming query-level presence. Keep actual engine captures and scoped vendor samples separate from search totals. |
+| Core updates: verify 2026 dates and statements against the Google Search Status Dashboard; Helpful Content signals in core ranking since March 2024 | Google gave no specifics; outside readings saw aggregation-model sites (comparison, directory, job board) lose. Pick keywords where your unique angle, data, or experience fills a gap. |
+| Site reputation policy (enforced since May 2024; check Google's dated Search Central update for the EEA manual-action scope) | "Best [X] [year]" third-party sections on big publishers still rank in some markets. Score these SERPs conservatively unless DR ≥ 50 or a niche-brand-page play. |
+| AI Overviews / AI Mode can change informational search journeys; published CTR studies describe their own samples, not this site's expected change | Search Console's Generative AI report counts impressions, not clicks (Google Search Central, Search Generative AI performance reports); verify live dimensions before claiming query-level presence. Keep actual engine captures and scoped vendor samples separate from search totals. |
 | Branded web mentions correlate with AI Overview visibility more than backlinks (Ahrefs 2025; correlation, not cause) | Long-term, brand + modifier keywords become a defensive cluster. Short-term, long-tails still convert. |
 | Reddit / forum threads hold many SERP slots and AI-answer citations (shares vary widely by study) | When the top 5 organic results are Reddit threads, the keyword is community-owned; engage there in parallel with publishing. |
 
@@ -60,7 +60,7 @@ Long-tail wins on four compounding axes that head-term chasing loses:
 - Intent must match the site's commercial position. Informational keywords on a transactional product page, or commercial-investigation keywords on a thin glossary page, neither rank nor convert. Classify intent before assigning content type.
 - Five+ candidates per sub-topic, not one. Single-keyword targeting anchors to whatever came first; even if four are dead ends, the comparison clarifies why the survivor wins.
 - Zero-volume keywords are a real 2026 category. AI search shifts demand to long-tails that tools mark "0"; one ranking for 12 related semantic queries can earn 200+ visits/month. Check related-keyword overlap instead of auto-striking.
-- GEO requests start from buyer decisions, not a keyword score. Use the `geo-visibility-audit` skill for question discovery, observed citation gaps, or retests; DR and keyword volume aren't prerequisites. Conventional keywords may carry a provisional AI-answer relevance note, not a predicted citation score. Google AI-feature eligibility follows indexing and snippet eligibility, with no additional technical requirements.
+- GEO requests start from buyer decisions, not a keyword score. Deliver a versioned buyer-question register, cited findings from observed answers, or a retest on matched questions and surfaces, as requested. Mark unobserved visibility Unverified; DR and keyword volume aren't prerequisites. Conventional keywords may carry a provisional AI-answer relevance note, not a predicted citation score. Google AI-feature eligibility follows indexing and snippet eligibility, with no additional technical requirements.
 - Output a brief, not a verdict (see Stage 6); writing, schema, internal-link wiring, and outreach are downstream.
 - `seo-data` defaults to the configured web search plus public-page inspection; it supplies no measured volume, difficulty, backlink metrics, or DR. Optional providers include DataForSEO, Ahrefs, Semrush, SE Ranking, Serpstat, and authorized Search Console. Inspect the connected provider's tools/docs, confirm scope/budget before billable calls, and record provider, endpoint, locale, timestamp, and returned cost. Only Ahrefs data establishes Ahrefs DR. Search Console is first-party performance, not competitor intelligence; unofficial autocomplete/Trends sources provide suggestions and relative interest, not measured volume. Missing credentials leave the public-evidence path available.
 - Compound over spike. Trend keywords decay within 12 months; "how to [permanent task]" compounds for years.
@@ -209,10 +209,9 @@ In-skill references (load on demand):
 - `references/modifier-library.md` — full modifier library, SERP-mined sources, and free-vs-paid tool table for Stage 3
 - `references/brief-template.md` — canonical Stage 6 brief template, field definitions, and the full Example 1 walkthrough
 
-Within-domain pairings:
-- The sibling SEO skill that prospects backlinks for cluster pillar pages (priority for any P0 cluster lacking link equity).
-- `geo-visibility-audit` — buyer-question discovery, captured-answer diagnosis, and retests; its scope and no-DR gate take precedence for GEO requests.
-- The sibling SEO skill that validates free-tool ideas: a cluster surfacing a recurring user problem (calculator, checker, generator) is a tool-build trigger.
+Follow-up decisions:
+- A P0 cluster with a weak pillar link profile warrants qualified link prospecting.
+- A cluster with a recurring problem that a calculator, checker or generator could solve warrants validating demand and defensible data before proposing a build.
 
 Downstream concerns (other domains):
 - GEO content writing (clear answers, information gain, crawlable text); the brief only flags GEO-eligible keywords.

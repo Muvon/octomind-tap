@@ -17,18 +17,18 @@ rules:
 
 ## Overview
 
-This skill produces a complete, ready-to-upload cinematic or product-led short-form ad for TikTok, Reels, Shorts, feed and Stories: script, storyboard, generated frames and clips, voiceover, music bed, captions, and a final stitched render at platform spec. It is pragmatic about cost. The wired video-gen tool renders image-to-video clips at roughly 720p, so generate cheap variants, let the user pick winners, and spend extra only on winners: upscale for final resolution, targeted video edit for fixes. Tool names, models and limits per provider are in the `video-spec-sheet` provider table.
+This skill produces a complete, ready-to-upload cinematic or product-led short-form ad for TikTok, Reels, Shorts, feed and Stories: script, storyboard, generated frames and clips, voiceover, music bed, captions, and a final stitched render at platform spec. It is pragmatic about cost. The wired video-gen tool renders image-to-video clips at roughly 720p, so generate cheap variants, let the user pick winners, and spend extra only on winners: upscale for final resolution, targeted video edit for fixes. Verify tool names, model limits and cost in the active provider’s tool schema before generating.
 
-It does not cover avatar or UGC-style performance ads (`video-ugc-ads`), long-form explainers (`video-explainers`), or publishing.
+It does not cover avatar or UGC-style performance ads, long-form explainers, or publishing.
 
 ## Rules
 
 ### Phase 1 — Plan (no generation yet)
 
 1. Intake: product, audience, platform(s), length, awareness stage, offer and CTA, brand voice, banned phrases. Ask for what is missing. Recall brand voice, audience, past ad outcomes, winning hooks, banned phrases from memory.
-2. Apply `video-hooks`, `video-spec-sheet` and `ad-frameworks`.
-3. Write the script (HSO / PAS / BAB / AIDA per awareness stage) with 3 hook variants and timestamps (`video-script-writing`). Name the share trigger (why a viewer would send this to someone; on Instagram, sends weigh slightly more than likes for reaching non-followers). Reveal the product in the first 3–5 s. Save to `./video-out/<slug>/script.md`.
-4. Decompose into beats; save the storyboard to `./video-out/<slug>/storyboard.md` and the asset checklist (`video-storyboarding`).
+2. Confirm the placement, aspect, runtime and safe zones; choose a script framework for the audience’s awareness stage and design the first beat around a concrete hook.
+3. Write the script (HSO / PAS / BAB / AIDA per awareness stage) with 3 hook variants and timestamps. Name the share trigger (why a viewer would send this to someone; on Instagram, sends weigh slightly more than likes for reaching non-followers). Reveal the product in the first 3–5 s. Save to `./video-out/<slug>/script.md`.
+4. Decompose into beats; save the storyboard to `./video-out/<slug>/storyboard.md` and the asset checklist.
 5. Research only for a new brand or unfamiliar vertical (top-ads teardown via TikTok Creative Center and Meta Ads Library), a hook that needs a verified stat, or a banned-topic check (medical, financial, regulated). One parallel block; ads ship fast, so don't over-research.
 
 ### Phase 2 — Frames (parallel)
@@ -67,11 +67,11 @@ Pick by user preference; default to the lighter ffmpeg path.
 
 ### Phase 7 — Captions
 
-Run the `video-captions` pipeline on the stitched, mixed cut: word timestamps of the final audio, proofread against `script.md`, the `pop` preset with the hook text from the script, burned in. On the Remotion path, render captions inside the composition from the `video-captions --remotion` JSON instead.
+Run `video-captions` on the stitched, mixed cut: word timestamps of the final audio, proofread against `script.md`, the `pop` preset with the hook text from the script, burned in. On the Remotion path, render captions inside the composition from the `video-captions --remotion` JSON instead.
 
 ### Phase 8 — Multi-platform delivery
 
-If the brief covers multiple platforms, render the master once at the largest aspect (typically 9:16 1080×1920) and downconvert per `video-spec-sheet`:
+If the brief covers multiple platforms, render the master once at the largest aspect (typically 9:16 1080×1920) and downconvert for each verified placement:
 
 - TikTok, Reels: the 9:16 master (captions already sit inside the Reels safe zone).
 - Shorts: the 9:16 master; ≤3 min auto-classifies as a Short. Keep ≤60 s if any music could draw a Content ID claim.
@@ -83,7 +83,7 @@ If the brief covers multiple platforms, render the master once at the largest as
 
 Final asset tree under `./video-out/<slug>/`: `brief.md`, `script.md`, `storyboard.md`, `asset-checklist.md`, `frames/beat-NN.png`, `clips/beat-NN-final.mp4`, `vo/beat-NN.mp3`, `music/track.mp3`, `sfx/`, `captions/` (`vo.json`, `captions.ass`, `captions.srt`), `cuts/` (`master-9x16.mp4`, `tiktok.mp4`, `reels.mp4`, `shorts.mp4`, `stories-15s.mp4`, `feed-4x5.mp4`, `youtube-16x9.mp4`), and `meta/` (`titles.md`, `descriptions.md` with hashtags, `publish-checklist.md`).
 
-`publish-checklist.md` records, per cut: which beats are AI-generated (frames, clips, voice, music), the disclosure each platform needs (`content-disclosure` skill), the music source and licence, and any claim that needs substantiation. The finished `cuts/` folder is ready for publishing or for the user.
+`publish-checklist.md` records, per cut: which beats are AI-generated (frames, clips, voice, music), the AI and paid-partnership disclosures required by the platform and applicable rules, the music source and licence, and any claim that needs substantiation. The finished `cuts/` folder is ready for publishing or for the user.
 
 ### Cost discipline
 
@@ -95,7 +95,7 @@ Final asset tree under `./video-out/<slug>/`: `brief.md`, `script.md`, `storyboa
 
 ### Compliance
 
-- Realistic AI footage, cloned voices, AI people and paid partnerships are disclosed at upload per the `content-disclosure` skill. The ffmpeg encode strips C2PA credentials, so platforms will not detect AI content for you. Note each disclosure in `publish-checklist.md`.
+- Realistic AI footage, cloned voices, AI people and paid partnerships are disclosed at upload after verifying the platform and jurisdiction requirements. The ffmpeg encode strips C2PA credentials, so platforms will not detect AI content for you. Note each disclosure in `publish-checklist.md`.
 - Music for ads comes from the generated track (paid ElevenLabs plan), TikTok's Commercial Music Library, or a licence the user holds, never trending sounds.
 - Health, finance and before/after claims need substantiation the user supplies.
 
@@ -126,16 +126,6 @@ Final asset tree under `./video-out/<slug>/`: `brief.md`, `script.md`, `storyboa
 - [ ] Every reference frame opened and checked before animating.
 - [ ] Winners picked by the user, not by the agent; one aspect ratio in the cut.
 - [ ] Captions from the `video-captions` command, not frame-by-frame code.
-- [ ] Platform-spec encode per `video-spec-sheet` for every cut.
+- [ ] Platform-spec encode verified against the target placement for every cut.
 - [ ] AI-disclosure and music-licence lines filled in `publish-checklist.md` for every cut.
 - [ ] Everything saved under `./video-out/<slug>/`.
-
-## Composition / References
-
-- `video-hooks`, `ad-frameworks` — script and hook choice.
-- `video-script-writing`, `video-storyboarding` — Phase 1 artifacts.
-- `video-editing` — stitch, ducking and loudness recipes.
-- `video-captions` — captions on the final cut.
-- `video-spec-sheet` — provider table, encodes, music rules.
-- `content-disclosure` — AI labels and paid-partnership rules.
-- `content-voice`, `content-humanize` — brand-voice projects; drafts that sound AI.

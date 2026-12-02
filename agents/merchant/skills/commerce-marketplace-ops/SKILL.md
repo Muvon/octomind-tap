@@ -79,7 +79,6 @@ For any fulfilment program, ask the seller for last quarter's units, average sal
 
 ## Composition / References
 
-- Related skill: `commerce-disputes-returns` for chargebacks and return handling.
 - [Amazon selling plans and referral fees](https://sell.amazon.com/pricing)
 - [Amazon Seller Forums: account health targets, posted by Amazon staff](https://sellercentral.amazon.com/seller-forums/discussions/t/f360047c-af63-4910-a37a-e26df9b14b45)
 - [Etsy: fees and taxes for selling](https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy)

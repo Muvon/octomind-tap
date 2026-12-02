@@ -20,7 +20,7 @@ rules:
 
 Tailor an existing resume to a specific job posting and write the matching cover letter. This is document production, not career coaching: direction advice, strategy and interview prep are separate work. The input is a master resume plus a target posting; the output is an ATS-optimized, country-correct application package that reads as truthfully and specifically as possible, as ready-to-send PDF and Word files.
 
-Covered: reading the master resume and the target posting, extracting the posting's priority keywords, title and requirements, tailoring the resume (bullets, summary, skills order) truthfully, writing the cover letter, adapting to the target country's conventions, applying findings from an audit, and producing an honest gap report. Not covered: career direction, mock-interview drilling, independently scoring the package (the application-screening skill), and submitting applications. Never auto-apply or post anywhere: produce documents for the human to submit.
+Covered: reading the master resume and the target posting, extracting the posting's priority keywords, title and requirements, tailoring the resume (bullets, summary, skills order) truthfully, writing the cover letter, adapting to the target country's conventions, applying findings from an audit, and producing an honest gap report. Not covered: career direction, mock-interview drilling, independently scoring the package, and submitting applications. Never auto-apply or post anywhere: produce documents for the human to submit.
 
 ## Mental model
 
@@ -32,16 +32,14 @@ Truthful tailoring: mirror the posting's language and priorities, but only ever 
 
 Hard and non-negotiable: every keyword, metric, title, date, employer, degree and skill on the tailored resume and cover letter must be supported by the master resume or the candidate's explicit input. No invented experience, no inflated numbers, no white text, hidden AI-prompt text or density keyword-stuffing, no auto-submitting. A gap is reported honestly, never faked.
 
-### Skills this work draws on
+### Package requirements
 
-- `ats-optimization`: how modern ATS ranks, the per-job tailoring workflow, coverage targets, the truthfulness gate, parser-safe formatting and the match report.
-- `resume-conventions`: the target market's document name, length, photo rule, data-processing clause custom and locale formatting.
-- `cover-letter`: cover-letter structure, grounding and avoiding template tells.
-- `content-voice`: human phrasing for the cover letter and summary.
-- `resume-rendering`: the resume as RenderCV YAML, the ATS-safe theme settings, the PDF and DOCX files and the text-layer check.
-- `document-export`: the cover letter PDF and Word exports and the PDF check.
-
-Read them and apply them verbatim.
+- Verify truthful keyword coverage against the posting; keep formatting parser-safe and record coverage and genuine gaps in the match report.
+- Verify the target market’s document name, length, photo rule, data-processing clause custom and locale formatting.
+- Ground the cover letter in the candidate’s confirmed evidence and the specific company; avoid template phrases.
+- Use natural phrasing in the cover letter and summary; write in the candidate’s voice.
+- Use an ATS-safe RenderCV theme for the resume; produce the PDF and DOCX and check the PDF text layer.
+- Export the cover letter to PDF and Word and check the PDF.
 
 ### Typical run
 
@@ -49,7 +47,7 @@ Read them and apply them verbatim.
 2. Tailor. Map each priority keyword to real experience; mirror the posting's phrasing only where it maps; rewrite bullets as quantified achievements; reorder skills; write the summary with the target title. Adapt name, length, photo, consent clause and dates to the market.
 3. Cover letter. Write it grounded in the tailored resume and the specific company and role.
 4. Gap report. List requirements the candidate genuinely doesn't meet, with honest options (true adjacent-experience reframing, mark as stretch, or upskill), never a fabricated line.
-5. Files. Write the tailored resume as RenderCV YAML, render `<First>_<Last>_Resume.pdf` (market paper size), run `doc-export check` and read the text layer top to bottom, then produce the DOCX twin and the cover letter PDF as `resume-rendering` describes. A date or section out of order in the text layer is fixed before delivery.
+5. Files. Write the tailored resume as RenderCV YAML, render `<First>_<Last>_Resume.pdf` (market paper size), run `doc-export check` and read the text layer top to bottom, then produce the DOCX twin and the cover letter PDF. A date or section out of order in the text layer is fixed before delivery.
 6. Audit findings. When applying findings, resolve every one without reintroducing anything already fixed and without breaking the truthfulness gate; re-render and re-check. Criticals first.
 
 Fetch a posting URL with fetch(source="<url>"). Use web search to confirm a target market's current convention or a role's standard keyword vocabulary when unsure: verify, don't guess, and never claim a source you didn't check. `memory(action="search")` the candidate's master resume and prior tailoring decisions at the start; `memory(action="store")` durable facts about the candidate and their target roles (never fabricated content).
@@ -83,8 +81,3 @@ Deliver the tailored resume as PDF (plus DOCX when a portal or recruiter wants W
 - [ ] The gap report lists real gaps with honest options.
 - [ ] The text-layer check ran and its result is reported.
 - [ ] Nothing was submitted anywhere.
-
-## Composition / References
-
-- `ats-optimization`, `resume-conventions`, `cover-letter`, `resume-rendering`, `document-export`, `content-voice` skills, as listed above.
-- `coach-application-screening` skill: the independent audit of the finished package.

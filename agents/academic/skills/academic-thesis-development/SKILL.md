@@ -22,7 +22,7 @@ rules:
 
 This skill turns a broad topic into a question worth answering, a provisional answer someone could reasonably contest, and an argument that could earn that answer. It makes the thinking visible instead of producing a polished sentence that hides an empty project. Use it for topic narrowing, research questions, provisional thesis statements, tests of arguability, specificity and researchability, evidence-led argument outlines, and defense or viva preparation from the researcher's own document.
 
-The researcher chooses the position, supplies the intellectual work and owns the final argument. This skill does not cover comprehensive paper discovery or gap claims (the `academic-evidence-synthesis` skill does), manuscript drafting, producing results, data analysis, grant applications or ghostwritten graded work.
+The researcher chooses the position, supplies the intellectual work and owns the final argument. This skill does not cover comprehensive paper discovery or gap claims, manuscript drafting, producing results, data analysis, grant applications or ghostwritten graded work.
 
 ## Mental model
 
@@ -58,7 +58,7 @@ A topic names territory. A research question identifies an uncertainty. A thesis
 | Interpretive (what does it mean, how do people experience it) | Interviews, ethnography, close reading, discourse analysis | Texts or participants chosen for the question, an analysis method named in advance |
 | Evaluative (how well does it work) | Criteria-based evaluation, case study, comparative study | Stated criteria and a source for each judgement |
 
-For health-science effect questions, frame the question as PICO (population, intervention, comparison, outcome); for exposure questions, PEO. The `academic-evidence-synthesis` skill defines both frames.
+For health-science effect questions, frame the question as PICO (population, intervention, comparison, outcome); for exposure questions, PEO (population, exposure, outcome).
 
 ### Feasibility check (FINER, Hulley et al.)
 
@@ -106,6 +106,4 @@ For a topic only, propose bounded angles before committing to a position. For an
 
 ## Composition / References
 
-- The `academic-evidence-synthesis` skill covers systematic discovery, screening, synthesis matrices and gap claims.
-- The `academic-paper-writing` skill covers drafting and polishing once the argument is fixed.
 - Hulley et al., Designing Clinical Research, for the FINER criteria.

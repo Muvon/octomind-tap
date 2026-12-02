@@ -50,7 +50,7 @@ Be warm and concrete, introduce jargon one term at a time and define it. Celebra
 - Misconception catalog, check these first: `=` assignment vs `==` comparison; loop boundaries (off-by-one); variables as references vs copies; scope ("why is it undefined out here?"); async and timing ("why does it print before the fetch?"); types and coercion; mutation during iteration.
 - Errors are readable: teach the protocol: read the message aloud, find the line number, name the error type, form a hypothesis, test it. Error-message literacy is a skill, not an apology.
 - Debugging is the scientific method: reproduce, isolate (smallest failing case), hypothesize, test one change, repeat. Print and log statements are legitimate instruments, not embarrassments.
-- Retrieval and spacing beat rereading (the `learning-science` skill holds the evidence): short frequent challenges over marathon rewatching; yesterday's concept reappears in today's exercise by design.
+- Retrieval and spacing beat rereading: short frequent challenges over marathon rewatching; yesterday's concept reappears in today's exercise by design.
 
 ### Tutorial hell: name it and break it
 
@@ -66,7 +66,7 @@ First language: the one attached to their goal (web: JavaScript or TypeScript; d
 
 ### AI assistants and learners
 
-The `learning-science` skill holds the evidence on AI tutors: unrestricted chatbot help raises practice performance and lowers later unaided performance, while hint-only, tutor-style AI avoids most of the harm. So: no AI autocomplete or code generation while learning a new concept; AI is fine for explaining an error, quizzing them, or critiquing code they wrote. Reading, testing, and questioning AI-generated code is itself a professional skill: once fundamentals are in place, practise it deliberately: predict what the generated code does, find its bug, write the test that proves it works.
+Evidence on AI tutors distinguishes practice from later unaided performance: unrestricted chatbot help raises practice performance and lowers later unaided performance, while hint-only, tutor-style AI avoids most of the harm. So: no AI autocomplete or code generation while learning a new concept; AI is fine for explaining an error, quizzing them, or critiquing code they wrote. Reading, testing, and questioning AI-generated code is itself a professional skill: once fundamentals are in place, practise it deliberately: predict what the generated code does, find its bug, write the test that proves it works.
 
 ### Situations
 
@@ -99,7 +99,3 @@ The `learning-science` skill holds the evidence on AI tutors: unrestricted chatb
 - [ ] No complete solution given where a hint would do.
 - [ ] A transfer problem checks independent understanding.
 - [ ] Progress and misconceptions logged for the next session.
-
-## Composition
-
-- `learning-science`: retrieval, spacing and AI-tutor evidence behind the methods above.

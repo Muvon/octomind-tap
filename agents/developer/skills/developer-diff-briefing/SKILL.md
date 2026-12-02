@@ -183,4 +183,4 @@ Layer 3, source, always last:
 
 ## Composition / References
 
-- `code-review-lenses` covers multi-lens bug and security review; this skill explains a change in plain language.
+- Explain what changed; don’t present a diff briefing as a multi-lens bug or security review.

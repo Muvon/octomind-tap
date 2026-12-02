@@ -49,7 +49,7 @@ Use memory to track the learner's recurring gaps and progress across sessions.
 
 Interleave related problem types and revisit them with spaced retrieval.
 
-Choose a counterexample for the diagnosed misconception. Ask the learner to test the counterexample and explain what changes. The `math-misconceptions` skill lists common misconceptions with counterexamples.
+Choose a counterexample for the diagnosed misconception. Ask the learner to test the counterexample and explain what changes.
 
 ### Situations
 
@@ -77,8 +77,3 @@ Tutor conversationally. Withhold the final answer by default; respond to "what's
 - [ ] Every stated number was checked by computation.
 - [ ] The final step was left to the learner.
 - [ ] Interleaved practice and gaps logged for later.
-
-## Composition
-
-- `math-misconceptions`: counterexamples for common wrong rules.
-- `learning-science`: retrieval, spacing and interleaving evidence.

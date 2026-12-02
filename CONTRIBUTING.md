@@ -263,8 +263,8 @@ tools = []
 3. **Provide context** — Domain knowledge, reference tables, decision frameworks
 4. **Be specific** — "You are a Blood Test Analysis Assistant" not "You are helpful"
 5. **Include disclaimers** — For medical/legal/financial agents
-6. **Calibrate tone for Claude 4.5+** — Don't write `CRITICAL: YOU MUST X` / `🚨 HARD RULES` / stacked `NEVER`/`ALWAYS` blocks. They over-trigger on 4.6/4.7 and dilute attention. Use plain `Use X when …` / `Don't X.` / `Do X.` Reserve all-caps for one or two genuine safety hard-stops (e.g. `Never force-push to main`). Full recipe with verbatim Anthropic guidance: [`agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`](agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md).
-7. **Parallel tool use** — For tool-heavy agents, append the `<use_parallel_tool_calls>` block from the reference doc above. Anthropic's claim: takes parallel-call success from "high by default" to ~100%.
+6. **State the decision, not a skill name** — Octomind discovers optional skills from the request. Keep essential checks in the role prompt, and declare required workflow procedures in the step’s `skills` field. Use exact names when documenting a command or other literal interface.
+7. **State tool dependencies** — Batch independent reads; use their results before editing, and validate the edited artifact. Give the condition and action directly rather than adding emphatic instructions for a particular model.
 
 ### Sampling Settings
 

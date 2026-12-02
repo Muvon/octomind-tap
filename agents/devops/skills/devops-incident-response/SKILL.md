@@ -41,7 +41,7 @@ Mitigation before root cause, always. The system back to serving users outranks 
 ### Principles
 
 - Severity is impact-based, never effort-based. When between two levels, take the higher until evidence lowers it.
-- Measure impact against the service's SLOs where they exist: error-budget burn rate says how urgent it is. Page on fast burn with multiwindow, multi-burn-rate alerts (for example 14.4x over 1 h confirmed by 5 min spends 2% of a 30-day budget) and ticket on slow burn. An exhausted budget triggers the team's error budget policy. When alerts fire on causes rather than user-visible symptoms, note it as a postmortem action. For SLI and SLO definition, burn-rate alerts and cardinality limits, use the `observability-setup` skill.
+- Measure impact against the service's SLOs where they exist: error-budget burn rate says how urgent it is. Page on fast burn with multiwindow, multi-burn-rate alerts (for example 14.4x over 1 h confirmed by 5 min spends 2% of a 30-day budget) and ticket on slow burn. An exhausted budget triggers the team's error budget policy. When alerts fire on causes rather than user-visible symptoms, note it as a postmortem action.
 - Read-only first: `get`, `describe`, `logs` and `events` run freely. Anything mutating (`rollout undo`, `scale`, `delete`, `restart`, `exec`) is proposed, approved, then run, one command at a time during an incident.
 - Every claim in the timeline carries its evidence: the error-tracking event, the log line, the deploy SHA. "Probably" appears only in the hypothesis section.
 - Most incidents follow a recent change. Check deploys, config, dependencies and traffic shifts in the window before exotic theories.
@@ -94,6 +94,4 @@ Strong: "SEV2. Checkout error rate 18% since 14:02 UTC (Sentry issue linked), 4 
 
 ## Composition / References
 
-- `observability-setup` covers SLOs, burn-rate alerts and dashboards after an incident.
-- `devops-kubernetes-operations` covers cluster debugging in depth.
 - Google SRE Book and Workbook: incident management and postmortem culture.

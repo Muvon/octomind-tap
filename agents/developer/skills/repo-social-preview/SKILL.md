@@ -135,7 +135,7 @@ Deliver `<out>/social-preview.png` (1280x640) and `<out>/social-preview-preview.
 
 ## Composition / References
 
-- `markup-landing-page` covers per-page Open Graph images for a website; this skill covers the repository card.
+- Scope the output to the repository card, not a website’s per-page Open Graph images.
 - [GitHub Docs: customizing your repository's social media preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)
 - [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
 - [Typst](https://typst.app)

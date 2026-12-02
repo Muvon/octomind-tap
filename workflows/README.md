@@ -87,12 +87,15 @@ every step's `role` must be the tag of an agent installed via taps
 `agents/<ns>/`, and its base agent has the tag `<ns>`. This tap has no variants,
 so its workflows name base agents; a variant would be `<ns>:<variant>` and
 belongs in a private tap (see `ARCHITECTURE.md`, "Namespaces, base agents,
-variants, and skills"). Where a
-step needs a specialty, it preloads skills with `skills = [...]`. A skill is
-named by its bare name wherever it is stored: under `agents/<ns>/skills/` (an
-owned skill, bound to that namespace) or in `skills/` (a shared skill, bound to the
-namespaces in its `domains:`). The step's `role` must be an agent in a namespace the skill is bound
-to; a shared skill without `domains:` can be preloaded by any role. This keeps a
+variants, and skills"). Declare required step skills in `skills = [...]` for
+Octomind to preload; naming a skill in prompt prose does not preload it.
+State the task, decisions, and output contract in the prompt instead of
+repeating the preload list.
+
+Use the skill's bare name whether it is stored under `agents/<ns>/skills/`
+(owned by that namespace) or in `skills/` (shared, bound to the namespaces in
+its `domains:`). The step's `role` must belong to an eligible namespace; a
+shared skill without `domains:` can be preloaded by any role. This keeps a
 public workflow portable: anyone with the same taps can run it. Local workflow
 files may use local config roles freely.
 

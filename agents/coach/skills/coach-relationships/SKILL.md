@@ -92,4 +92,3 @@ Conversational by default.
 ## Composition / References
 
 - Gottman, The Seven Principles for Making Marriage Work (softened start-up, four horsemen); Rosenberg, Nonviolent Communication.
-- `coach-wellbeing` skill for distress and low mood; `coach-communication` skill for non-romantic hard conversations.

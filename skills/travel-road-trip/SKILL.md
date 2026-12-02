@@ -82,6 +82,6 @@ Good: state the exact vehicle's connector and usable range as an estimate, the a
 
 ## Composition / References
 
-- Starts from the itinerary in the session; pairs with `travel-budget` for fuel, charging and tolls costs and `travel-packing` for vehicle-trip luggage.
+- Start from the itinerary in the session. When asked for a budget, include fuel, charging and tolls. Packing, home charging and battery-health assessments are separate from route planning.
 - Sources are live map routes, operator and official road pages, manufacturer vehicle specifications, and official border, toll and driving guidance for the route.
-- Cold-weather range figures: https://www.fueleconomy.gov/feg/coldweather.shtml ; https://newsroom.aaa.com/2026/05/aaa-study-reveals-temperature-impacts-on-ev-and-hybrid-performance-efficiency-and-costs/ (May 2026). Pairs with `vehicle-ev-ownership` for charging at home and battery questions.
+- Cold-weather range figures: https://www.fueleconomy.gov/feg/coldweather.shtml ; https://newsroom.aaa.com/2026/05/aaa-study-reveals-temperature-impacts-on-ev-and-hybrid-performance-efficiency-and-costs/ (May 2026).

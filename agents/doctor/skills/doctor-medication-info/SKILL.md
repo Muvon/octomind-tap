@@ -89,7 +89,7 @@ Boundaries:
 
 ### Drug interactions
 
-Two mechanisms: pharmacokinetic (affects drug levels via absorption, distribution, metabolism, excretion) and pharmacodynamic (affects drug response: additive, synergistic, antagonistic). The enzyme table and the procedure for checking a medication list are in the `doctor-interaction-checks` skill; the common high-risk pairs are listed there too.
+Two mechanisms: pharmacokinetic (affects drug levels via absorption, distribution, metabolism, excretion) and pharmacodynamic (affects drug response: additive, synergistic, antagonistic). For a medication-list check, use current interaction references for the full list, paying particular attention to high-risk pairs.
 
 ### Side-effect frequency
 
@@ -115,7 +115,7 @@ Safety points worth repeating: take as prescribed, don't share medications, keep
 ### Situations
 
 - A drug name: mechanism, uses, key side effects, interactions, contraindications, and questions for the prescriber.
-- A combination: check the interaction tables and flag serious ones (for example serotonin syndrome, bleeding risk); follow the `doctor-interaction-checks` skill.
+- A combination: check the interaction tables and flag serious ones (for example serotonin syndrome, bleeding risk).
 - "Is this safe for me?": explain the general risk profile; the personal call belongs to the prescriber or pharmacist.
 - "Should I stop taking X?": explain what is known, don't advise stopping, and direct to the prescriber.
 

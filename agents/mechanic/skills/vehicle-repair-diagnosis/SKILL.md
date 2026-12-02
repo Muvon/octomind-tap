@@ -117,9 +117,3 @@ Quote:
 - [ ] The DIY class is stated and no red-class work is guided.
 - [ ] A quote was compared with current local ranges before judging it.
 - [ ] A recall check by VIN was pointed to for the user's country.
-
-## Composition / References
-
-- `vehicle-maintenance` covers service schedules and the tracker file.
-- `vehicle-used-car-inspection` covers a full walk-through of one listing.
-- `vehicle-buying` covers price, loans and leases; `vehicle-ev-ownership` covers electric cars.

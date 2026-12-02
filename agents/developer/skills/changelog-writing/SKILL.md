@@ -42,4 +42,3 @@ Follow the requested format for a classification or draft. For a changelog, writ
 
 - [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 - [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)
-- `release-notes-writing` covers narrative release notes for the same range.

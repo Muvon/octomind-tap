@@ -61,16 +61,16 @@ What follows from that:
 ### Parser-safe formatting
 
 Resumes are parsed before they are read. Keep the machine able to read them:
-- Single column. No tables, text boxes, columns, graphics, icons, skill bars, or photos in the parsed body (photo rules are locale-specific — see resume-conventions).
+- Single column. No tables, text boxes, columns, graphics, icons, skill bars, or photos in the parsed body (verify the target market’s photo convention before including one).
 - Text-based DOCX or PDF; never a scanned or image-only PDF.
 - Standard section order: contact, summary, experience, education, skills, certifications. A new graduate or career changer may put education or skills before experience when that is the stronger evidence.
-- Standard fonts (Arial, Calibri, Times New Roman) at 10–12pt; length is locale-specific — see resume-conventions.
+- Standard fonts (Arial, Calibri, Times New Roman) at 10–12pt; verify the expected length for the target market.
 - No critical info in headers/footers — many parsers drop them.
 - Standard section headings ("Experience", not "Where I've Made an Impact").
 
 ### Candidate rights with automated screening
 
-Mention these when a candidate asks how they're being screened; legal disputes belong with an employment lawyer. The notice, audit and consent rules by US state and for the EU are in the `coach-hiring-rules` skill; use it instead of quoting a rule from memory.
+Mention these when a candidate asks how they're being screened; legal disputes belong with an employment lawyer. For notice, audit and consent obligations, verify current rules for the applicable US state or EU jurisdiction instead of quoting them from memory.
 
 ### Match report
 
@@ -107,4 +107,3 @@ Right (gap, honest): keep the real "2 years of Go" and flag in the report: "Post
 - [Built In: hidden AI prompts in resumes](https://builtin.com/articles/hidden-ai-prompts-in-resume)
 - [Ashby: AI-Assisted Application Review](https://www.ashbyhq.com/blog/product/ai-assisted-application-review)
 - [Lever: understanding resume parsing](https://help.lever.co/hc/en-us/articles/20087345054749)
-- `coach-hiring-rules` skill: screening and pay-range laws by place

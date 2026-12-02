@@ -29,11 +29,11 @@ Every decision refers back to two written numbers: break-even cost per acquisiti
 
 1. Ingest: product, price, gross margin, customer lifetime value or best estimate, current conversion rate, platforms already used, monthly budget, and what exists in tracking. Recall earlier plans from memory.
 2. Set the economics: break-even CPA (gross profit per customer over the payback window) and the target at or below it. Write both numbers.
-3. Choose platforms: one or two. Pick where the buyer already is and where a click costs less than the target allows. Use the `ad-google`, `ad-meta`, `ad-linkedin`, `ad-bing`, `ad-tiktok`, `ad-reddit`, `ad-x` and `ad-youtube` skills for the slots and policies of each platform.
+3. Choose platforms: one or two. Pick where the buyer already is and where a click costs less than the target allows. Verify supported placements, asset requirements and current policies for each chosen platform.
 4. Build the structure: campaigns by objective, ad groups or ad sets by audience or intent, creative angles per group, naming convention, UTM scheme.
 5. Set bids and budgets by the rules below. Check platform help pages with web search because names and thresholds change.
 6. Write the measurement plan: events, tracking method, consent handling, attribution window, and how to judge incrementality.
-7. Set test and scale rules with the `marketing-experiments` skill. Save both files, then store (`memory(action="store")`) the economics and the structure.
+7. Set test and scale rules before launch. Save both files, then store (`memory(action="store")`) the economics and the structure.
 
 ### Economics first
 
@@ -72,7 +72,7 @@ Google guides evaluating a Target CPA setup on at least 30 conversions over 30 d
 
 ### Test and scale
 
-Apply the `marketing-experiments` skill: one variable, sample size from its table, kill and scale table, restart the count after any edit.
+Change one variable, calculate the sample size, and record kill and scale thresholds before launch. Restart the count after any edit.
 
 ### Spend safety
 
@@ -134,8 +134,3 @@ Save two files.
 - [ ] One primary conversion, deduplicated with a shared event ID.
 - [ ] Daily cap, monthly cap and owner stated.
 - [ ] Each number is labeled as the user's, a benchmark or an assumption.
-
-## Composition / References
-
-- `marketing-experiments` skill: test, kill and scale rules.
-- `ad-google`, `ad-meta`, `ad-linkedin`, `ad-bing`, `ad-tiktok`, `ad-reddit`, `ad-x`, `ad-youtube` skills: platform slots and policies.

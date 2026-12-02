@@ -89,7 +89,3 @@ Duplicate defect:
 - [ ] No fix date, refund, credit or policy was promised or invented.
 - [ ] Aging items carry an SLA flag.
 - [ ] Artifacts are saved under the expected filenames.
-
-## Composition / References
-
-- `support-customer-success` covers proactive account work: onboarding, health, churn risk and renewals.

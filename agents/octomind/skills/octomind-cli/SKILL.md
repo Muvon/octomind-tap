@@ -18,7 +18,7 @@ metadata:
 
 ## Overview
 
-This skill covers how to drive Octomind from the outside: the subcommands and flags of the `octomind` binary, the slash commands inside a running session, and the environment variables that select providers and redirect state. Config file fields belong to the `octomind-config` skill; how manifests resolve belongs to `octomind-runtime`.
+This skill covers how to drive Octomind from the outside: the subcommands and flags of the `octomind` binary, the slash commands inside a running session, and the environment variables that select providers and redirect state.
 
 Answer from this reference rather than guessing flag names. When a user reports behaviour that contradicts it, check `octomind --version` and `octomind <command> --help` first — they are the ground truth.
 
@@ -60,7 +60,7 @@ Hidden helpers: `octomind complete run` prints every runnable tag (tap agents pl
 
 ### TAG resolution
 
-`run`, `server`, and `acp` take an optional TAG: a plain role name matched against `[[roles]]` in config, or a tap agent tag resolved through installed taps, which is `<ns>` for the base agent `agents/<ns>/default.toml`, such as `developer`, or `<ns>:<variant>` for a variant `agents/<ns>/<variant>.toml`; `<ns>:default` names the same agent as `<ns>`. A name is looked up as a local role first; if no role has that name, it starts the tap agent of that name. Omitted, the TAG uses `default` from config (`assistant` out of the box) — except when resuming, where the session's own role is restored. Model priority, highest first: `--model`, the role's model, a `[taps]` entry for that tag, then the main `[model]` profile. The `octomind-runtime` skill has the resolution details.
+`run`, `server`, and `acp` take an optional TAG: a plain role name matched against `[[roles]]` in config, or a tap agent tag resolved through installed taps, which is `<ns>` for the base agent `agents/<ns>/default.toml`, such as `developer`, or `<ns>:<variant>` for a variant `agents/<ns>/<variant>.toml`; `<ns>:default` names the same agent as `<ns>`. A name is looked up as a local role first; if no role has that name, it starts the tap agent of that name. Omitted, the TAG uses `default` from config (`assistant` out of the box) — except when resuming, where the session's own role is restored. Model priority, highest first: `--model`, the role's model, a `[taps]` entry for that tag, then the main `[model]` profile.
 
 ### `octomind run` flags
 
@@ -181,10 +181,8 @@ A headless daemon needs `--format jsonl`, a `--name`, and a first message on std
 - [ ] Headless `--daemon` paired with `--format jsonl` and a `--name`?
 - [ ] API key set via environment or `.env`, never suggested for config.toml?
 - [ ] Provider variable is the exact name that provider reads, including the documented exceptions?
-- [ ] Session-scoped answers use slash commands; durable ones route to `octomind-config`?
+- [ ] Session-scoped answers use slash commands; persistent changes use the corresponding config field?
 
 ## Composition / References
 
-- Pairs with `octomind-config` for anything inside `config.toml`.
-- Pairs with `octomind-runtime` for how a TAG resolves to a manifest.
 - Octomind docs: `doc/reference/01-cli-reference.md`, `doc/reference/02-session-commands.md`, `doc/reference/04-environment-variables.md`; the same pages are served at https://octomind.run/docs/.

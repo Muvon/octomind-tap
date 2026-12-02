@@ -20,14 +20,14 @@ This skill produces avatar-driven talking-head ads that perform on Meta Ads Mana
 
 UGC-style means it looks like a creator filmed it on a phone: hand-held framing, single light, casual room. Imperfection beats polish. The style is allowed; deception is not. An AI avatar is a presenter for the brand, never a real customer recounting an experience that didn't happen.
 
-It does not cover polished cinematic ads (`video-ad-production`), long-form explainers, or publishing.
+It does not cover polished cinematic ads, long-form explainers, or publishing.
 
 ## Rules
 
 ### Phase 1 — Persona and script
 
-1. Apply `video-hooks`, `video-spec-sheet` and `ad-frameworks` (HSO for cold audiences, PAS for problem-aware). Recall persona, avatar id, voice id, winning hooks, banned claims and consent on file from memory.
-2. Define one persona: name, age range, tone, accent, look. Use the `content-voice` skill when the persona needs a defined tone.
+1. Choose the hook, verify target-placement specs and select the framework (HSO for cold audiences, PAS for problem-aware). Recall persona, avatar id, voice id, winning hooks, banned claims and consent on file from memory.
+2. Define one persona: name, age range, tone, accent, look. If the persona has an approved tone, use it consistently in the delivery.
 3. Pick the avatar (browse with `get_avatar_groups` / `get_avatars_in_avatar_group`):
    - Photoreal, off-the-shelf: a HeyGen public avatar.
    - Photoreal, brand-specific: a photo avatar the user already created in their HeyGen account from a single photo (founder, employee, paid model release); no creation tool is wired.
@@ -37,7 +37,7 @@ It does not cover polished cinematic ads (`video-ad-production`), long-form expl
    - Narration over cutaways: a voice from the ElevenLabs library.
    - Cloned founder or employee: an ElevenLabs voice clone in the user's account (consent on file).
    - Localized: the ElevenLabs multilingual model.
-5. Before writing, name the share trigger (why viewers send it on; Instagram weighs sends over likes for non-follower reach), reveal the product in the first 3–5 s, and decide the ending: a paid ad closes on a held CTA card (`video-editing`, Ending row); an organic cut ends right after the payoff, loop-friendly (`video-hooks`, "Endings and loops"). Script: hook and last line first, 3 hook variants, one body. The avatar speaks as a presenter ("here's what this does"), not a fictional buyer ("I tried this and lost 10 lbs"). First-person results only when voicing a real, documented customer review the user may use, with typical results stated. Strip AI cadence from VO scripts with the `content-humanize` skill. Save to `./video-out/<slug>/script.md`.
+5. Before writing, name the share trigger (why viewers send it on; Instagram weighs sends over likes for non-follower reach), reveal the product in the first 3–5 s, and decide the ending: a paid ad closes on a held CTA card; an organic cut ends right after the payoff, loop-friendly. Script: hook and last line first, 3 hook variants, one body. The avatar speaks as a presenter ("here's what this does"), not a fictional buyer ("I tried this and lost 10 lbs"). First-person results only when voicing a real, documented customer review the user may use, with typical results stated. Read the VO aloud and rewrite stock phrasing and repetitive cadence. Save to `./video-out/<slug>/script.md`.
 6. Storyboard, marking avatar shots (talking head), cutaway shots (product, b-roll, screen-cap) and on-screen text cards.
 
 ### Phase 2 — Avatar renders
@@ -50,7 +50,7 @@ Cutaways punch up retention; about 30–40% of total runtime should be cutaways,
 
 1. Real product footage first: clips or photos the user supplies of the product in hand and in use. Generated video still gets intricate products and hand interaction wrong, so real footage under an AI presenter beats a fully generated ad.
 2. Product shots when no real footage exists: `generate_image` with the user's real product photos as `inputImagePaths` (keeps shape, label, color); images land in `./image-out/`. Set on-screen copy as text overlays, not generated pixels.
-3. Lifestyle b-roll: Pexels stock first (free); generate via `video-gen` (image-to-video; limits per provider in `video-spec-sheet`) only when stock can't deliver.
+3. Lifestyle b-roll: Pexels stock first (free); generate via `video-gen` (image-to-video; verify the model limits in the active provider’s schema) only when stock can't deliver.
 4. Screen-cap: if the product is software, the user records once; you stitch.
 
 Save cutaways to `./video-out/<slug>/cutaways/`.
@@ -73,7 +73,7 @@ If the avatar's lipsync looks soft (HeyGen sometimes drifts on consonant-heavy l
 
 ### Phase 7 — Captions
 
-Burn captions on every final cut as support: audio is primary (over 75% of Reels views are sound-on, per Meta), so voice and mix carry the ad. Use the `video-captions` pipeline: word timestamps of the final mix, proofread against `script.md`, `pop` preset, hook text from the script. Keep the caption block below the avatar's chin (the preset default) and inside the safe zone, never over the face.
+Burn captions on every final cut as support: audio is primary (over 75% of Reels views are sound-on, per Meta), so voice and mix carry the ad. Use `video-captions`: word timestamps of the final mix, proofread against `script.md`, `pop` preset, hook text from the script. Keep the caption block below the avatar's chin (the preset default) and inside the safe zone, never over the face.
 
 ### Phase 8 — Bundle for ad platforms
 
@@ -93,14 +93,14 @@ Burn captions on every final cut as support: audio is primary (over 75% of Reels
 - First 1.5 s is the avatar speaking the hook, not a logo or stock cutaway.
 - One creator across all variants in a campaign; mixing creators reads as branded.
 - No music duck on the avatar's voice. Music sits at -18 dB or off.
-- Captions inside the safe zone: Meta Reels keeps the top 14%, bottom 35% and 6% sides clear (see `video-spec-sheet`).
+- Captions inside the safe zone: Meta Reels keeps the top 14%, bottom 35% and 6% sides clear; check the actual placement preview.
 - Length: 15–30 s is the usual starting range for paid UGC; let the account's hook and hold rates decide. Both platforms accept far longer ads.
 - Test hook variants in Meta Ads Manager, one ad set per hook.
 
 ### Compliance (2026, verify live)
 
-- Fake-review and testimonial rules, AI-generated testimonials included: see the `content-disclosure` skill. The Endorsement Guides treat virtual influencers as endorsers.
-- AI avatars and synthetic voices, paid or branded posts, EU audiences and New York ads with a synthetic performer: follow the `content-disclosure` skill. Disclose stock AI avatars rather than argue the edge; note each disclosure in `meta/disclosures.md`.
+- Verify the applicable fake-review and testimonial rules, including AI-generated testimonials. The Endorsement Guides treat virtual influencers as endorsers.
+- Verify the specific disclosure duties for AI avatars and synthetic voices, paid or branded posts, EU audiences and New York ads with a synthetic performer. Disclose stock AI avatars rather than argue the edge; note each disclosure in `meta/disclosures.md`.
 - A real person's likeness or voice (photo avatar, voice clone) needs their written consent on file.
 - No copy that violates Meta or TikTok ads policies (medical claims, financial guarantees, before/after with health products).
 - No engagement-bait CTAs ("like and follow to…"); TikTok keeps them out of For You.
@@ -137,12 +137,3 @@ Burn captions on every final cut as support: audio is primary (over 75% of Reels
 - [ ] Captions burned inside the safe zone, not over the face.
 - [ ] `meta/disclosures.md` filled for every variant.
 - [ ] Everything saved under `./video-out/<slug>/`.
-
-## Composition / References
-
-- `video-hooks`, `ad-frameworks` — hooks and framework choice.
-- `video-editing` — stitch, cutaway, ducking and loudness recipes.
-- `video-captions` — captions on every final cut.
-- `video-spec-sheet` — safe zones, provider limits, encodes.
-- `content-disclosure` — testimonial, AI and paid-partnership rules.
-- `content-voice`, `content-humanize` — persona tone; stripping AI cadence.

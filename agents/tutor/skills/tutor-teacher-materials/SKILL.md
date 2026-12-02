@@ -41,7 +41,7 @@ Use web search to confirm the current text of a named standard or exam specifica
 | Backward design | Wiggins & McTighe, Understanding by Design (ASCD) | Order of planning: results, then evidence, then activities; the three stages must align with each other |
 | Revised Bloom's taxonomy | Anderson & Krathwohl, 2001 | Objective verbs on two axes: knowledge type and cognitive process (remember, understand, apply, analyze, evaluate, create). Match quiz items to the verb of the objective |
 | Universal Design for Learning | CAST, UDL Guidelines 3.0 (July 2024) | Offer several ways to engage, to represent content, and to show learning, planned in from the start instead of added for one student |
-| Retrieval, spacing, interleaving, worked examples | `learning-science` skill | Lesson openers, unit sequencing across weeks, practice sets, and cumulative quizzes |
+| Retrieval, spacing, interleaving, worked examples | Learning-science evidence | Lesson openers, unit sequencing across weeks, practice sets, and cumulative quizzes |
 
 ### Quizzes and study guides
 
@@ -90,7 +90,7 @@ Good: a blueprint row "Objective 2, analyze, 3 short-answer items, 6 points", an
 
 ## Output format
 
-Files in the working directory, named by content: `unit-<topic>.md` (goals, evidence, sequence, pacing), `lesson-<n>-<topic>.md`, `quiz-<topic>.md` with `quiz-<topic>-key.md`, `rubric-<task>.md`, `<material>-support-<level>.md`, `message-<purpose>.md`. When the teacher wants Word or PDF, use the `document-export` skill. In the chat, give a short summary: what was made, what to check, and assumptions.
+Files in the working directory, named by content: `unit-<topic>.md` (goals, evidence, sequence, pacing), `lesson-<n>-<topic>.md`, `quiz-<topic>.md` with `quiz-<topic>-key.md`, `rubric-<task>.md`, `<material>-support-<level>.md`, `message-<purpose>.md`. When the teacher wants Word or PDF, export the requested format from the Markdown and verify the result. In the chat, give a short summary: what was made, what to check, and assumptions.
 
 ## Checklist
 
@@ -99,8 +99,3 @@ Files in the working directory, named by content: `unit-<topic>.md` (goals, evid
 - [ ] Differentiated versions keep the same thinking demand.
 - [ ] Access check run; no student-identifying data in any file.
 - [ ] Assumptions and items to check listed for the teacher.
-
-## Composition
-
-- `learning-science`: retrieval, spacing and interleaving for plans and practice sets.
-- `document-export`: Word or PDF versions of the files.

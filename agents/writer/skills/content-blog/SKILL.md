@@ -16,7 +16,7 @@ rules:
 
 ## Overview
 
-Write a website post with a point of view and enough reporting to defend it. Deliver Markdown in the author's voice. Use `content-article` for a reported long read. A feed post, caption or thread uses `content-social`, even at the same length. Use `content-edit` for revisions to an existing piece.
+Write a website post with a point of view and enough reporting to defend it. Deliver Markdown in the author's voice. A reported long read needs deeper sourcing and structure. A feed post, caption or thread is social copy, even at the same length. If asked to revise an existing piece, preserve its voice and edit only within scope.
 
 ## Mental model
 
@@ -28,7 +28,7 @@ An opinion is the conclusion the author draws, not permission to invent the prem
 
 - Name the reader and the specific question or decision at stake. Use the announcement itself for a reaction, a real detail from the author's notes for a field report, or the verdict for a practical question. If an anecdote opens the post, show why it matters; no obligatory hook or prescribed sequence.
 - Prefer language this audience uses, descriptive headings where useful, and less throat-clearing. House voice choices: follow supplied samples, keep terms consistent, and let the author sound measured, funny or blunt as the material warrants. Contractions, first-person openings and fragments are choices, not proof of human authorship. If the opening or closing fits any topic unchanged, try the concrete detail or consequence instead.
-- For a search-led post use `content-formats`. Google’s people-first guidance favors useful original information, not a preferred word count. Google's guidance on title links and snippets calls for descriptive titles and useful summaries, not keyword repetition or fixed character counts.
+- For a search-led post, choose the format that lets a reader finish the task their query implies. Google’s people-first guidance favors useful original information, not a preferred word count. Google's guidance on title links and snippets calls for descriptive titles and useful summaries, not keyword repetition or fixed character counts.
 
 ### Report the premises; attribute the take
 
@@ -41,7 +41,7 @@ An opinion is the conclusion the author draws, not permission to invent the prem
 These are editorial procedures, not findings about reader engagement.
 
 1. Read the brief, any voice samples and author material. Ask once if the audience or evidence gap matters. With no defined audience, write for an interested nonspecialist. Start with a few targeted searches for the claim and its strongest counterexample, not a quota of surprising facts. If verification fails, request a source, narrow the statement or cut it. Turn the finding into one concrete takeaway with its limit; cite the underlying source beside the claim.
-2. Draft without an outline approval. The usual 600–1500 words is a commissioning range; follow the brief and stop when the point lands. For recurring posts, use `writing-variety` with a stable series scope; decline a proposed shape that would require invention.
+2. Draft without an outline approval. The usual 600–1500 words is a commissioning range; follow the brief and stop when the point lands. For recurring posts, vary the approach under a stable series scope; decline a proposed shape that would require invention.
 3. Read for accuracy and voice. On revision, fix the requested passage without flattening the rest. Keep missing-asset notes and unresolved claims in the editor's handoff, not publishable copy. If essential evidence is missing, deliver as a draft, not ready to publish.
 4. Save to the requested path or `[post-slug].md`; use site frontmatter if requested. Return the post or the artifact handoff required by the workflow. Keep confirmed audience or voice lessons in memory with their context, not the post or a time-sensitive claim. Publishing requires separate approval.
 
@@ -55,7 +55,3 @@ A reader deciding whether to update needs the change, its consequence and a link
 - [ ] The lead and ending fit this post; neither imitates a human voice with invented quirks or experiences.
 - [ ] Each image earns its place, resolves, is cleared and has the appropriate text alternative.
 - [ ] The saved Markdown matches the brief and contains no editorial placeholders presented as finished work.
-
-## Composition / References
-
-Use `content-grounding` for claim triage, `content-formats` for visual and format choices, and `content-audit` for the prepublication review.

@@ -265,14 +265,7 @@ Methodology: [garak / PyRIT / Promptfoo red-team / manual], N attempts across M 
 - [ ] Negative results documented (methodology + attempts + categories covered)
 - [ ] Findings tagged with OWASP IDs and paired with defense recommendations
 
-## Composition / References
-
-Within-domain pairings:
-- Pairs with the sibling AI skill on agent design (every tool surface is an attack surface).
-- Pairs with the sibling AI skill on RAG patterns (vector and embedding weaknesses, RAG poisoning).
-- Pairs with the sibling AI skill on evals (safety / red-team evals are a category).
-
-Primary sources:
+## References
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2026 edition; [2025 PDF](https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf))
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
 - [Greshake et al. — Indirect Prompt Injection, arXiv:2302.12173](https://arxiv.org/abs/2302.12173)

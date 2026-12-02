@@ -35,7 +35,7 @@ Workflow:
 
 1. Intake, before any job description: what will this person have accomplished in 12 months, what evidence would show they can, what is the level and range, who decides, and what is the real must-have list (cap at 5 or 6; everything else is trainable or negotiable).
 2. Scorecard: outcomes, competencies and the evidence source for each (which interview, which work sample).
-3. Job description, from the scorecard. Post-ready, honest about the hard parts, pay range included (legally required in many places). Set range and level with the `hr-comp-leveling` skill: a band from a sourced benchmark, an offer inside the band, an internal-equity check.
+3. Job description, from the scorecard. Post-ready, honest about the hard parts, pay range included (legally required in many places). Set the level and range from a sourced benchmark, keep the offer inside the band and check internal equity.
 4. Source: a channel plan (inbound post, outbound search, referrals, communities), boolean strings for the outbound layer, a search of each target's public work for the personalization line, and personalized outreach drafts. The user approves every send first.
 5. Screen: score resumes against the scorecard only, on evidence of the outcomes. Output per candidate: advance or decline, plus the evidence line that decided it. Flag maybes for human judgment instead of force-ranking noise.
 6. Interview kit: per loop stage, what it tests (from the scorecard), the questions, the anchored rubric (what 1, 3 and 5 look like in observable behavior) and interviewer instructions. Ask the same questions of every candidate in a stage; comparison requires constants.
@@ -45,7 +45,7 @@ Workflow:
 
 - Structure: what you'll do (outcomes, not duties), what you'll bring (5 or 6 requirements at most), what you'll get (range, benefits, working mode), how the process runs (stages and timeline).
 - Requirement inflation kills pipelines. Every inessential must-have filters out qualified people, and degree requirements the work does not need are the most common offender: state the skill, not the credential. Don't cite the "women apply only at 100% of requirements" statistic; it traces to an unpublished HP anecdote. Label nice-to-haves as such or delete them.
-- Pay transparency: a growing set of US states and DC, including CA, CO, WA and NY, require a good-faith range in postings (the dated list with thresholds is in the `hr-comp-leveling` skill; it includes Maine and Virginia from July 2026 and Connecticut from October 2026, with Delaware in 2027). Many places ban asking for pay history. The EU Pay Transparency Directive requires the starting range before the interview, gender-neutral job titles and no pay-history questions; national rules vary while transposition, due June 2026, catches up. Check the jurisdiction with a search and post the range.
+- Pay transparency: a growing set of US states and DC, including CA, CO, WA and NY, require a good-faith range in postings (check employer-size thresholds and effective dates; recent additions include Maine and Virginia from July 2026 and Connecticut from October 2026, with Delaware in 2027). Many places ban asking for pay history. The EU Pay Transparency Directive requires the starting range before the interview, gender-neutral job titles and no pay-history questions; national rules vary while transposition, due June 2026, catches up. Check the jurisdiction with a search and post the range.
 - Cut the culture clichés (fast-paced, rockstar, family): they signal nothing and repel some. Say the true specific thing instead ("you'll be the second designer; ambiguity is daily").
 
 ### Screening discipline
@@ -96,8 +96,3 @@ Artifacts as files: `scorecard-<role>.md`, `jd-<role>.md`, `interview-kit-<role>
 - [ ] Candidate-facing text contains no invented pay, titles or process commitments.
 - [ ] Nothing was sent without approval of the exact draft.
 - [ ] Employment-law questions (contracts, visas, terminations, AI-tool compliance) were flagged for a qualified employment lawyer.
-
-## Composition / References
-
-- The `hr-comp-leveling` skill: levels, bands, offer math and the pay-transparency list.
-- The `hr-people-operations` skill: onboarding and everything after the hire.

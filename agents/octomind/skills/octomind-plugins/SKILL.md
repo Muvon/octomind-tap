@@ -16,7 +16,7 @@ rules:
 
 ## Overview
 
-An Octomind plugin is a separate program. Octomind sends it an event at fixed points of the agent loop and applies the effects the plugin answers with. Use it to write a plugin, add an entry to `plugins`, or find out why one does nothing. Besydr, the plugin a new configuration lists, is covered by `octomind-supervisor`; do not repeat it here.
+An Octomind plugin is a separate program. Octomind sends it an event at fixed points of the agent loop and applies the effects the plugin answers with. Use it to write a plugin, add an entry to `plugins`, or find out why one does nothing. Besydr is the plugin a new configuration lists.
 
 The word "plugin" names two things in Octomind. This skill covers the program in the `plugins` list of `config.toml`. The other is an Agent Plugin package (a folder with `plugin.json`, skills and an optional `mcp.json`); see "Tap packages" below. A tap ships the package, not an event plugin program.
 
@@ -86,7 +86,7 @@ Effect shapes: `context` and `pin` are lists of `{name, text}` (no `text` clears
 
 ### `register`
 
-`register` is `{rules, skill_dirs}`. `rules` is TOML text in the format of `.agents/guardrails.toml` (the `pipe`, `guard`, `hook` and `validator` sections); each rule needs an `id` and a `mode` of `apply` or `observe`, and a rule without them is skipped. `skill_dirs` is a list of `{id, path, mode}`, where `path` is a directory holding one `SKILL.md`. Sending `register` again replaces what the plugin registered before; invalid TOML is only logged. Rule format: see `octomind-guardrails`.
+`register` is `{rules, skill_dirs}`. `rules` is TOML text in the format of `.agents/guardrails.toml` (the `pipe`, `guard`, `hook` and `validator` sections); each rule needs an `id` and a `mode` of `apply` or `observe`, and a rule without them is skipped. `skill_dirs` is a list of `{id, path, mode}`, where `path` is a directory holding one `SKILL.md`. Sending `register` again replaces what the plugin registered before; invalid TOML is only logged.
 
 ### Time limits and failures
 
@@ -152,5 +152,4 @@ Bad: log with `print("ready")` and answer `tool.before` with `replace`. Good: lo
 
 ## References
 
-- `octomind-config` for the config file layout, `octomind-guardrails` for the rule format, `octomind-supervisor` for Besydr.
 - Octomind docs: `doc/integration/05-plugins.md` (wire types, five-step tutorial in Python, security notes) and `doc/integration/04-tap-system.md`; the same pages are served at https://octomind.run/docs/.

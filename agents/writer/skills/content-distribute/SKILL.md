@@ -32,7 +32,7 @@ Approval of an asset is not approval of a destination, audience, or release time
 
 1. Identify the exact asset/version, account, platform, audience and desired time zone. Check the current destination's accepted media type, dimensions, duration and account permissions against the actual asset. Preview crop, readability and audio/captions. Give the violated constraint and smallest fix; do not silently edit approved creative.
 2. Prepare metadata for each destination. Lead with the video's actual promise; use a call to action only when it serves the brief. Pick posting times from the user's plan or relevant account evidence, not a universal “best hour.” As an accessibility check, use accurate synchronized captions for meaningful speech and sound; review machine captions rather than assuming they are correct (W3C WAI, Captions/Subtitles). This need not mean burning text into the footage.
-3. Present the plan: asset, account/platform, metadata or preview, audience, scheduled time and zone, disclosure/rights checks, and ready/blocked status. Verify permission for music and other assets, and check paid and synthetic-content disclosures separately via `content-disclosure`. Missing source copy belongs with `content-social`; return a draft plan, not an upload.
+3. Present the plan: asset, account/platform, metadata or preview, audience, scheduled time and zone, disclosure/rights checks, and ready/blocked status. Verify permission for music and other assets, and separately check material connections and synthetic-content labelling against applicable rules. If source copy is missing, return a blocked draft plan, not an upload.
 4. Publish or schedule only on the user's explicit go for that plan. A changed asset, account, metadata, visibility or schedule needs renewed approval. If the connector lacks a required setting, approval UI, status check or permission, stop that destination and identify the missing control.
 5. Check the returned ID and subsequent status. Distinguish processing, scheduled, published (with audience), failed and unknown. On timeout or ambiguous response, look up status before retrying; if you cannot exclude a duplicate, stop. Record IDs, verified links if available, times and a useful error code or message, omitting secrets and private payloads. Store only authorized publish history.
 
@@ -62,4 +62,4 @@ YouTube's Advanced Mode guidance compares videos at the same age. House reportin
 
 ## Composition / References
 
-Use `content-social` for original copy and `content-disclosure` for material connections and media labels. The named provider documents govern destination-specific checks; this skill's plan format, retry policy and report fields are local safeguards, not platform mandates.
+The named provider documents govern destination-specific checks; this skill's plan format, retry policy and report fields are local safeguards, not platform mandates.

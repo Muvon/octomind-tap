@@ -261,9 +261,9 @@ Before shipping a prompt, verify:
 
 ## Composition / References
 
-Within-domain skills that pair naturally with this one:
-- A prompt being designed for content authoring: see voice/humanisation skills in the content domain.
-- A prompt being designed for an agent system prompt: structural rules live in `tap-agent-authoring` (XML block order, U-shape attention, caching rules).
+Requirements by prompt type:
+- For a content-authoring prompt, define the speaker and audience and give examples of the approved register; don't substitute a generic human-sounding style rule.
+- When drafting an agent system prompt rather than a task brief, follow the tap’s canonical XML block order and keep per-run values out of the stable prompt prefix.
 
 In-skill references:
 - `reference/claude-4-emphasis-and-tools.md` — Claude 4.6+ and Claude 5 family tone calibration, parallel-tool-calls block, message-history rules, dial-back recipes.

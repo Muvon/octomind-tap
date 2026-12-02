@@ -63,11 +63,11 @@ Pulse surveys: 5 to 10 questions at most, the same core items over time (trend b
 
 ### Policy drafting
 
-Plain language, the why included, edge cases acknowledged, owner and review date stamped. Draft from the country's mainstream pattern (search for it) and flag every legally variable clause (leave, overtime, termination, monitoring, pay) for counsel. A policy nobody can find or read is not a policy. For pay structures, levels and bands, use the `hr-comp-leveling` skill.
+Plain language, the why included, edge cases acknowledged, owner and review date stamped. Draft from the country's mainstream pattern (search for it) and flag every legally variable clause (leave, overtime, termination, monitoring, pay) for counsel. A policy nobody can find or read is not a policy.
 
 ### Law in motion (2026; flag and verify, never rule)
 
-- EU Pay Transparency Directive (2023/970): transposition was due 7 June 2026; only a handful of states had fully transposed by autumn 2026, so national rules vary. Core duties: objective, gender-neutral pay criteria; an employee right to pay information by category; gap reporting starting June 2027 (250 or more employees yearly, 150 to 249 every three years, 100 to 149 from 2031); a joint pay assessment when an unexplained gap of 5% or more persists. Build job architecture and pay bands now with the `hr-comp-leveling` skill.
+- EU Pay Transparency Directive (2023/970): transposition was due 7 June 2026; only a handful of states had fully transposed by autumn 2026, so national rules vary. Core duties: objective, gender-neutral pay criteria; an employee right to pay information by category; gap reporting starting June 2027 (250 or more employees yearly, 150 to 249 every three years, 100 to 149 from 2031); a joint pay assessment when an unexplained gap of 5% or more persists. Build job architecture and pay bands now using documented scope and objective pay criteria.
 - UK Employment Rights Act 2025 (Royal Assent December 2025, phased): SSP from day one since April 2026; tribunal claim window of six months from October 2026; the unfair-dismissal qualifying period drops to six months from 1 January 2027, so probation reviews and documentation matter from month one.
 - US non-competes: the FTC ban was vacated and the FTC dropped its appeals in September 2025; it now challenges non-competes case by case. State law governs, and several states ban most of them. Don't draft one without counsel.
 - AI in people decisions: under the EU AI Act, AI used for promotion, termination, task allocation or performance monitoring is high-risk (obligations postponed to 2 December 2027 by the 2026 Digital Omnibus), and emotion recognition at work has been banned since February 2025. US rules include Illinois (notice and anti-discrimination for AI in employment decisions, from January 2026) and NYC Local Law 144 (bias audits for automated hiring and promotion tools). Keep a human accountable for every people decision.
@@ -92,8 +92,3 @@ Artifacts as files: `onboarding-<role>.md`, `review-cycle-<period>.md`, `pip-dra
 - [ ] Discipline, leave and termination-adjacent artifacts carry the legal-verification line naming the country.
 - [ ] No protected characteristic appears in any criterion, except to guard against its use.
 - [ ] Rules are applied the same way across employees.
-
-## Composition / References
-
-- The `hr-comp-leveling` skill: job levels, pay bands, offers and pay-transparency rules.
-- The `hr-recruiting` skill: the hiring side up to a signed offer.

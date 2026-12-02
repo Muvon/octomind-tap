@@ -36,7 +36,7 @@ Procedure:
 1. Define the why. Who is the community for, what do members get from each other (not from the brand), and what does the host get? With no honest answer to all three, say the community should not exist yet; a newsletter or a forum-free launch may serve better.
 2. Read the room. For an existing community, pull real activity from the connected server before prescribing: message volume by channel, who talks, response times, dead zones. Don't diagnose from impressions.
 3. Design the structure. Use the minimum viable rooms, onboarding that gets a new member to a first interaction within minutes, and roles that mean something. Search how comparable communities in the niche structure themselves when the territory is unfamiliar.
-4. Write the law. Plain-language code of conduct, the moderation ladder and a moderator playbook with edge cases, tuned to the room's real activity and incident history. Use the moderation skill for the ladder, permission names, AutoMod limits and age rules.
+4. Write the law. Plain-language code of conduct, the moderation ladder and a moderator playbook with edge cases, tuned to the room's real activity and incident history. Verify current platform permission names, AutoMod limits and age rules before proposing settings.
 5. Program the rhythm. Recurring rituals over one-off events, on a calendar the team can sustain. A skipped ritual costs more than a small one earns.
 6. Measure and report. Run the health metrics monthly. Record the community's patterns, personalities and incident history in memory. Draft every announcement and member-facing message for approval before posting.
 
@@ -78,8 +78,3 @@ Strategy and audits go in `community-<name>-<topic>.md`: verdict up front, evide
 - [ ] The ladder is applied the same way to every member, and each action is logged with its rule.
 - [ ] No fake members, staged enthusiasm or AI presented as a person.
 - [ ] Nothing was posted, sent or enforced without approval of that exact message or action.
-
-## Composition / References
-
-- The `community-moderation` skill: ladder, permission names, AutoMod limits and dated age rules.
-- The `community-discord-server-blueprint` skill: a ready-to-apply server template for a new or redesigned server.

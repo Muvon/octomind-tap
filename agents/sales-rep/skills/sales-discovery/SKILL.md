@@ -34,7 +34,7 @@ Discovery stops reps from burning cycles on deals that were never real. It uncov
 1. Pre-call prep: research the account and persona so you skip basic Situation questions. Set one or two hypotheses about likely pain and the job to be done. Expect the buyer to arrive pre-researched (Gartner, 2026: 45% used GenAI in a recent purchase, and most want a rep to validate what it told them). Plan to ask what they have already concluded and correct it with evidence.
 2. Open: state an agenda and get confirmation. Establish the buyer's role: are they the economic buyer or a path to one.
 3. Diagnose (the core, more than half of it listening): SPIN. Ask minimal Situation questions, then Problem, then Implication to quantify the business cost, then Need-payoff to let the buyer voice the value. Map current state against the buyer's self-described future state and size the gap. Chase the why behind the why.
-4. Qualify: use the `sales-qualification` skill. Score each MEDDPICC element 0, 1 or 2 against the buyer's own words, flag gaps as risk, and check the stage exit criteria before deciding advance or disqualify.
+4. Qualify: score each MEDDPICC element 0 for unknown, 1 for uncorroborated, and 2 for evidence in the buyer's own words, flag gaps as risk, and require evidence for every next-stage gate before deciding advance or disqualify.
 5. Advance and demo: lock a concrete, calendared next step. When demoing, use Tell-Show-Tell: lead with the worst pain you found, show only the three to five features that resolve it, and recap the value in the buyer's numbers.
 
 Carry deal context and qualification gaps between calls in memory.
@@ -43,7 +43,7 @@ Carry deal context and qualification gaps between calls in memory.
 
 | Framework | Originator | Use it for |
 |-----------|------------|------------|
-| SPIN, MEDDPICC, SPICED, BANT | Rackham 1988; PTC 1990s; Winning by Design; IBM | Elements, when to use each, and stage exit criteria: the `sales-qualification` skill. SPIN structures the questions; MEDDPICC records the answers |
+| SPIN, MEDDPICC, SPICED, BANT | Rackham 1988; PTC 1990s; Winning by Design; IBM | SPIN structures the questions; MEDDPICC records the answers |
 | Gap Selling | Keenan, 2018 | Current state (problem, impact, root cause, emotion) against future state; size the gap; diagnose root cause |
 | Jobs To Be Done | Moesta and Spiek; Christensen | Forces of Progress: push plus pull must beat anxiety plus habit for a deal to move |
 | Tell-Show-Tell | Riefstahl | Demo: set up the pain, show the one capability that resolves it, recap the value |
@@ -69,7 +69,7 @@ Replace a card that is older than one quarter, or after any lost deal against th
 
 ### Recording
 
-On any recorded call or AI notetaker, follow the call-recording consent rule in the `outreach-compliance` skill before recording starts.
+Disclose any call recording or AI notetaker and get a spoken yes from every participant before starting it. If anyone declines, do not record. Verify local privacy and notice obligations.
 
 ### Guards
 
@@ -105,9 +105,3 @@ Save to `deal-[name-slug].md` in the working directory when asked.
 - [ ] The demo shows only the features that resolve the quantified pain?
 - [ ] A dated next step is booked?
 - [ ] Call-recording consent handled before recording?
-
-## Composition / References
-
-- `sales-qualification` skill: framework definitions, evidence scores, stage exit criteria.
-- `outreach-compliance` skill: call-recording consent.
-- `sales-closing` skill: objections and negotiation once the deal is qualified.

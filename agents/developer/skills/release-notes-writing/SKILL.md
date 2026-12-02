@@ -31,7 +31,3 @@ Return the requested draft, or prepend one release section to the named target. 
 - [ ] Public names and behaviors match the code.
 - [ ] Each breaking change has a verified action or a flagged evidence gap.
 - [ ] Notes, changelog and README use the same change decisions when drafted together.
-
-## Composition / References
-
-- `changelog-writing` maintains the canonical changelog for the same range.

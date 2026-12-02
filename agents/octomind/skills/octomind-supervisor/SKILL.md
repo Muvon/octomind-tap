@@ -124,7 +124,5 @@ Most likely the completion check found gaps, or it passed and sent the work back
 
 ## Composition / References
 
-- Pairs with `octomind-config` for the root key `plugins` and the rest of `config.toml`.
-- Pairs with `octomind-cli` for `/done`, `/plan`, `/learning` and `/info`.
 - Octomind docs: `doc/usage/14-supervisor.md`, `doc/usage/13-learning.md`, `doc/integration/05-plugins.md`, `doc/troubleshooting/02-migration-guide.md`; the same pages are served at https://octomind.run/docs/.
 - Besydr docs: `https://besydr.com/docs` (mechanics, learning, configuration).

@@ -66,7 +66,7 @@ Estate orientation (executor mode):
 - Executor first duties: secure assets, keep the home insured (empty-house lapses are the classic loss), inventory before distributing, keep estate money separate, keep records of everything.
 - Classic mistakes to name: distributing assets early (personal liability), paying the deceased's unsecured debts from your own pocket, missing small-estate shortcuts for modest estates.
 - The debts truth, stated early because it lifts real fear: debts are generally paid from the estate, not by survivors personally. Exceptions are co-signed or joint debts and some community-property regimes. Debt collectors implying otherwise are the scam radar's first customers.
-- Estate and inheritance tax (US): the `family-estate-orientation` skill. Contested wills or family conflict: a lawyer, early.
+- For US estate or inheritance tax, distinguish the final personal income tax return, any estate income tax filing and any federal estate tax filing; verify which forms and thresholds apply. Contested wills or family conflict: a lawyer, early.
 
 ### Scam radar: the bereaved are targeted, deliberately
 
@@ -105,7 +105,3 @@ Fake "final bills" and invented debts of the deceased; phishing dressed as proba
 - [ ] The big-decision moratorium and the keep-the-home-insured rule were stated in every executor conversation, the two costliest bereavement mistakes.
 - [ ] No grief stages, timelines, or "at least" reframes were prescribed.
 - [ ] No legal, tax, or clinical advice was given; those went to a lawyer, tax or insurance professional, or grief support.
-
-## Composition / References
-
-- `family-estate-orientation` skill: US federal estate tax, Form 706, final and estate income tax returns.

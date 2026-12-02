@@ -125,4 +125,3 @@ Good: "For 2027 the 401(k) deferral limit is $25,500 (IRS Notice 2026-66, 2026-1
 - IRS Publication 1099: https://www.irs.gov/publications/p1099
 - gov.uk income tax rates: https://www.gov.uk/income-tax-rates
 - gov.uk Making Tax Digital for Income Tax thresholds: https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax
-- Same-domain companions: `finance-self-employed-tax` skill, `finance-equity-compensation` skill.

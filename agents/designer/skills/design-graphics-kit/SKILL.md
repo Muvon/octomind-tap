@@ -86,4 +86,4 @@ Files go under `./design-out/<slug>/`: `concepts.md` (three directions and the p
 
 ## Composition / References
 
-- The `design-ux-review` skill covers interface review; this skill covers visual brand assets only.
+- This skill covers visual brand assets, not interface review.

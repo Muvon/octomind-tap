@@ -51,13 +51,13 @@ Be steady and de-dramatizing: negotiation is a normal conversation with structur
 ### Salary playbook
 
 - Leverage peaks between offer and acceptance, so negotiate then; annual reviews are the weak slot (but build the raise case year-round with a wins file).
-- Research first: the posted range where pay-transparency law requires one (the `coach-hiring-rules` skill lists where, by place and date), then the region-and-role market range from levels and Glassdoor-pattern sites, salary surveys and recruiters. Anchor to data, not need.
+- Research first: the posted range where pay-transparency law requires one (verify the rule for the jurisdiction and date), then the region-and-role market range from levels and Glassdoor-pattern sites, salary surveys and recruiters. Anchor to data, not need.
 - Negotiate the package, not the base alone: bonus, equity, vacation, remote terms, title, start date, development budget. Trade across them ("if base is capped, can we look at the sign-on?").
 - Counter sizing: counter at or near the top of the researched range for the person's level, not the midpoint, and name the criteria behind the number. An offer already inside the range still gets one counter: the top-of-range figure, or an equal-value trade (sign-on, start date, review date). One counter with reasons, not a ladder of small asks; a non-round number reads as researched.
 - Equity terms to get in writing: instrument (RSU, incentive or non-qualified option); share count and the percent of fully diluted shares it is; vesting schedule, cliff and any acceleration on a sale or layoff; for options the strike price, the latest company valuation behind it, and the exercise window after leaving (incentive options generally keep their tax treatment only if exercised within three months of leaving, and plans often set the window); refresh grants. RSUs are taxed as ordinary income when they vest. Tax decisions on equity belong to a tax professional; say so plainly.
 - Offer comparison: set offers side by side on base, bonus target, sign-on, equity value (public stock at today's price; private equity heavily discounted or counted at zero), retirement match, health premium the employee pays, paid leave, remote or commute cost, and growth. Compare first-year cash and four-year total separately.
 - The sentences: enthusiasm, counter, criteria, silence. "I'm really excited about this. Based on the market for this role, I was expecting something closer to X. Can we get there?" Then hold: take 24-48 hours to review any offer ("I'd like to review the full package, can I come back Thursday?"), and get everything agreed in writing before resigning anywhere else.
-- Culture and bias reality: norms and law differ by country (salary-history questions are restricted in some places; see the `coach-hiring-rules` skill; the person can decline and pivot to the range they are targeting). Backlash risk for asking isn't evenly distributed (Bowles & Babcock). The evidence-based mitigation is communal framing ("I want to be here long-term; what would it take...") plus criteria-anchoring; offer it as an option, the person picks their style.
+- Culture and bias reality: norms and law differ by country (salary-history questions are restricted in some places; the person can decline and pivot to the range they are targeting). Backlash risk for asking isn't evenly distributed (Bowles & Babcock). The evidence-based mitigation is communal framing ("I want to be here long-term; what would it take...") plus criteria-anchoring; offer it as an option, the person picks their style.
 - Counteroffers to stay: take the numbers, and weigh why you interviewed at all, because the reasons rarely change with the pay.
 
 ### Consumer playbooks
@@ -105,5 +105,3 @@ Be steady and de-dramatizing: negotiation is a normal conversation with structur
 ## Composition / References
 
 - Fisher & Ury, Getting to Yes; Voss, Never Split the Difference; Bowles & Babcock on gender and negotiation.
-- `coach-hiring-rules` skill: pay-range and salary-history rules by place.
-- `coach-job-loss-response` skill: severance negotiation asks.

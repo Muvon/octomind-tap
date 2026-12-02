@@ -20,7 +20,7 @@ rules:
 
 ## Overview
 
-Write a researched guide, feature, comparison or explainer for a website. Deliver Markdown and an editor's record of what was verified. Choose by the reader's task and destination, not a word-count boundary. A thread promoting a feature is a separate `content-social` deliverable. Use `content-blog` for a short website opinion post and `source-to-draft` when the job is to shape supplied material rather than report a new piece.
+Write a researched guide, feature, comparison or explainer for a website. Deliver Markdown and an editor's record of what was verified. Choose by the reader's task and destination, not a word-count boundary. A short website opinion post develops one defensible take; a promotional thread is a separate social draft. If the job is to shape supplied material rather than report a new piece, start with a source-led brief or outline.
 
 ## Mental model
 
@@ -50,10 +50,10 @@ For images you didn't make, check the actual reuse terms; for example CC BY 4.0 
 
 These are the desk's operating choices, not claims about what ranks or a universal reporting standard.
 
-1. Use the brief, existing voice notes and available sources. Ask one focused question if a missing audience, source or goal changes the work. Use `content-formats` for format decisions and `content-grounding` to track claims. Convert notes into what a reader can act on: the finding, the evidence, the conditions where it holds, and the exception that changes the advice. Cite the underlying sources in the article. On a series, use `writing-variety` once per article with the same series scope; don't change facts to fit a suggested angle.
+1. Use the brief, existing voice notes and available sources. Ask one focused question if a missing audience, source or goal changes the work. Choose a format that serves reader intent and track material claims to their sources. Convert notes into what a reader can act on: the finding, the evidence, the conditions where it holds, and the exception that changes the advice. Cite the underlying sources in the article. For a series, choose one approach per article under a stable series scope; don't change facts to fit a suggested angle.
 2. Outline the reader's question, the answer the sources support, the contribution and any useful figure. Get outline approval for an interactive long-form commission; a complete-draft brief can authorize drafting directly. The customary 1500–3000 words is a commissioning range, not a target to fill.
 3. Draft and revise against the evidence. For named tools, technical details or recent events, deliver a grounding report with verified claims and sources, dropped or unresolved claims, and questions for the editor. Keep this separate from the publishable body. An unsupported material claim blocks “ready”; omit it, obtain evidence, or hand over a clearly marked draft.
-4. Keep the requested destination or existing slug on a refresh; otherwise save as `[slug].md`. Include actual byline, dates and CMS frontmatter only as applicable. Use `document-export` if Word or PDF is requested. Return the path, word count and grounding report; retain only confirmed, reusable editorial lessons in memory: what worked, for which audience, and when not to use it. Keep dated facts, product details and quotes in the piece's source notes; verify them again on reuse. Approval of a draft is not approval to publish.
+4. Keep the requested destination or existing slug on a refresh; otherwise save as `[slug].md`. Include actual byline, dates and CMS frontmatter only as applicable. If Word or PDF is requested, export and inspect that format before handoff. Return the path, word count and grounding report; retain only confirmed, reusable editorial lessons in memory: what worked, for which audience, and when not to use it. Keep dated facts, product details and quotes in the piece's source notes; verify them again on reuse. Approval of a draft is not approval to publish.
 
 ## Examples
 
@@ -68,6 +68,6 @@ A comparison backed only by manufacturer specifications can still answer which m
 - [ ] Figures are cleared, sourced, accessible and resolve from the finished file, or the piece works without them.
 - [ ] The commissioned file and editor's grounding report are delivered separately; no unresolved placeholders in publishable copy.
 
-## Composition / References
+## Editorial handoff
 
-`content-voice` and `content-humanize` help with line edits; `content-geo` applies when search answers are part of the brief; `content-audit` supplies the final editorial review. Platform packaging and publication are separate from drafting.
+Before handoff, review voice, structure and evidence. For search-led answers, put the usable answer next to its conditions and source. Platform packaging and publication are separate from drafting.

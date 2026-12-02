@@ -145,7 +145,3 @@ Estimated Effort: [Solo weekend project / 2-4 week MVP / Multi-month build]
 - [ ] Competitors listed for each opportunity, including zombie tools and workarounds?
 - [ ] Red flags and anti-patterns stated, with indie-friendliness judged?
 - [ ] Report saved under the file names above?
-
-## Composition / References
-
-- `launch-idea-validation` skill: takes one chosen opportunity to a go or no-go verdict.

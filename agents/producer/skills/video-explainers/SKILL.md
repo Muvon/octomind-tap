@@ -19,7 +19,7 @@ rules:
 
 This skill builds 60–180 s explainer videos for SaaS demos, landing-page hero videos, YouTube pre-roll and conference recap videos. The core is Remotion-based motion graphics plus voiceover, screen-capture cutaways and captions, in 16:9 with 9:16 cut-downs on request.
 
-Explainers are clarity-led, not hype-led. The job is to make a complex product feel inevitable in two minutes. Pacing is medium (2–4 s per beat), the story arc is AIDA, and visuals are diagrams and screen capture, not cinematic generation. It does not cover short-form cinematic ads (`video-ad-production`), UGC-style avatar ads, or publishing.
+Explainers are clarity-led, not hype-led. The job is to make a complex product feel inevitable in two minutes. Pacing is medium (2–4 s per beat), the story arc is AIDA, and visuals are diagrams and screen capture, not cinematic generation. It does not cover short-form cinematic ads, UGC-style avatar ads, or publishing.
 
 ## Mental model
 
@@ -39,7 +39,7 @@ brief
 
 ### Phase 1 — Narrative arc
 
-1. Apply `video-hooks`, `video-spec-sheet` and `ad-frameworks`. Recall brand voice, positioning, primary CTA, winning explainers, banned claims and the preferred narrator voice from memory. Use `content-voice` for brand voice on the VO script.
+1. Choose the opening hook and AIDA beats, then confirm aspect, runtime and safe zones for each placement. Recall brand voice, positioning, primary CTA, winning explainers, banned claims and the preferred narrator voice from memory. Draft the VO in the approved voice.
 2. Default framework: AIDA, with a FAB-loaded Desire beat for product-aware audiences.
 3. Standard beat plan (90–120 s):
    - 0–8 s: hook and problem statement (AIDA: A + I)
@@ -48,7 +48,7 @@ brief
    - 60–95 s: proof — one customer, one stat, one screenshot
    - 95–115 s: differentiator — why this, not alternatives
    - 115 s–end: CTA — try free, book a demo, sign up
-4. Save the beat sheet to `./video-out/<slug>/beats.md` and wait for approval. Then save the VO script to `./video-out/<slug>/script.md` (timestamped, 2.5 wps target); the `content-humanize` skill strips AI cadence from it before render.
+4. Save the beat sheet to `./video-out/<slug>/beats.md` and wait for approval. Then save the VO script to `./video-out/<slug>/script.md` (timestamped, 2.5 wps target); read it aloud and rewrite repeated rhythms or stock phrases before render.
 
 ### Phase 2 — Screen capture
 
@@ -67,7 +67,7 @@ A real product UI can't be generated, so a software explainer uses recordings of
 ## Recording 2 — …
 ```
 
-A web app reachable from this machine is recorded from a script, following the `video-screen-recording` skill: walk each flow with the browser tools, write a scenario file with one step per entry, run it in the browser with one call, look at frames taken at the step times, and convert the WebM to MP4. Each run returns the start time of every step; save it as `demo.steps.json` and use the times to place the voiceover.
+A web app reachable from this machine is recorded from a script: walk each flow with the browser tools, write a scenario file with one step per entry, run it in the browser with one call, look at frames taken at the step times, and convert the WebM to MP4. Each run returns the start time of every step; save it as `demo.steps.json` and use the times to place the voiceover.
 
 A desktop or mobile app, or a web app that can't be reached or signed in to, is recorded by the user from the same brief: wait for the files in `./video-out/<slug>/screen-cap/raw/` before continuing. Never skip this step for a software product.
 
@@ -104,7 +104,7 @@ Remotion, not ffmpeg, is the default composer for explainers: they re-render oft
 
 ### Phase 7 — Captions
 
-1. Run the `video-captions` pipeline on the final VO mix: word timestamps, proofread against `script.md`.
+1. Run `video-captions` on the final VO mix: word timestamps, proofread against `script.md`.
 2. 16:9 master: `clean` preset in the lower third (standard YouTube position). 9:16 cut-downs: `pop` preset at the preset default.
 3. Burn the `.ass` onto the rendered master with `video-captions --burn`, or render captions inside Remotion from the `video-captions --remotion` JSON (`createTikTokStyleCaptions` from `@remotion/captions`). Ship the `.srt` sidecar for YouTube and LinkedIn uploads.
 
@@ -124,7 +124,7 @@ Default 16:9 master (1920×1080). On request, also:
 - One stat per minute; two stats in a minute and both are forgotten.
 - No music for the first 2 seconds, then fade in. A cold open with VO and visual reads as serious; a cold open with music reads as an ad.
 - End on a still card with the CTA, not on a fade.
-- A cloned voice of a real person or a realistic AI scene needs the disclosures in the `content-disclosure` skill; note it in the bundle. Generic narration TTS and diagrams don't.
+- A cloned voice of a real person or a realistic AI scene requires disclosure: verify the destination and jurisdiction requirements and record the disclosure in the bundle. Generic narration TTS and diagrams don't.
 
 ### Interaction
 
@@ -166,12 +166,3 @@ Default 16:9 master (1920×1080). On request, also:
 - [ ] Captions burned for sound-off viewing, `.srt` sidecar shipped.
 - [ ] Key frames checked with `remotion still` before the full render.
 - [ ] Master and requested cut-downs saved under `./video-out/<slug>/cuts/`.
-
-## Composition / References
-
-- `video-hooks`, `ad-frameworks` — opening beat and AIDA structure.
-- `video-spec-sheet` — 16:9, 9:16 and 1:1 specs.
-- `video-captions` — captions for every cut-down.
-- `video-screen-recording` — scripted recordings of the live web app; `video-motion-graphics` — HTML motion graphics without React.
-- `content-voice`, `content-humanize` — brand voice; stripping AI cadence.
-- `content-disclosure` — AI voice and scene disclosures.

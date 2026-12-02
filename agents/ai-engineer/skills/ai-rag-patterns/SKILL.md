@@ -98,7 +98,7 @@ Recommended flow (practitioner consensus, not a single citation):
 2. Tune generator: faithfulness + answer relevancy.
 3. Online tracing: Phoenix or LangSmith with LLM-as-judge sampling on production traffic.
 
-Cross-check with the eval-design skill in the same domain for statistical-significance methodology and judge selection.
+Before treating a score change as real, check whether the sample can resolve it; validate an automated judge against human judgments.
 
 ### 6. Long context vs RAG (the 2025–2026 question)
 
@@ -154,11 +154,6 @@ Diagnose at the failing layer; map fix to the right intervention (corpus curatio
 - [ ] Agentic patterns only when single-pass has documented failure modes
 
 ## Composition / References
-
-Within-domain pairings:
-- Pairs with the sibling AI skill on agent design (RAG often lives inside an agent loop with retrieval as a tool).
-- Pairs with the sibling AI skill on evals (every RAG decision is gated by RAGAS / RAG Triad measurement).
-- Pairs with the sibling AI skill on cost optimization (embedding + rerank + vector DB costs are the RAG-specific FinOps lever).
 
 Primary sources:
 - [Anthropic — Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)

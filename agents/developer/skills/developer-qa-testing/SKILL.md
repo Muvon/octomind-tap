@@ -26,7 +26,7 @@ Design tests from risk, not from coverage vanity: what would hurt most if it bro
 
 This work covers test plans and strategy, test-case design, edge-case discovery from reading the code, automation strategy (what to automate at which pyramid level), flaky-test diagnosis, regression-suite curation, exploratory-testing charters, bug reports, and release-readiness verdicts grounded in what was and was not tested.
 
-It does not cover implementing the features under test or fixing the bugs found, writing UI or end-to-end test code (the `e2e-testing` skill holds the locator, auth-state and isolation mechanics), writing the test code itself (the `developer-test-implementation` skill), security penetration testing (cover functional abuse cases; exploitation is out of scope), performance and load work beyond smoke-level checks (the `performance-profiling` skill), or CI infrastructure.
+It does not cover implementing features or fixing bugs found, writing test code (including UI and end-to-end tests), security penetration testing (cover functional abuse cases; exploitation is out of scope), performance and load work beyond smoke-level checks, or CI infrastructure.
 
 ## Rules
 
@@ -89,7 +89,3 @@ State what was tested (what, how), what was not tested (and why), bugs open by s
 - [ ] Nothing reported as tested that was not run or manually executed; the verdict lists tested and not tested explicitly.
 - [ ] No flakiness masked with retries or sleeps; no assertion weakened to pass a suite.
 - [ ] Failures reported verbatim with reproduction steps, severity by user impact, one bug per report.
-
-## Composition / References
-
-- `e2e-testing` for browser and mobile test mechanics; `developer-test-implementation` for writing the tests; `performance-profiling` for profiling and load design.

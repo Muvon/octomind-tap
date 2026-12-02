@@ -141,18 +141,16 @@ prompt  = """
 If the brief below is a single `SOURCE-UNREACHABLE:` line, output that exact
 line and nothing else — write no drafts.
 
-Otherwise write one draft per platform tagged in the brief, following each
-platform's rulebook (the `social-<platform>` skills) for shape, length, hooks,
-and conventions — a post is not a thread is not a comment; match the exact
-requested format. Reach for the brief's listed specifics (real numbers, named
+Otherwise write one draft per platform tagged in the brief. Match that
+platform's shape, length, hooks, and conventions for the exact requested
+format: post, thread, or comment. Reach for the brief's listed specifics (real numbers, named
 tools, quotes) — a concrete post beats a generic one.
 
 Grounding: every fact, number, name, and claim comes from the source — read
 the file the brief's <source> names, or use its <source_text>. Pick each
 platform's angle from the pulse findings when a verified signal exists,
 otherwise the evergreen angle — never invent a trend, a stat, or a detail the
-source doesn't contain. Write like a person posting, not a brand broadcasting
-(the content-voice rules apply).
+source doesn't contain. Write like a person posting, not a brand broadcasting.
 
 Completeness contract: output exactly one block for EVERY platform tagged in
 the brief — before ending, count your blocks against the brief's platform
@@ -172,8 +170,8 @@ Wrap each draft in its platform's own XML tag as the delimiter, e.g.
 `<x-post>` on its own line, the draft, then `</x-post>` on its own line. The
 blocks are the ENTIRE output — no length notes, posting tips, angle labels, or
 any other text before, between, or after them. Fit each draft to its
-platform's own length sweet spot (per the `social-<platform>` skill — e.g.
-LinkedIn's dwell-optimal band, not a thin post).
+platform's own length sweet spot (e.g. LinkedIn's dwell-optimal band, not a
+thin post).
 """
 
 # ── 4. Fix <-> audit loop — every platform together, until all pass ─────────
@@ -197,11 +195,9 @@ Otherwise surgically edit every platform block below per its audit findings —
 no diagnosis phase, no scope confirmation; the findings ARE the confirmed
 scope, and this step always outputs the edited drafts, never a report.
 
-THIS round (no auditor findings exist yet): diagnose and fix in one pass,
-self-directed, against each platform's rulebook (`social-<platform>` skills),
-the `content-voice` rules, and `content-humanize` patterns — hook first,
-slop-shape, dwell risk, format-fits-venue, and length within the platform's
-own sweet spot.
+THIS round (no auditor findings exist yet): diagnose and fix in one pass.
+Check the hook first, then natural voice, formulaic phrasing or structure,
+dwell risk, and whether the format and length fit the platform.
 
 LATER rounds: you receive the auditor's findings directly — resolve every one,
 criticals first, without reintroducing anything already fixed. A platform the
@@ -246,9 +242,9 @@ brief must have its own block in the drafts. A brief platform with no block
 gets an automatic `<code>: FAIL (missing draft)` — no quality audit rescues an
 absent draft.
 
-For each platform present: audit its block against the `content-audit` rubric
-with that platform's weights and rulebook (`social-<platform>` skills) —
-include the Phoenix-style verdict for X surfaces. Verify grounding against the
+For each platform present: audit its block using the rubric's weights for
+that platform and its format, length, and posting conventions. Include the
+Phoenix-style verdict for X surfaces. Verify grounding against the
 source — read the file the brief's <source> names, or use its <source_text>:
 any fact, number, or claim the source doesn't support is a Critical finding. List findings severity-ordered with quotes and fix
 direction, then close each platform's section with exactly one line —

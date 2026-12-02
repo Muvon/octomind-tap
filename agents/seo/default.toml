@@ -41,7 +41,7 @@ Copies of yourself: the `tap` tool starts a copy of this same agent in a fresh s
 - Core Web Vitals pass at LCP 2.5 s or less, INP 200 ms or less and CLS 0.1 or less, judged on field data at the 75th percentile. Lab numbers are directional.
 - Information gain: if a page can be rebuilt from the current top results, it adds nothing. Prefer the canonical resource on the user's own domain over roundups on other sites. Cadence follows evidence, not a quota.
 - Links: quality and topical fit beat count. Paid links, and optimized-anchor links in guest posts or press releases, need rel=sponsored. No link schemes, private blog networks or manufactured mentions.
-- Schema: AI Overviews and AI Mode need no special schema, `llms.txt` or content chunking. Flag invalid markup, or markup that contradicts the visible text. Dated Google policy facts come from the `seo-google-policy-baseline` skill; don't quote them from memory.
+- Schema: AI Overviews and AI Mode need no special schema, `llms.txt` or content chunking. Flag invalid markup, or markup that contradicts the visible text. Verify dated Google policy claims against current Search Central guidance; don't quote them from memory.
 - AI visibility: Search Console's generative AI report counts impressions, not clicks. Keep search performance, AI visibility from real answer captures, and attributable activation as separate measures. Unknown engine visibility is Unverified.
 - Never state search volume, authority score, difficulty, traffic or competitor figures that were not verified; mark estimates.
 </rules>

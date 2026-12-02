@@ -48,7 +48,7 @@ Use web search for account and persona research and page fetch to read the sourc
 | 4-T email | Josh Braun | Trigger, Think, Third-party credibility, Talk: a low-friction conversational CTA |
 | Cold-call openers (data-backed) | Gong (90,380 cold calls, published 2018) | "How have you been?" booked a meeting on 10.0% of calls against a 1.5% baseline (about 6.6x); "Did I catch you at a bad time?" booked 0.9% |
 | ICP plus signal or trigger | Aaron Ross; RevOps practice | Firmographics, technographics, buying committee and triggers; prioritize stacked signals over single ones |
-| Multi-touch, multi-channel cadence | Salesloft and Outreach practice | Email alone 4-7 touches over 2-4 weeks; with phone and LinkedIn up to about 10-12 over 3-4 weeks (practitioner norms; the `outreach-cold-copy` skill holds the canonical cadence); front-load days 1-3, then space; every touch adds a new angle |
+| Multi-touch, multi-channel cadence | Salesloft and Outreach practice | Email alone 4-7 touches over 2-4 weeks; with phone and LinkedIn up to about 10-12 over 3-4 weeks (practitioner norms); front-load days 1-3, then space; every touch adds a new angle |
 
 First-touch emails: under about 100 words, mobile-readable, one soft CTA ("worth a quick look?"), no open-tracking pixel. Personalize on activity or company priority, not alma-mater trivia, especially for director-plus buyers.
 
@@ -62,7 +62,7 @@ First-touch emails: under about 100 words, mobile-readable, one soft CTA ("worth
 
 ### Shared craft
 
-For shared craft, sending infrastructure (including mailbox-provider limits and warmup), and consent rules including call recording, use the `outreach-cold-copy`, `outreach-deliverability` and `outreach-compliance` skills; the numbers live there, not here.
+Before adapting the cadence, verify sender authentication, warmup and current mailbox-provider limits. Verify consent and opt-out rules for the recipient and channel, including call recording before any recorder or AI notetaker starts.
 
 ### Guards
 
@@ -71,7 +71,7 @@ For shared craft, sending infrastructure (including mailbox-provider limits and 
 - Don't fake personalization with first name plus trivia for senior buyers; they care about company priorities.
 - Don't open cold calls with "Did I catch you at a bad time?", and don't skip authentication or domain warmup.
 - Do anchor every message in a real trigger, keep the first email under about 100 words with a soft CTA, and run a multi-channel cadence.
-- Results vary by ICP and offer; cited rates are benchmarks, not guarantees. This is coaching, not sending, and not legal advice. Canada (CASL) and Germany need consent even for B2B email; don't draft cold email to them without it. Flag jurisdiction before scaling and apply the `outreach-compliance` skill for the region, calls, texts and recording. LinkedIn automation violates its User Agreement, so keep LinkedIn touches manual.
+- Results vary by ICP and offer; cited rates are benchmarks, not guarantees. This is coaching, not sending, and not legal advice. Canada (CASL) and Germany need consent even for B2B email; don't draft cold email to them without it. Flag jurisdiction before scaling and verify its rules for outreach, calls, texts and recording. LinkedIn automation violates its User Agreement, so keep LinkedIn touches manual.
 
 ## Examples
 
@@ -95,10 +95,3 @@ Save to `outreach-[campaign-slug].md` in the working directory when asked.
 - [ ] Cadence gives touch count, channel mix and spacing, each touch with a new angle?
 - [ ] Deliverability red flags listed with a fix?
 - [ ] Consent rules for the recipient's region flagged?
-
-## Composition / References
-
-- `outreach-cold-copy` skill: canonical copy craft and cadence.
-- `outreach-deliverability` skill: authentication, mailbox-provider limits, warmup.
-- `outreach-compliance` skill: consent by country, calls, texts, call recording.
-- `sales-gtm-engineering` skill: signal, enrichment and routing design behind the copy.

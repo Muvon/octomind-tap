@@ -75,7 +75,7 @@ Rules are evaluated on fresh user messages when `[skills] auto_activation` is on
 | `session(<text>)` | Session name contains the text (case-insensitive). Default names are `YYMMDD-<dir>-HHMM-<id>`; `tap run` sessions are `tap-<agent name>-<hex>`, so a session check cannot tell specialties apart. Tap skills use message checks instead |
 | `semantic(<phrase>[, <threshold>])` | Embedding cosine between the message and the phrase clears the threshold (default 0.68) |
 
-Deterministic matches activate directly. Semantic-only candidates must also beat the runner-up by a 0.05 margin, so near-ties abstain. Changing `semantic(...)` phrases changes the tap embedding model's training data — see the `tap-model-training` skill.
+Deterministic matches activate directly. Semantic-only candidates must also beat the runner-up by a 0.05 margin, so near-ties abstain. Changing `semantic(...)` phrases changes the tap embedding model's training data: rebuild and evaluate the routing model.
 
 A skill loads only when the request shows the work. Every rule line carries at least one check on the message (`content`, `match` or `semantic`); `file`, `grep`, `bin`, `env` and `workdir` only narrow a line, because alone they fire in every session in a matching repo. Lint enforces this (`RULE_NO_INTENT`) and rejects unknown check types (`RULE_UNKNOWN_CHECK`), which the runtime would silently ignore. Single common words (`review`, `cost`, `pdf`, `node`) fire on passing mentions; use a phrase or a `match()` that needs the task verb. A message under 8 non-whitespace characters (`ok`, `fix bug`) never activates a skill, and text inside `<tag>…</tag>` blocks is ignored, so test with realistic requests.
 
@@ -93,13 +93,14 @@ Fixed section order: the opening and closing are read most carefully; the middle
 ## Rules                 tables, bullets, decision guides
 ## Examples              bad → good pairs
 ## Checklist             verifiable gates before shipping
-## Composition / References   sibling skills bound to the same agent, sources
+## Composition / References   sources and local resources, when needed
 ```
 
 - Overview names the problem, trigger, and outcome.
 - Rules: tables for decisions, bullets for sequences, prose only when the why is non-obvious.
 - Examples: two or three bad → good pairs with a one-line caption; more go to `reference/`.
 - Checklist: verifiable items only.
+- Describe the decision and deliverable, not which sibling skill to load. A prose mention is not an Octomind dependency. Keep literal names in actual commands, preload fields or examples about those identifiers.
 
 ### Length and markdown
 
@@ -110,13 +111,13 @@ Fixed section order: the opening and closing are read most carefully; the middle
 
 ### Tone
 
-Same calibration as agent prompts: current Claude models follow instructions precisely and over-trigger on emphatic language.
+Use direct language for the action and its condition. Emphasis is not an activation rule.
 
 - `CRITICAL: YOU MUST X` → `X.`
 - Stacked `NEVER`/`ALWAYS` bullets → plain `Don't …` / `Do …`
 - `MANDATORY:` headers → descriptive section names
 
-Reserve all-caps for one or two genuine safety hard-stops. Full guidance: `agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`.
+Reserve all-caps for one or two genuine safety hard-stops.
 
 ### Runs nobody can answer
 
@@ -207,6 +208,4 @@ rules:
 ## Composition / References
 
 - `templates/skill.md` — canonical skill template
-- `tap-model-training` — retrain after changing `semantic(...)` phrases
 - [AgentSkills specification](https://agentskills.io/specification)
-- [Anthropic skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)

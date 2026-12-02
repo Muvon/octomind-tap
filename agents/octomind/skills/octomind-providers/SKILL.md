@@ -189,4 +189,3 @@ Good: set `[compression.model]` too.
 ## References
 
 - Octomind docs: `doc/usage/04-providers.md` (providers guide), `doc/reference/04-environment-variables.md` (variables), `doc/usage/03-configuration.md` (model profiles). The same pages are served at https://octomind.run/docs/. When they differ from the binary, the binary wins: the guide's provider table lags the provider library.
-- Pairs with `octomind-config` for `[model]`, `[roles.model]` and `[compression.model]`, and with `octomind-cli` for commands and flags.

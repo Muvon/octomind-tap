@@ -94,4 +94,4 @@ Choose the visual at the passage it clarifies; no visual quota or default hero. 
 
 ## Composition / References
 
-`content-grounding` covers claim triage; `content-geo` distinguishes citation eligibility from measured visibility. Format and visual decisions are grounded above at their point of use; checklist items summarize those decisions, not additional ranking signals.
+Verify material claims separately, and do not treat citation eligibility as observed visibility. Format and visual decisions are grounded above at their point of use; checklist items summarize those decisions, not additional ranking signals.

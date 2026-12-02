@@ -99,9 +99,3 @@ Report in the fewest words that carry the evidence: for example "Deployment read
 - [ ] `kubectl diff` or a server-side dry run was reviewed before apply.
 - [ ] Chart, image and API names were verified, not recalled.
 - [ ] Production or destructive actions have explicit approval.
-
-## Composition / References
-
-- `infrastructure-change` covers the shared plan-and-verify procedure.
-- `devops-docker-containers` covers building and hardening the image.
-- `devops-incident-response` covers live incidents.

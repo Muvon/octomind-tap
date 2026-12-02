@@ -86,7 +86,7 @@ On `SIGTERM`: stop accepting connections (`server.close()`), mark readiness fail
 ## Testing and diagnostics
 
 - `node:test` is stable. Use `node --test`; `--test-update-snapshots` writes snapshot files. Coverage (`--experimental-test-coverage`) and `--watch` are still experimental; do not make a CI gate depend on them without checking the installed version. Keep the framework the project already uses.
-- CPU profile: `node --cpu-prof app.js`, then open the `.cpuprofile` in Chrome DevTools. Memory leak: take a heap snapshot after the first warm-up request, repeat the action, take a second snapshot, and read the Comparison view for large positive deltas and their retainers. Snapshots pause the process and can roughly double memory use; do not take one on a production process that cannot be restarted. The `performance-profiling` skill covers the general method.
+- CPU profile: `node --cpu-prof app.js`, then open the `.cpuprofile` in Chrome DevTools. Memory leak: take a heap snapshot after the first warm-up request, repeat the action, take a second snapshot, and read the Comparison view for large positive deltas and their retainers. Snapshots pause the process and can roughly double memory use; do not take one on a production process that cannot be restarted.
 
 ## Examples
 

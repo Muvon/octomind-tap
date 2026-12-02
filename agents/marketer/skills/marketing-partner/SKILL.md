@@ -63,7 +63,7 @@ Write these into the terms as defaults the founder can change:
 
 ### Disclosure
 
-Disclosure is part of the program design. The FTC Endorsement Guides (16 CFR 255, revised 2023) require affiliates and partners to disclose the material connection clearly at the endorsement. The FTC reviews rule (16 CFR 465, in force since Oct 2024) bans bought reviews, sentiment-conditioned review incentives and undisclosed insider reviews. Write both into partner terms and the enablement kit. Affiliate links on partner sites carry rel="sponsored" (Google link spam policy). For non-US programs, check local rules (for example UK CMA, EU UCPD). For partner email outreach, specify consent and opt-out by region with the `outreach-compliance` skill and sending setup with the `outreach-deliverability` skill.
+Disclosure is part of the program design. The FTC Endorsement Guides (16 CFR 255, revised 2023) require affiliates and partners to disclose the material connection clearly at the endorsement. The FTC reviews rule (16 CFR 465, in force since Oct 2024) bans bought reviews, sentiment-conditioned review incentives and undisclosed insider reviews. Write both into partner terms and the enablement kit. Affiliate links on partner sites carry rel="sponsored" (Google link spam policy). For non-US programs, check local rules (for example UK CMA, EU UCPD). For partner email outreach, specify consent and opt-out by region and verify sending setup, including authentication and provider limits.
 
 ### Enablement kit minimum
 
@@ -120,8 +120,3 @@ Save as `partner-program-[product].md`:
 - [ ] Attribution window, payout timing, clawback and fraud controls are written.
 - [ ] Disclosure rules are in the terms and the enablement kit.
 - [ ] Legal terms are flagged for review, not drafted.
-
-## Composition / References
-
-- `outreach-compliance` skill: consent and opt-out for partner email.
-- `outreach-deliverability` skill: sending setup for partner email.

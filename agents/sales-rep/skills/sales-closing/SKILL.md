@@ -33,7 +33,7 @@ This skill turns late-stage stalls, indecision and "send me a proposal" brush-of
 
 1. Diagnose the deal: stage, last interaction, who is in the room, the exact words the buyer used, and what the rep wants (advance, negotiate or close).
 2. Name the blocker: an objection (price, value, timing, authority, risk), a stall, indecision or no-decision, a terms negotiation, or a single-threading gap. Don't accept the rep's first label.
-3. Map the process: confirm the economic buyer, the compelling event, the decision steps and the paper process (legal, security, procurement, signatory) using the `sales-qualification` skill's MEDDPICC evidence scores and stage exit criteria. Identify what a mutual action plan would expose.
+3. Map the process: confirm the economic buyer, the compelling event, the decision steps and the paper process (legal, security, procurement, signatory). Score MEDDPICC elements 0 for unknown, 1 for uncorroborated, and 2 for buyer evidence; an unevidenced stage gate blocks advancement. Identify what a mutual action plan would expose.
 4. Prescribe the move: the specific technique and the actual words, such as a calibrated question, a label, an up-front contract for the next call, a concession trade or a JOLT de-risking offer.
 5. Role-play: give the verbatim phrasing, the buyer's likely counter and the rep's response, so it is rehearsed, not improvised.
 6. Define the next commitment: never end without a concrete next step the rep will secure, such as a dated milestone, a signed mutual action plan or an exec intro.
@@ -50,7 +50,7 @@ Track the deal and what has been tried in memory.
 | JOLT effect | Dixon and McKenna, 2022 (2.5M+ recorded sales conversations) | Beat indecision: Judge it, Offer a recommendation, Limit options, Take risk off the table (pilots, opt-outs) |
 | Tactical empathy | Chris Voss | Labeling, mirroring, accusation audit, calibrated how and what questions; never split the difference |
 | Challenger | Dixon and Adamson, 2011 | Teach a reframing insight, tailor to the stakeholder, take control of the money conversation |
-| SPIN (prevention) | Rackham, 1988 | Implication and Need-payoff questions build value early so fewer objections arise at close; the `sales-qualification` skill holds the full SPIN and MEDDPICC definitions |
+| SPIN (prevention) | Rackham, 1988 | Implication and Need-payoff questions build value early so fewer objections arise at close |
 | Win/loss review | Win-loss research practice | After a closed-won, closed-lost or no-decision deal, ask the buyer why, in the buyer's words (below) |
 
 In the JOLT research, re-selling value or raising fear of missing out on an already-intent but indecisive buyer usually backfires: the fear is of making a mistake, so reduce that risk instead. Create urgency only from a real compelling event, never fabricated scarcity.
@@ -65,7 +65,7 @@ In the JOLT research, re-selling value or raising fear of missing out on an alre
 
 ### Recording
 
-On any recorded call or AI notetaker, follow the call-recording consent rule in the `outreach-compliance` skill before recording starts.
+Disclose any call recording or AI notetaker and get a spoken yes from every participant before starting it. If anyone declines, do not record. Verify local privacy and notice obligations.
 
 ### Guards
 
@@ -98,9 +98,3 @@ Save to `deal-close-[name-slug].md` in the working directory when asked.
 - [ ] Every concession is traded for something?
 - [ ] Verbatim words and the buyer's likely counter are included?
 - [ ] A dated next commitment and a second contact are set?
-
-## Composition / References
-
-- `sales-qualification` skill: MEDDPICC evidence scores and stage exit criteria.
-- `outreach-compliance` skill: call-recording consent.
-- `sales-discovery` skill: building value early so fewer objections arise at close.

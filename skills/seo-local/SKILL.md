@@ -45,6 +45,6 @@ Business Profile Help, Tips to improve your local ranking on Google (7091) names
 
 House reporting gate: mark each applicable family Observed or Unverified, cite the exact profile field, page, customer invitation or capture and its date, name the applicable policy and section, and order fixes by policy risk and customer impact. Distinguish an owner-only fact from a public observation.
 
-## Composition / References
+## References
 
-Use `seo-structural-audit` for technical checks; `seo-google-policy-baseline` for dated spam-policy facts. Sources are attached to the individual audit families above.
+Sources are attached to the individual audit families above. Diagnose technical issues separately and verify dated spam-policy claims with the current first-party notices.

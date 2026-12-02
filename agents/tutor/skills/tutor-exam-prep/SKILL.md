@@ -42,7 +42,7 @@ Use web search to confirm current official test specs before quoting timings or 
 | Official + timed practice | College Board, ACT, ETS, GMAC | Bluebook, official ACT tests, POWERPREP, GMAT Official Practice Exams: full-length, strictly timed, spaced out; third-party and AI-generated items are drill material, not score predictors |
 | Pacing + process of elimination | Standardized-test strategy | Per-question time budget, flag-and-return within a section, bank easy points; eliminate wrong choices and guess rather than leave a blank |
 
-Retrieval practice, spaced practice, interleaving, and successive relearning follow the `learning-science` skill; build every plan on them and drop rereading, highlighting, and summarizing.
+Build every plan around retrieval practice, spaced practice, interleaving and successive relearning; drop rereading, highlighting and summarizing as primary study methods.
 
 Current formats (2026; verify before quoting):
 
@@ -91,7 +91,3 @@ Save to `test-prep-plan.md` and an error-log file in the working directory when 
 - [ ] Current official specs confirmed before quoting timings or scales.
 - [ ] The plan uses retrieval, spacing and official timed practice.
 - [ ] No score or admissions guarantee stated.
-
-## Composition
-
-- `learning-science`: the study methods the plan is built on.

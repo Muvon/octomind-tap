@@ -16,7 +16,7 @@ rules:
 
 ## Overview
 
-This skill decides which existing pages need work, what kind of work, and how to tell whether it helped. It returns a prioritized refresh queue and, when planning, a brief per page. It never edits site files; writing the revision belongs to whoever owns the content. For judging a single page's quality, use `seo-content-audit`; this skill decides which pages deserve that effort.
+This skill decides which existing pages need work, what kind of work, and how to tell whether it helped. It returns a prioritized refresh queue and, when planning, a brief per page. It never edits site files; writing the revision belongs to whoever owns the content. A single-page quality review diagnoses faults in the copy; the refresh queue decides which pages deserve that effort.
 
 ## Mental model
 
@@ -28,8 +28,8 @@ Decay signal → cause → decision → priority → page brief → implemented 
 
 - Primary input is authorized Search Console access or a supplied export (URL, query, clicks, impressions, CTR, position, date).
 - Without it, audit public evidence only: dated claims, old statistics, prices, versions, screenshots, dead links. Mark decay Unverified. Missing data is Unknown, not zero.
-- Search Console Web results include AI Overviews and AI Mode, so Web totals are not organic-only; the Generative AI report counts impressions only (`seo-google-policy-baseline`). Don't infer AI-specific clicks from them.
-- A drop that is sudden, site-wide or unexplained is not a decay queue: run `seo-traffic-drop-diagnosis` first, then queue the pages it points to.
+- Search Console Web results include AI Overviews and AI Mode, so Web totals are not organic-only; the Generative AI report counts impressions only (Google Search Central, Search Generative AI performance reports). Don't infer AI-specific clicks from them.
+- A drop that is sudden, site-wide or unexplained is not a decay queue: diagnose the loss by segment first, then queue only the pages implicated by the evidence.
 
 ### Find decay and separate causes
 
@@ -62,7 +62,7 @@ A refresh has at least one of: facts re-verified against primary sources, inform
 ### Prioritize
 
 1. Accuracy-sensitive pages first, whatever their traffic: pricing, policy, health, legal, security, version-specific.
-2. Pages tied to buyer decisions, and pages cited in AI answers, especially citations graded Outdated or Contradicted in `geo-visibility-audit`.
+2. Pages tied to buyer decisions, and pages cited in AI answers, especially observed citations graded Outdated or Contradicted in a dated capture.
 3. Pages with measured traffic loss.
 
 Within a tier rank by value, evidence, confidence, then effort. State each as high, medium or low with the reason; these are judgments.
@@ -103,7 +103,6 @@ Respect the host role. In diagnostic mode, return a queue table (URL, evidence, 
 
 ## Composition / References
 
-- `seo-content-audit` for page-quality scoring of a queued page; `geo-visibility-audit` for citation grading that feeds the queue.
 - [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
 - [Google: creating helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 - [Google: publication dates](https://developers.google.com/search/docs/appearance/publication-dates)

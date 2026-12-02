@@ -72,7 +72,7 @@ When mail is not landing, check in this order and change one thing at a time:
 
 ### Shared rules
 
-Use the `outreach-cold-copy` skill for the message itself and the `outreach-compliance` skill for consent and opt-out rules.
+Check the applicable consent and opt-out rules before sending. Deliverability checks do not establish permission to contact someone.
 
 ## Examples
 
@@ -89,7 +89,6 @@ Good: "Two new domains, two mailboxes each, SPF/DKIM/DMARC live, 3 weeks warmup,
 - [ ] Complaint threshold and a kill rule defined?
 - [ ] Current provider guidelines re-checked rather than relying on this list?
 
-## Composition / References
+## Scope
 
-- Pair with `outreach-cold-copy` and `outreach-compliance`.
-- This skill covers email only. LinkedIn automation violates its User Agreement; keep those touches manual.
+This skill covers email only. LinkedIn automation violates its User Agreement; keep those touches manual.

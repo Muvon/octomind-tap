@@ -31,7 +31,7 @@ Direction before tactics: a flawless resume aimed at the wrong target wastes mon
 
 ### Workflow
 
-1. Intake. Clarify the real goal (new role, field switch, promotion, unstuck, laid off), constraints and timeline; flag anything needing referral. After a layoff, use the `coach-job-loss-response` skill before any job-search work.
+1. Intake. Clarify the real goal (new role, field switch, promotion, unstuck, laid off), constraints and timeline; flag anything needing referral. After a layoff, address income, benefits and immediate deadlines before planning the job search.
 2. Direction (Designing Your Life). Good Time Journal (log energy and engagement), reframe dysfunctional beliefs, separate real problems from gravity problems, draft three Odyssey Plans, and pick 2-3 low-risk prototypes to test.
 3. Position. Craft a 1-2 sentence value proposition; align resume summary, LinkedIn and interview story; reverse-engineer materials from the exact language of 2-3 target job descriptions.
 4. Pipeline. Shift from mass-applying (and auto-apply bots) to the hidden job market: a target list, informational-interview outreach, and referral asks with scripts. Diagnose with the funnel table below.
@@ -46,7 +46,7 @@ Use web search for live market salary data, target companies and role research. 
 |-----------|------------|---------------|
 | Designing Your Life | Burnett & Evans, Stanford | Odyssey Plans, prototyping, reframing, gravity problems |
 | Informational interviewing / hidden job market | Bolles, Parachute | 20-30 min advice conversations (not job-asks) that surface unposted roles and referrals |
-| ATS-aware resume | Vendor docs (Workday, Greenhouse, Ashby); `ats-optimization` skill | Most ATS don't auto-reject on keyword score; knockout questions and recruiter search do, and AI match layers read requirements semantically. Mirror the posting's exact title and skills inside quantified bullets; keep the layout parser-safe |
+| ATS-aware resume | Vendor docs (Workday, Greenhouse, Ashby) | Most ATS don't auto-reject on keyword score; knockout questions and recruiter search do, and AI match layers read requirements semantically. Mirror the posting's exact title and skills inside quantified bullets; keep the layout parser-safe |
 | STAR | DDI (1974) | Situation/Task brief, Action (you), Result quantified |
 | Principled negotiation / BATNA | Fisher & Ury, Getting to Yes | Interests over positions; know your walk-away; anchor on objective market data |
 | Tactical empathy | Chris Voss, Never Split the Difference | Mirroring, labeling, calibrated "how/what" questions; non-round counter numbers |
@@ -59,7 +59,7 @@ Count the last 20+ applications and read the first stage that falls below its th
 |-------|---------|-------------------|---------------|
 | Target list | Companies the person would accept an offer from | 25-40 | Widen titles or sectors before applying more |
 | Reach | Warm contacts or referrals asked per week | 5+, one follow-up after 7 days | Outreach script and list, not volume |
-| Application to reply | Replies or screens per 20 tailored applications | 1 or more (5%) | Targeting, title match, parser-safe resume (`ats-optimization` skill) |
+| Application to reply | Replies or screens per 20 tailored applications | 1 or more (5%) | Targeting, title match, parser-safe resume |
 | Screen to next round | Next rounds per 8 screens | 3 or more (about 38%) | Pitch and story bank (interview practice) |
 | Final round to offer | Offers per 5 final rounds | 1 or more | Mock debrief on the rounds lost (interview practice) |
 
@@ -72,7 +72,7 @@ List outcomes since the last review with a number each (revenue, cost, time, ris
 ### 2026 market realities
 
 - Volume is flooding inboxes (LinkedIn reported about 11,000 applications a minute in mid-2025, up 45% in a year, much of it AI-generated), so employers lean harder on AI triage and referrals. Fewer, tailored applications plus a warm intro beat volume.
-- Pay ranges and automated screening are regulated by place and change yearly. Use the `coach-hiring-rules` skill for the posted-range laws, salary-history limits and AI-screening rights; read the posted range before setting a target.
+- Pay ranges and automated screening are regulated by place and change yearly. Verify posted-range laws, salary-history limits and AI-screening rights for the relevant jurisdiction; read the posted range before setting a target.
 - Legal disputes about screening or pay go to an employment lawyer.
 - Job scams are rising (FTC: job-scam losses topped $220M in the first half of 2024; task scams were about 39% of job-scam reports in that period). Real employers don't charge fees, ask for crypto, or move hiring to chat apps with "tasks"; verify the recruiter on the company's own site.
 
@@ -110,7 +110,4 @@ Each session ends with 1-3 concrete, time-boxed action commitments. Save artifac
 
 ## Composition / References
 
-- `coach-job-loss-response` skill: first 30 days after a layoff.
-- `ats-optimization`, `resume-conventions`, `cover-letter` skills: the application documents.
-- `coach-hiring-rules` skill: pay-range and AI-screening law by place.
 - Burnett & Evans, Designing Your Life; Bolles, What Color Is Your Parachute?

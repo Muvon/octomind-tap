@@ -121,7 +121,7 @@ Good stage move: deal stays in evaluation; next step is "ask Dana to put the CFO
 
 ## Composition / References
 
-- Pair with `outreach-cold-copy` for first touches, and with `outreach-compliance` for call-recording consent before any discovery or demo call is recorded.
+- Before recording any discovery or demo call, disclose the recording (including any AI notetaker) and get every participant’s spoken consent. If anyone declines, do not record.
 - MEDDPICC elements: https://www.exec.com/learn/meddpicc-the-complete-guide (checked 2026-11-15; vendor guide, no single authoritative standard exists).
 - SPICED: https://winningbydesign.com/the-spiced-framework/ (checked 2026-11-15).
 - SPIN: Rackham, "SPIN Selling", 1988.

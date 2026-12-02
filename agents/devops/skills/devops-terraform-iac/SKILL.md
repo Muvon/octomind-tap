@@ -102,7 +102,7 @@ terraform plan -refresh-only      # drift detection, changes nothing
 ```
 
 - Test and lint with `terraform test` (`.tftest.hcl`, mock providers), tflint, and Checkov or Trivy config scanning (tfsec now lives in Trivy).
-- CI plans every PR. One pipeline identity applies, authenticated by OIDC federation instead of long-lived keys. Use the `ci-cd-pipelines` skill for pinning those tools and the pipeline trust setup. A scheduled `plan -detailed-exitcode` (exit 2 means changes) catches drift.
+- CI plans every PR. One pipeline identity applies, authenticated by OIDC federation instead of long-lived keys. Pin the tools and verify the OIDC trust conditions before enabling applies. A scheduled `plan -detailed-exitcode` (exit 2 means changes) catches drift.
 
 ### Cloud security baseline
 
@@ -145,9 +145,3 @@ Report in the fewest words that carry the evidence: for example "3 resources add
 - [ ] Provider, module and resource names were verified in the registry.
 - [ ] `.terraform.lock.hcl` is committed.
 - [ ] Apply or destroy has explicit approval of the shown plan.
-
-## Composition / References
-
-- `infrastructure-change` covers the shared plan-and-verify procedure.
-- `ci-cd-pipelines` covers pipeline trust setup and tool pinning.
-- `devops-cloud-engineering` covers IAM, network and cost questions on the target cloud.

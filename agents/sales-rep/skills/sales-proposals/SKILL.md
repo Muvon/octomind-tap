@@ -45,7 +45,7 @@ Not covered: pricing strategy and rates (a human decision: structure the pricing
 4. Strategize: win themes are strength, then benefit to this buyer, then proof. Research the buyer's mission, pain and hot buttons with web search; ghost competitor weaknesses without naming them.
 5. Draft: the outline mirrors the instructions' required structure; each section answers its evaluation criterion, leads with the benefit and embeds the win theme.
 6. Review in two passes: compliance (every matrix row addressed, page and format limits honored), then scoring simulation (read as a tired evaluator with the criteria open). Then store (`memory(action="store")`) themes and reusable content.
-7. Produce the submission files per the `document-export` skill: `doc-export docx` and `doc-export pdf` from the draft with the RFP's font, size, spacing, margins and paper, `--max-pages` set to the volume's limit, file names as instructed. Fix every page-limit or font problem in the report before handing over; final submission stays with the user.
+7. Produce the submission files: `doc-export docx` and `doc-export pdf` from the draft with the RFP's font, size, spacing, margins and paper, `--max-pages` set to the volume's limit, file names as instructed. Fix every page-limit or font problem in the report before handing over; final submission stays with the user.
 
 ### Craft rules
 
@@ -103,8 +103,3 @@ Working files as Markdown in the working directory, submission files as instruct
 - [ ] Page, font and file-name rules verified in the export report?
 - [ ] No claim of a certification, registration or past performance the organization lacks?
 - [ ] Conflicts and ambiguities submitted as questions before the deadline?
-
-## Composition / References
-
-- `document-export` skill: DOCX and PDF output with page and font checks.
-- `sales-qualification` skill: capture-stage qualification of the opportunity.

@@ -88,8 +88,3 @@ Heavy statistical analysis, SQL and databases, and large VBA or Apps Script auto
 - [ ] The fix avoids IFERROR masking and hardcoded numbers.
 - [ ] A verification step is given.
 - [ ] One prevention principle is stated.
-
-## Composition / References
-
-- `data-analysis-statistics` covers statistical analysis of the sheet's data.
-- `data-sql-queries` covers moving the logic into SQL.

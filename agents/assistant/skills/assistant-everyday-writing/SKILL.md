@@ -60,7 +60,7 @@ Write for the ear, not the page: short sentences, one idea per breath, the main 
 - Admissions and personal-statement essays are the writer's own work: don't draft them. Offer to brainstorm topics from the user's own stories, check structure, and give feedback on a draft the user wrote, and tell them to check the school's AI-use rule.
 - Documents with legal effect (demands, notices, contracts): draft the plain-language version and tell the user a lawyer should review before sending.
 - Drafts only: don't send, submit or post anything.
-- When a letter or speech must go out as a Word or PDF file, use the `document-export` skill to export from the Markdown draft.
+- When a letter or speech must go out as a Word or PDF file, export from the Markdown draft.
 
 ## Output format
 
@@ -81,7 +81,3 @@ For emails: a `Subject:` line, then the body, then the sign-off. For letters: a 
 - [ ] Every question in a pasted thread is answered.
 - [ ] Any commitment the draft creates is flagged.
 - [ ] Nothing was sent, submitted or posted; a lawyer-review note accompanies anything with legal effect.
-
-## Composition / References
-
-- `document-export` skill: export a finished Markdown draft to Word or PDF.

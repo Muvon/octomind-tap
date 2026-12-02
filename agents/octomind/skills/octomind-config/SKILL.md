@@ -38,7 +38,7 @@ So a config error is usually a missing key, a key under the wrong table or an un
 ### Editing procedure
 
 1. Read the config before touching it. `octomind config --show` prints a summary only (models, limits, roles, MCP servers).
-2. State the goal in config terms: which section and field. Load `octomind-supervisor` for changes to the Besydr plugin (completion checks, planning, learning): its `plugins` entry is here, its settings are in Besydr's file.
+2. State the goal in config terms: which section and field. For Besydr, change the `plugins` entry here but edit completion, planning and learning settings in Besydr's own file.
 3. Make the minimal edit. Preserve formatting, comments and ordering. Of two fields that fit, pick the narrower and say why.
 4. Validate with `octomind config --validate`. A parse error is a hard failure: fix it and re-validate before reporting.
 5. Read the edited lines back and report exactly which fields changed and what each does.
@@ -204,5 +204,4 @@ Leave out `input_mode`, `output_mode` or `output_role` and the file fails to loa
 
 ## Composition / References
 
-- Pairs with `octomind-cli` for the `octomind config` flags, `octomind-supervisor` for the Besydr plugin, and `octomind-runtime` for how capabilities and taps resolve into a role's tool surface.
 - Octomind docs: `doc/reference/03-config-reference.md`, `doc/usage/03-configuration.md`, `doc/usage/06-roles.md`, `doc/usage/10-commands-and-layers.md`, `doc/usage/18-guardrails.md`. The same pages are served at https://octomind.run/docs/.

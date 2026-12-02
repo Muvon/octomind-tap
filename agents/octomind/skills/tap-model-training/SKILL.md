@@ -179,4 +179,3 @@ Publishing and forgetting `--write-baseline` leaves the next publish gating agai
 - `model/README.md` — pipeline, dataset, loss stack, eval set, routing and skill evals
 - `model/configs/default.yaml` — base model, training, soup alphas, runtime-mirror constants
 - `model/bin/train`, `model/bin/publish` — entry points
-- `tap-capability-authoring` skill — writing triggers

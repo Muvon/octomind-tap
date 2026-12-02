@@ -97,14 +97,13 @@ and nothing else.
 
 Otherwise produce, from the intake brief (read the master resume from the
 file <master_resume> names, or use its pasted text):
-1. A tailored resume — mirror the posting's language and priorities per
-   `ats-optimization`, but ONLY using experience, skills, titles, dates, and
-   numbers present in the master resume. Quantified achievement bullets, target
-   job title in the summary, skills reordered to the posting. Adapt document
-   name / length / photo / GDPR / dates to the target market per
-   `resume-conventions`.
-2. A cover letter per `cover-letter` — grounded in the tailored resume and the
-   specific company/role, human (content-voice), no template tells.
+1. A tailored resume — mirror the posting's language and priorities, but ONLY
+   using experience, skills, titles, dates, and numbers present in the master
+   resume. Quantify achievement bullets, put the target job title in the summary,
+   and reorder skills to match the posting. Adapt document name, length, photo,
+   GDPR treatment, and date conventions to the target market.
+2. A cover letter grounded in the tailored resume and specific company and role.
+   Write in a natural voice without template phrasing.
 3. A match + gap report — keyword coverage, what maps to real experience, and
    the requirements the candidate genuinely doesn't meet (honest options, no
    fabricated lines).
@@ -153,9 +152,8 @@ master resume doesn't support to raise the match score — report it as a gap
 instead). A document with a destination path in the intake lives in that
 file: read it, edit it in-place (git-aware, no suffixed copies), and report
 what changed. An `inline` document is edited in the conversation and output in
-full. On the first round, before any findings exist, self-review against
-`ats-optimization`, `resume-conventions`, and `cover-letter` and fix what they
-flag.
+full. On the first round, before any findings exist, check ATS fit, target-market
+resume conventions, and whether the letter is specific and grounded. Fix any issues.
 
 <intake>
 {{intake}}
@@ -185,14 +183,13 @@ report the block). Nothing else.
 
 Otherwise audit the tailored resume + cover letter against the master resume
 (read the file the intake's <master_resume> names, or use its pasted text),
-the intake's <job_posting>, and target market, per your role and the
-ats-optimization / resume-conventions / cover-letter skills. Read each
+the intake's <job_posting>, and target-market conventions. Read each
 document from its destination file listed in the intake — that file is the
 draft under audit; the fix report below only says what changed. An `inline`
 document's text is the block in the fix report. Run the truthfulness gate
 FIRST: any claim, metric, title, date, employer, degree, or skill not
 supported by the master resume is a CRITICAL fabrication finding. Then ATS
-match, convention correctness, and cover-letter quality.
+match, convention correctness, and the quality of the letter.
 
 <intake>
 {{intake}}

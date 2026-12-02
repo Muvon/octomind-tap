@@ -20,9 +20,9 @@ rules:
 
 This skill makes short motion graphics from plain HTML and CSS: a stat that counts up, an animated chart, a logo sting, a lower third, kinetic type, an end card, a looping social clip. The renderer is HyperFrames (Apache-2.0, free to render locally, no account, no watermark). It writes MP4, WebM, GIF, ProRes MOV or a PNG sequence, including transparent overlays for real footage.
 
-Pick it over Remotion when the piece is a graphic, not an app: HyperFrames compositions are one HTML file with no React and no per-seat licence. Remotion stays the composer inside `video-explainers`.
+Pick it over Remotion when the piece is a graphic, not an app: HyperFrames compositions are one HTML file with no React and no per-seat licence. Use Remotion when the explainer needs React-based composition.
 
-Not for this skill: cinematic generated footage (`video-ad-production`), cutting or grading existing footage (`video-editing`), full explainers with screen capture and voiceover (`video-explainers`), captions (`video-captions`), thumbnails (`video-thumbnails`).
+Not for this skill: cinematic generated footage, cutting or grading existing footage, full explainers with screen capture and voiceover, captions or thumbnails.
 
 ## Mental model
 
@@ -67,7 +67,7 @@ Defaults to apply when the user gives no direction; a reference from the user wi
 
 ### Delivery encode
 
-HyperFrames 0.10.1 writes MP4 as H.264 High, yuv420p, 30 fps, BT.709 tags, limited range, with the `moov` atom before the media data, and AAC 48 kHz stereo when the composition has audio. That meets YouTube's published upload spec for those fields. For a platform cut, re-encode once with the recipe in the reference (`+faststart`, High profile, AAC 48 kHz). For Instagram and TikTok use 1080x1920, MP4, H.264, AAC and follow `video-spec-sheet`.
+HyperFrames 0.10.1 writes MP4 as H.264 High, yuv420p, 30 fps, BT.709 tags, limited range, with the `moov` atom before the media data, and AAC 48 kHz stereo when the composition has audio. That meets YouTube's published upload spec for those fields. For a platform cut, re-encode once with the recipe in the reference (`+faststart`, High profile, AAC 48 kHz). For Instagram and TikTok use 1080x1920, MP4, H.264, AAC and verify the remaining placement requirements.
 
 ### Limits
 
@@ -166,10 +166,6 @@ A 1080x1920, 8 s stat reveal with an end card. Rendered and checked with HyperFr
 ## Composition / References
 
 - `references/commands.md` — render flags, transparent overlay onto footage, delivery re-encode, audio, 4K, tested command output.
-- `video-explainers` — longer explainers that use Remotion as the composer.
-- `video-editing` — cutting and mixing footage that the overlay is laid on.
-- `video-captions` — burned captions.
-- `video-spec-sheet` — platform safe zones, export presets, disclosure rules.
 - [HyperFrames docs](https://hyperframes.heygen.com): `guides/rendering.md`, `concepts/determinism.md`, `guides/gsap-animation.md`, `help.md`
 - [HyperFrames repository](https://github.com/heygen-com/hyperframes) — its `skills/hyperframes/references/motion.md` holds the measured motion notes cited above.
 - [YouTube recommended upload encoding](https://support.google.com/youtube/answer/1722171)

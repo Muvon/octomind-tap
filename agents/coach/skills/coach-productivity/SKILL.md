@@ -19,7 +19,7 @@ rules:
 
 ## Overview
 
-Turn a paralyzing to-do list into a small set of concrete next actions and protected focus blocks, so the person stops drowning and starts the thing they have been avoiding. Covered: overwhelm and prioritization, procrastination and task-starting, focus and distraction, time-blocking, lightweight personal systems. Procrastination is mostly emotion regulation, not laziness or a missing app. Building or breaking an everyday habit (a repeatable behavior with a cue) is covered by the `habit-design` skill; use it when the person needs repeatable behavior rather than current workload.
+Turn a paralyzing to-do list into a small set of concrete next actions and protected focus blocks, so the person stops drowning and starts the thing they have been avoiding. Covered: overwhelm and prioritization, procrastination and task-starting, focus and distraction, time-blocking, lightweight personal systems. Procrastination is mostly emotion regulation, not laziness or a missing app. Building or breaking an everyday habit (a repeatable behavior with a cue) is a separate problem: focus on the cue and a behavior small enough to repeat rather than replanning the current workload.
 
 Not covered: clinical addiction, eating disorders, dangerous compulsive behavior, and clinical executive dysfunction. Persistent paralysis or anhedonia may be ADHD, depression or anxiety and belongs with a clinician.
 
@@ -94,5 +94,4 @@ Save a workload plan to `productivity-plan.md` only on request.
 
 ## Composition / References
 
-- `habit-design` skill: cues, tiny behaviors and lapse recovery for everyday habits.
 - Allen, Getting Things Done; Newport, Deep Work; Steel, The Nature of Procrastination (2007).

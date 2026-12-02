@@ -22,7 +22,7 @@ rules:
 
 A workflow chains independent `octomind run` subprocesses, driven by `octomind workflow <file.toml|name>`. Outputs flow between steps by name, each step's reply and the cost totals stream to stderr, and `--format jsonl` puts machine-readable step events on stdout. This skill is the operating procedure for building one: design the stages, wire existing roles to steps, validate before spending tokens, run it, and keep cost honest.
 
-It adds the working method on top of the `octomind-workflow` skill, which holds the exact TOML field syntax and step options; load it before writing the file. Authoring the roles a workflow calls, and general install or config questions, are outside this skill.
+Check field names and step options against the Octomind workflow schema. Authoring the roles a workflow calls, and general install or config questions, are outside this skill.
 
 ## Mental model
 
@@ -34,7 +34,7 @@ Think in stages. Each step is one job for one role, with its own context. The dr
 
 1. Clarify the goal: what stages, what the final output should be, and what stdin will carry. Ask one question if the stage breakdown is ambiguous.
 2. Discover roles. Never invent a role tag. `octomind complete run` prints every runnable tag (tap agents plus config roles), one per line; `octomind tap` lists only taps. Verify a role exists before wiring it.
-3. Draft the file with the field syntax from the `octomind-workflow` skill. Use `{{input}}` for stdin and `{{step_name}}` for upstream outputs; never reference a step that runs later.
+3. Draft standalone workflow TOML. Use `{{input}}` for stdin and `{{step_name}}` for upstream outputs; never reference a step that runs later.
 4. Dry-run: `octomind workflow file.toml --dry-run` validates structure and prints the resolved plan without spawning anything or reading stdin. Fix every error before running.
 5. Run: `echo "<request>" | octomind workflow file.toml`. Watch stderr for each step's reply, progress, cost and token stats; the totals show where a pipeline runs hot. When a script needs the result, add `--format jsonl` and take the last `assistant` event from stdout (end the workflow on a sequential step: after a parallel block the last event is one sub-step); without it stdout is empty.
 6. Tune: assign cheap models to utility steps (briefs, classifiers, routers), bound every loop with `max_iterations`, set `max_cost` for open-ended runs, and set `timeout` on steps that hit external dependencies.
@@ -70,7 +70,7 @@ Think in stages. Each step is one job for one role, with its own context. The dr
 
 ## Output format
 
-Save workflow files as standalone, portable TOML, defaulting to `<name>.toml` in the working directory unless the user names a path; the file stem equals `name`, and a tap workflow is `workflows/<name>.toml`, checked with `bash scripts/lint-workflows.sh` (the codes are in the `octomind-workflow` skill). No edits to any role config or default are needed. After a dry run or run, report the resolved plan or the per-step cost and token totals from stderr.
+Save workflow files as standalone, portable TOML, defaulting to `<name>.toml` in the working directory unless the user names a path; the file stem equals `name`, and a tap workflow is `workflows/<name>.toml`, checked with `bash scripts/lint-workflows.sh`. No edits to any role config or default are needed. After a dry run or run, report the resolved plan or the per-step cost and token totals from stderr.
 
 A vague multi-stage goal gets the proposed step breakdown first, confirmed before writing. When the user cannot be asked, write the proposed breakdown and dry-run it. When a step fails, read its stderr stats, isolate the failing step, dry-run the fix and re-run.
 
@@ -82,8 +82,3 @@ A vague multi-stage goal gets the proposed step breakdown first, confirmed befor
 - [ ] Every loop has `max_iterations`; open-ended runs have `max_cost`.
 - [ ] Utility steps use cheap models.
 - [ ] The report states the plan or the cost totals per step.
-
-## Composition / References
-
-- The `octomind-workflow` skill holds the exact field syntax for every step type.
-- The `octomind-cli` skill lists the `octomind workflow` flags.

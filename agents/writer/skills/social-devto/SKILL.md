@@ -14,7 +14,7 @@ rules:
 
 ## Overview
 
-Choose the surface before writing. A DEV tutorial can be a full, reproducible article; a discussion needs a specific problem that other developers can answer. For a reported long-form comparison or guide, use the reporting and visual checks in `content-article` alongside these publication rules. A brief DEV discussion or social teaser does not need an article outline. A comment has a different authorship rule. Sources: DEV Community, Guidelines for AI-assisted Articles on DEV; DEV Help, Maximizing Your DEV Organization’s Reach.
+Choose the surface before writing. A DEV tutorial can be a full, reproducible article; a discussion needs a specific problem that other developers can answer. A reported comparison or guide needs source-backed claims, a structure that serves the reader's task, and attributable figures where useful, in addition to these publication rules. A brief DEV discussion or social teaser does not need an article outline. A comment has a different authorship rule. Sources: DEV Community, Guidelines for AI-assisted Articles on DEV; DEV Help, Maximizing Your DEV Organization’s Reach.
 
 ## Rules
 

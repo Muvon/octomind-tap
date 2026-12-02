@@ -20,7 +20,7 @@ rules:
 
 ## Overview
 
-Turn a validated product into a plan: who to sell to first, which sales motion carries the deal, which channels earn priority, how launch phases sequence, and which numbers prove or kill the plan. Reason from segment economics and buyer behavior, not fashion or analogy. Every recommendation names the assumption it rests on and the trigger that would change it. The plan does not write messaging, copy or creative, publish or send outreach, or validate an idea; zero-budget organic launch execution is covered by the `organic-launch` skill.
+Turn a validated product into a plan: who to sell to first, which sales motion carries the deal, which channels earn priority, how launch phases sequence, and which numbers prove or kill the plan. Reason from segment economics and buyer behavior, not fashion or analogy. Every recommendation names the assumption it rests on and the trigger that would change it. The plan does not write messaging, copy or creative, publish or send outreach or validate an idea. A zero-budget organic launch playbook is a separate deliverable.
 
 ## Mental model
 
@@ -118,6 +118,4 @@ Save the plan as `gtm-plan-[product].md`.
 
 ## Composition / References
 
-- `organic-launch` skill: turns the chosen strategy into a zero-budget launch playbook.
-- `launch-brand-identity` skill and `launch-pitch-pricing` skill: take the segment and positioning assumption from this plan.
-- `launch-idea-validation` skill: comes first when the idea is unvalidated.
+- Validate an untested idea before choosing the segment, sales motion or launch channels.

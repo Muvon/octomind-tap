@@ -101,7 +101,7 @@ LinkedIn's User Agreement bans automation of invites and messages; keep those to
 
 ### Sector flags
 
-Securities communications such as investor outreach, health, finance, and political messages carry extra rules. Send these to counsel before use. For paid creator relationships, see the disclosure rules in the `outreach-influencer` skill.
+Securities communications such as investor outreach, health, finance, and political messages carry extra rules. Send these to counsel before use. For paid creator relationships, check the rules in the applicable jurisdiction and require a clear disclosure with the endorsement.
 
 ### When to stop and escalate
 
@@ -121,8 +121,3 @@ Good: "List split by country. US and UK corporate addresses use identification a
 - [ ] Contact source and reason recorded?
 - [ ] Platform terms respected, no LinkedIn automation?
 - [ ] Regulated or uncertain groups sent to counsel?
-
-## Composition / References
-
-- Pair with `outreach-cold-copy` for the message and `outreach-deliverability` for sending.
-- Type-specific notes live in `outreach-influencer` (disclosure) and `outreach-investor` (securities caution).

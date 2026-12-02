@@ -145,9 +145,6 @@ Scale it to feed size (`ffmpeg -i thumb.jpg -vf scale=168:-2 thumb-168.png`, and
 
 ## Composition / References
 
-- `video-hooks` — the promise the thumbnail and the first three seconds share.
-- `video-spec-sheet` — platform specs and safe zones for the video itself.
-- `video-editing` — finding the strongest moments; the thumbnail frame often comes from the hook.
 - [YouTube: add video thumbnails](https://support.google.com/youtube/answer/72431)
 - [YouTube: Test & Compare](https://support.google.com/youtube/answer/13861714)
 - [YouTube: thumbnail best practices](https://support.google.com/youtube/answer/12340300)

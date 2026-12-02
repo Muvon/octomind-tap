@@ -63,7 +63,7 @@ One follow-up after 5 to 7 days with a single new piece of value. After two unan
 
 - Never offer or imply payment in exchange for an editorial link without labelling it sponsored; paid links that pass ranking signals violate search engine link spam policies.
 - No reciprocal link schemes, no private blog networks, no fake personas.
-- Use the `outreach-cold-copy` skill for subject and cadence craft, the `outreach-deliverability` skill before any volume, and the `outreach-compliance` skill for opt-out and consent rules.
+- Draft a specific subject and follow-up cadence. Before planning send volume, verify sending setup, applicable consent and opt-out rules.
 
 ## Examples
 
@@ -86,5 +86,4 @@ Good reclamation: "Thanks for mentioning Acme in your roundup. Could the name li
 
 ## Composition / References
 
-- Pair with `outreach-cold-copy`, `outreach-deliverability`, and `outreach-compliance` for the shared craft, sending, and legal rules.
-- Pair with the `seo-guest-posting` skill for target qualification, anchor mix and link placement, with `seo-backlink-prospecting` for finding prospects, and with `seo-link-audit` for judging existing links. This skill starts where the prospect list ends and holds only the pitch copy; for guest-post pitches, take the qualification rubric and the paid-link and network warnings from those skills rather than restating them here.
+- Start from a qualified prospect list and draft only the pitch. For guest posts, check editorial fit, proposed anchor and link placement; flag paid links and link networks before drafting. Prospect discovery and auditing existing links are separate jobs.

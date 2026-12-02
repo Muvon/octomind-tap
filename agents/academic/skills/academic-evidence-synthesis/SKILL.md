@@ -182,4 +182,4 @@ When the user cannot be asked, state the review boundaries as assumptions at the
 - [OpenAlex search documentation](https://help.openalex.org/how-to-use-the-api/get-lists-of-entities/search-entities)
 - [arXiv API user manual](https://info.arxiv.org/help/api/user-manual.html)
 - [EQUATOR Network reporting guidelines](https://www.equator-network.org/)
-- For thesis question fit and defense preparation, see the `academic-thesis-development` skill; for the venue's own AI-use policy, check the venue site.
+- For the venue's own AI-use policy, check the venue site.

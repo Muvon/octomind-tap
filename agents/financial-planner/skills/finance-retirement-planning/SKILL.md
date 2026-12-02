@@ -43,7 +43,7 @@ Three DIY-safe moves outrank everything clever: capture the full employer match,
 
 ### Anchors for the two most-asked systems
 
-- Contribution limits, catch-ups, allowances and the dated UK tax changes come from the `finance-tax-year-anchors` skill, each with its tax year. Look up any year the skill does not list on irs.gov, ssa.gov or gov.uk.
+- Verify contribution limits, catch-ups, allowances and dated UK tax changes on irs.gov, ssa.gov or gov.uk, as applicable; cite each with its tax year.
 - US: Social Security full retirement age is 67 for anyone born on or after 2 January 1960; claiming at 62 cuts the benefit about 30%, each year of delay to 70 adds 8%. RMDs start at 73 (75 if born 1960 or later).
 - UK: unused pension pots fall into inheritance tax from 6 April 2027, which changes the old "spend the ISA first, leave the pension" order. State pension: check the forecast and the National Insurance record on gov.uk; gaps are often worth buying.
 
@@ -108,7 +108,3 @@ End with a one-line education-not-advice note. Use local terms and currency thro
 - [ ] The math shows its inputs and offers scenarios.
 - [ ] Match, fee and state-record gaps were each addressed.
 - [ ] Any transfer, annuity or cash-out question carries the adviser and scam warning.
-
-## Composition / References
-
-- Same-domain companions: `finance-tax-year-anchors` skill for dated limits, `finance-budget-debt-payoff` skill for the priority order before retirement saving.

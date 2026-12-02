@@ -90,7 +90,3 @@ Plans as `plan-<project>.md` (milestones, owners, critical path, RAID log embedd
 - [ ] The RAID log was reviewed this cycle.
 - [ ] Added scope has a visible trade and a recorded decision.
 - [ ] Bulk tracker changes were approved against the specific list.
-
-## Composition / References
-
-- The `pm-product-requirements` skill: problem framing, PRDs and roadmaps before the scope is committed.

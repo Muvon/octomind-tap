@@ -45,7 +45,7 @@ triggers = [
 # domains = ["developer"]   # agent names; omit = available to every agent
 ```
 
-Author 5–15 short, concrete phrasings in the user's voice, not abstract descriptions. Use vocabulary specific to this capability; sibling capabilities that share generic verbs (all `messaging-*`, all `legal-*`) end in near-ties and the runtime abstains. A capability without `config.toml` (`MISSING_CONFIG`) or with fewer than 3 triggers (`TRIGGERS_FEW`, `TRIGGERS_EMPTY`) fails lint and does not resolve. Changing triggers changes the embedding model's training data — see the `tap-model-training` skill.
+Author 5–15 short, concrete phrasings in the user's voice, not abstract descriptions. Use vocabulary specific to this capability; sibling capabilities that share generic verbs (all `messaging-*`, all `legal-*`) end in near-ties and the runtime abstains. A capability without `config.toml` (`MISSING_CONFIG`) or with fewer than 3 triggers (`TRIGGERS_FEW`, `TRIGGERS_EMPTY`) fails lint and does not resolve. Changing triggers changes the embedding model's training data: rebuild and evaluate the routing model.
 
 ### Provider file
 
@@ -99,7 +99,7 @@ Then run `bash scripts/setup-symlinks.sh` — it force-creates links, exits 1 on
 
 ### Dep scripts
 
-Every `require = ["<org>/<tool>"]` needs `deps/<org>/<tool>.sh` (`DEPS_MISSING_SCRIPT`) plus a companion `.md`. `type: mcp` makes a server launchable (ensures `npx`/`uvx`), `type: dep` installs a CLI used directly. Load the `tap-deps-authoring` skill to write them.
+Every `require = ["<org>/<tool>"]` needs `deps/<org>/<tool>.sh` (`DEPS_MISSING_SCRIPT`) plus a companion `.md`. `type: mcp` makes a server launchable (ensures `npx`/`uvx`), `type: dep` installs a CLI used directly.
 
 ### Creation checklist
 
@@ -174,4 +174,3 @@ require = ["astral-sh/uv"]
 - `templates/capability.toml`, `templates/capability-config.toml` — canonical templates
 - `scripts/setup-symlinks.sh` — default provider links
 - `scripts/mcp-versions.sh` — pin drift, updates, smoke tests
-- `tap-deps-authoring` skill — dep scripts

@@ -142,4 +142,3 @@ ALTER TABLE orders DROP CONSTRAINT region_nn;
 - MySQL 8.4 online DDL operations: https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html
 - MySQL 8.4 online DDL locking: https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-performance.html
 - SQLite ALTER TABLE: https://www.sqlite.org/lang_altertable.html
-- Companion skill in this domain: `analytical-report` for presenting results.

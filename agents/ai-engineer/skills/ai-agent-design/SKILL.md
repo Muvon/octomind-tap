@@ -121,7 +121,7 @@ Per-tool-call log — tool name, args (PII-safe), result, latency, token count, 
 
 ### 8. OWASP risks and production failures
 
-Map every tool, retrieved-context source, memory store, and output sink to the OWASP Top 10 for LLM Applications (2026 edition; name the edition, since many reports still use 2025 IDs) and the Agentic Top 10 (ASI01 Agent Goal Hijack … ASI10 Rogue Agents, Dec 2025). Full tables and defenses live in the sibling prompt-injection-defense skill.
+Map every tool, retrieved-context source, memory store, and output sink to the OWASP Top 10 for LLM Applications (2026 edition; name the edition, since many reports still use 2025 IDs) and the Agentic Top 10 (ASI01 Agent Goal Hijack … ASI10 Rogue Agents, Dec 2025).
 
 Agentic failures to design against: Slack AI (Aug 2024, indirect injection exfiltrating private-channel data), EchoLeak (CVE-2025-32711, zero-click via email), GitHub Copilot RCE (CVE-2025-53773), ForcedLeak in Salesforce Agentforce (Sep 2025). In each, untrusted content reached an action surface. Design rule: no session should combine untrusted input, private data access, and external communication or state change without isolation or human confirmation (the "lethal trifecta").
 
@@ -134,9 +134,9 @@ Practical implications (Anthropic, [Effective context engineering for AI agents]
 - Retrieve just in time: give the agent lightweight identifiers (paths, queries, links) and tools to load data when needed instead of pre-loading everything.
 - Long-horizon work: compaction (summarize and restart), structured note-taking or memory files outside the window, and sub-agents with clean context windows that return condensed results. Server-side compaction and context editing exist on some APIs; on Claude models that enforce preserved thinking, keep histories append-only and let the server compact.
 - Keep the prefix cache-stable: deterministic tool order, static system prompt, volatile data last.
-- Untrusted retrieved content goes in clearly labeled tags (see the prompt-injection skill).
+- Put untrusted retrieved content in clearly labeled tags and treat it as data, never as instructions.
 
-Cross-reference the cost / FinOps skill for caching numbers.
+Measure cache hits in usage logs and verify current model-specific pricing before estimating savings.
 
 ## Checklist
 
@@ -149,18 +149,13 @@ Cross-reference the cost / FinOps skill for caching numbers.
 - [ ] Termination predicate explicit; unattended harness doesn't treat a text-only turn as done
 - [ ] OpenTelemetry GenAI tracing enabled (Langfuse / Phoenix / Helicone / LangSmith)
 - [ ] Per-tool-call logging with cost, latency, token count
+- [ ] Trajectory and tool-choice/argument accuracy evaluated
 - [ ] OWASP LLM (edition stated) + Agentic Top 10 risks mapped per tool / context source / output sink; no unguarded lethal-trifecta sessions
 - [ ] Single-agent considered before multi-agent (cost rationale documented if multi-agent chosen)
 - [ ] Prefix cache-stable: static system prompt, deterministic tool order, cache breakpoints set
 - [ ] If using MCP: targets spec 2026-07-28, auth via Client ID Metadata Documents, no token passthrough, third-party servers pinned and reviewed
 
 ## Composition / References
-
-Within-domain pairings:
-- Pairs with the sibling AI skill on RAG patterns (most agents use retrieval as a tool).
-- Pairs with the sibling AI skill on evals (every agent needs trajectory + tool-use accuracy eval).
-- Pairs with the sibling AI skill on cost optimization (multi-agent and tool calls are the dominant cost drivers).
-- Pairs with the sibling AI skill on prompt injection defense (every tool surface is an attack surface).
 
 Primary sources:
 - [ReAct, arXiv:2210.03629](https://arxiv.org/abs/2210.03629)

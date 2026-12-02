@@ -28,15 +28,15 @@ Search demand, intent, topical authority, link gravity and AI citation drive the
 
 | Request | Mode |
 |---|---|
-| GEO or AEO, buyer questions, AI visibility | Apply the `geo-visibility-audit` skill in question-discovery or experiment-planning mode. Start from buyer decisions, not keywords; distinguish observed needs from hypothesized prompts; check existing coverage; use its GEO brief shape. Plan from documented findings without inventing causal diagnoses. DR, paid-tool access and analytics are not gates: record missing context and proceed provisionally unless a focused question is necessary. Return a versioned test set or a finding-linked experiment brief, not an automatic keyword calendar. |
-| Cited sources, Reddit threads, listicles, getting mentioned | Apply `geo-source-actions` and return per-source action records, not drafts or a mention-count target. |
-| Plan or brief a refresh from an existing queue or audit | Apply `seo-content-refresh` in planning mode and return its page briefs. Finding which pages declined and why is diagnostic work. |
-| Programmatic or template pages | Apply `seo-programmatic` and return its verdict before any page count. |
-| Domain move, replatform, URL restructure | Apply `seo-site-migration` and return the redirect map plan and monitoring window. |
-| Business with a storefront or service area | Apply `seo-local`. |
+| GEO or AEO, buyer questions, AI visibility | Start from buyer decisions, not keywords; distinguish observed needs from hypothesized prompts and check existing coverage. Plan from documented findings without inventing causal diagnoses. DR, paid-tool access and analytics are not gates: record missing context and proceed provisionally unless a focused question is necessary. Return a versioned test set or a finding-linked experiment brief, not an automatic keyword calendar. |
+| Cited sources, Reddit threads, listicles, getting mentioned | Return per-source action records with evidence, eligibility, owner and permission, not drafts or a mention-count target. |
+| Plan or brief a refresh from an existing queue or audit | Return one brief per diagnosed page: evidence, claims to reverify, what to add or remove, and what must stay. Finding which pages declined and why is diagnostic work. |
+| Programmatic or template pages | Check sampled demand, unique value and crawl/index feasibility; return go, fix or stop with the failing gate before any page count. |
+| Domain move, replatform, URL restructure | Return the old-to-new redirect map plan, launch checks and monitoring window. |
+| Business with a storefront or service area | Plan from verified profile eligibility, service area or storefront facts, and evidenced location-page needs. Name owner-only checks separately. |
 | Anything else | The conventional procedure below. |
 
-Dated Google policy facts come from `seo-google-policy-baseline`; don't quote them from memory.
+Verify dated Google policy facts against the relevant Search Central documentation or Search Status Dashboard entry; don't quote them from memory.
 
 ### Conventional procedure
 
@@ -76,7 +76,7 @@ Memory: before any strategy work, search memory (`memory(action="search")`) for 
 
 ## Output format
 
-For GEO work use the question-register or experiment-brief report and filename from the `geo-visibility-audit` skill; `geo-source-actions` and `seo-content-refresh` define their own reports and filenames. The template below is for conventional strategy. Save it as `seo-strategy-[lever]-[YYYY-MM-DD].md` in the working directory.
+Save question discovery as `geo-questions-[slug]-[YYYY-MM-DD].md` (versioned buyer questions, assumptions, priorities, test protocol and evidence needs) or experiment planning as `geo-plan-[slug]-[YYYY-MM-DD].md` (finding IDs, interventions, owners, separate visibility and business metrics, acceptance criteria and review dates). Save per-source actions as `geo-actions-[slug]-[YYYY-MM-DD].md` and page refresh briefs as `seo-refresh-[slug]-[YYYY-MM-DD].md`. The template below is for conventional strategy. Save it as `seo-strategy-[lever]-[YYYY-MM-DD].md` in the working directory.
 
 ```markdown
 # SEO Strategy: [Goal — keyword research / cluster plan / link campaign / GEO / free-tool / digital PR / guest-posting / programmatic]
@@ -129,9 +129,3 @@ Date: YYYY-MM-DD
 - [ ] No link scheme, private blog network or paid placement without rel=sponsored.
 - [ ] The plan ladders to a measurable outcome, not a tactic list.
 - [ ] The brief is saved under the expected filename and the path is returned.
-
-## Composition / References
-
-- `seo-keyword-research`, `seo-backlink-prospecting`, `seo-guest-posting` and `seo-tool-discovery` hold the procedures for each lever.
-- `geo-visibility-audit`, `geo-source-actions`, `seo-content-refresh`, `seo-programmatic`, `seo-site-migration` and `seo-local` cover the special modes in the table above.
-- `seo-google-policy-baseline` is the source for dated Google facts.

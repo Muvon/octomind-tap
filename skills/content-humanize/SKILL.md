@@ -27,7 +27,7 @@ Use when a draft feels generic, inflated, repetitive, or unlike its intended aut
 
 ## Mental model
 
-The goal is trustworthy, readable work, not text that fools a classifier. Facts and permitted authorship come before fluency. Use `content-voice` for everyday writing choices and `content-grounding` for verification.
+The goal is trustworthy, readable work, not text that fools a classifier. Facts and permitted authorship come before fluency. Verify claims against the supplied source material.
 
 ## Evidence and scope
 
@@ -35,7 +35,7 @@ The goal is trustworthy, readable work, not text that fools a classifier. Facts 
 - Pattern lists such as Wikipedia's "Signs of AI writing" (inflated significance, vague attributions, "-ing" significance tails, forced triads, "not just X but Y" contrasts, boldface and inline-header lists) are review prompts. That guide itself warns that single signs prove little and that hiding signs without fixing sourcing only makes problems harder to find.
 - Don't label a draft “80% human,” invent perplexity/burstiness thresholds, or claim that grammar, contractions, em dashes, or sentence variation prove authorship. Don't promise detector avoidance.
 - For website drafts, check generated facts, quotations, figures and metadata against their sources before publishing. Google Search Central’s guidance on using generative AI content emphasizes accuracy, quality and relevance, not smoother prose as a ranking tactic.
-- Check the destination's actual authorship and disclosure rules before rewriting publishable prose. Some communities restrict AI-generated or AI-edited posts; for legal disclosure duties (the EU AI Act among them) see the `content-disclosure` skill. A stylistic rewrite does not change those obligations. Where necessary, provide research notes and leave prohibited public prose to the human author.
+- Check the destination's actual authorship and disclosure rules before rewriting publishable prose. Some communities restrict AI-generated or AI-edited posts. Check any applicable legal disclosure duties, including under the EU AI Act. A stylistic rewrite does not change those obligations. Where necessary, provide research notes and leave prohibited public prose to the human author.
 - Keep the requested scope. Editing voice does not authorize changing the speaker's opinion, results, product claims, affiliation, or source. If a claim is uncertain, verify or flag that specific claim while progressing on independent edits.
 
 ## Eight-dimension diagnostic
@@ -88,7 +88,7 @@ Keep it. Forcing a contraction, aside, or fragment would not improve this instru
 
 ## Checklist
 
-When a diagnostic is requested, report the affected dimensions, excerpts, fixes, and unresolved evidence. Keep this review separate from public copy. Use another audit's editorial rubric only when requested; label its scores as judgments, not detector probabilities.
+When a revision needs a passage-level explanation, use the diagnostic. Report the affected dimensions, excerpts, fixes, and unresolved evidence. Keep this review separate from public copy. Use another audit's editorial rubric only when requested; label its scores as judgments, not detector probabilities.
 
 - [ ] Source facts, qualifiers, and disclosures survive the revision.
 - [ ] No invented experience, mistakes, emotions, or persona signals were added.
@@ -96,7 +96,3 @@ When a diagnostic is requested, report the affected dimensions, excerpts, fixes,
 - [ ] The destination permits the proposed level of writing assistance.
 - [ ] Before/after examples preserve meaning; unresolved facts are identified.
 - [ ] Final prose and internal review notes are clearly separated.
-
-## Composition
-
-Use `content-voice` for drafting. Use the diagnostic when a revision needs an explanation tied to a passage.

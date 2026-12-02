@@ -26,7 +26,7 @@ Octomind is one program, `octomind`. Around it sit separate programs, libraries,
 
 Versions change often. Never quote one from memory: run `<tool> --version` or read the project's releases page. The same applies to plans and prices: send the user to https://octomind.run.
 
-Besydr inside Octomind (completion check, plan, condensing, lessons, config) belongs to the `octomind-supervisor` skill. This one only says what Besydr is and how it is installed.
+Distinguish installing Besydr from configuring its behavior inside a session.
 
 ## Mental model
 
@@ -95,7 +95,6 @@ octocode:
 - A program that runs beside a coding agent. It is proprietary software (terms at besydr.com/terms), free with Octomind.
 - Octomind lists it as a plugin in a new config and downloads it on first use. Elsewhere install with `curl -fsSL https://cdn.besydr.com/install.sh | sh` (Windows: `irm https://cdn.besydr.com/install.ps1 | iex`), then `besydr install claude` (or `codex`, `opencode`, `pi`) and `besydr configure`.
 - It also works with Claude Code, Codex, OpenCode and pi, with features that differ by client. With those clients it needs a licence after a trial period; see https://besydr.com/pricing. Windows supports Octomind only.
-- For how it behaves inside Octomind and how to switch it, load `octomind-supervisor`.
 
 ### octoweb
 
@@ -108,7 +107,7 @@ octocode:
 - GitHub Action: `muvon/octomind-action@v2` runs `octomind run`; `muvon/octomind-action/workflow@v2` runs `octomind workflow`. Key inputs: `prompt`, `role`, `model`, `tap`, `config`, `sandbox`, `max_cost`, `comment`, `workflow_file`, `input`. The provider key goes in the step `env`. `max_cost` is a stop threshold, not a hard billing cap.
 - Claude Code and Codex plugin: `/plugin marketplace add muvon/octomind-plugin` then `/plugin install octomind@octomind`; in Codex `codex plugin marketplace add muvon/octomind-plugin` then `codex plugin add octomind@octomind`. It adds three skills: `octomind:cli`, `octomind:customize`, `octomind:cloud`. It is not an Octomind Agent Plugin and not the Besydr plugin.
 - Neovim: octocode.nvim (`Muvon/octocode.nvim` in lazy.nvim or packer). It needs the `octocode` binary on PATH, starts `octocode watch`, and opens with `:Octocode`.
-- Editors: `octomind acp` serves editors over ACP; `octomind server` serves WebSocket clients. See `octomind-cli`.
+- Editors: `octomind acp` serves editors over ACP; `octomind server` serves WebSocket clients.
 - octobench: Apache-2.0 benchmark framework (cases from merged pull requests, a judge, one provider per tool). It is marked work in progress; the Octomind README links its published results.
 
 ### Install channels and taps
@@ -118,7 +117,7 @@ octocode:
 - Scoop bucket (Windows): `scoop bucket add muvon https://github.com/Muvon/scoop-bucket`, then `scoop install muvon/<app>`.
 - Containers: the READMEs of octomind and octobrain name `ghcr.io/muvon/octomind` and `ghcr.io/muvon/octobrain`. Do not name other image names or tags.
 - Two different things are called `muvon/tap`. The Homebrew tap `muvon/tap` (repository homebrew-tap) installs programs with `brew`. The registry tap `muvon/tap` (repository octomind-tap) is Octomind's built-in agent registry, named by `[registry] tap` in `config.toml`, listed by `octomind tap`. They share nothing but the name.
-- The registry holds agents, capabilities, skills, dependency scripts and workflows. Authoring it belongs to the `octomind-tap-maintenance` skill.
+- The registry holds agents, capabilities, skills, dependency scripts and workflows.
 
 ### Octomind Cloud and the site
 
@@ -141,7 +140,6 @@ Good: "That command adds the Homebrew tap, which installs programs. The agent re
 - [ ] No version, price, plan limit, benchmark number or tool count stated?
 - [ ] octofs and octocode described as separate programs, with the capability names that use them?
 - [ ] The two `muvon/tap` names kept apart when either came up?
-- [ ] Besydr behaviour inside Octomind sent to `octomind-supervisor`?
 - [ ] Docs location given: https://octomind.run/docs/ or the tool's own README?
 - [ ] Anything not in this skill answered from `<tool> --help` or marked unverified; a disagreement with the installed program settled in the program's favour?
 
@@ -150,4 +148,3 @@ Good: "That command adds the Homebrew tap, which installs programs. The agent re
 - Octomind: https://octomind.run/docs/, https://github.com/muvon/octomind
 - octofs, octocode, octobrain, octohub, octolib, octoweb, octobench, octomind-action, octomind-plugin, octocode.nvim: the repository of the same name under github.com/muvon (README and `doc/`)
 - Besydr: https://besydr.com (terms at https://besydr.com/terms)
-- Related skills: `octomind-cli`, `octomind-config`, `octomind-runtime`, `octomind-supervisor`, `octomind-tap-maintenance`

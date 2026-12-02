@@ -79,7 +79,7 @@ Override per brand with `--highlight "#RRGGBB"`, `--color`, `--outline-color`, `
 | 9:16 talking head | Block centered at 58% of height, just under the chin | Face sits low in frame: `--y 0.62`; never over the face |
 | 9:16 product or screen demo | 58% | The product or UI fills the middle: `--y 0.30` (upper third) |
 | 16:9 | `clean` at 86%, other presets at 80% | Lower-third graphics occupy the bottom |
-| Hook line | `--hook "text" --hook-end 3` puts a white box at 20% height | Always pair with the spoken hook in the first 3 s |
+| Hook line | `--hook "text" --hook-end 3` puts a white box at 20% height | Use the spoken hook in the first 3 s as the `--hook` text |
 
 Keep the block out of the 9:16 UI bands: Meta Reels reserves the top 14% and bottom 35%, TikTok the right-side action rail and a caption area that grows from the bottom. The script warns when a page reaches into those bands.
 
@@ -143,9 +143,6 @@ All five are SIL Open Font License. For a brand font, put its `.ttf`/`.otf` in `
 
 ## Composition / References
 
-- `video-spec-sheet` — platform safe zones, export presets, disclosure rules.
-- `video-editing` — where captions sit in the edit pipeline (after the cut and the audio mix, before the final encode).
-- `video-hooks` — the hook line passed to `--hook`.
 - [ASS override tags (Aegisub)](https://aegisub.org/docs/latest/ass_tags/)
 - [ffmpeg `ass` and `subtitles` filters](https://ffmpeg.org/ffmpeg-filters.html#ass)
 - [TikTok creative best practices](https://ads.tiktok.com/help/article/creative-best-practices)

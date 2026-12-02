@@ -99,7 +99,7 @@ Include the audience/job, coverage and access gaps, candidate clusters, source r
 
 For launch research, identify real objections, demonstrable use cases, relevant creators, and which source asset could support each recommendation. Don't invent customer outcomes or convert campaign case studies into forecast returns. Give the writer the evidence and its limitations; don't draft an entire launch calendar during a harvest.
 
-Map available launch evidence to a brief purpose (directional); publishing rhythm belongs in the downstream social-tiktok playbook:
+Map available launch evidence to a brief purpose (directional); leave posting cadence to downstream publishing:
 
 | Brief purpose | Harvest and hand off |
 |---|---|

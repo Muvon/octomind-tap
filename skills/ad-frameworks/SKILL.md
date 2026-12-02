@@ -48,7 +48,7 @@ Old, durable, works for awareness-stage audiences.
 
 | Beat | Job | Time in 30s ad |
 |---|---|---|
-| Attention | Hook (see `video-hooks`) | 0–2s |
+| Attention | Hook | 0–2s |
 | Interest | Reveal what's coming, plant curiosity | 2–8s |
 | Desire | Show the outcome / transformation | 8–22s |
 | Action | Single, specific CTA | 22–30s |
@@ -114,7 +114,7 @@ The dominant short-form social structure.
 
 | Beat | Job |
 |---|---|
-| Hook | First 1.5s (see `video-hooks`) |
+| Hook | First 1.5s |
 | Story | One specific narrative — first-person, real or composite. ~70% of total runtime. Product visible from the first 3–5 s and shown again in use. |
 | Offer | Offer details + CTA, ~20% of runtime. The product is already on screen; this beat names the deal. |
 

@@ -48,7 +48,7 @@ Memory: before starting, `memory(action="search", query=["fundraising", "investo
 - Round-size and valuation benchmarks move quarterly: check current data, never quote them from memory.
 - Proof is a number the founder supplied. Never invent metrics, logos or backers.
 
-For subject and cadence craft use the `outreach-cold-copy` skill; for opt-out and consent rules on bulk or EU and UK recipients use the `outreach-compliance` skill.
+Check applicable consent and opt-out rules before drafting outreach for bulk lists or EU and UK recipients; verify the recipient’s jurisdiction and flag legal uncertainty.
 
 ### Investor fit scoring
 
@@ -167,6 +167,4 @@ Investor list as a table: investor, firm, tier, fit score, stage and check size 
 
 ## Composition / References
 
-- `launch-pitch-pricing` skill: the pitch deck when a deck is the missing artifact.
-- `launch-idea-validation` skill: market evidence when traction claims need it first.
 - Check current round-size and valuation data from live sources; do not quote benchmarks from memory.

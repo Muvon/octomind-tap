@@ -59,6 +59,6 @@ House evidence protocol: record the URL, target query, search provider, locale, 
 
 House report format: for each applicable family record the observed excerpt/URL, source, consequence, fix and priority; mark a blocked comparison Unverified with the needed evidence. Prioritize harmful inaccuracies and blocked reader tasks over polish, not by counting missing fields. Save a requested audit as `seo-audit-[slug]-[YYYY-MM-DD].md`; for an explicit GEO request keep its scoped report shape.
 
-## Composition / References
+## References
 
-Use `seo-structural-audit` for technical diagnostics, `seo-google-policy-baseline` for dated feature availability and `geo-visibility-audit` for actual answer captures. Rule-level sources are inline.
+Rule-level sources are inline. Diagnose technical issues separately, verify current feature availability against dated first-party notices, and use actual answer captures for AI visibility claims.

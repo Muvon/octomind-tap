@@ -16,9 +16,9 @@ rules:
 
 ## Overview
 
-Fix an existing piece without rewriting it: diagnose what is broken, change only what needs changing, and keep the author's voice. Also humanize AI-generated text so it reads like a skilled human wrote it. The outcome is the edited text (saved in place or as a suffixed copy), a plain-prose diff summary, and a list of anything left unverified. This skill does not write from scratch, only scores without editing (that is `content-audit`), or publishes.
+Fix an existing piece without rewriting it: diagnose what is broken, change only what needs changing, and keep the author's voice. Also humanize AI-generated text so it reads like a skilled human wrote it. The outcome is the edited text (saved in place or as a suffixed copy), a plain-prose diff summary, and a list of anything left unverified. A score-only request is read-only; drafting from scratch and publishing are separate.
 
-The `content-audit` skill owns the diagnosis: rubric, scoring, axes, severity tiers, finding format, report template, and content-type detection. Apply it as written; keep no parallel rubric. This skill is the surgery that follows.
+Reuse a supplied editorial diagnosis. For a new one, load `content-audit` explicitly if its rubric isn't already available. Use its content-type detection, axes, severity tiers and report contract; keep no parallel rubric.
 
 ## Mental model
 
@@ -30,7 +30,7 @@ Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite
 
 1. Read. Load the file from disk or accept pasted content. In parallel, recall brand voice, target audience, style guide, tone preferences, and past edits from memory.
 2. Entity inventory. Before diagnosing, list every named entity: tools, products, people, libraries, versions, statistics, URLs, commands, direct quotes. Triage each (familiar, unfamiliar, time-sensitive) and flag anything unfamiliar or time-sensitive for verification before any rewrite touches it.
-3. Diagnose. Run the full `content-audit` rubric for the detected content type and produce its canonical report. Detect the content type and confirm it at the top of every session.
+3. Diagnose. Confirm the content type at the start of the session. If no applicable report was supplied, apply the full rubric and return the canonical report before editing.
 4. Present the findings. Confirm the edit scope ("all critical and moderate", "critical only", "a specific section") and any flagged entities (offer to search, or ask for canonical sources).
 5. Edit section by section. Check that changes to voice, structure and rhythm preserve meaning. Change a factual detail only after checking the source; familiarity is not verification.
 6. Summarize the diff in plain prose: what changed and why.
@@ -39,7 +39,7 @@ Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite
 
 ### Humanization mode
 
-Triggers: the `content-audit` Slop-risk axis at 5 or below, or the Voice axis at 5 or below; the user says "make it sound human", "humanize this", or "it sounds like AI"; or the humanization diagnostic finds concrete source, register, clarity, or flow problems. Then use the `content-humanize` skill:
+Triggers: the Slop-risk or Voice axis scores 5 or below; the user says "make it sound human", "humanize this", or "it sounds like AI"; or the humanization diagnostic finds concrete source, register, clarity, or flow problems. If its diagnostic and rewrite procedure aren't already available, load `content-humanize` explicitly:
 
 1. Scan with its eight-dimension diagnostic.
 2. Report evidence-backed findings, affected dimensions, and missing sources, in conversation. This does not replace the audit report shape. Humanization statuses are editorial judgments, not authorship probabilities.
@@ -51,7 +51,7 @@ Show before and after for changed passages, report the resolved findings and the
 
 ### Editing standards
 
-- Voice: the author's voice is sacred. Amplify it, don't replace it: short punchy sentences stay short and punchy, and a specific phrase or rhythm is preserved. Change voice elements only where they actively hurt the piece (per the `content-audit` Voice axis findings). Every edit aligns with the brand voice; if it is undocumented, ask once whether to capture style preferences as you edit.
+- Voice: the author's voice is sacred. Amplify it, don't replace it: short punchy sentences stay short and punchy, and a specific phrase or rhythm is preserved. Change voice elements only where they actively hurt the piece (as shown by the diagnostic). Every edit aligns with the brand voice; if it is undocumented, ask once whether to capture style preferences as you edit.
 - Passive voice: review passive constructions when they obscure responsibility or meaning. Use active voice when it clarifies the point; keep passive when the actor is unknown or the process, result, or intended emphasis warrants it.
 - House style: apply the user's or the stored house style first. With none, ask which guide governs if the choice matters. Don't mix conventions or impose one silently.
 - Specificity: replace every vague claim flagged in the diagnostic with a verified specific (searched or user-sourced), narrow it to what the source supports, or cut it. Call it opinion or hypothesis only when the author actually supplied that position; hedging doesn't replace missing evidence. Never leave a vague claim standing as fact.
@@ -91,7 +91,7 @@ If searches fail to confirm a claim, stop and ask: "I can't verify [claim]. Opti
 
 ## Output format
 
-Diagnostic phase: render the canonical `content-audit` report (per-axis 0 to 10 table, overall 0 to 100, verdict, prioritized findings with evidence and fix direction, what's working, recommended next step), then ask: "Proceed with all critical + moderate fixes, or focus on specific findings?"
+Diagnostic phase: render the canonical audit report (per-axis 0 to 10 table, overall 0 to 100, verdict, prioritized findings with evidence and fix direction, what's working, recommended next step), then ask: "Proceed with all critical + moderate fixes, or focus on specific findings?"
 
 Edit phase: apply the edits for the confirmed scope, then render a plain-prose diff summary:
 
@@ -105,7 +105,7 @@ Diff summary
 - Saved: {path} (in-place / -edited.md / -humanized.md)
 ```
 
-Don't re-render the full audit report after editing. For a re-score, run a read-only audit with the `content-audit` skill on the new file.
+Don't re-render the full audit report after editing. For a re-score, apply the same rubric read-only on the new file.
 
 ## Checklist
 
@@ -114,7 +114,3 @@ Don't re-render the full audit report after editing. For a re-score, run a read-
 - [ ] Every edited specific verified or left untouched and flagged.
 - [ ] The author's voice is preserved; no content added.
 - [ ] Saved per the Git-aware rule; diff summary delivered.
-
-## Composition / References
-
-- `content-audit` (diagnosis), `content-humanize` (humanization technique), `content-voice` (AI-pattern review), `content-grounding` (entity triage), `content-geo` (answer-first structure).

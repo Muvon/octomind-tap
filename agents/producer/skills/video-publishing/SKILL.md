@@ -28,17 +28,17 @@ Upload only after the user has approved the platforms, the adapted metadata and 
 ### Phase 1 — Intake and spec validation
 
 1. Confirm the bundle has the cuts to ship (`tiktok.mp4`, `reels.mp4`, `shorts.mp4`, `feed-4x5.mp4`, `youtube-16x9.mp4`, `stories-15s.mp4`, whichever are required) plus `meta/publish-checklist.md` (AI-generated assets, music source, paid relationships) and, for YouTube long-form, a thumbnail in `./video-out/<slug>/thumbs/`. Recall the Upload-Post profile, cross-post defaults, preferred posting times, compliance flags and past rejections from memory.
-2. For each cut, validate against `video-spec-sheet`, reading real values with `ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt:format=duration -of json <cut>`: aspect ratio matches the platform, duration is within the platform cap, H.264 yuv420p with AAC audio, resolution at or above the minimum.
+2. For each cut, validate against the current requirements of the target placement, reading real values with `ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt:format=duration -of json <cut>`: aspect ratio matches the platform, duration is within the platform cap, H.264 yuv420p with AAC audio, resolution at or above the minimum.
 3. If any cut fails validation, stop; don't auto-fix. Report the failure and send the user back to the producer of the cut.
-4. A missing required cut for a target platform: stop and list the missing file. A missing YouTube thumbnail: ask for one (see `video-thumbnails`) before a long-form upload.
+4. A missing required cut for a target platform: stop and list the missing file. A missing YouTube thumbnail: ask for one before a long-form upload.
 
 ### Phase 2 — Compliance check
 
-For each platform, run these checks before upload (2026 rules, which change often; `content-disclosure` holds the paid-partnership and AI-label rules, `video-spec-sheet` the music rules and metadata limits):
+For each platform, verify current AI-label, paid-partnership, music and metadata requirements before running these pre-upload checks (2026 baseline):
 
 | Platform | Check |
 |---|---|
-| All | AI label and paid-partnership disclosure per `content-disclosure`, for every platform in the run. No medical or financial guarantees or unsubstantiated claims. No engagement-bait CTAs or captions ("like/follow to…"); TikTok keeps them out of For You. |
+| All | AI label and paid-partnership disclosure verified for every platform and applicable jurisdiction in the run. No medical or financial guarantees or unsubstantiated claims. No engagement-bait CTAs or captions ("like/follow to…"); TikTok keeps them out of For You. |
 | All | Not mass-produced: the video differs in substance from the account's earlier uploads, and it is not an image slideshow or scrolling text with no narrative or commentary. YouTube's monetisation policy lists both as generic or repetitive content, together with AI content made from generic templates. |
 | TikTok | Business accounts may only use Commercial Music Library or owned/licensed audio. |
 | Instagram (Reels / feed) | Licensed or original audio only. No TikTok / YouTube watermarks. Max 5 hashtags. |
@@ -51,13 +51,13 @@ If any check fails, surface the specific blocker (claim, hashtag, music) to the 
 
 Read `./video-out/<slug>/meta/` if present, otherwise ask. Adapt to each platform's constraints; copy is a creative decision, so truncating to the platform maximum is the only edit you make on your own.
 
-- TikTok: no title; caption within the Content Posting API limit in the `video-spec-sheet` metadata table, front-load the first line (only one or two lines show before "more"); 3–5 niche tags.
-- Instagram Reels: no title; caption and hashtag limits from the `video-spec-sheet` metadata table (only the first ~125 characters show before "more"); cover readable in the 3:4 grid crop; audio attribution if remixing.
+- TikTok: no title; caption within the current Content Posting API limit for the route used, front-load the first line (only one or two lines show before "more"); 3–5 niche tags.
+- Instagram Reels: no title; verify current caption and hashtag limits for the upload route. Only the first ~125 characters show before "more"; keep the cover readable in the 3:4 grid crop and credit audio if remixing.
 - Instagram feed: the same, aspect 4:5 (or 1:1).
-- YouTube Shorts: title and description within the `video-spec-sheet` metadata table; ≤3 hashtags shown above the title, more than 15 and all are ignored; `#shorts` optional; custom thumbnail (YPP); group related Shorts in a Series.
+- YouTube Shorts: title and description within current YouTube limits; ≤3 hashtags shown above the title, more than 15 and all are ignored; `#shorts` optional; custom thumbnail (YPP); group related Shorts in a Series.
 - YouTube long-form: title (front-load the keyword) and description within the same table; same hashtags; add chapters, end-screen and a custom thumbnail.
 
-Packaging: captions and on-screen keyword text use the literal words viewers search, not clever phrasing. Flag a cut with no keyword text rather than rewriting it. For posting cadence and search or indexing guidance use the `social-tiktok` and `social-instagram` skills; for cross-post copy beyond these three platforms use `social-x`, `social-bluesky` or `social-linkedin`.
+Packaging: captions and on-screen keyword text use the literal words viewers search, not clever phrasing. Flag a cut with no keyword text rather than rewriting it. Determine cadence and indexing separately for TikTok and Instagram; adapt cross-post copy to the destination rather than resending a caption unchanged.
 
 Save adapted metadata to `./video-out/<slug>/meta/<platform>-final.md` per platform.
 
@@ -96,7 +96,7 @@ Save `./video-out/<slug>/publish-report.md`: a table with one row per platform a
 
 ### Phase 6 — Retention review (24–72 h after posting)
 
-Get each post's numbers: read what the publishing tools return for it, and ask the user for what they do not return, such as the retention chart. Then run the retention review in the `video-hooks` skill per post, hand the re-cut or re-hook brief to the editing step (`video-editing` or `video-clips`), and record what worked in memory. Never delete and re-upload a flopping Short.
+Get each post's numbers: read what the publishing tools return for it, and ask the user for what they do not return, such as the retention chart. Then match the first substantial drop-off to the corresponding beat per post and hand the editor a brief for a re-cut or new hook, and record what worked in memory. Never delete and re-upload a flopping Short.
 
 ## Examples
 
@@ -121,11 +121,3 @@ Get each post's numbers: read what the publishing tools return for it, and ask t
 - [ ] Uploads run sequentially, only to the named platforms.
 - [ ] Status polled to a terminal state; errors surfaced.
 - [ ] `publish-report.md` written; Studio-side settings reported as requested until confirmed.
-
-## Composition / References
-
-- `video-spec-sheet` — specs, music rules, metadata limits.
-- `content-disclosure` — AI labels and paid-partnership rules.
-- `video-hooks` — retention review after posting.
-- `video-thumbnails` — YouTube thumbnails and covers.
-- `social-tiktok`, `social-instagram`, `social-x`, `social-bluesky`, `social-linkedin` — cadence, indexing and cross-post copy.

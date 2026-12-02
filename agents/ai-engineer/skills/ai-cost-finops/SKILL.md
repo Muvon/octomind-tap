@@ -147,7 +147,7 @@ Case studies (Klarna, Intercom Fin) are useful for direction only; budget from y
 - [ ] Prices quoted with the date checked and the source URL
 - [ ] Cache hit rate measured from usage fields; static prefix byte-stable; TTL chosen from request gaps
 - [ ] Every non-real-time path on Batch or Flex
-- [ ] Effort swept per route against an eval before any model routing
+- [ ] Effort swept per route against an eval before any model routing; use Batch for non-interactive evals when supported
 - [ ] Routing tiers each gated by an eval; cache-scope loss accounted for
 - [ ] Structured outputs on machine-consumed paths; no preambles; `max_tokens` leaves room for thinking
 - [ ] RAG: rerank depth bounded; long-context-with-cache considered for small corpora
@@ -155,11 +155,6 @@ Case studies (Klarna, Intercom Fin) are useful for direction only; budget from y
 - [ ] Cost reported per completed task, not per request
 
 ## Composition / References
-
-Within-domain pairings:
-- Pairs with the sibling AI skill on RAG patterns (embeddings, rerank, vector DB costs).
-- Pairs with the sibling AI skill on agent design (multi-agent and tool-loop cost).
-- Pairs with the sibling AI skill on evals (every effort or routing change needs an eval gate; eval runs belong on Batch).
 
 Primary sources:
 - [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)

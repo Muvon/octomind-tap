@@ -17,7 +17,7 @@ rules:
 
 ## Overview
 
-Users ask where Octomind keeps its files, how sessions are stored, named, resumed and compressed, how to read a session file or log, and why a run failed. This skill gives exact paths, formats, commands and failure causes. Flags and slash commands are in `octomind-cli`; config keys, including the compression keys, in `octomind-config`.
+Users ask where Octomind keeps its files, how sessions are stored, named, resumed and compressed, how to read a session file or log, and why a run failed. This skill gives exact paths, formats, commands and failure causes.
 
 ## Mental model
 
@@ -145,4 +145,3 @@ octomind config --validate
 ## References
 
 - Octomind docs, served at https://octomind.run/docs/: Sessions (`usage/05-sessions.md`), Compression (`usage/08-compression.md`), Common Issues (`troubleshooting/01-common-issues.md`), Migration Guide (`troubleshooting/02-migration-guide.md`) and Session Commands (`02-session-commands.md` in the reference section).
-- Sibling skills: `octomind-cli`, `octomind-config`, `octomind-runtime`, `octomind-supervisor`.

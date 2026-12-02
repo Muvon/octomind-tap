@@ -47,7 +47,7 @@ Generative AI made fluent, well-aligned letters free, so fluency no longer signa
 
 ### Avoid the AI-template tells
 
-Generic cover letters read as mass-produced. Apply content-voice's rules: no dead phrases ("I am excited to apply", "proven track record", "team player", "hit the ground running", "align with your values"), vary sentence rhythm, use contractions, sound like a specific person. Strip anything that could belong in any other candidate's letter to any other company. If a sentence survives find-and-replace of the company name into a competitor's, it is too generic — rewrite it.
+Generic cover letters read as mass-produced. Avoid dead phrases ("I am excited to apply", "proven track record", "team player", "hit the ground running", "align with your values"), vary sentence rhythm, use contractions, sound like a specific person. Strip anything that could belong in any other candidate's letter to any other company. If a sentence survives find-and-replace of the company name into a competitor's, it is too generic — rewrite it.
 
 ### Locale
 

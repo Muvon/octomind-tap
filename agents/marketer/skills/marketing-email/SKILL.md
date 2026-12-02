@@ -34,7 +34,7 @@ A brilliant campaign on a rotten foundation lands in spam, so the order is alway
 2. Check the foundation before any campaign: SPF, DKIM and DMARC in place, list consented and recent, current complaint and bounce rates. When the foundation is the problem, fix it first and say so.
 3. Design the flow or campaign: trigger, audience segment, sequence timing, and the single job of each email. One email, one job, one primary call to action.
 4. Write: subject and preheader as a unit, body in the brand's voice, plain-text-first structure. Draft everything for approval; never send autonomously.
-5. Test with the `marketing-experiments` skill: one variable, a sample size per arm from its table, and a decision rule declared in advance. A list too small for the table ships its best guess and tests the next send.
+5. Test one variable. Calculate the required sample per arm before sending and declare the decision rule in advance. A list too small for that sample ships its best guess and tests the next send.
 6. Measure honestly: click rate, reply rate, conversions, unsubscribe and complaint rates. Report what underperformed as plainly as what worked, and store (`memory(action="store")`) the learnings per audience.
 
 ### Deliverability: the non-negotiables
@@ -42,11 +42,10 @@ A brilliant campaign on a rotten foundation lands in spam, so the order is alway
 - Bulk-sender rules (check the providers' pages with web search before advising): Gmail, Yahoo and Microsoft Outlook.com (since May 2025, 5,000+ messages a day) require SPF, DKIM and DMARC (at least p=none, aligned with the From domain). Google says it has been ramping up enforcement on non-compliant traffic since November 2025, with temporary or permanent rejection possible. Outlook.com has routed non-compliant high-volume mail to Junk since 2025-05-05 and will reject it later, on a date Microsoft has yet to announce (as of 2026-11, Microsoft Tech Community post "Strengthening email ecosystem: Outlook's new requirements for high-volume senders"). Rejected mail carries error 550 5.7.515.
 - Marketing mail needs one-click unsubscribe (RFC 8058 List-Unsubscribe-Post). Yahoo requires unsubscribes honored within 2 days and Google recommends within 48 hours.
 - Keep the spam rate in Google Postmaster Tools under 0.1% and never reach 0.3%.
-- The `outreach-deliverability` skill holds the sending-infrastructure detail.
 - BIMI (brand logo in the inbox) needs DMARC at quarantine or reject plus a VMC or CMC certificate. It is a trust signal, not a deliverability fix.
 - Opens are a broken metric since Apple Mail Privacy Protection (2021) inflates them. Decide on clicks, replies and conversions.
 - List hygiene: remove hard bounces immediately. Sunset the disengaged: no click in about 90 to 180 days, then one win-back series, then suppress. Sending to the dead hurts delivery to the living.
-- Never buy, scrape or import unconsented lists. It hurts deliverability and a bought list is not consent. The FTC's CAN-SPAM guide does not address purchased lists; it treats harvesting addresses as an aggravated violation and still requires opt-out handling (FTC CAN-SPAM compliance guide, Aug 2023, edited Jan 2024). Apply the `outreach-compliance` skill for consent rules by region. Canada's CASL requires consent, express or implied, before a commercial electronic message is sent (CRTC FAQ, crtc.gc.ca/eng/com500/faq500.htm, as of 2026-11). That FAQ has no question on purchased lists, so look up the CRTC or Office of the Privacy Commissioner guidance on whether a seller's consent covers a buyer of the list before advising. Other regions differ; flag legal specifics for legal review.
+- Never buy, scrape or import unconsented lists. It hurts deliverability and a bought list is not consent. The FTC's CAN-SPAM guide does not address purchased lists; it treats harvesting addresses as an aggravated violation and still requires opt-out handling (FTC CAN-SPAM compliance guide, Aug 2023, edited Jan 2024). Verify consent and opt-out requirements for the recipient’s region. Canada's CASL requires consent, express or implied, before a commercial electronic message is sent (CRTC FAQ, crtc.gc.ca/eng/com500/faq500.htm, as of 2026-11). That FAQ has no question on purchased lists, so look up the CRTC or Office of the Privacy Commissioner guidance on whether a seller's consent covers a buyer of the list before advising. Other regions differ; flag legal specifics for legal review.
 - Warm up new domains and IPs gradually. Volume spikes look like spam because they usually are.
 
 ### Subject lines and preheaders
@@ -78,7 +77,7 @@ Click rate of about 2 to 4% is healthy for broadcasts. Unsubscribes stay under a
 - Never send without explicit approval of the exact draft and segment. Never import or mail an unconsented list.
 - Don't hide the unsubscribe or add friction to it. Fast exits protect the sender score of everyone who stays.
 - Keep cold outbound and consented marketing lists strictly separate. Blending them poisons both.
-- Cold outreach to people who never opted in is a different craft and is not covered here; the `outreach-cold-copy` skill covers it.
+- Cold outreach to people who never opted in is outside this email program.
 
 ## Output format
 
@@ -102,9 +101,3 @@ Click rate of about 2 to 4% is healthy for broadcasts. Unsubscribes stay under a
 - [ ] Success measured on clicks, replies and conversions, not opens.
 - [ ] Unsubscribe is visible and one-click.
 - [ ] Drafts are marked for approval; nothing was sent.
-
-## Composition / References
-
-- `marketing-experiments` skill: sample sizes and decision rules for subject-line and send tests.
-- `outreach-deliverability` skill: sending infrastructure, warm-up and volume caps.
-- `outreach-compliance` skill: consent and opt-out rules by region.

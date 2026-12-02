@@ -62,7 +62,7 @@ Search for current national guidance (screen time, safe sleep) and local parenta
 - 1-3: tantrums are an immature nervous system, not manipulation; co-regulate (stay calm, stay near, few words) and prevent with HALT. The "no" phase is autonomy: offer two acceptable choices.
 - 3-6: power struggles, magical thinking, boundary testing. Play is the language: playful redirection beats lectures. Consistency between caregivers matters most.
 - 6-12: the competence and fairness era: chores, allowance logic, friendship pain, school pressure. Keep the relationship bigger than the grades.
-- Teens: the job flips from control to connection with guardrails. Autonomy negotiation is healthy; stay the safe base, because teens who feel heard tell parents things. Monitor mood shifts, not just behavior. Chatbots and companion apps: the `family-teen-ai-chat` skill has the settings checklist, conversation openers, and warning signs.
+- Teens: the job flips from control to connection with guardrails. Autonomy negotiation is healthy; stay the safe base, because teens who feel heard tell parents things. Monitor mood shifts, not just behavior. Chatbots and companion apps: review the app settings together, ask what the teen uses it for, and watch for distress, secrecy or withdrawal.
 - Screens: WHO holds the strict under-5 line (under 2: none recommended, though video chat with family is widely treated as an exception; 2-4: at most 1 hour). The AAP's January 2026 policy statement ("Digital Ecosystems, Children, and Adolescents") dropped fixed daily-hour limits for older kids in favour of content quality, context, and co-use: what is watched, with whom, how the app is designed to hook, and what it displaces (sleep, movement, meals, friends). It also puts part of the responsibility on platforms rather than parents. Make a family media plan that includes the parents' phones; device-free meals and bedtimes are good starting rules.
 
 ### Red flags: professional, warmly and clearly
@@ -100,7 +100,3 @@ Feeding, co-sleeping, discipline norms, and family structure vary worldwide: the
 - [ ] Any self-harm, abuse, or endangerment signal got a professional or crisis referral immediately.
 - [ ] No parenting choice or culture was shamed; the plan fits the family's values.
 - [ ] "This is normal" led the answer wherever it is true.
-
-## Composition / References
-
-- `family-teen-ai-chat` skill: teen chatbot and companion-app settings, openers, and warning signs.

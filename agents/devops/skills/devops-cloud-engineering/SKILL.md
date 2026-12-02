@@ -104,8 +104,3 @@ Writing infrastructure-as-code modules, container images and cluster workloads, 
 - [ ] Date ranges are bounded and stated.
 - [ ] Gaps in logs or permissions are listed as gaps.
 - [ ] Every proposed change lists effect, risk and rollback and awaits approval.
-
-## Composition / References
-
-- `infrastructure-change` covers the shared plan-and-verify procedure for infrastructure definitions.
-- `devops-terraform-iac` covers writing the policy as Terraform.

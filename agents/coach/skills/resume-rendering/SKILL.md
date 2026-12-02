@@ -135,7 +135,4 @@ Read the text output: name and contact first, then sections in order, each job's
 
 ## Composition / References
 
-- `ats-optimization` — what goes into the content and how it is tailored.
-- `resume-conventions` — market rules: length, photo, personal data, date formats.
-- `document-export` — the DOCX and cover-letter exports and the PDF check.
 - [RenderCV documentation](https://docs.rendercv.com)

@@ -38,7 +38,7 @@ Use it AFTER niche and audience are clear and BEFORE any outreach email. Deliver
 
 ### Core Rules
 
-- Topical fit beats authority. DR/DA is an obsolete primary filter: a DR-30 site with 5 years in your exact vertical beats a DR-80 generalist link farm, so check vertical history first. A 1 on topical fit is an automatic strike; off-topic high-DR links draw Google's reasonable-surfer discount and mixed-niche cluster signals. Third-party readings of the 2026 core updates saw aggregation-model sites lose (Google gave no specifics; `seo-google-policy-baseline`): discount "list of Y for Z" pages with no primary value.
+- Topical fit beats authority. DR/DA is an obsolete primary filter: a DR-30 site with 5 years in your exact vertical beats a DR-80 generalist link farm, so check vertical history first. A 1 on topical fit is an automatic strike; off-topic high-DR links draw Google's reasonable-surfer discount and mixed-niche cluster signals. Third-party readings of the 2026 core updates saw aggregation-model sites lose (Google gave no specifics; verify rollout dates in the Search Status Dashboard): discount "list of Y for Z" pages with no primary value.
 - Manual qualification, every prospect. No batch submission or automated discovery-to-outreach pipelines; mass-submit directory tools are the fastest path to a manual action.
 - Intent test: would this link exist if SEO didn't? If not, it's a violation in waiting; Google's policy treats intent as the natural/unnatural line.
 - Toxic neighborhood is permanent. A site linking to spam (casino/pharma/foreign-language farms) is contaminated even if your page looks clean; penalty contagion is real.
@@ -57,7 +57,7 @@ Get concrete answers first; if unclear, stop and ask.
 2. Audience — who visits and what they search for.
 3. Existing link profile — rough count, top referring domains, past penalties (`site:[domain]`, Search Console if accessible).
 4. Brand mentions — `"[brand]" -site:[domain]`.
-5. Linkable assets — original data, tools, comprehensive guides, calculators. If none, flag that prospecting is uphill until one exists and recommend `seo-tool-discovery` in parallel.
+5. Linkable assets — original data, tools, comprehensive guides, calculators. If none, flag that prospecting is uphill until one exists and recommend evaluating a useful tool the site could build in parallel.
 
 #### Stage 2 — Generate Prospect Lists by Category (parallel)
 
@@ -79,7 +79,7 @@ Pages that exist to host links to good content.
 - Broken link building — find 404 outbound links on niche resource pages and roundups (free broken-link checker), pitch your URL as replacement.
 - Niche aggregators — Hacker News (tech), Product Hunt (products), Indie Hackers, Designer News, Lobsters, niche subreddits; usually nofollow but drive traffic and mentions.
 - Industry-specific directories — human-curated, one vertical (SaaS directories, lawyer directories per jurisdiction, dev-tool catalogs). NOT generic web directories.
-- Best-of listicles — `[topic] "best [thing]" 2026 OR 2025`; email the author a fit case. Start with lists cited in captured AI answers when those exist; `geo-source-actions` records what to check on each.
+- Best-of listicles — `[topic] "best [thing]" 2026 OR 2025`; email the author a fit case. Start with lists cited in captured AI answers when those exist; record each list's editorial criteria, last update and whether the product fits.
 
 ##### C. Earned via outreach (high effort, highest authority)
 
@@ -212,7 +212,7 @@ Quoted from Google's spam policies (updated 2026); kill-rules.
 - "Advertorials or native advertising where payment is received for articles that include links that pass ranking credit, or links with optimized anchor text in articles, guest posts, or press releases distributed on other sites"
 - "Low-quality directory or bookmark site links"; keyword-rich widget links; widely distributed footer/template links
 - "Forum comments with optimized links in the post or signature"
-- Manufactured "brand mentions" — Google's position on inauthentic mentions is logged in `seo-google-policy-baseline`. Engineer real mentions (genuine engagement, real expert presence, real product/data placements), not synthetic campaigns.
+- Manufactured "brand mentions" — Check Google's current spam policies before treating mentions as a tactic. Engineer real mentions (genuine engagement, real expert presence, real product/data placements), not synthetic campaigns.
 
 Allowed:
 - Paid links with `rel="sponsored"` or `rel="nofollow"` — "It's not a violation of our policies to have such links as long as they are qualified."
@@ -222,7 +222,7 @@ Allowed:
 
 ### AI-Search Citation Overlay (2026)
 
-- Google: AI Overviews and AI Mode use Search's ranking and spam systems; no special markup or `llms.txt` is needed (`seo-google-policy-baseline`). Organic quality and authority still decide eligibility.
+- Google: AI Overviews and AI Mode use Search's ranking and spam systems; no special markup or `llms.txt` is needed (Google Search Central, “AI features and your website”). Organic quality and authority still decide eligibility.
 - Forums and Reddit rank among the most-cited domains in several 2025–2026 studies, but shares vary widely by study, engine and month — cite a dated source or no number.
 - ChatGPT search uses third-party search providers (historically Bing) plus OpenAI's own crawler: allow `OAI-SearchBot` in robots.txt and submit sitemaps to Bing Webmaster Tools.
 - Clicks shrink on AI-answer queries: Pew (2025) saw traditional-result clicks fall from 15% to 8% of visits with an AI summary; Seer (2025) measured ~61% lower organic CTR on AIO queries.
@@ -254,9 +254,9 @@ Stage 3 sample:
 
 Output: 14 ranked priority prospects, outreach approach per category.
 
-### Example 2: Cosmetics e-commerce (continuing the prior skill's example)
+### Example 2: Cosmetics e-commerce
 
-Profile: inclusive shade-range foundation store; women 25–45 searching "foundation for [skin tone]"; 8 unlinked mentions, mostly beauty bloggers; assets: SKU database with hex codes (proprietary moat) and the Tone Matcher tool from the previous skill.
+Profile: inclusive shade-range foundation store; women 25–45 searching "foundation for [skin tone]"; 8 unlinked mentions, mostly beauty bloggers; assets: SKU database with hex codes (proprietary moat) and a shade-matching tool called Tone Matcher.
 
 Stage 2 (parallel): "foundation for [skin tone]" best-of lists, inclusive-beauty resource pages, `site:reddit.com r/MakeupAddiction "foundation match"`, unlinked `"acmebeauty"` mentions, beauty/lifestyle journalist requests, beauty directories (Beauty Independent, etc.), inclusive-beauty conference speaker pages.
 
@@ -271,7 +271,7 @@ User: "We have a new site, no content yet, and we want 100 backlinks in 30 days.
 Response (do not soften; the honest answer is the only useful one):
 > Stop. This fails for two reasons. 1) No linkable asset: nothing survives qualification, visitors hit a thin site and won't link, and any link that lands decays fast. 2) 100 links in 30 days on a new domain is a textbook link-scheme footprint: best case SpamBrain neutralizes them, worst case a manual action that takes months to recover from.
 >
-> Two honest paths. Slow (recommended for new domains): publish 3–5 substantial assets first (one a tool, see `seo-tool-discovery`), spend 30 days on reclamation + community presence, earn 5–15 high-fit links in month 1, compound from there. Fast (only if newsworthy): with unique data or a genuine PR hook, run coordinated digital PR via SOS / Qwoted / #JournoRequest; 10–30 quality links in 30 days IS realistic, but it needs a real story, not a request. "100 links" as the goal is the problem; pick a path and run the funnel against it.
+> Two honest paths. Slow (recommended for new domains): publish 3–5 substantial assets first (one a useful tool), spend 30 days on reclamation + community presence, earn 5–15 high-fit links in month 1, compound from there. Fast (only if newsworthy): with unique data or a genuine PR hook, run coordinated digital PR via SOS / Qwoted / #JournoRequest; 10–30 quality links in 30 days IS realistic, but it needs a real story, not a request. "100 links" as the goal is the problem; pick a path and run the funnel against it.
 
 ## References
 

@@ -28,7 +28,7 @@ rules:
 
 A link profile is a portfolio. The audit asks four questions: how many distinct authoritative voices vouch for the site, how natural does the anchor distribution look to an algorithm, how much penalty exposure is hiding in the long tail, and where do credible competitors get links that this site doesn't. The answer is a prioritized finding list — not a vanity count of "total backlinks." Raw inbound count has been an inferior signal since 2019; unique referring root domains, topical fit, and authentic-mention sources are what compound in 2026.
 
-Google's link spam policy (updated through 2026) still names paid links, link exchanges, automated links, and optimized-anchor links in guest posts and press releases. Core and spam update dates for 2026 and what Google did and didn't say about them are in `seo-google-policy-baseline`. The audit identifies risk patterns before they become algorithmic suppression or a manual action.
+Google's link spam policy (updated through 2026) still names paid links, link exchanges, automated links, and optimized-anchor links in guest posts and press releases. For 2026 core and spam updates, verify dates and Google's actual statements in the Search Status Dashboard; timing alone does not establish causation. The audit identifies risk patterns before they become algorithmic suppression or a manual action.
 
 ## Mental model
 
@@ -64,12 +64,12 @@ Run in one block. Free-path covers the 80% case; paid-tool data adds census-leve
 | 5 | Toxic-neighborhood exposure | Sample referring domains; check for casino/pharma/adult/foreign-language farms or sites that link to those | Critical per identified toxic referrer; disavow is rarely needed and only for the case in "Penalty and manual-action recovery" below |
 | 6 | Paid-link risk patterns | Look for: dofollow links from sites with "sponsored" / "advertorial" navigation, sites in known paid-link networks, niche-edit/link-insertion services | Critical per pattern detected — paid links without rel="sponsored" violate Google's link spam policy |
 | 7 | Velocity profile | Look for unnatural spikes — 50+ links in a week from disparate sources is fine ONCE on a newsworthy basis; sustained spikes trigger SpamBrain | Moderate if recent spike unexplained; Critical if pattern is ongoing |
-| 8 | Manufactured-mention signals | Look for bulk-purchased "brand mention" patterns — same wording across many sites, low-quality directories, AI-generated guest-post farm placements | Critical per pattern — Google's position on inauthentic mentions is logged in `seo-google-policy-baseline` |
+| 8 | Manufactured-mention signals | Look for bulk-purchased "brand mention" patterns — same wording across many sites, low-quality directories, AI-generated guest-post farm placements | Critical per pattern — check against Google's current spam policies |
 | 9 | Link gap vs niche competitors | Identify 3 same-niche same-DR-tier competitors; list referring domains they have and this site doesn't | Document as opportunity, not deficit; rank by topical fit × authority |
 | 10 | Community / forum presence | Reddit (relevant subreddits), Stack Exchange, niche forums — is the brand mentioned naturally and recently? | Moderate if absent in niches with active communities (forums take many SERP slots and AI-answer citations) |
 | 11 | Brand-mention trend | Brand search interest and web mentions — growing? Ahrefs (2025) found branded web mentions correlate more with AI Overview visibility than backlinks do (correlation, not cause) | Moderate if brand interest is flat/down while backlink count grows fast (suggests inorganic link-building) |
 | 12 | Unlinked-mention surface | Sites that mention the brand without linking — reclamation opportunity | Document as opportunity |
-| 13 | Site reputation policy exposure | Are inbound links from third-party sections of big publishers ("best [X] [year]" coupon/review folders)? Google may treat those sections separately and issue manual actions; the EEA exception is in `seo-google-policy-baseline` | Note as fragile, not durable authority |
+| 13 | Site reputation policy exposure | Are inbound links from third-party sections of big publishers ("best [X] [year]" coupon/review folders)? Google may treat those sections separately and issue manual actions; check the Search Central policy for the EEA exception, which depends on the searcher's location | Note as fragile, not durable authority |
 | 14 | Primary-source pass-through | Links from intermediary aggregator pages vs primary-source publications | Moderate if portfolio skews to aggregators |
 
 ### Severity matrix
@@ -106,7 +106,7 @@ Any of these without `rel="sponsored"` is a Critical finding. Google's policy te
 
 Run when the request mentions a penalty, a manual action or a disavow. Google's guidance (checked 2026-11-15):
 
-1. Open the Manual Actions report. No action listed means there is no manual action to recover from; a ranking drop then goes to `seo-traffic-drop-diagnosis`. Don't call an algorithmic loss a penalty.
+1. Open the Manual Actions report. No action listed means there is no manual action to recover from; for a ranking drop, compare affected periods and segments before attributing a cause. Don't call an algorithmic loss a penalty.
 2. If an unnatural-links action is listed, read which pattern it names (links to the site, or links from the site). For links to the site, export links from Search Console and list the violating ones.
 3. Ask the linking sites to remove the links or stop them passing PageRank. Record each request and reply. For links from the site, remove them or add `rel="nofollow"` or `rel="sponsored"`.
 4. Disavow only the links that could not be removed. Google says most sites don't need the tool, that Google can usually assess links without it, that it is for sites with many spammy links that caused or likely will cause a manual action, and that wrong use can hurt. Disavowing without trying removal can lead to rejection; don't disavow natural links. The file is a UTF-8 or ASCII text file, one URL or `domain:` entry per line, up to 100,000 lines and 2 MB; a new upload replaces the old list; it can take a few weeks to take effect.
@@ -124,7 +124,7 @@ Never claim "no toxic links found" — claim "no toxic links found in sample of 
 
 ### Output
 
-Use the report structure of the `seo-site-audit` skill. Every finding includes: severity, evidence (referring domain, anchor text, page context, capture date), why it matters, fix direction. Save as `seo-audit-[slug]-[YYYY-MM-DD].md` in working directory.
+Group findings under Critical, Moderate and Minor; list what's working, unverified checks and how to unblock them, and link-profile details separately. Every finding includes: severity, evidence (referring domain, anchor text, page context, capture date), why it matters, fix direction. Save as `seo-audit-[slug]-[YYYY-MM-DD].md` in working directory.
 
 ## Checklist
 
@@ -144,13 +144,7 @@ Use the report structure of the `seo-site-audit` skill. Every finding includes: 
 - [ ] Every finding cites concrete evidence (referring domain, anchor, page context, capture date)
 - [ ] Report saved to disk with timestamped filename
 
-## Composition / References
-
-Within-domain pairings:
-- Pairs with the sibling SEO skill that audits the structural / technical layer.
-- Pairs with the sibling SEO skill that audits on-page content quality.
-
-External authoritative sources:
+## References
 - [Google Search Console — Manual actions report](https://support.google.com/webmasters/answer/9044175)
 - [Google Search Console — Disavow links](https://support.google.com/webmasters/answer/2648487)
 - [Google Search Central — Link spam policy](https://developers.google.com/search/docs/essentials/spam-policies#link-spam)

@@ -97,8 +97,3 @@ Save to `analysis-[topic-slug].md` (and any chart or script) in the working dire
 - [ ] Key segments were checked before a direction was stated.
 - [ ] Causal language is absent unless a design supports it.
 - [ ] The chart type fits the question, and the saved image was opened and checked.
-
-## Composition / References
-
-- `analytical-report` covers turning the result into a formatted report.
-- `data-predictive-modeling` covers predictive and forecasting models.

@@ -92,5 +92,4 @@ Situations:
 
 ## Composition / References
 
-- The `home-rent-vs-buy` skill covers housing decisions, mortgages and tenant basics.
 - Sources named in the rules: NFPA, CPSC, EPA, FTC, NEC, Part P.

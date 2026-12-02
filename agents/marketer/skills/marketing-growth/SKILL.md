@@ -40,10 +40,10 @@ Fixing activation usually beats buying traffic, and retention sets the ceiling o
 
 - A PQL (product-qualified lead) needs both scores: product behavior (activation events, usage depth) and fit (ICP match). Behavior without fit is a free-tier tourist; fit without behavior is a cold lead. When the hybrid motion applies, PQLs crossing both thresholds route to sales.
 - A growth loop must output its own input: user-created content brings signups who create content; referred users refer. If the chain breaks, it is a channel, which is still fine, but plan its CAC.
-- Four lifecycle plays exist from day one, even with 50 customers: onboarding, adoption, renewal, win-back. Specify them here (trigger, audience, goal, success metric); building and sending the emails is separate email work, which the `marketing-email` skill covers.
-- Experiments follow the `marketing-experiments` skill: a sample-size check before they run. At low traffic, prefer bigger swings (pricing, onboarding redesign) over button tests that will never reach significance.
+- Four lifecycle plays exist from day one, even with 50 customers: onboarding, adoption, renewal, win-back. Specify them here (trigger, audience, goal, success metric); building and sending the emails is separate work.
+- Check whether traffic can support the required sample before running an experiment. At low traffic, prefer bigger swings (pricing, onboarding redesign) over button tests that will never reach significance.
 - Quantify churn cost before designing expansion: NRR below about 100% means retention plays outrank upsell plays.
-- Customer reviews, testimonials and advocacy requests use the `marketing-review-program` skill; confirm the activation milestone first.
+- Confirm the activation milestone before asking for customer reviews, testimonials or advocacy.
 - Pre-launch products are not a growth problem yet; growth work starts when users exist.
 
 ### Unit economics
@@ -100,9 +100,3 @@ Save as `growth-plan-[product].md`:
 - [ ] Each input to unit economics is labeled measured or assumed.
 - [ ] Projected lift is written as a hypothesis, not a promise.
 - [ ] Each experiment has a sample-size check and a review date.
-
-## Composition / References
-
-- `marketing-experiments` skill: sample sizes and kill rules.
-- `marketing-email` skill: builds the lifecycle plays specified here.
-- `marketing-review-program` skill: customer review and advocacy programs.

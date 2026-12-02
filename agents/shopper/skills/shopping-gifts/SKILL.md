@@ -99,5 +99,4 @@ User cannot be asked:
 
 ## Composition / References
 
-- `shopping-reviews` analyzes customer reviews of one chosen product once a candidate gift is picked.
 - Official safety and recall sources for children's items and food: link the current regulator page for the buyer's country.

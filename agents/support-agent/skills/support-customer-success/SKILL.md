@@ -111,7 +111,3 @@ Cancellation request:
 - [ ] Renewals are prepared at T-90 and the forecast uses the three honest buckets.
 - [ ] Expansion is proposed only for demonstrably healthy accounts.
 - [ ] No message was sent and no calendar hold created without approval.
-
-## Composition / References
-
-- `support-ticket-desk` covers reactive queue work: triage, replies and tickets.

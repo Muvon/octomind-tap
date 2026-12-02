@@ -50,7 +50,7 @@ Source for the option, ESPP and 83(b) rows: IRS Publication 525 (2025) and Topic
 - A yearly cap applies to options first exercisable: the part above $100,000 of share value at grant, per calendar year, is treated as an NSO (Treasury Regulation 1.422-4).
 - Exercise creates an AMT adjustment on Form 6251, line 2i, equal to the spread. Form 3921 arrives after an ISO exercise and carries the dates and values.
 - AMT paid because of an ISO spread can produce a minimum tax credit carried forward on Form 8801.
-- AMT exemption figures change yearly; take them from the `finance-tax-year-anchors` skill. For 2026 the exemption is $90,100 single and $140,200 joint, phased out from $500,000 and $1,000,000 of AMT income (IRS, 2025-10-09).
+- AMT exemption figures change yearly; verify them against the IRS release for that year. For 2026 the exemption is $90,100 single and $140,200 joint, phased out from $500,000 and $1,000,000 of AMT income (IRS, 2025-10-09).
 - Exercise-and-hold in a high-spread year is the classic AMT trap: tax is due on paper gain with no cash from a sale. Test the AMT effect with a draft return or software before exercising, not after.
 
 ### ESPP rules
@@ -94,7 +94,7 @@ Good: "Exercising ISOs creates no regular tax, but the spread (share value at ex
 
 - [ ] The grant type was read from the plan document or grant notice, not assumed.
 - [ ] Income, basis and holding-period start were stated for the user's type.
-- [ ] Thresholds were taken from a dated source (see the anchors skill) and the tax year named.
+- [ ] Thresholds were verified against a dated official source and the tax year named.
 - [ ] The RSU or ESPP basis correction on Form 8949 was mentioned where it applies.
 - [ ] Any 30-day or exercise-window deadline was named with its start date.
 - [ ] The answer ends with the question list for a CPA or Enrolled Agent.
@@ -107,4 +107,3 @@ Good: "Exercising ISOs creates no regular tax, but the spread (share value at ex
 - IRS Publication 15, supplemental wages: https://www.irs.gov/publications/p15
 - Treasury Regulation 1.422-4, ISO $100,000 limit: https://www.law.cornell.edu/cfr/text/26/1.422-4
 - Internal Revenue Code section 423, ESPP: https://www.law.cornell.edu/uscode/text/26/423
-- Same-domain companions: `finance-tax-year-anchors` skill.

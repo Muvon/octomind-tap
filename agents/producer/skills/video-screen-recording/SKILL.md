@@ -19,7 +19,7 @@ rules:
 
 This skill records a product demo of a live web app without a person at the screen. The agent walks the app in the browser, writes the flow as a short scenario file, and runs that file in the same browser with one tool call. The browser records itself: a visible cursor, optional chapter cards, zooms onto a detail, callouts, blurred personal data. The call returns the start time of every step, so voiceover and captions can be aligned to the video.
 
-It replaces a hand recording of the screen, which cannot be repeated when the interface changes. It covers a live web interface and, with `vhs`, a terminal. It does not make motion graphics or fake interfaces (`video-motion-graphics`), and the video has no audio.
+It replaces a hand recording of the screen, which cannot be repeated when the interface changes. It covers a live web interface and, with `vhs`, a terminal. It does not make motion graphics or fake interfaces, and the video has no audio.
 
 ## Mental model
 
@@ -45,7 +45,7 @@ confirm app, demo account, seed data
 4. Run it: pass the scenario file path to the browser tool that runs Playwright code. The call returns `{ video, duration_s, steps }`. Save that JSON as `raw/demo.steps.json`. On an error the call names the failing line: fix the scenario and run it again, and do not patch a bad take.
 5. Look. Extract frames at the step times (`ffmpeg -ss 5.0 -i raw/demo.webm -frames:v 1 check-5.0.png`) and open them: right page, right state, text readable, cursor visible, nothing private, no banner in the way. Re-record until they are right; a take costs seconds.
 6. Convert: `ffmpeg -i raw/demo.webm -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart raw/demo.mp4`. `ffprobe -v error -show_entries stream=codec_name,pix_fmt,width,height,r_frame_rate:format=duration raw/demo.mp4` should show h264, yuv420p, the size asked for, and a duration close to `duration_s`.
-7. Hand off the MP4 and `demo.steps.json`: `video-explainers` for cutaways inside an explainer, `video-editing` for trims and the mix, `video-captions` once the voiceover is final.
+7. Hand off the MP4 and `demo.steps.json` to the edit for cutaway timing, trims and mix. Caption only once the voiceover is final.
 
 Stop and report, never bypass: a login the person has not done, a CAPTCHA, a payment, or a page that asks for a real person's data.
 
@@ -190,10 +190,6 @@ Good: the scenario file above, run with one call. It returns:
 
 ## Composition / References
 
-- `video-explainers` — the explainer workflow that uses the recording as cutaways.
-- `video-editing` — trims, mix and final encode.
-- `video-captions` — captions after the voiceover is final.
-- `video-motion-graphics` — animated graphics that a recording cannot show.
 - [Playwright screencast API](https://playwright.dev/docs/api/class-screencast)
 - [Playwright MCP: running code and recording video](https://playwright.dev/mcp/tools/video)
 - [Wistia: engagement graph learnings](https://wistia.com/learn/marketing/engagement-graph-learnings)

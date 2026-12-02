@@ -17,7 +17,7 @@ A manifest is `capabilities` plus exactly one `[[roles]]`. Capabilities decide t
 
 There is one agent per field of work, for example `developer`, `writer` or `lawyer`. Its directory `agents/<ns>/` is the namespace `<ns>`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. The agent does that field's work itself. Its prompt is short: the role, the scope, the working method every task in the field shares, the guards, and the output conventions.
 
-A specialty is a procedure for one kind of task inside the field, such as QA test planning or contract review for one jurisdiction. It is a skill, not a second agent. A skill only that namespace uses is an owned skill at `agents/<ns>/skills/<skill>/SKILL.md`, bound to the namespace by location (the base agent and every variant get it) with no `domains:` line; a skill two or more namespaces use is a shared skill at `skills/<skill>/SKILL.md` whose `domains:` names them. The skill loads when the user's message matches its `rules:`, when a workflow step lists it in `skills`, or when it is preloaded from the environment or by hand. A tool that only one specialty needs is declared by that skill through `capabilities:`, not by the agent. Load `tap-skill-authoring` to write one.
+A specialty is a procedure for one kind of task inside the field, such as QA test planning or contract review for one jurisdiction. It is a skill, not a second agent. A skill only that namespace uses is an owned skill at `agents/<ns>/skills/<skill>/SKILL.md`, bound to the namespace by location (the base agent and every variant get it) with no `domains:` line; a skill two or more namespaces use is a shared skill at `skills/<skill>/SKILL.md` whose `domains:` names them. The skill loads when the user's message matches its `rules:`, when a workflow step lists it in `skills`, or when it is preloaded from the environment or by hand. A tool that only one specialty needs is declared by that skill through `capabilities:`, not by the agent.
 
 A variant (`agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`) is the exception. Octomind supports it, this tap's lint rejects it, and a private tap may use it. Make one only when a skill cannot do the job: the agent needs its own system prompt and identity, capability set, model, or safety rules. Extra instructions or extra tools are a skill. The full statement is in ARCHITECTURE.md, "Namespaces, base agents, variants, and skills".
 
@@ -109,21 +109,21 @@ You may hand a task only to the agents your `# Uses:` header declares.
 Give the other agent a self-contained brief with the requested deliverable, verified evidence, constraints and acceptance checks.
 ```
 
-### Tone for current models
+### Tone
 
-Current Claude models follow instructions precisely, so language written to stop under-triggering over-triggers: dial it back, and say explicitly what you want, because a vague request gets a literal reading.
+State the condition and action directly, without depending on a particular provider's response to emphasis.
 
 - `CRITICAL: YOU MUST use tool X when …` → `Use tool X when …`
 - `🚨 HARD RULES` + stacked `NEVER` bullets → `<critical>` with plain `Don't …` / `Do …`
 - `If in doubt, use X` → state when X applies
 - "Suggest changes" when you mean edits → "Make the changes"
 
-Reserve all-caps for one or two genuine safety hard-stops (`Never force-push to main`). Substance test: lowercase the line; if it still makes sense, keep it soft. More detail: `agents/assistant/skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`.
+Reserve all-caps for one or two genuine safety hard-stops (`Never force-push to main`). Substance test: lowercase the line; if it still makes sense, keep it soft.
 
 ### Token and markdown discipline
 
 - Target 200–1000 words. `lint-manifests.sh` warns above 1500 (`SYSTEM_LENGTH_WARN`) and fails above 3000 (`SYSTEM_TOO_LONG`).
-- No reference documentation (CLI listings, config schemas, API tables) in `system` — move it to a skill and name the skill.
+- No reference documentation (CLI listings, config schemas, API tables) in `system` — put it in a skill. State the baseline check in the role and leave optional discovery to Octomind.
 - The XML tag is the structure: no `#`/`##` headers, `###` only when a block has two or more genuine sub-areas, no bold, no `---` separators.
 - Keep tables, code fences, and numbered lists — they carry structure.
 
@@ -158,7 +158,7 @@ Medical, legal, and financial agents state their limits plainly in `<critical>` 
 
 ### Multi-step pipelines
 
-Manifests do not define pipelines. Multi-step orchestration is the external `octomind workflow <file.toml>` CLI (sequential, parallel, loop, conditional, graph); load the `octomind-workflow` skill for its syntax. `[[commands]]` exists only in a user's local config, delegating to a role via `command = "octomind acp <role>"`.
+Manifests do not define pipelines. Multi-step orchestration is the external `octomind workflow <file.toml>` CLI (sequential, parallel, loop, conditional, graph). `[[commands]]` exists only in a user's local config, delegating to a role via `command = "octomind acp <role>"`.
 
 ## Examples
 
@@ -246,4 +246,3 @@ The system prompt is cacheable again and lint passes.
 - `agents/developer/default.toml` — execution-protocol reference
 - `bin/load <name>` — print the merged manifest
 - `agents/assistant/skills/prompt-engineering/SKILL.md` — prompt theory across agents and skills
-- [Anthropic prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)

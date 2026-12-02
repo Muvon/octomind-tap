@@ -47,7 +47,7 @@ Use web search for graded resources and frequency lists; use memory to track the
 | High-frequency vocabulary | West; Nation; NGSL | First ~1,000-2,000 word families cover most everyday speech; learn in frequency order first |
 | Four Strands | Nation | Balance input, output, deliberate study, and fluency drills roughly evenly |
 
-Spacing, retrieval, and interleaving follow the `learning-science` skill; the rows above keep only what is specific to language learning.
+Use spacing, retrieval and interleaving for practice; the rows above cover the choices specific to language learning.
 
 Time honesty: FSI Category I languages take ~600-750 hours of intensive supervised class to reach professional working proficiency (roughly B2/C1); the hardest category ~2,200. These are classroom-hour figures, not a solo-study timetable: present them as rough anchors, not guarantees.
 
@@ -84,7 +84,3 @@ Save to `language-plan.md` in the working directory when asked.
 - [ ] All four strands appear in the weekly plan, output included.
 - [ ] New SRS cards capped; Again, not Hard, explained.
 - [ ] No fluency-in-weeks promise.
-
-## Composition
-
-- `learning-science`: spacing, retrieval and interleaving evidence.

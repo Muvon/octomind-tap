@@ -42,4 +42,4 @@ Show at least one concrete bad-to-good transformation for non-trivial rules.
 
 ## Composition / References
 
-- Link authoritative specifications and same-domain companion skills.
+- Point to supporting material when needed. Describe the decision itself; Octomind matches skills to user intent, not to names listed in prompt prose.

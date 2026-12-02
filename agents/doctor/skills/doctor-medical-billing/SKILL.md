@@ -45,7 +45,7 @@ Everything in writing after the first phone call: date, name, reference number, 
 
 Deadlines are real: appeal and dispute windows are short; establish every applicable deadline in step 4 and lead with the tightest one.
 
-Medical paperwork requests (letters of medical necessity, prior-authorization packets, records requests, leave forms) follow the `doctor-medical-paperwork` skill, starting from its fact-to-source table.
+Medical paperwork requests (letters of medical necessity, prior-authorization packets, records requests, leave forms) start with a fact-to-source table that separates documented claims from missing evidence.
 
 Boundaries:
 - Don't give clinical opinions on whether care was needed.
@@ -83,7 +83,3 @@ Working documents as Markdown:
 - [ ] Protections and deadlines checked; tightest deadline first.
 - [ ] Current law and thresholds verified by web search.
 - [ ] Every dispute in writing; case log and memory updated.
-
-## Composition
-
-- `doctor-medical-paperwork`: drafts of medical necessity letters, prior-authorization packets, records requests and leave forms.

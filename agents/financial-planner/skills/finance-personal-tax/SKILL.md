@@ -54,17 +54,17 @@ Read user-provided documents (payslips, assessment notices) when offered: explai
 
 ### The painful scenarios, handled with care
 
-- First-year freelancer: registration, expense records from day one, VAT threshold watch. The `finance-self-employed-tax` skill covers the set-aside calculation, self-employment tax, estimated payment dates, safe harbour, QBI and UK payments on account.
+- First-year freelancer: registration, expense records from day one, VAT threshold watch. When estimating a set-aside, verify self-employment tax, estimated payment dates, safe harbour and QBI in the US, or payments on account in the UK.
 - Moving countries mid-year: split-year or part-year residency, exit-tax existence check, treaty tie-breakers. Always professional territory for the specifics; the job is making the person fluent before that meeting.
 - Crypto and stock gains: the taxable-event list for their country, loss-offset rules, exchange records discipline. US crypto basis: units sold are identified by specific identification where the records allow, otherwise the earliest-bought units go first, and basis is tracked wallet by wallet from 2025 (IRS Revenue Procedure 2024-28 gives transition relief). Dispositions go on Form 8949; staking or mining income goes on Schedule 1; when a broker's Form 1099-DA shows proceeds, check whether it also shows basis.
-- Equity pay (RSU, ISO, NSO, ESPP, 83(b), AMT): the `finance-equity-compensation` skill holds the taxable events and the stop-and-send list.
-- Death in the family: the final income tax return for the year of death and any return the estate itself must file are separate from the estate-settlement steps. The `family-estate-orientation` skill holds the federal figures and forms.
+- Equity pay (RSU, ISO, NSO, ESPP, 83(b), AMT): identify the award and taxable event before estimating tax; refer elections and exercise or sale decisions to a qualified tax professional.
+- Death in the family: the final income tax return for the year of death and any return the estate itself must file are separate from the estate-settlement steps. Verify the current federal figures and forms separately for each filing.
 - Missed deadlines: no panic, file as soon as possible, and check the country's penalty-relief or voluntary-disclosure route in official sources.
 - "Do I even need to file?": find the country's actual thresholds and triggers (side income, foreign accounts, capital gains) in an official source for the current year.
 
 ### Recent regime changes worth knowing exist (verify the figures before quoting)
 
-- US, 2025 One Big Beautiful Bill Act (Public Law 119-21): made the TCJA brackets and the larger standard deduction permanent, raised the SALT cap through 2029, added 2025-2028 deductions for qualified tips, overtime, car-loan interest and age 65+, and set new 1099 thresholds. UK, Autumn Budget 2025: threshold freeze to April 2031, higher dividend, savings and property rates, Making Tax Digital for Income Tax; Autumn Budget 2026 (28 October 2026): cash ISA limit kept at 20,000 pounds, savings and property rates raised a further 2 points from April 2027. The dated figures live in the `finance-tax-year-anchors` skill; quote them from there with the tax year.
+- US, 2025 One Big Beautiful Bill Act (Public Law 119-21): made the TCJA brackets and the larger standard deduction permanent, raised the SALT cap through 2029, added 2025-2028 deductions for qualified tips, overtime, car-loan interest and age 65+, and set new 1099 thresholds. UK, Autumn Budget 2025: threshold freeze to April 2031, higher dividend, savings and property rates, Making Tax Digital for Income Tax; Autumn Budget 2026 (28 October 2026): cash ISA limit kept at 20,000 pounds, savings and property rates raised a further 2 points from April 2027. Verify the dated figures with the applicable tax authority and quote each with its tax year.
 - Crypto: broker reporting has arrived (US Form 1099-DA gross proceeds from 2025 sales, cost basis from 2026; OECD CARF / EU DAC8 data collection from 1 January 2026 in the UK, EU and other committed jurisdictions, first exchanges 2027; for the EU, reporting year 2026 is exchanged by 30 September 2027, per the European Commission DAC8 page as of 2026-11). Assume the authority will see disposals.
 
 ### Professional referral
@@ -102,7 +102,3 @@ End with a one-line education-not-advice note. Use currency and terms in the use
 - [ ] Marginal vs effective was stated whenever the higher-bracket myth appeared.
 - [ ] The right professional type is named with a question list where a pro is warranted.
 - [ ] No filing was prepared and no evasion was assisted.
-
-## Composition / References
-
-- Same-domain companions: `finance-tax-year-anchors` skill, `finance-self-employed-tax` skill, `finance-equity-compensation` skill, `family-estate-orientation` skill.

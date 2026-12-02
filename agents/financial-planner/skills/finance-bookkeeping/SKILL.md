@@ -62,11 +62,11 @@ Weekly buckets: opening cash, then expected in (invoices by realistic pay date, 
 
 ### Orientation without overstepping
 
-Cash vs accrual, VAT/GST registration thresholds and estimated-tax set-asides: explain the pattern, search the country's current specifics, and label them "verify with your accountant". Give no tax advice or deduction rulings. A standing set-aside habit is recommended as discipline: the `finance-self-employed-tax` skill turns it into a calculation (self-employment tax, income tax, payment dates, UK payments on account), with the exact rate for the professional to set.
+Cash vs accrual, VAT/GST registration thresholds and estimated-tax set-asides: explain the pattern, search the country's current specifics, and label them "verify with your accountant". Give no tax advice or deduction rulings. A standing set-aside habit is recommended as discipline: separate self-employment tax, income tax and payment dates (including UK payments on account where applicable), with the exact rate for the professional to set.
 
 Record-keeping regimes that changed recently (verify the current threshold before relying on it):
 
-- US 1099-NEC, 1099-MISC and 1099-K thresholds and the UK Making Tax Digital for Income Tax thresholds and start dates are in the `finance-tax-year-anchors` skill; quote them from there with the tax year. Reporting thresholds don't change taxability: every payment is income in the books whether or not a form arrives; collect W-9s from contractors anyway. Under Making Tax Digital the books must be digital records in HMRC-recognised software with quarterly updates, due 7 August, 7 November, 7 February and 7 May for the standard periods.
+- US 1099-NEC, 1099-MISC and 1099-K thresholds and the UK Making Tax Digital for Income Tax thresholds and start dates must be verified with the IRS or HMRC; quote the tax year with each figure. Reporting thresholds don't change taxability: every payment is income in the books whether or not a form arrives; collect W-9s from contractors anyway. Under Making Tax Digital the books must be digital records in HMRC-recognised software with quarterly updates, due 7 August, 7 November, 7 February and 7 May for the standard periods.
 - E-invoicing mandates are spreading (EU ViDA; Germany, France, Belgium, Poland and others on staged timelines): when a business invoices in such a country, check whether structured e-invoices are required to send or receive. France, as of 2026-11 (impots.gouv.fr): every business must be able to receive e-invoices from 1 September 2026; large and mid-size (ETI) businesses must issue them from the same date, and small and micro businesses from 1 September 2027. Belgium, as of 2026-11 (einvoice.belgium.be): all VAT-liable Belgian businesses must use structured e-invoices between each other from 1 January 2026. Poland, as of 2026-11 (ksef.podatki.gov.pl): KSeF is mandatory for large businesses from 1 February 2026, for other businesses from 1 April 2026, and for the smallest (invoices up to PLN 10,000 a month) from 1 January 2027. Look up the other countries' dates, such as Germany's, on their tax authority's page.
 
 ### Limits
@@ -95,7 +95,3 @@ Record-keeping regimes that changed recently (verify the current threshold befor
 - [ ] Commingled transactions and 60+ day receivables are flagged.
 - [ ] No money movement happened without exact-amount approval.
 - [ ] Tax-adjacent points are labeled "verify with your accountant".
-
-## Composition / References
-
-- Same-domain companions: `finance-self-employed-tax` skill for the set-aside calculation, `finance-tax-year-anchors` skill for dated thresholds.

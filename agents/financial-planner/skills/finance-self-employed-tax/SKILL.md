@@ -66,7 +66,7 @@ The set-aside is the sum of the first two bills divided by profit, not a fixed p
 1. Net profit (income minus ordinary business expenses).
 2. SE tax = profit times the Schedule SE factor times 15.3% (up to the wage base for the Social Security part).
 3. Income tax base = profit minus half of SE tax minus the standard or itemized deduction minus QBI deduction (if eligible).
-4. Income tax on that base from the year's bracket table (use the `finance-tax-year-anchors` skill for the deduction).
+4. Income tax on that base from the year's bracket table (verify the deduction for that tax year with the IRS).
 5. Add state tax.
 6. Set-aside rate = (2 + 4 + 5) divided by profit. Round up; reconcile each quarter.
 
@@ -74,7 +74,7 @@ Illustration (2026 rates, below the wage base, no QBI, no state): profit $80,000
 
 ### Information returns
 
-- 1099-NEC and 1099-MISC reporting starts at $2,000 for payments made in 2026; 1099-K starts above $20,000 and 200 transactions on third-party networks (see the anchors skill). The threshold limits forms, not taxability: every dollar of income counts.
+- 1099-NEC and 1099-MISC reporting starts at $2,000 for payments made in 2026; 1099-K starts above $20,000 and 200 transactions on third-party networks (verify with the IRS for the tax year). The threshold limits forms, not taxability: every dollar of income counts.
 
 ### UK: payments on account
 
@@ -83,8 +83,8 @@ Illustration (2026 rates, below the wage base, no QBI, no state): profit $80,000
 - The balancing payment is the total owed minus the payments on account, due by midnight on 31 January after the tax year. It can include capital gains tax.
 - A drop in profit can justify reducing the payments through the online account or form SA303; if the final bill is higher than expected, interest runs on the difference.
 - The first year includes a 31 January bill that is the first-year tax plus the first payment on account, so the cash needed is about 150% of the first-year tax. Plan for that bill before the first return.
-- Making Tax Digital for Income Tax changes how records and updates are sent, not how payments on account work. Thresholds and dates are in the anchors skill.
-- Class 4 and Class 2 rates and the income tax bands are in the anchors skill under UK, 2026-27.
+- Making Tax Digital for Income Tax changes how records and updates are sent, not how payments on account work. Verify the thresholds and effective dates with HMRC for the tax year.
+- Verify Class 4 and Class 2 rates and income tax bands for the relevant UK tax year against current official guidance.
 
 ### Other countries
 
@@ -102,7 +102,7 @@ Good: "For a US freelancer with $80,000 net profit in 2026, SE tax is about $11,
 - [ ] SE tax (or Class 4) and income tax were computed separately and then added.
 - [ ] Payment dates were given with the year, plus the safe-harbor choice.
 - [ ] A first-year UK taxpayer was warned about the 150% January bill.
-- [ ] Figures that change yearly came from the anchors skill or a dated authority page.
+- [ ] Figures that change yearly were verified against a dated authority page for the relevant tax year.
 - [ ] The answer ends with the questions to bring to a CPA, Enrolled Agent or accountant.
 
 ## References
@@ -112,4 +112,3 @@ Good: "For a US freelancer with $80,000 net profit in 2026, SE tax is about $11,
 - IRS self-employment tax: https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes
 - IRS qualified business income deduction: https://www.irs.gov/newsroom/qualified-business-income-deduction
 - gov.uk payments on account: https://www.gov.uk/understand-self-assessment-bill/payments-on-account
-- Same-domain companions: `finance-tax-year-anchors` skill.

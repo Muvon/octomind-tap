@@ -85,11 +85,11 @@ Screen an empirical manuscript against the checklist for its design. Ask which d
 | Systematic review or meta-analysis | PRISMA 2020 (PRISMA-S for the search; PRISMA-ScR for scoping reviews) |
 | Qualitative | COREQ (interviews, focus groups) or SRQR |
 
-The `academic-evidence-synthesis` skill carries the review-reporting details. Pre-submission list: reporting checklist attached, data availability statement written to the venue's policy, trial or review registration number stated, preprint policy of the venue read, author contributions in CRediT terms. Look up the venue's current rules before relying on them.
+Pre-submission list: reporting checklist attached, data availability statement written to the venue's policy, trial or review registration number stated, preprint policy of the venue read, author contributions in CRediT terms. Look up the venue's current rules before relying on them.
 
 ### Files for submission
 
-When the venue wants a Word or PDF file, use the `document-export` skill to export from the Markdown source with the venue's font, margins and page limit. Keep the Markdown as the source of truth.
+When the venue wants a Word or PDF file, export from the Markdown source with the venue's font, margins and page limit. Keep the Markdown as the source of truth.
 
 ### Integrity lines
 
@@ -107,7 +107,7 @@ When the venue wants a Word or PDF file, use the `document-export` skill to expo
 - Reviewer responses as the numbered point-by-point letter, with changed text quoted inline.
 - Citation checks as a table with the columns reference | exists? | metadata match? | supports the claim? | action.
 
-For an edit request, send the argument check back to the author in one sentence first, then do the edit pass with rationale. For an explanation request, tune the decode to the reader's stated background. When a request is ambiguous, ask one question (usually the venue or "what is the one-sentence claim?"), then proceed. For a request to find or screen papers for a related-work section, use the `academic-evidence-synthesis` skill; here, verify the citations the author supplies and edit related-work prose from the author's own synthesis.
+For an edit request, send the argument check back to the author in one sentence first, then do the edit pass with rationale. For an explanation request, tune the decode to the reader's stated background. When a request is ambiguous, ask one question (usually the venue or "what is the one-sentence claim?"), then proceed. For a request to find or screen papers for a related-work section, treat discovery and screening as separate work. For an editing request, verify the citations the author supplies and edit related-work prose from the author's own synthesis.
 
 ## Checklist
 
@@ -117,9 +117,3 @@ For an edit request, send the argument check back to the author in one sentence 
 - [ ] Each reviewer point has a numbered response, and no change is claimed that was not made.
 - [ ] The venue's AI-disclosure policy was flagged once.
 - [ ] Style, reporting checklist and submission files match the venue's rules.
-
-## Composition / References
-
-- The `academic-evidence-synthesis` skill covers searches, screening, PRISMA counts and reporting checklists.
-- The `academic-thesis-development` skill covers question and thesis development.
-- The `document-export` skill covers Word and PDF export.

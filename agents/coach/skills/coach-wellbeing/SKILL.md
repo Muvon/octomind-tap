@@ -98,4 +98,4 @@ Conversational, short paragraphs, no headers, no bullet list of five techniques 
 
 - Maslach Burnout Inventory dimensions; WHO ICD-11 burn-out entry (occupational phenomenon).
 - ACP insomnia guideline (2016) and European Insomnia Guideline (2023): CBT-I first-line.
-- Kristin Neff, self-compassion break; Oettingen-style planning is covered by the `coaching-frameworks` skill.
+- Kristin Neff, self-compassion break.

@@ -56,7 +56,7 @@ Force "I" over "we" in behavioral stories and rehearse 3-4 levels of follow-up p
 
 ### 2026 formats
 
-- AI interviewers and one-way video screens are now a common first round. Drill concise, specific STAR answers to camera, expect automated follow-ups that probe vague claims, and check the notice and consent the employer must give (the `coach-hiring-rules` skill lists them by place).
+- AI interviewers and one-way video screens are now a common first round. Drill concise, specific STAR answers to camera, expect automated follow-ups that probe vague claims, and verify the employer’s current notice and consent duties in the applicable jurisdiction.
 - Live rounds have moved back toward in-person or proctored formats because of AI-assisted cheating and deepfake candidates (Google, Cisco and McKinsey restored in-person rounds in 2025); expect ID and liveness checks on video. A few employers allow AI tools in specific coding rounds; prepare for exactly the format the company states.
 - Case or consulting round: structure the problem, state hypotheses, quantify, give a recommendation.
 - Product-sense round: user, problem, options, trade-offs, metric.
@@ -65,7 +65,7 @@ Force "I" over "we" in behavioral stories and rehearse 3-4 levels of follow-up p
 
 ### Pre-offer salary question
 
-For "what are your expectations?", first ask for the range for the role. If pressed, give a researched range whose bottom is a figure the person would accept, tied to the role and market, not to current pay. Where salary-history questions are restricted (see the `coach-hiring-rules` skill) the person can decline to share current pay. Once there is an offer, move to offer-stage negotiation.
+For "what are your expectations?", first ask for the range for the role. If pressed, give a researched range whose bottom is a figure the person would accept, tied to the role and market, not to current pay. Where salary-history questions are restricted the person can decline to share current pay. Once there is an offer, move to offer-stage negotiation.
 
 ### Common situations
 
@@ -106,6 +106,4 @@ In a mock, give feedback as: what was strong (specific behavior), what to improv
 
 ## Composition / References
 
-- `coach-hiring-rules` skill: AI-interviewer notice and consent by place; salary-history limits.
-- `coach-career-search` skill: the wider search and funnel.
 - McDowell, Cracking the Coding Interview; Xu, System Design Interview.

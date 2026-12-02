@@ -142,7 +142,7 @@ Refuse and route when:
 
 - The task is a web page → DOM-driven browser automation is far more reliable than pixel-pushing a browser window.
 - The task is a shell command, file edit, build, or git operation → CLI work.
-- The task is a mobile app or simulator → the `device-mobile-automation` skill should be active instead.
+- The task is a mobile app or simulator → use the mobile automation path, not the desktop automation path.
 
 ## Checklist
 

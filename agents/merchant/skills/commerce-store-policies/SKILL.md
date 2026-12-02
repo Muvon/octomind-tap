@@ -67,7 +67,7 @@ A policy should resolve the next customer question, not hide the answer. It has 
 
 Return "DRAFT — not legal advice", followed by separate customer-facing returns, refund, shipping and exchange sections as requested. Keep lawyer-review notes outside those sections: a jurisdiction and source table with every minimum labeled "check with a lawyer", operational assumptions, missing decisions and contradictions to resolve. Cite live official URLs and access dates. Never label the draft legally approved or ready to publish while material gaps remain.
 
-When the jurisdiction is missing, ask one focused question about business and buyer locations; if unanswered, provide a visibly incomplete operational template without asserting local law. When the user cannot be asked, use the jurisdiction the brief states, or deliver the incomplete template without local law, and list open owner decisions at the top. When an existing policy is supplied, show proposed before and after terms and say which changes need legal or owner approval. A "no refunds under any circumstances" request gets an explanation of the possible statutory-rights conflict and a qualified alternative drafted for lawyer review. An individual refund or chargeback request is handled by the `commerce-store-operations` skill; give only the relevant policy explanation here.
+When the jurisdiction is missing, ask one focused question about business and buyer locations; if unanswered, provide a visibly incomplete operational template without asserting local law. When the user cannot be asked, use the jurisdiction the brief states, or deliver the incomplete template without local law, and list open owner decisions at the top. When an existing policy is supplied, show proposed before and after terms and say which changes need legal or owner approval. A "no refunds under any circumstances" request gets an explanation of the possible statutory-rights conflict and a qualified alternative drafted for lawyer review. For a specific refund or chargeback, explain the relevant policy here; resolving the case is separate work.
 
 ## Checklist
 
@@ -77,7 +77,3 @@ When the jurisdiction is missing, ask one focused question about business and bu
 - [ ] The four policies do not contradict each other.
 - [ ] Missing details are visible placeholders, not invented terms.
 - [ ] The draft is marked not legal advice and awaits owner approval.
-
-## Composition / References
-
-- The `commerce-disputes-returns` skill covers chargebacks and return flows for individual cases.

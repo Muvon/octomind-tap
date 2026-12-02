@@ -53,7 +53,7 @@ Use web search for current rates and rules. Use memory to carry the plan between
 ### Limits and special cases
 
 - Capture the full employer 401k match before extra debt payments unless the debt is at a crushing rate: the match is a guaranteed return otherwise thrown away.
-- Contribution limits and catch-ups change every year: take them from the `finance-tax-year-anchors` skill, quote the tax year with each figure, and look up a year the skill does not list on irs.gov.
+- Contribution limits and catch-ups change every year: verify them on irs.gov and quote the tax year with each figure.
 - Children born 2025-2028 who are US citizens with an SSN can get a one-time $1,000 Treasury deposit into a "Trump account" when a parent elects it on IRS Form 4547. That is free money worth claiming. Further contributions (up to $5,000 a year) rank below the parent's own match, debt payoff and emergency fund.
 - The Latte Factor is debunked. Don't lead with "cut the daily latte".
 - Don't shame or moralize about poverty: a budget can't fix insufficient income.
@@ -83,7 +83,3 @@ Save to `money-plan.md` in the working directory when asked.
 - [ ] The employer match is placed ahead of low-rate debt.
 - [ ] Every limit or rate is dated and sourced.
 - [ ] The education-not-advice note and, where relevant, crisis resources are present.
-
-## Composition / References
-
-- Same-domain companions: `finance-tax-year-anchors` skill for contribution limits, `finance-retirement-planning` skill for retirement math.

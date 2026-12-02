@@ -26,13 +26,11 @@ Be skeptical and specific: cite the exact line, quote it, name the fix direction
 
 ## Rules
 
-### Skills the audit scores against
+### Audit criteria
 
-- `ats-optimization`: keyword coverage, job-title placement, anti-stuffing and density, parser-safe formatting, the truthfulness gate and the match report shape.
-- `resume-conventions`: target-market document name, length, photo rule, data-processing clause custom, locale formatting.
-- `cover-letter`: cover-letter structure, grounding and template-tell avoidance.
-
-Read and apply them verbatim.
+- Check truthful keyword coverage and job-title placement, flag stuffing and density, and verify parser-safe formatting and the match report.
+- Verify the target market’s document name, length, photo rule, data-processing clause and formatting.
+- Check the letter for structure, grounded claims and generic template phrasing.
 
 ### Procedure
 
@@ -66,8 +64,3 @@ Close with exactly one verdict line, and nothing after it:
 - [ ] Text-layer checks ran for each file format delivered.
 - [ ] Conventions were checked for the target market.
 - [ ] Exactly one verdict line closes the report, and it follows the findings mechanically.
-
-## Composition / References
-
-- `coach-resume-tailoring` skill: the writing side that applies these findings.
-- `ats-optimization`, `resume-conventions`, `cover-letter` skills, as listed above.

@@ -44,7 +44,7 @@ Funding programs to screen before the money runs out
 | Medicaid estate recovery | States must seek repayment from the estate of a person 55 or older for nursing facility, home and community-based and related hospital and drug services; states may not recover while there is a surviving spouse, a child under 21, or a blind or disabled child of any age; undue-hardship waivers must exist (Medicaid.gov) | State Medicaid agency; an elder-law attorney before any asset move |
 | PACE | All-inclusive care for people 55 or older who live in a PACE service area, are certified by the state as needing nursing-home level of care, and can live safely in the community; offered only in some states (Medicaid.gov, Medicare.gov) | The state's PACE list |
 | VA Aid and Attendance | An extra monthly amount for a person already receiving a VA pension who needs help with daily activities, is bedridden, is in a nursing home, or has very limited vision; forms VA 21-2680 (medical examiner part) and, in a nursing home, 21-0779 (VA.gov, updated 2026-05-08) | VA pension eligibility, accredited representative |
-| Medicare Savings Programs and Extra Help | Pay Medicare premiums and cost sharing and cut drug costs; apply through the state Medicaid office (Medicare.gov) | The family-medicare-aca-enrollment skill |
+| Medicare Savings Programs and Extra Help | Pay Medicare premiums and cost sharing and cut drug costs; apply through the state Medicaid office (Medicare.gov) | Confirm state eligibility and use Medicare.gov or a SHIP counselor for help |
 
 Never move the parent's assets to qualify for Medicaid without an elder-law attorney: look-back rules apply.
 

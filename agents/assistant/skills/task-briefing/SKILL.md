@@ -185,7 +185,6 @@ Assumptions: draft only, publishing needs the user's approval (mine).
 ## Composition / References
 
 - `reference/deliverable-checklists.md` — outcome-changing slots, safe defaults, and user-only facts per deliverable form
-- `prompt-engineering` — prompt theory for when the brief itself becomes a system prompt
 - What Prompts Don't Say (Yang et al., Findings of ACL 2026) — unstated requirements are guessed unreliably; specifying everything does not fix it: https://arxiv.org/abs/2505.13360
 - Less Back-and-Forth (Ghosh, 2026) — checklist prompts outscore clarifying-question and raw prompts with less interaction: https://arxiv.org/abs/2605.20149
 - ClarifyMT-Bench (2025) — models under-clarify and answer prematurely: https://arxiv.org/abs/2512.21120

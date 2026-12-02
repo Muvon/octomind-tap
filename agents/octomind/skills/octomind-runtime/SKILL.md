@@ -19,7 +19,7 @@ metadata:
 
 This skill explains how a session's tool surface comes to exist: how a tag resolves through taps, which tools are built in, how capabilities become running MCP servers, how auto-activation decides, and how skills, plugins, local tools, and the sandbox fit in.
 
-It covers resolution, not authoring (see the `tap-*` authoring skills).
+It covers resolution, not authoring.
 
 ## Mental model
 
@@ -119,6 +119,4 @@ Work the chain in order: is the capability in the role's `capabilities` list or 
 
 ## Composition / References
 
-- Pairs with `octomind-config` for `[capabilities]`, `[taps]`, `[skills]`, and `[registry]`.
-- Pairs with `octomind-cli` for `octomind tap`, `/skill`, `/mcp`, and `OCTOMIND_*` variables.
 - Octomind docs: `doc/usage/16-token-efficiency.md`, `doc/usage/15-skills.md`, `doc/usage/17-local-tools.md`, `doc/integration/04-tap-system.md`, `doc/usage/07-mcp-tools.md`; the same pages are served at https://octomind.run/docs/.

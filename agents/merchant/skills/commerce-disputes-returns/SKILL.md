@@ -91,7 +91,6 @@ Keep a record per customer of orders, refunds and disputes. A pattern is a reaso
 
 ## Composition / References
 
-- Related skill: `commerce-marketplace-ops` for marketplace account metrics.
 - [Stripe: dispute categories and reason codes](https://docs.stripe.com/disputes/categories)
 - [Stripe: respond to disputes](https://docs.stripe.com/disputes/responding)
 - [Stripe: how disputes work](https://docs.stripe.com/disputes/how-disputes-work)

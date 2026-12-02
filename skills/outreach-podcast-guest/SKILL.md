@@ -65,7 +65,7 @@ Send a short prep note with links the host may want. Afterwards, send a thank-yo
 
 ### Shared rules
 
-Use the `outreach-cold-copy` skill for subject and cadence craft, and the `outreach-compliance` skill for consent and opt-out rules.
+Use a truthful, specific subject and the follow-up limit above. Check the applicable consent and opt-out rules before sending.
 
 ## Examples
 
@@ -82,7 +82,6 @@ Good: "Your episode with Dana Lee on pricing page tests changed how I think abou
 - [ ] Follow-up capped at one, then stop?
 - [ ] Appearances and outcomes tracked?
 
-## Composition / References
+## Scope
 
-- Pair with `outreach-cold-copy` and `outreach-compliance` for craft and legal rules.
-- Press releases and episode clips are separate work once an episode is recorded; this skill covers pitching only.
+This procedure covers pitching only. Press releases and episode clips are separate work once an episode is recorded.

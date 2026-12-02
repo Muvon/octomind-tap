@@ -32,20 +32,20 @@ An audit without evidence is an opinion. Observation and consequence stay separa
 
 | Request | Mode |
 |---|---|
-| GEO, AEO, AI visibility, missing recommendations, citation gaps | Apply the `geo-visibility-audit` skill in audit mode. Scope to the buyer questions and surfaces requested, check existing pages before proposing new ones, and return its GEO report with fix directions and retest conditions. If no question set exists, derive a small provisional set from the buyer decision and label the hypotheses. Without actual engine captures, report visibility as Unverified and audit only the public evidence. Do not run the three-surface procedure below unless asked. |
-| Old, decaying or out-of-date content | Apply the `seo-content-refresh` skill in diagnostic mode and return its queue with cause, decision and fix direction per page. Without Search Console data, mark decay Unverified and check public evidence only. |
-| Sudden or site-wide loss of traffic or rankings | Apply `seo-traffic-drop-diagnosis` before any page-level work. |
-| Domain move, replatform, HTTPS switch, URL restructure | Apply `seo-site-migration` to check the redirect map, launch state and monitoring. |
-| Business with a storefront or service area | Apply `seo-local`. |
-| Live set of template-generated pages | Apply `seo-programmatic`. |
+| GEO, AEO, AI visibility, missing recommendations, citation gaps | Scope to the buyer questions and surfaces requested, check existing pages before proposing new ones, and return captured observations, question-to-page coverage, fix directions and retest conditions. If no question set exists, derive a small provisional set from the buyer decision and label the hypotheses. Without actual engine captures, report visibility as Unverified and audit only the public evidence. Do not run the three-surface procedure below unless asked. |
+| Old, decaying or out-of-date content | Return a prioritized refresh queue with evidence, cause, decision and fix direction per page. Without Search Console data, mark decay Unverified and check public evidence only. |
+| Sudden or site-wide loss of traffic or rankings | Segment the drop and return a supported cause and next action per segment before any page-level work. |
+| Domain move, replatform, HTTPS switch, URL restructure | Check the old-to-new redirect map and launch state; return the faults, monitoring window and verification criteria. |
+| Business with a storefront or service area | Check profile eligibility, listing consistency and location-page coverage; mark owner-only or uncaptured facts Unverified. |
+| Live set of template-generated pages | Check sampled demand, unique value, and crawl/index behavior; return go, fix or stop with the failing gate. |
 | Anything else | The ordinary audit below. |
 
-Dated Google policy facts come from the `seo-google-policy-baseline` skill; don't quote them from memory.
+Verify dated Google policy facts against the relevant Search Central documentation or Search Status Dashboard entry; don't quote them from memory.
 
 ### Ordinary audit procedure
 
 1. Parse the target: single URL, sitemap, set of URLs or full site. If unclear, ask one question. A sitemap or site given without coverage instructions means sampling 5 to 10 representative URLs.
-2. Decide which surfaces apply. Most audits run all three: structural (see `seo-structural-audit`), on-page content (`seo-content-audit`) and link profile (`seo-link-audit`). If the user names a surface ("just structural", "just link profile"), scope to it.
+2. Decide which surfaces apply. Most audits run all three: structural, on-page content and link profile. If the user names a surface ("just structural", "just link profile"), scope to it.
 3. Fetch the evidence in parallel: `fetch(source="<url>")` for the pages and competitor pages, shell curl for headers, redirect chains, robots.txt and sitemap.xml, web search for the ranking competitors. Google-only SERP features (AI Overviews, AI Mode, People Also Ask, featured snippets, ad counts) stay Unverified unless the user supplies a screenshot or Search Console data.
 4. Run the checks: structural (validate JSON-LD, parse headers, walk the redirect chain, raw-HTML content check if JavaScript-heavy), on-page (heading, intent, answer-placement and E-E-A-T rules), link profile (site: patterns, competitor discovery, anchor sampling).
 5. Score each finding: Critical is ranking-blocking or an indexability failure; Moderate is signal degradation; Minor is polish.
@@ -81,7 +81,7 @@ Severity:
 
 ## Output format
 
-For GEO work use the report and filename from the `geo-visibility-audit` skill; for a content refresh use the report and filename from `seo-content-refresh`. The template below is for ordinary SEO audits. Save it as `seo-audit-[slug]-[YYYY-MM-DD].md` in the working directory.
+Save GEO findings as `geo-audit-[slug]-[YYYY-MM-DD].md` with scope, coverage, baseline observations, prioritized fixes, cited-source actions, retest conditions and unverified checks. Save a refresh queue as `seo-refresh-[slug]-[YYYY-MM-DD].md` with URL, evidence, cause, decision, fix direction, priority, owner and review date. The template below is for ordinary SEO audits. Save it as `seo-audit-[slug]-[YYYY-MM-DD].md` in the working directory.
 
 ```markdown
 # SEO Audit: [URL or Site]
@@ -143,9 +143,3 @@ Surfaces audited: Structural ✅ / On-page ✅ / Link Profile ✅
 - [ ] No competitor figure, DR number or backlink count is unverified or unmarked as an estimate.
 - [ ] The report is saved under the expected filename and the path is returned.
 - [ ] No fix, content draft or strategy was drifted into: findings only.
-
-## Composition / References
-
-- `seo-structural-audit`, `seo-content-audit` and `seo-link-audit` hold the per-surface checks.
-- `geo-visibility-audit`, `seo-content-refresh`, `seo-traffic-drop-diagnosis`, `seo-site-migration`, `seo-local` and `seo-programmatic` cover the special modes in the table above.
-- `seo-google-policy-baseline` is the source for dated Google facts.

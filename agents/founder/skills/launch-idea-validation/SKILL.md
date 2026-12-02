@@ -166,8 +166,3 @@ Save the report as `validation-[idea-slug].md`.
 - [ ] Every claim marked as found evidence or speculation; unknowns left as "unknown"?
 - [ ] A CONDITIONAL GO states its test, pass number and date?
 - [ ] Report saved as `validation-[idea-slug].md`?
-
-## Composition / References
-
-- `launch-opportunity-exploration` skill: surfaces and ranks many opportunities before one is chosen for validation.
-- `launch-gtm-plan` skill: the next step after a GO verdict.

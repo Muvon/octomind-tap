@@ -14,7 +14,7 @@ rules:
 
 ## Overview
 
-Choose a Medium story when the reader needs a developed argument, a firsthand account or a reproducible walkthrough. For a reported guide or comparison, use `content-article` for research, structure and visuals alongside Medium's own rules. A brief essay can be complete; a feed introduction is a separate short draft. A request for a short social announcement is not permission to expand it into a generic blog post.
+Choose a Medium story when the reader needs a developed argument, a firsthand account or a reproducible walkthrough. A reported guide or comparison needs source-backed claims, purpose-built structure and verified visuals in addition to Medium's own rules. A brief essay can be complete; a feed introduction is a separate short draft. A request for a short social announcement is not permission to expand it into a generic blog post.
 
 ## Rules and publishing decisions
 

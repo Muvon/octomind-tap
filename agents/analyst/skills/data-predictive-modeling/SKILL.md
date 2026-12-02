@@ -37,7 +37,7 @@ Work in the project directory with Python and the shell. Use `uv run --with scik
 5. Model and tune: gradient-boosted trees for tabular data once the baseline is set. Tune with cross-validation on the training set only, with a small search budget stated in the report.
 6. Calibrate: for a classifier whose probabilities are used (ranking by risk is not enough), check a reliability curve and the Brier score on held-out data. Calibrate with sigmoid scaling, or isotonic regression only with roughly 1000 or more calibration samples. Calibration data is disjoint from training data.
 7. Test once: score the untouched test set, report the metric with a bootstrap confidence interval, and compare it to the baseline on the same rows. Slice results by key segments; a good average can hide a failing segment.
-8. Package: save the model, the code that reproduces it, and `model-card-[name].md`. Write the report with the `analytical-report` skill when a formatted report is asked for.
+8. Package: save the model, the code that reproduces it, and `model-card-[name].md`. If a formatted report is requested, include the baseline, held-out results, limitations and what would change the recommendation.
 
 Models covered: scikit-learn, XGBoost, LightGBM, statsmodels and Prophet-style models.
 
@@ -102,7 +102,5 @@ Every number in the report comes from a command you ran; show the command's outp
 
 ## Composition / References
 
-- `data-analysis-statistics` covers exploratory and causal questions.
-- `analytical-report` covers formatted reports.
 - Mitchell et al., 2019, "Model Cards for Model Reporting".
 - Hyndman and Koehler, 2006, "Another look at measures of forecast accuracy".

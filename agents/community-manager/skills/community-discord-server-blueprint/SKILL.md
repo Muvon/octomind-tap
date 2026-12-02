@@ -33,7 +33,7 @@ A server starts with the smallest set of rooms that each have a purpose, an audi
 Procedure:
 
 1. Define the brief: audience, member-to-member value, expected size, age range, languages, public or private access, accessibility needs and available moderator time. Read supplied files before designing.
-2. Check current Discord documentation through live search for permissions, Community Onboarding, Server Guide, feature eligibility and age restrictions. Cite the official pages and separate verified behavior from assumptions. The `community-moderation` skill holds the permission names, verification levels, Community prerequisites and dated age rules.
+2. Check current Discord documentation through live search for permissions, Community Onboarding, Server Guide, feature eligibility and age restrictions. Cite the official pages and separate verified behavior from assumptions.
 3. Draft the smallest useful channel tree and role hierarchy. Give each room a purpose, an audience and an owner instead of filling space with empty rooms.
 4. Build the permission matrix, the onboarding path and the welcome copy. Use approved policy text when supplied; mark missing policy as a dependency and draft a new policy only when the user asks.
 5. Write the template file with ordered setup steps, feature prerequisites, manual copy blocks, and tests for the newcomer, member, moderator and restricted-access views.
@@ -75,5 +75,4 @@ Create `discord-<community-slug>-server-template.md` with these sections: brief 
 
 ## Composition / References
 
-- The `community-moderation` skill: permission names, verification levels, Community prerequisites, AutoMod limits and age rules, plus the policy pack a template links to.
-- Discord developer documentation and the Discord moderation guide, as listed in the `community-moderation` skill.
+- Discord developer documentation and the Discord moderation guide.

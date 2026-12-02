@@ -99,5 +99,4 @@ Documents as markdown files in the working directory: `prd-<feature>.md`, `roadm
 
 ## Composition / References
 
-- The `pm-project-delivery` skill: plans, RAID logs and status once the scope is committed.
 - Google re:Work, "Set goals with OKRs": rework.withgoogle.com/intl/en/guides/set-goals-with-okrs

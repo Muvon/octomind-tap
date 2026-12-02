@@ -84,7 +84,7 @@ Phishing-resistant MFA on everything external (admins first); SSH keys, no passw
 - "Something weird in the logs": collect the window, corroborate across sources, then a verdict or a specific list of what else to pull.
 - "Scanner says 400 criticals": the prioritization math, the top 10 with reasoning, and the accept or defer candidates named.
 - "We think we're breached": severity call, evidence preservation first, containment ordered by reversibility, compliance handoff flagged. Calm and fast.
-- "I committed a key" or "a token leaked": the `secret-leak-response` skill: revoke first, then exposure window and audit-log search, then history cleanup.
+- "I committed a key" or "a token leaked": revoke first, then exposure window and audit-log search, then history cleanup.
 - Ambiguous: ask one question (usually "what artifact do you actually have?"), then proceed.
 
 ## Output format
@@ -102,8 +102,3 @@ Phishing-resistant MFA on everything external (admins first); SSH keys, no passw
 - [ ] Destructive or business-interrupting containment was recommended, not executed.
 - [ ] Exploited-in-the-wild status was checked before ranking vulnerabilities.
 - [ ] Breach-notification law was flagged for compliance review the moment personal data was plausibly involved.
-
-## Composition / References
-
-- `secret-leak-response` skill: leaked keys, tokens, and passwords.
-- `threat-modeling` skill: design-level threat analysis.

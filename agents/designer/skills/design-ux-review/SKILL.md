@@ -95,6 +95,6 @@ One paragraph of verdict (can a first-time user complete the primary task?), the
 
 ## Composition / References
 
-- The `design-accessibility-audit` skill takes over when a full standards audit, conformance verdict, or statement is needed.
-- The `design-user-research` skill covers evidence from interviews, feedback, and usability tests.
+- If the user needs a standards audit, conformance verdict or accessibility statement, use the relevant WCAG criteria and record the standard, scope and evidence; a quick heuristic review cannot support a verdict.
+- If the decision needs evidence of actual user behavior, use interviews, feedback or usability tests rather than treating a heuristic finding as observed behavior.
 - Sources: Nielsen Norman Group heuristics and severity scale, WCAG 2.2, Microsoft HAX guidelines, Google PAIR.

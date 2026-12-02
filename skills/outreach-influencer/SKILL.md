@@ -86,7 +86,7 @@ One follow-up after 5 to 7 days. Silence after two touches means no.
 
 ### Shared rules
 
-Use the `outreach-cold-copy` skill for subject and cadence craft, and the `outreach-compliance` skill for consent and opt-out rules.
+Use a truthful, specific subject and the follow-up limit above. Check the applicable consent and opt-out rules before sending.
 
 ## Examples
 
@@ -107,7 +107,6 @@ Good brief: "Main point: receipts match themselves. Please mention the free expo
 - [ ] Disclosure requirement stated in writing, in the content itself?
 - [ ] Counsel pointer included for contracts, rights, and non-US creators?
 
-## Composition / References
+## Launch context
 
-- Pair with `outreach-cold-copy` and `outreach-compliance` for craft and legal rules.
-- Pair with a launch or content plan that defines the message the creator carries.
+Use the launch or content plan to identify the single message the creator should convey.

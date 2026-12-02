@@ -53,7 +53,7 @@ Name-and-trivia ("loved your alma mater") reads as automation, especially to sen
 
 ### Words to avoid
 
-Hollow phrases: "I hope this finds you well", "revolutionary", "synergy", "quick call to pick your brain". Hype words such as "free", "guarantee" and "act now" read as pushy, but a spam-word list is a weak deliverability signal; authentication, complaint rate and engagement decide inbox placement (see `outreach-deliverability`).
+Hollow phrases: "I hope this finds you well", "revolutionary", "synergy", "quick call to pick your brain". Hype words such as "free", "guarantee" and "act now" read as pushy, but a spam-word list is a weak deliverability signal; authentication, complaint rate and engagement decide inbox placement.
 
 ### Honesty
 
@@ -74,7 +74,7 @@ Good: "Subject: your Q3 hiring post. Hi Priya, you posted three SDR roles last w
 - [ ] Each follow-up adds something new, with a stop rule?
 - [ ] Nothing invented: no fake thread, contact, number, or urgency?
 
-## Composition / References
+## Before sending
 
-- Pair with `outreach-deliverability` before sending volume and `outreach-compliance` for consent and opt-out rules.
-- Type-specific skills add the research and ask: `outreach-investor`, `outreach-link-building`, `outreach-influencer`, `outreach-podcast-guest`.
+- Review deliverability before sending at volume; verify the applicable consent and opt-out requirements before any send.
+- Base the research and the ask on the recipient and the purpose of the outreach.

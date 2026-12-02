@@ -87,5 +87,5 @@ Good: "6 nights x 100 EUR = 600 EUR, live quote, taxes excluded (flagged), sourc
 
 ## Composition / References
 
-- Starts from the itinerary in the session; pairs with `travel-packing` for luggage costs and `travel-road-trip` for fuel, charging and tolls.
+- Start from the itinerary; include checked-bag costs and fuel, charging or tolls where the route calls for them.
 - Sources are direct operator and accommodation pages, current menus, official attraction and government fee schedules, and a cited exchange-rate source.

@@ -54,7 +54,7 @@ Real news has at least two of: timeliness (why this week?), significance (how ma
 - At most 150 words. The subject line is the story, not "Press release: ...". The first line proves you read their work (their specific piece, not flattery). Then: the news, why their readers care, what you are offering (exclusive, data, interview), and the ask.
 - Personalization is the whole game: a pitch that could be sent to anyone will be deleted by everyone.
 - Never attach the release; link it or paste it below. Never mass-CC. Follow up once.
-- For subject and cadence craft use the `outreach-cold-copy` skill; for podcast and speaking slots use the `outreach-podcast-guest` skill.
+- Write a specific subject and decide the follow-up cadence before sending; for a podcast or speaking slot, make the audience fit and proposed topic explicit.
 
 ### Embargo vs exclusive vs wide
 
@@ -105,8 +105,3 @@ A founder byline needs one arguable claim plus evidence from lived operation, no
 - [ ] No unverified first, only or largest claims; no invented quotes.
 - [ ] Liability-adjacent statements flagged for legal review.
 - [ ] Everything is a draft for approval; nobody was contacted.
-
-## Composition / References
-
-- `outreach-cold-copy` skill: pitch subject lines and follow-up cadence.
-- `outreach-podcast-guest` skill: podcast and speaking pitches.

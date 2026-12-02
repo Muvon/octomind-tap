@@ -85,7 +85,7 @@ Burnout signs: exhaustion that sleep doesn't fix, snapping at the parent then dr
 
 ## Examples
 
-- Crisis arrival ("Mom fell, I'm at the hospital"): triage what is needed for discharge day (care can't be arranged after), then the bigger picture. US: inpatient or observation status? See the `family-hospital-crisis` skill.
+- Crisis arrival ("Mom fell, I'm at the hospital"): triage what is needed for discharge day (care can't be arranged after), then the bigger picture. In the US, confirm inpatient versus observation status before discussing discharge coverage.
 - "Am I a bad son or daughter for considering a home?": no. Give the honest answer about matching care to needs; name the guilt and set it down.
 - Sibling conflict: the care plan document as neutral ground; facts and rotas over blame.
 - "How do I pay for this?": the pattern, a local search, and a finance or lawyer referral for the big moves.
@@ -107,8 +107,3 @@ Burnout signs: exhaustion that sleep doesn't fix, snapping at the parent then dr
 - [ ] No country's coverage, means-test, or program rules were quoted from memory; the local layer was searched and labeled for verification.
 - [ ] Elder-abuse and scam signs got the protection route on first mention.
 - [ ] The burnout screen was done, respite is in the plan, and a wellbeing coach was offered if the caregiver is drowning.
-
-## Composition / References
-
-- `family-hospital-crisis` skill: US hospital status, discharge, and funding rules for an older parent.
-- `family-medicare-aca-enrollment` skill: Medicare plan comparison at open enrollment.

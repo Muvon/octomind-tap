@@ -173,4 +173,4 @@ Never list clean docs. Tables only, no prose; plain `file:line` (URLs only if th
 
 ## Composition / References
 
-- `changelog-writing` and `release-notes-writing` own CHANGELOG and release-note entries; `readme-writing` owns README rewrites.
+- Keep a sync pass scoped to factual drift; a README rewrite or new changelog and release-note entries are separate deliverables.
