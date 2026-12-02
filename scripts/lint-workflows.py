@@ -84,21 +84,6 @@ for n in all_names:
     seen.add(n)
 
 
-def skill_domains(skill_dir):
-    """Agents a skill is bound to: its owner by location, else the `domains:` line of its frontmatter (empty when manual-only)."""
-    owner = tap_paths.skill_owner(repo_root, skill_dir)
-    if owner:
-        return {owner}
-    lines = (skill_dir / "SKILL.md").read_text().splitlines()
-    if not lines or lines[0].strip() != "---":
-        return set()
-    for line in lines[1:]:
-        if line.strip() == "---":
-            break
-        if line.startswith("domains:"):
-            return set(line[len("domains:"):].split())
-    return set()
-
 role_re = re.compile(r"^[a-z][a-z0-9-]*$")
 for s in leaves:
     sname = s.get("name")
@@ -119,12 +104,12 @@ for s in leaves:
     for skill in s.get("skills") or []:
         skill_dir = next((d for d in tap_paths.find_skill_dirs(repo_root, skill) if (d / "SKILL.md").is_file()), None)
         if skill_dir is None:
-            errors.append(f"SKILL_NOT_FOUND: step {sname!r} skill {skill!r} has no SKILL.md in skills/{skill}/ or agents/<agent>/skills/{skill}/")
-        elif role:
-            domains = skill_domains(skill_dir)
-            # A skill without domains is manual-only: any role may preload it.
-            if domains and role not in domains:
-                errors.append(f"SKILL_DOMAIN_MISMATCH: step {sname!r} role {role!r} is not in the domains of skill {skill!r} ({' '.join(sorted(domains))})")
+            errors.append(f"SKILL_NOT_FOUND: step {sname!r} skill {skill!r} has no SKILL.md in agents/<agent>/skills/{skill}/")
+        elif owner := tap_paths.skill_owner(repo_root, skill_dir):
+            if role and role != owner:
+                errors.append(f"SKILL_OWNER_MISMATCH: step {sname!r} role {role!r} does not own skill {skill!r}; use role {owner!r}")
+        else:
+            errors.append(f"SKILL_NOT_FOUND: step {sname!r} skill {skill!r} is outside the owned skill layout")
 
 placeholder_re = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_-]*)(?::[^}]*)?\s*\}\}")
 for s in leaves:

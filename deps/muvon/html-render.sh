@@ -12,7 +12,7 @@ source "$DEPS_LIB/platform.sh"
 
 # The renderer is the html-graphics skill's bundled script; linking it onto
 # PATH makes it callable whether or not the skill is active in the session.
-SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../skills/html-graphics/scripts" && pwd)/render.mjs"
+SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../agents/designer/skills/html-graphics/scripts" && pwd)/render.mjs"
 BIN_DIR="${HOME}/.local/bin"
 LINK="${BIN_DIR}/html-render"
 

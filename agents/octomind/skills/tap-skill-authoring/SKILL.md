@@ -1,25 +1,25 @@
 ---
 name: tap-skill-authoring
 title: "Tap Skill Authoring"
-description: "Create AgentSkills-compliant SKILL.md packs: frontmatter, auto-activation rules, domains, bundled resources, lint gates. Use when editing a SKILL.md."
+description: "Create or edit AgentSkills-compliant SKILL.md packs: namespace ownership, frontmatter, activation rules, bundled resources and lint checks."
 license: Apache-2.0
 compatibility: "Requires: an Octomind tap checkout with scripts/lint-skills.sh."
 ---
 
 ## Overview
 
-A skill is a reusable instruction pack in a directory with a `SKILL.md`. A namespace is an agent directory `agents/<ns>/`. A skill that one namespace uses is an owned skill at `agents/<ns>/skills/<name>/SKILL.md`, bound to that namespace by location: the base agent `<ns>` and every variant `<ns>:<variant>` get it. A skill that two or more namespaces use is a shared skill at `skills/<name>/SKILL.md`, bound to them by `domains:`. When it activates (preloaded, auto-activated by its rules, or loaded with `skill(action="use")` or `/skill <name>`) its body is injected into the session's context. Skills don't define a role or model; they add focused knowledge to the agent they are bound to, and can bring the tools that knowledge needs. Each specialty of a field is a skill, owned by that field's agent unless other agents apply it too. A variant of the agent is warranted only when it needs its own system prompt and identity, capability set, model, or safety rules. A skill is addressed by its bare name in workflows, `OCTOMIND_SKILLS` and `/skill <name>`, so the name exists once in the tap.
+A skill is a reusable instruction pack in a directory with a `SKILL.md`. A namespace is an agent directory `agents/<ns>/`. Every tap skill lives at `agents/<ns>/skills/<name>/SKILL.md`, bound to that namespace by location: the base agent `<ns>` and every variant `<ns>:<variant>` get it. When it activates (preloaded, auto-activated by its rules, or loaded with `skill(action="use")` or `/skill <name>`) its body is injected into the session's context. Skills don't define a role or model; they add focused knowledge to the agent they are bound to, and can bring the tools that knowledge needs. Each specialty is owned by the namespace that owns the work. If another field needs the result, delegate the task to the specialist instead of loading or copying the skill. A variant of the agent is warranted only when it needs its own system prompt and identity, capability set, model, or safety rules. A skill is addressed by its bare name in workflows, `OCTOMIND_SKILLS` and `/skill <name>`, so the name exists once in the tap.
 
 ## Mental model
 
-A skill is a checklist for a model that already knows the field. Every token ships on every activation, so the body carries decisions, conventions, and gates, not textbook background. Activation is decided by the frontmatter (`domains` plus `rules`), so the frontmatter is part of the design.
+A skill is a checklist for a model that already knows the field. Every token ships on every activation, so the body carries decisions, conventions, and gates, not textbook background. The directory sets ownership; the frontmatter `rules:` decide when to auto-activate within that namespace.
 
 ## Rules
 
 ### Directory structure
 
 ```
-agents/<ns>/skills/<skill-name>/      (owned) or skills/<skill-name>/   (shared)
+agents/<ns>/skills/<skill-name>/
 ├── SKILL.md        # required
 ├── reference/      # long reference files, cited from the body and lint-checked
 ├── scripts/        # executables the skill tells the agent to run
@@ -39,7 +39,6 @@ description: "What this skill does, in third person, and when to use it: the tas
 license: Apache-2.0
 compatibility: "Requires: tool1. macOS/Linux."
 capabilities: versioning
-domains: developer devops
 rules:
   - content(rust)
   - file(Cargo.toml) match((?i)\b(compil\w+|panic\w*|\w+\.rs)\b)
@@ -51,17 +50,16 @@ rules:
 | `name` | yes | ≤64 chars, lowercase letters, digits, hyphens; no leading/trailing hyphen; equals the directory name |
 | `title` | yes (tap lint) | 5–60 chars |
 | `description` | yes | needed by the runtime; this registry's lint: 120–155 chars (`DESCRIPTION_TOO_SHORT`, `DESCRIPTION_TOO_LONG`), third person, what it does, when to use it, trigger terms |
-| `domains` | shared skills only | Space-separated or array of two or more agent namespaces; each value must have an `agents/<name>/default.toml` (`DOMAIN_UNKNOWN`); one name fails `SHARED_SKILL_SINGLE_DOMAIN` (move the skill under that namespace); an owned skill must not set it (`OWNED_SKILL_HAS_DOMAINS`); the runtime also accepts `*` for every agent, but tap lint rejects it |
 | `rules` | for auto-activation | List of rule expressions, below |
 | `capabilities` | optional | Capabilities enabled when the skill activates; each must exist under `capabilities/` (lint) |
 | `compatibility` | optional | ≤500 chars, environment only (tools, OS, network) |
 | `license`, `metadata`, `allowed-tools` | optional | `allowed-tools` is space-separated; missing tools are reported as an incompatibility |
 
-The runtime parser reads `name`, `description`, `compatibility`, `license`, `allowed-tools`, `capabilities`, `domains`, and `rules`; a skill without `name` or `description` is skipped. A shared skill auto-activates only with both `domains` and `rules`; an owned skill needs only `rules`, its location is its domain. A skill without `rules`, or a shared skill without `domains`, is manual-only.
+The runtime skips skills without `name` or `description`. Tap skill ownership comes from the directory, not frontmatter. A tap skill without `rules:` cannot activate by a declarative match. Project and user skills outside taps use separate activation scoping.
 
 ### Auto-activation rules
 
-Rules are evaluated on fresh user messages when `[skills] auto_activation` is on and the session's agent is in `domains`. Each `- ` item is an OR branch; several expressions on one line are ANDed.
+Rules are evaluated on fresh user messages when `[skills] auto_activation` is on and the session is in the skill's owner namespace. Each `- ` item is an OR branch; several expressions on one line are ANDed.
 
 | Expression | Matches when |
 |------------|--------------|
@@ -135,7 +133,7 @@ A specialty is a procedure for one kind of task in a field, bound to the field's
 
 ### Domain isolation
 
-- Bind a skill to one agent wherever possible; use `domains:` only when two or more agents apply the same procedure.
+- Put each skill under the namespace that owns the deliverable; never set `domains:` in a tap skill. Capability `domains` is independent.
 - `compatibility:` describes the environment, never pairings with agents.
 - The body never names other agents; describe downstream work as owned by another field.
 
@@ -144,9 +142,9 @@ A specialty is a procedure for one kind of task in a field, bound to the field's
 1. Identify the knowledge the model lacks: conventions, decision rules, gates.
 2. Pick a specific name that is not in the tap yet (`rust-error-handling`, not `rust`).
 3. Copy `templates/skill.md`, delete its `# <Skill Title>` line (the frontmatter `title` is the title), set `license: Apache-2.0`, write the frontmatter, then the body in canonical order.
-4. Place the skill: under the one agent that uses it, or in `skills/` with `domains:` for two or more. Add `rules` only if it should auto-activate; test that the rules match the intended prompts and nothing broader.
+4. Place the skill under the namespace that owns the work. Add `rules` only if it should auto-activate; test that the rules match the intended prompts and nothing broader.
 5. Optionally add `validate`.
-6. Run `bash scripts/lint-skills.sh <skill dir>`; test with `/skill <name>` in a session.
+6. Run `bash scripts/lint-skills.sh <skill dir>`; test with `/skill <name>` in the owner’s session.
 
 ## Examples
 
@@ -175,7 +173,6 @@ Encodes Conventional Commits and branch naming.
 name: cargo-error-handling
 title: "Cargo Error Handling"
 description: "Rust idioms, error handling and async patterns for Cargo projects. Loads when a request is about Rust code, a compile error or a panic in a Rust repo."
-domains: developer devops
 rules:
   - match((?i)\b(compil\w+|panic\w*|\w+\.rs)\b) file(Cargo.toml)
   - grep(tokio, Cargo.toml) content(async)
@@ -189,14 +186,14 @@ rules:
 
 ❌ `grep(async_trait, src/**/*.rs)` — the glob is matched against file names only, so it never matches. Use `grep(async_trait, *.rs)`.
 
-❌ `domains: dev developer` — `dev` is not an agent name, so lint fails (`DOMAIN_UNKNOWN`) and it would never activate.
+❌ `domains: developer devops` in a tap skill — move the skill under its owner namespace and remove the field.
 
 ❌ `- file(Cargo.toml)` on its own line — loads the skill for every request in a Rust repo; lint fails with `RULE_NO_INTENT`. Add a message check on the same line.
 
 ## Checklist
 
 - [ ] Description in third person, says what and when, with concrete trigger terms?
-- [ ] `name` equals the directory and exists once in the tap; description 120–155 chars; an owned skill has no `domains`, a shared skill's `domains` names two or more existing agents; `capabilities` names existing capabilities?
+- [ ] `name` equals the directory and exists once in the tap; description 120–155 chars; the tap skill lives under its owner namespace and has no `domains:` field; `capabilities` names existing capabilities?
 - [ ] Rules match the intended prompts and nothing broader; every line has a message check; semantic phrases one idea each?
 - [ ] Body in canonical order, no H1, bold, italics, or `---`; under ~2000 words?
 - [ ] Instructions actionable and specific; examples for non-obvious rules?

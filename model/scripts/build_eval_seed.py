@@ -390,7 +390,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     root = Path(__file__).resolve().parents[1]
     repo = Path(__file__).resolve().parents[2]
-    ap.add_argument("--repo", type=Path, default=repo, help="tap checkout holding capabilities/ and skills/")
+    ap.add_argument("--repo", type=Path, default=repo, help="tap checkout holding capabilities/ and agents/<name>/skills/")
     ap.add_argument("--out", type=Path, default=root / "data" / "eval_real.jsonl")
     ap.add_argument(
         "--per-cap-positives",

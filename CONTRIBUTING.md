@@ -28,7 +28,7 @@ Each agent is a directory `agents/<name>/` whose `default.toml` defines:
 
 ### 1. Decide: Skill, Variant or Agent
 
-The tap has one agent per field of work (`developer`, `doctor`, `lawyer`, `devops`, and so on). Each agent has a namespace, the directory `agents/<ns>/`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace: an owned skill at `agents/<ns>/skills/<skill>/SKILL.md` when only that namespace uses it, or a shared skill at `skills/<skill>/SKILL.md` with `domains:` when two or more namespaces do. Skills are the default; this tap has 34 base agents and no variants.
+The tap has one agent per field of work (`developer`, `doctor`, `lawyer`, `devops`, and so on). Each agent has a namespace, the directory `agents/<ns>/`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace: put it at `agents/<ns>/skills/<skill>/SKILL.md`. If another field needs the result, delegate the work to the specialist rather than reusing that skill. Skills are the default; this tap has 34 base agents and no variants.
 
 - **A specialty of an existing field** (for example blood test interpretation for `doctor`) is a skill. See [Contributing a Skill](#contributing-a-skill).
 - **A new field of work** with its own deliverables is a new base agent. Its name is the directory name and its tag: lowercase letters, digits and hyphens. Examples: `developer`, `devops`, `financial-planner`.
@@ -365,7 +365,7 @@ Skills are a different kind of contribution from agents. Where an agent covers a
 
 ### What is a skill?
 
-A skill is a `SKILL.md` file in its own directory. A skill that one namespace uses is an owned skill, stored at `agents/<ns>/skills/<name>/SKILL.md`; it belongs to that namespace by location, so the base agent and every variant get it. A skill that two or more namespaces use is a shared skill, stored at `skills/<name>/SKILL.md` and bound to those namespaces by `domains:`. A skill name is used once in the whole tap. When activated in an Octomind session, its full content is injected into the AI's context — giving it specific conventions, workflows, checklists, or decision guides for a particular task.
+A skill is a `SKILL.md` file in its own directory. Every tap skill lives at `agents/<ns>/skills/<name>/SKILL.md`; its location binds it to that namespace, so the base agent and every variant get it. A skill name is used once in the whole tap. When activated in an Octomind session, its full content is injected into the AI's context — giving it specific conventions, workflows, checklists, or decision guides for a particular task.
 
 **Good skill candidates:**
 - Coding conventions for a language or framework
@@ -379,13 +379,13 @@ A skill is a `SKILL.md` file in its own directory. A skill that one namespace us
 - Something that needs its own system prompt, tool set, model or safety rules (a variant, which belongs in a private tap)
 - A whole new field of work (a new base agent)
 
-Note: Skills **can** declare `capabilities` to auto-load MCP servers when activated. A skill that needs git tools can declare `capabilities: git` and the backing MCP server loads automatically.
+Note: Skills **can** declare `capabilities` to auto-load MCP servers when activated. A skill that needs git tools can declare `capabilities: versioning` and the backing MCP server loads automatically.
 
 ### Skill vs Agent
 
 | | Skill | Agent |
 |---|---|---|
-| **File** | `agents/<agent>/skills/<name>/SKILL.md` or `skills/<name>/SKILL.md` | `agents/<name>/default.toml` |
+| **File** | `agents/<agent>/skills/<name>/SKILL.md` | `agents/<name>/default.toml` |
 | **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run <name>` |
 | **What it provides** | Domain knowledge + capabilities + validation | Full role: model, tools, system prompt |
 | **Composable** | Yes — multiple skills per session | No — one role per session |
@@ -401,12 +401,11 @@ Lowercase, hyphens only, max 64 chars. Be specific:
 
 **2. Choose the location and copy the template**
 
-One agent uses the skill: put it under that agent. Two or more agents use it: put it in `skills/` and list them in `domains:`.
+Put the skill under the namespace that owns the work. Do not add a `domains:` field; this does not change the independent capability `domains` gate.
 
 ```bash
-mkdir -p agents/<agent>/skills/<name>   # owned skill
-# or: mkdir -p skills/<name>            # shared skill, with domains in the frontmatter
-cp templates/skill.md <skill dir>/SKILL.md
+mkdir -p agents/<agent>/skills/<name>
+cp templates/skill.md agents/<agent>/skills/<name>/SKILL.md
 ```
 
 **3. Fill in the frontmatter**
@@ -415,11 +414,10 @@ cp templates/skill.md <skill dir>/SKILL.md
 ---
 name: my-skill-name
 title: "My Skill Name"
-description: "One sentence: what this skill does and when to use it."
+description: "Check release readiness using rollout evidence and rollback criteria. Use when preparing a deployment or reviewing a release plan."
 license: Apache-2.0
 compatibility: "Requires git. Works with any project."
-capabilities: git memory
-domains: developer devops
+capabilities: versioning memory-read
 rules:
   - content(keyword)                          # activate if the user message contains keyword
   - content(deploy) file(some-marker-file)    # message contains deploy AND the file exists in workdir
@@ -427,8 +425,7 @@ rules:
 ```
 
 - `capabilities` — auto-loads MCP servers when skill activates (optional, space-delimited)
-- `domains` — shared skills only: two or more agent names the skill is bound to; auto-activation applies only in those agents (omit for a manual-only shared skill). An owned skill has no `domains:` line; its location binds it.
-- `rules` — list of auto-activation expressions; every line needs a message check (`content`, `match`); omit for manual-only skills
+- `rules` — list of auto-activation expressions; every line needs a message check (`content`, `match`); omit if no declarative activation is needed
 
 **Available rule expressions:**
 
@@ -457,7 +454,7 @@ Structure:
 **5. Add optional files and directories** (if needed)
 
 ```
-<skill dir>/             # agents/<agent>/skills/<name>/ or skills/<name>/
+<skill dir>/             # agents/<agent>/skills/<name>/
   SKILL.md
   validate      ← validation script (chmod +x, exit 0 = valid, stderr = error)
   scripts/      ← executable scripts the skill references
@@ -476,9 +473,9 @@ bash scripts/lint-skills.sh <skill dir>
 **7. Test in a session**
 
 ```bash
-octomind run octomind       # the tap-authoring agent; it has the skill tool
+octomind run <agent>       # the skill's owner
 # Then in session:
-# skill(action="use", name="<name>")
+# /skill <name>
 ```
 
 **8. Submit a Pull Request**
@@ -492,7 +489,7 @@ That's it! Include a brief description of what domain knowledge the skill encode
 - [ ] `description` tells you *when* to activate the skill (not just what it is)
 - [ ] `compatibility` lists any required tools or environment constraints
 - [ ] `capabilities` lists all capabilities the skill needs (if any)
-- [ ] An owned skill has no `domains:` line; a shared skill's `domains` lists two or more agent names (if auto-activation desired)
+- [ ] The skill lives under its owner namespace and has no `domains:` field
 - [ ] The skill name does not exist anywhere else in the tap
 - [ ] `rules` lists auto-activation expressions if auto-activation is desired
 - [ ] Body has at least an Overview and Instructions section

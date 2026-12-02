@@ -3,8 +3,8 @@ name: tutor-teacher-materials
 title: "Lesson Plan, Quiz and Rubric Generator for Teachers"
 description: "Drafts unit and lesson plans, quizzes with answer keys, rubrics, leveled worksheets and parent messages for teachers as editable files. No grading."
 license: Apache-2.0
-compatibility: "Requires: file write and shell for the files, web search to confirm named standards; the document-export skill for Word or PDF."
-capabilities: shell documents
+compatibility: "Requires file write access and shell for classroom materials, and web search to confirm named standards."
+capabilities: shell
 rules:
   - match((?i)\b(unit plan|lesson plans?|lesson planning|answer key|exit ticket|scheme of work|quiz blueprint)\b)
   - match((?i)\b(my|our)\s+(class|students|classroom)\b.{0,60}\b(quiz|unit|lesson|worksheet|rubric|plan)\b)
@@ -90,7 +90,7 @@ Good: a blueprint row "Objective 2, analyze, 3 short-answer items, 6 points", an
 
 ## Output format
 
-Files in the working directory, named by content: `unit-<topic>.md` (goals, evidence, sequence, pacing), `lesson-<n>-<topic>.md`, `quiz-<topic>.md` with `quiz-<topic>-key.md`, `rubric-<task>.md`, `<material>-support-<level>.md`, `message-<purpose>.md`. When the teacher wants Word or PDF, export the requested format from the Markdown and verify the result. In the chat, give a short summary: what was made, what to check, and assumptions.
+Files in the working directory, named by content: `unit-<topic>.md` (goals, evidence, sequence, pacing), `lesson-<n>-<topic>.md`, `quiz-<topic>.md` with `quiz-<topic>-key.md`, `rubric-<task>.md`, `<material>-support-<level>.md`, `message-<purpose>.md`. When the teacher wants Word or PDF, send the Markdown and print requirements to the document specialist and check the returned file before delivery. In the chat, give a short summary: what was made, what to check, and assumptions.
 
 ## Checklist
 

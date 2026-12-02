@@ -51,8 +51,10 @@ A variant is the exception, not the default. The generated `AGENTS.md` and
 job: the agent needs its own system prompt and identity, its own capability set
 (fewer or different tools), its own model, or its own safety rules. Extra
 instructions, or extra tools on top of the base agent, are a skill. A specialty
-inside a field is a skill of that namespace, and a skill that two or more
-namespaces use is shared. The community tap's own lint rejects variants
+inside a field is a skill of that namespace. Put it at
+`agents/<ns>/skills/<name>/SKILL.md` without a `domains:` field; no top-level
+`skills/` directory is generated. Delegate work outside that namespace to the
+specialist allowed by the caller’s `# Uses:` header, or run the specialist directly. The community tap's own lint rejects variants
 (`AGENT_VARIANT`); the generated `scripts/check.sh` accepts them.
 
 ## Design boundary

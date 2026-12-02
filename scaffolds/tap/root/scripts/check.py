@@ -319,9 +319,9 @@ def validate_skill(path: Path, root: Path, errors: list[str]) -> None:
     frontmatter, body = match.groups()
     fields = {}
     for line in frontmatter.splitlines():
-        field = re.match(r"^([a-zA-Z][a-zA-Z0-9_-]*):\s*(.*)$", line)
+        field = re.match(r"""^(['"]?)([a-zA-Z][a-zA-Z0-9_-]*)\1\s*:\s*(.*)$""", line)
         if field:
-            fields[field.group(1)] = field.group(2).strip().strip("\"'")
+            fields[field.group(2)] = field.group(3).strip().strip("\"'")
     for required in ("name", "title", "description"):
         if not fields.get(required):
             errors.append(f"{path}: frontmatter field '{required}' is required")
@@ -330,11 +330,36 @@ def validate_skill(path: Path, root: Path, errors: list[str]) -> None:
     if "**" in body:
         errors.append(f"{path}: Markdown bold is not allowed in skill bodies")
     relative = path.relative_to(root)
-    domains = fields.get("domains", "").strip("[]").replace(",", " ").split()
-    if relative.parts[0] == "agents" and domains:
+    if "domains" in fields:
         errors.append(f"{path}: OWNED_SKILL_HAS_DOMAINS: belongs to namespace '{relative.parts[1]}' by location; remove the domains line")
-    if relative.parts[0] == "skills" and len(domains) == 1:
-        errors.append(f"{path}: SHARED_SKILL_SINGLE_DOMAIN: bound only to '{domains[0]}'; move it to agents/{domains[0]}/skills/{path.parent.name}/ and remove the domains line")
+
+
+def validate_workflow_skills(path: Path, skill_locations: dict[str, list[Path]], errors: list[str]) -> None:
+    data = parse_toml(path, errors)
+    if data is None:
+        return
+
+    def check_steps(steps):
+        if not isinstance(steps, list):
+            return
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            role = step.get("role", "")
+            tag = AGENT_TAG.fullmatch(role) if isinstance(role, str) else None
+            names = step.get("skills", [])
+            if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+                errors.append(f"{path}: step {step.get('name')!r}: skills must be a list of names")
+                continue
+            for name in names:
+                owners = {p.parents[2].name for p in skill_locations.get(name, [])}
+                if not owners:
+                    errors.append(f"{path}: SKILL_NOT_FOUND: step {step.get('name')!r} skill {name!r} has no SKILL.md in agents/<agent>/skills/{name}/")
+                elif tag is None or tag.group(1) not in owners:
+                    errors.append(f"{path}: SKILL_OWNER_MISMATCH: step {step.get('name')!r} role {role!r} does not own skill {name!r}")
+            check_steps(step.get("run", []))
+
+    check_steps(data.get("steps", []))
 
 
 def validate_dep(path: Path, errors: list[str]) -> None:
@@ -357,9 +382,13 @@ def main() -> int:
     root = Path(args.root).resolve()
     errors: list[str] = []
 
-    for required in ("README.md", "AGENTS.md", "agents", "capabilities", "deps", "skills", "workflows"):
+    for required in ("README.md", "AGENTS.md", "agents", "capabilities", "deps", "workflows"):
         if not (root / required).exists():
             errors.append(f"{root / required}: required scaffold path is missing")
+
+    root_skills = root / "skills"
+    if root_skills.is_symlink() or (root_skills.exists() and (not root_skills.is_dir() or any(root_skills.iterdir()))):
+        errors.append(f"{root_skills}: ROOT_SKILLS_FORBIDDEN: remove root skills/ material; all skills belong under agents/<agent>/skills/")
 
     if not args.template:
         for path in root.rglob("*"):
@@ -386,7 +415,7 @@ def main() -> int:
     for cap_dir in sorted((root / "capabilities").iterdir() if (root / "capabilities").is_dir() else []):
         if cap_dir.is_dir():
             validate_capability(cap_dir, root, errors)
-    skill_files = sorted((root / "skills").glob("*/SKILL.md")) + sorted(root.glob("agents/*/skills/*/SKILL.md"))
+    skill_files = sorted(root.glob("agents/*/skills/*/SKILL.md"))
     skill_locations: dict[str, list[Path]] = {}
     for path in skill_files:
         validate_skill(path, root, errors)
@@ -398,7 +427,7 @@ def main() -> int:
         if path.parent.name != "lib":
             validate_dep(path, errors)
     for path in sorted((root / "workflows").glob("*.toml")):
-        parse_toml(path, errors)
+        validate_workflow_skills(path, skill_locations, errors)
 
     if errors:
         for error in errors:

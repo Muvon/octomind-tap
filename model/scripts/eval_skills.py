@@ -7,7 +7,7 @@
 
 `--real` scores the prompts of `data/eval_real.jsonl` whose gold label is a
 skill, the rows `eval_gate.py` leaves out, in place of the task briefs: each
-prompt once in a session of every agent its skill is offered to.
+prompt once in a session of its skill's owner.
 
 `--model` is a sentence-transformers directory (fp32 weights), an `onnx/`
 directory holding `model_quantized.onnx` (the graph the runtime loads), or a hub
@@ -19,8 +19,8 @@ hold its procedure (`skills`). Reproduces octomind's skill_auto::run_activation:
 
   * the message is stripped of <tag>...</tag> blocks, and abstains below 8
     non-whitespace characters (the keyword column ignores both);
-  * the pool of a brief is every skill offered to its agent: the skills the
-    agent owns, and the shared ones whose `domains:` has the agent (or `*`);
+  * the pool of a brief is the skills owned by its agent; skill labels from
+    other namespaces are ignored;
   * a rule line is an AND-group; a group with no semantic() check that matches
     loads its skill unconditionally;
   * a group with semantic() that matches makes the skill a candidate scored by
@@ -241,19 +241,16 @@ def unsupported_rules(skills: dict[str, skill_rules.Skill]) -> list[str]:
 
 def load_briefs(path: Path, skills: dict[str, skill_rules.Skill]) -> list[dict]:
     rows = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
-    unknown = sorted({s for r in rows for s in r["skills"]} - set(skills))
-    if unknown:
-        raise SystemExit(f"{path} names skills that do not exist: {unknown}")
-    return rows
+    return skill_rules.owned_briefs(rows, skills, path)
 
 
 def load_real_prompts(path: Path, skills: dict[str, skill_rules.Skill]) -> tuple[list[dict], int, dict[str, int]]:
     """The real-user prompts whose gold label is a skill, as rows `evaluate` takes.
 
     `eval_gate.py` scores the rows of `data/eval_real.jsonl` labelled with a capability
-    (and the null rows) and leaves these out. A prompt is scored once in a session of
-    every agent its skill is offered to. Returns (rows, prompts scored, prompts skipped
-    per skill that no agent loads by itself).
+    (and the null rows) and leaves these out. A prompt is scored once in the session
+    of its skill's owner. Returns (rows, prompts scored, prompts skipped per skill
+    with no activation rules).
     """
     rows, scored, manual_only = [], 0, defaultdict(int)
     for line in path.read_text().splitlines():
@@ -263,15 +260,12 @@ def load_real_prompts(path: Path, skills: dict[str, skill_rules.Skill]) -> tuple
         skill = skills.get(prompt["label"])
         if skill is None:
             continue
-        if "*" in skill.domains:
-            raise SystemExit(f"{prompt['label']} is offered to every agent: name the agents to score it for")
-        if not skill.domains or not skill.groups:
+        if not skill.groups:
             manual_only[prompt["label"]] += 1
             continue
         scored += 1
-        for agent in skill.domains:
-            rows.append({"agent": agent, "skills": [prompt["label"]], "split": REAL_SPLIT,
-                         "brief": prompt["intent"], "source": f"eval_real {prompt['kind']}"})
+        rows.append({"agent": skill.owner, "skills": [prompt["label"]], "split": REAL_SPLIT,
+                     "brief": prompt["intent"], "source": f"eval_real {prompt['kind']}"})
     return rows, scored, dict(manual_only)
 
 
@@ -293,18 +287,18 @@ def evaluate(embedder, skills: dict[str, skill_rules.Skill], all_rows: list[dict
     phrases = sorted({arg[0] for s in skills.values() for g in s.groups for kind, arg in g if kind == "semantic"})
     runtime = {r["brief"]: runtime_text(r["brief"]) for r in rows}
     vectors = embed(embedder, phrases + [t for t in runtime.values() if t])
-    phrase_matrix = np.stack([vectors[p] for p in phrases])
+    phrase_matrix = np.stack([vectors[p] for p in phrases]) if phrases else None
 
     hits = {m: {"own": defaultdict(lambda: [0, 0]), "other": defaultdict(lambda: [0, 0])} for m in MODES}
     missed, noise = defaultdict(list), defaultdict(list)
     for n, row in enumerate(rows, 1):
         agent, text = row["agent"], runtime[row["brief"]]
-        pool = {nm: s.groups for nm, s in skills.items() if (agent in s.domains or "*" in s.domains) and s.groups}
-        cosines = dict(zip(phrases, (phrase_matrix @ vectors[text]).tolist())) if text else None
+        pool = {nm: s.groups for nm, s in skills.items() if s.owner == agent and s.groups}
+        cosines = dict(zip(phrases, (phrase_matrix @ vectors[text]).tolist())) if text and phrase_matrix is not None else None
         outcome = Outcome(pool, row["brief"], text, cosines)
         own = set(row["skills"])
         for skill in measured:
-            if agent not in skills[skill].domains and "*" not in skills[skill].domains:
+            if skills[skill].owner != agent:
                 continue
             side = "own" if skill in own else "other"
             for mode in MODES:
@@ -380,7 +374,7 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     ap.add_argument("--model", required=True,
                     help="sentence-transformers dir, onnx/ dir, or hub id[@revision] (its onnx/model_quantized.onnx)")
-    ap.add_argument("--repo", type=Path, default=skill_rules.REPO, help="tap checkout holding skills/ and agents/")
+    ap.add_argument("--repo", type=Path, default=skill_rules.REPO, help="tap checkout holding agents/<name>/skills/")
     ap.add_argument("--briefs", type=Path, default=root / "data" / "agent_briefs.jsonl")
     ap.add_argument("--real", type=Path, nargs="?", const=root / "data" / "eval_real.jsonl", default=None,
                     help="score the real-user prompts labelled with a skill (default data/eval_real.jsonl) "
@@ -426,7 +420,7 @@ def main() -> int:
     if args.real:
         skipped = sum(manual_only.values())
         print(f"{args.real.name}: {real_prompts + skipped} prompts are labelled with a skill; {real_prompts} scored, "
-              f"once per agent the skill is offered to; {skipped} skipped, their skill has no rule or no agent: "
+              f"in the skill owner's session; {skipped} skipped, their skill has no rule: "
               f"{sorted(manual_only)}")
         counts.update(prompts=real_prompts, prompts_skipped=skipped)
     if args.json:

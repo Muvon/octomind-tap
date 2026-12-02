@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class LandingPageDesign(unittest.TestCase):
     def test_routes(self):
-        header = (ROOT / "skills/landing-page-design/SKILL.md").read_text().split("---", 2)[1]
-        self.assertEqual(set(re.search(r"(?m)^domains: (.*)$", header)[1].split()), {"designer", "developer"})
+        header = (ROOT / "agents/designer/skills/landing-page-design/SKILL.md").read_text().split("---", 2)[1]
+        self.assertNotRegex(header, r"(?m)^domains:")
         patterns = [re.compile(p) for p in re.findall(r"(?m)^  - match\((.+)\)$", header)]
         for expected, prompts in [
             (True, ["Build a responsive landing page for my product", "Sketch two editorial sales pages",

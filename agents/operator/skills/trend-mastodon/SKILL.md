@@ -91,7 +91,7 @@ Buffer's Mastodon image/video medians exceeded link/text medians modestly; its M
 
 Separate harvested evidence from optional writing hypotheses. For each hypothesis, identify the unmet question, usable proof, relevant live tags if any, and a limitation. Choose tags by topical need, not account-size quotas. Use the audience's observed timezone and account history for timing experiments; label recommendations directional (directional).
 
-For requested campaign research, capture these inputs for a downstream [Mastodon posting handoff](../social-mastodon/SKILL.md); leave unavailable inputs unresolved (directional).
+For requested campaign research, capture these inputs for the Mastodon editorial handoff; leave unavailable inputs unresolved (directional).
 
 | Input | Harvest record |
 |---|---|

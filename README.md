@@ -2,7 +2,7 @@
 
 > Run a fully-configured AI agent with one command — no setup, no config files, no API plumbing.
 
-The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **34 agents**, 340 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
+The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **34 agents**, 347 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
 
 ```bash
 octomind run                   # the global assistant
@@ -84,8 +84,7 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 |-----------|---------------|-------|
 | `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 34 |
 | `capabilities/<name>/` | Capability definitions — the tools an agent needs, decoupled from how they're provided | 70+ |
-| `agents/<ns>/skills/<skill>/SKILL.md` | Owned skills: instruction packs (AgentSkills spec) that one namespace uses and that auto-activate by context | 291 |
-| `skills/<skill>/SKILL.md` | Shared skills: instruction packs used by two or more namespaces | 49 |
+| `agents/<ns>/skills/<skill>/SKILL.md` | Skills — instruction packs (AgentSkills spec), each owned by one namespace | 347 |
 | `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 33 |
 | `deps/<org>/<tool>.sh` | Dependency install scripts — auto-run before sessions, macOS + Linux | 160+ |
 | `model/` | Embedding model fine-tune powering capability auto-activation | — |
@@ -185,7 +184,7 @@ welcome = "..."
 
 Beyond these, the registry ships 50+ domain capabilities — `legal-*`, `video-gen`, `image-gen`, `messaging-*`, `trading-crypto`, and more. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full table.
 
-> **Access tiers (least privilege).** An agent declares `core` plus the tools its field needs. Only agents that start copies of themselves, and the agents that also hand tasks to other agents (`assistant` to every field; others to the agents that take over part of their own work, for example `writer` to `seo`), declare `orchestration`. Consult-style agents (a question in, an answer out) work in one session and do not. Only `octomind` declares `runtime`. A server that an agent does not declare is not in its tool set at all. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
+> **Access tiers (least privilege).** An agent declares `core` plus the tools its field needs. Only agents that start copies of themselves, and the agents that also hand tasks to other agents (see the current `# Uses:` headers with `grep -H '^# Uses:' agents/*/default.toml`), declare `orchestration`. Consult-style agents (a question in, an answer out) work in one session and do not. Only `octomind` declares `runtime`. A server that an agent does not declare is not in its tool set at all. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
 
 ### Switching providers
 
@@ -230,27 +229,26 @@ Skills are reusable instruction packs ([AgentSkills](https://agentskills.io) spe
 
 ```markdown
 ---
-name: git-workflow
-title: "Git Workflow"
-description: "Git commit conventions, branch naming, and workflow best practices..."
+name: commit-conventions
+title: "Commit Conventions"
+description: "Apply commit message and branch naming conventions when creating a branch, preparing a commit, or reviewing changes for a pull request."
 license: Apache-2.0
 compatibility: "Requires git. Works with any git-based project."
 capabilities: versioning
-domains: developer devops
 rules:
-  - file(.git)
+  - file(.git) content(commit)
 ---
 ```
 
-- `rules:` predicates (`file()`, `match()`, `semantic()`, `grep()`, `env()`, …) drive auto-activation. Skills without `rules:` are manual-only.
+- `rules:` predicates (`file()`, `match()`, `semantic()`, `grep()`, `env()`, …) drive auto-activation. Skills without `rules:` cannot activate by a declarative match.
 - `capabilities:` auto-loads capabilities when the skill activates.
-- `domains:` names the agent namespaces a shared skill is bound to; auto-activation applies only in those namespaces. An owned skill, one stored under `agents/<ns>/skills/`, belongs to that namespace by location, so its base agent and every variant get it, and it has no `domains:` line.
+- A tap skill at `agents/<ns>/skills/<name>/SKILL.md` belongs to that namespace by location, so its base agent and variants get it. Omit `domains:` from tap skill frontmatter. If you need work from another field, delegate to its specialist or run that agent directly.
 - An optional `validate` script alongside `SKILL.md` checks the agent's output.
 
-Preload skills by name, wherever they are stored:
+Preload skills by name in their owner’s session:
 
 ```bash
-OCTOMIND_SKILLS=programming-rust,git-workflow octomind run developer
+OCTOMIND_SKILLS=programming-rust,spec-authoring octomind run developer
 ```
 
 Skill auto-activation is powered by the embedding fine-tune in `model/` — see [model/README.md](model/README.md) for the training pipeline.
@@ -296,7 +294,6 @@ capabilities/<name>/            # Capability definitions
   <provider>.toml               # [deps], [roles.mcp], [[mcp.servers]]
 deps/<org>/<tool>.sh            # Dependency install scripts (+ companion .md)
 deps/lib/platform.sh            # Shared platform detection helpers
-skills/<skill>/SKILL.md         # Shared skills: used by two or more agents (AgentSkills spec)
 workflows/<name>.toml           # Multi-step pipelines — octomind workflow <name>
 model/                          # Embedding fine-tune powering capability auto-activation
 bin/load                        # Resolver: merges capabilities → final manifest (stdout)

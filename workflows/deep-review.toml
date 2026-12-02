@@ -118,7 +118,7 @@ none, output exactly: NO FINDINGS. No meta-commentary.
   [[steps.run]]
   name    = "security"
   role    = "security-analyst"
-  skills  = ["security-code-review", "threat-modeling", "code-review-lenses"]
+  skills  = ["security-code-review", "threat-modeling"]
   session = "fresh"
   retries = 4
   timeout = 1800

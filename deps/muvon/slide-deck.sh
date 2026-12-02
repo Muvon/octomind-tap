@@ -13,7 +13,7 @@ source "$DEPS_LIB/platform.sh"
 # The CLI is the slide-decks skill's bundled script; linking it onto PATH makes it
 # callable whether or not the skill is active in the session. It runs a pinned
 # Marp CLI through npx and renders with a local Chromium-family browser or Firefox.
-SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../skills/slide-decks/scripts" && pwd)/deck.py"
+SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../agents/writer/skills/slide-decks/scripts" && pwd)/deck.py"
 BIN_DIR="${HOME}/.local/bin"
 LINK="${BIN_DIR}/slide-deck"
 PLAYWRIGHT="playwright@1.64.1"

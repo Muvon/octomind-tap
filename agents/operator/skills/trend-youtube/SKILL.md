@@ -97,7 +97,7 @@ Use this compact launch-evidence handoff within the harvest, selecting relevant 
 | Community opportunity | Conversation URL, host rules and unanswered question; whether a launch link could directly help where promotion is permitted. Hand off the observation without posting |
 | Follow-up, illustrative | Before launch: capture questions; at launch: inspect walkthrough and destinations; afterward: revisit objections at recorded comparable ages. Adjust checks to the research window |
 
-Preserve sourced quotations and the speaker's register. Refer publishing execution to [social-youtube](../social-youtube/SKILL.md#launch-and-proof-posts).
+Preserve sourced quotations and the speaker's register. Return the evidence for the video brief; drafting titles or scheduling publication is separate work.
 
 Save permitted observations with timestamps for later comparison. Return observed facts and source URLs before interpretation, then limitations and the next useful research check. Don't reproduce a publishing-policy or dead-pattern checklist here.
 

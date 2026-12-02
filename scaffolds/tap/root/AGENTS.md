@@ -18,7 +18,6 @@ capabilities/<name>/            # Capability metadata and provider definitions
 deps/<org>/<tool>.sh            # Idempotent macOS/Linux installer
 deps/<org>/<tool>.md            # Required companion documentation
 deps/lib/platform.sh            # Shared platform helpers; source, do not duplicate
-skills/<skill>/SKILL.md         # Shared skill: used by two or more namespaces
 workflows/<name>.toml           # External multi-step workflow
 templates/                      # Canonical starting points for new artifacts
 scripts/check.sh                # Repository validation entrypoint
@@ -27,7 +26,7 @@ scripts/check.sh                # Repository validation entrypoint
 Keep only namespace directories in `agents/`, with no symlinks. A namespace
 directory holds `default.toml`, optional `<variant>.toml` files and `skills/`;
 it may hold variants without a `default.toml`. A skill sits at
-`agents/<ns>/skills/<skill>/SKILL.md` or `skills/<skill>/SKILL.md`, and its
+`agents/<ns>/skills/<skill>/SKILL.md`, and its
 name exists once in the tap.
 
 ## Working protocol
@@ -91,10 +90,7 @@ exist in `agents/`, appear once, and never be the agent's own tag, and agents
 that list each other must not form a loop. Only a base agent carries the header,
 never a variant. An agent with the header needs `orchestration`.
 
-```toml
-# agents/marketer/default.toml
-# Uses: writer, seo
-```
+Inspect the current handoffs with `grep -H '^# Uses:' agents/*/default.toml`.
 
 Required role fields:
 
@@ -238,12 +234,13 @@ sections. Plain dependency documentation requires `Key Commands` and
 
 ## Skills
 
-A skill used by one namespace is an owned skill. It lives at
-`agents/<ns>/skills/<skill>/SKILL.md` and belongs to that namespace by location:
-the base agent and every variant get it, and its frontmatter has no `domains`
-line. A skill used by two or more namespaces is a shared skill. It lives at
-`skills/<skill>/SKILL.md` and its `domains` line lists those namespaces. A shared skill without `domains` loads only by hand or from
-a workflow step. The directory and frontmatter `name` must match and use
+A tap skill lives at `agents/<ns>/skills/<skill>/SKILL.md` and belongs to that
+namespace by location. The base agent and every variant get it. Omit
+`domains:` from skill frontmatter and do not create a top-level `skills/`
+directory. Capability `domains`, local `.agents/skills/`, Agent Plugin skills,
+and Skills over MCP are separate. When work belongs to another field, check
+the caller’s `# Uses:` header and delegate where allowed, or run the specialist
+directly. The directory and frontmatter `name` must match and use
 lowercase letters, digits, and hyphens. Skills are addressed by bare name, so a
 name exists once in the tap.
 
@@ -258,10 +255,8 @@ license: MIT
 ---
 ```
 
-Optional `capabilities`, `domains`, `allowed-tools`, and activation `rules`
-may follow. Each `domains` entry is the name of an agent in `agents/`, and a shared skill
-names at least two; a skill bound to one agent moves under that agent. A skill
-auto-activates only for the agent that owns it or the agents in its `domains`.
+Optional `capabilities`, `allowed-tools`, and activation `rules` may follow.
+A tap skill auto-activates only in its owner namespace when its rules match.
 Keep skills tied to the agents they serve and do not mention other agents in
 the body. Their recommended body order is:
 
@@ -284,7 +279,8 @@ octomind workflow <name>
 They reference installed roles and tap agent tags. Do not put workflow blocks
 or a `workflow =` field inside agent manifests.
 
-Start from `templates/workflow.toml`. Keep step names stable because downstream
+Start from `templates/workflow.toml`. Preload a tap skill only in a step that
+runs its owner namespace. Keep step names stable because downstream
 steps may reference earlier outputs by name.
 
 ## Secrets and placeholders
@@ -307,7 +303,7 @@ Ensure the key exactly matches the variable read by the child process.
 - [ ] Every bare capability exists locally with `default.toml`; community ones use `octomind/<name>`.
 - [ ] Every capability dependency has a matching shell script and document.
 - [ ] Every skill directory matches its frontmatter name, and no skill name appears twice.
-- [ ] Owned skills have no `domains` line; shared skills list two or more agents.
+- [ ] Every tap skill lives under its owner namespace and has no `domains:` field.
 - [ ] Every workflow parses and references intentional roles.
 - [ ] No secret or populated `.env` is committed.
 - [ ] `bash scripts/check.sh` passes.

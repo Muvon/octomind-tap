@@ -45,12 +45,7 @@ class WriterSurfaces(unittest.TestCase):
 
     def test_skill_docs_teach_without_external_website_urls(self):
         """Check shipped instructions and reference material, not citations in authored articles."""
-        roots = set(p.parent for p in WRITER.glob("*/SKILL.md"))
-        for skill in (ROOT / "skills").glob("*/SKILL.md"):
-            front = skill.read_text().split("---", 2)[1]
-            domains = re.search(r"(?m)^domains:\s*([^\n]+)$", front)
-            if domains and "writer" in re.findall(r"[\w-]+", domains[1]):
-                roots.add(skill.parent)
+        roots = {p.parent for p in WRITER.glob("*/SKILL.md")}
         external = re.compile(r"(?:https?://|(?<![\w.])www\.|\]\(//)", re.I)
         found = [f"{p.relative_to(ROOT)}:{i}" for root in sorted(roots)
                  for p in sorted(root.rglob("*.md"))

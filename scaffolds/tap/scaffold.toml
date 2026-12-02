@@ -1,6 +1,7 @@
 # Octomind user-tap scaffold contract.
 # This file is consumed by `octomind tap init`; it is not copied into the
 # generated tap. Everything below `root/` is copied after token rendering.
+# Add tap skills under root/agents/<namespace>/skills/, never root/skills/.
 
 schema = 1
 root = "root"

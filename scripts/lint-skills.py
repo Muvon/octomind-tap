@@ -2,8 +2,8 @@ import sys, re, pathlib
 
 import tap_paths
 
-path = pathlib.Path(sys.argv[1])
-repo_root = pathlib.Path(sys.argv[2])
+path = pathlib.Path(sys.argv[1]).absolute()
+repo_root = pathlib.Path(sys.argv[2]).resolve()
 
 if not path.exists():
     print(f"MISSING: {path} does not exist", file=sys.stderr)
@@ -12,6 +12,10 @@ if not path.exists():
 content = path.read_text(encoding="utf-8")
 skill_dir = path.parent
 dir_name = skill_dir.name
+owner = tap_paths.skill_owner(repo_root, skill_dir)
+if owner is None:
+    print(f"SKILL_PATH: {path} must be at agents/<agent>/skills/<name>/SKILL.md", file=sys.stderr)
+    sys.exit(1)
 
 # ── Frontmatter extraction ────────────────────────────────────────────────────
 stripped = content.lstrip()
@@ -36,7 +40,7 @@ for line in frontmatter.splitlines():
     if ":" not in line:
         continue
     key, _, value = line.partition(":")
-    key = key.strip()
+    key = key.strip().strip('"').strip("'")
     value = value.strip().strip('"').strip("'")
     fields[key] = value
 
@@ -96,20 +100,10 @@ if "compatibility" in fields and len(fields["compatibility"]) > 500:
     print(f"COMPATIBILITY_TOO_LONG: compatibility exceeds 500 characters ({len(fields['compatibility'])} chars)", file=sys.stderr)
     sys.exit(1)
 
-# ── Optional: domains / capabilities must reference real directories ──────────
-# domains: each entry is an agent namespace that must have agents/<entry>/default.toml
-# (runtime compares it with the agent's name); a phantom value silently never auto-activates.
-# An owned skill (agents/<agent>/skills/<name>/) belongs to its namespace by location and sets
-# no domains; a shared skill (skills/<name>/) is bound to two or more namespaces, or has none.
-# capabilities: resolved from capabilities/<name>/ at activation; a phantom
-# value silently fails to load its MCP servers.
-def _split_values(raw):
-    raw = raw.strip()
-    if raw.startswith("[") and raw.endswith("]"):
-        return [v.strip().strip('"').strip("'") for v in raw[1:-1].split(",") if v.strip()]
-    return raw.split()
-
-owner = tap_paths.skill_owner(repo_root, skill_dir)
+# ── Ownership and capability references ─────────────────────────────────────
+if "domains" in fields:
+    print(f"OWNED_SKILL_HAS_DOMAINS: skill '{name}' belongs to agent '{owner}' by location — remove its domains line", file=sys.stderr)
+    sys.exit(1)
 
 copies = tap_paths.find_skill_dirs(repo_root, name)
 if len(copies) > 1:
@@ -117,20 +111,15 @@ if len(copies) > 1:
     print(f"SKILL_NAME_DUPLICATE: skill '{name}' exists in {len(copies)} places ({places}) — skills are addressed by bare name, so it must exist once", file=sys.stderr)
     sys.exit(1)
 
-if owner and fields.get("domains"):
-    print(f"OWNED_SKILL_HAS_DOMAINS: skill '{name}' belongs to agent '{owner}' by location — remove its domains line", file=sys.stderr)
-    sys.exit(1)
 
-if fields.get("domains"):
-    domain_values = _split_values(fields["domains"])
-    for d in domain_values:
-        if not (repo_root / "agents" / d / tap_paths.AGENT_MANIFEST).is_file():
-            print(f"DOMAIN_UNKNOWN: domains value '{d}' has no agents/{d}/{tap_paths.AGENT_MANIFEST} — it will never auto-activate", file=sys.stderr)
-            sys.exit(1)
-    if len(domain_values) == 1:
-        print(f"SHARED_SKILL_SINGLE_DOMAIN: skill '{name}' is bound only to '{domain_values[0]}' — move it to agents/{domain_values[0]}/skills/{name}/ and remove its domains line", file=sys.stderr)
-        sys.exit(1)
+def _split_values(raw):
+    raw = raw.strip()
+    if raw.startswith("[") and raw.endswith("]"):
+        return [v.strip().strip('"').strip("'") for v in raw[1:-1].split(",") if v.strip()]
+    return raw.split()
 
+
+# Capabilities resolve at activation; a phantom name silently fails to load.
 if fields.get("capabilities"):
     for c in _split_values(fields["capabilities"]):
         cap_name = c.split(":")[0]
@@ -191,16 +180,15 @@ if not body:
     sys.exit(1)
 
 # ── reference/ files cited in the body must exist ─────────────────────────────
-# `reference/x.md` resolves inside this skill; `skills/<other>/reference/x.md`
-# resolves from the repo root. Placeholders (<topic>, *.md) and paths under
-# another directory (doc/reference/…) are skipped.
-for m in re.finditer(r'(?<![\w/.-])(?:skills/([a-z0-9-]+)/)?reference/([A-Za-z0-9_./<>*-]+)', body):
-    other_skill, ref_file = m.group(1), m.group(2).rstrip('.,;:)')
+# `reference/x.md` resolves inside this skill; fully qualified agent skill
+# paths resolve from the tap root. Placeholders and unrelated paths are skipped.
+for m in re.finditer(r'(?<![\w/.-])((?:agents/[a-z0-9-]+/)?skills/[a-z0-9-]+/)?reference/([A-Za-z0-9_./<>*-]+)', body):
+    prefix, ref_file = m.group(1), m.group(2).rstrip('.,;:)')
     if '<' in ref_file or '*' in ref_file:
         continue
-    base = (tap_paths.find_skill_dirs(repo_root, other_skill) or [repo_root / "skills" / other_skill])[0] if other_skill else skill_dir
-    if not (base / "reference" / ref_file).is_file():
-        print(f"REFERENCE_MISSING: body cites '{m.group(0)}' but {base.relative_to(repo_root)}/reference/{ref_file} does not exist", file=sys.stderr)
+    base = repo_root / prefix if prefix else skill_dir
+    if (prefix and not prefix.startswith("agents/")) or not (base / "reference" / ref_file).is_file():
+        print(f"REFERENCE_MISSING: body cites '{m.group(0)}' but {base.relative_to(repo_root)}/reference/{ref_file} does not exist in the owned skill layout", file=sys.stderr)
         sys.exit(1)
 
 # ── Markdown noise guardrails (hard rules) ────────────────────────────────────

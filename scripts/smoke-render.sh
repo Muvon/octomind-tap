@@ -6,6 +6,7 @@
 # Fails on any missing output or failed check.
 #
 # Usage: bash scripts/smoke-render.sh [workdir]   # default: a fresh temp dir
+#        bash scripts/smoke-render.sh --check-links  # installed links only; no installs or renders
 
 set -euo pipefail
 
@@ -18,10 +19,33 @@ DEPS=(muvon/slide-deck muvon/doc-export jgm/pandoc typst/typst freedesktop/poppl
 # Dep scripts link CLIs into ~/.local/bin; later steps need it on PATH too.
 export PATH="$HOME/.local/bin:$PATH"
 
+# Don't exercise a stale link from another checkout or the legacy root layout.
+check_skill_cli() {
+  local cli="$1" target="$REPO_ROOT/$2" link
+  link="$(command -v "$cli" || true)"
+  if [[ ! -L $link || ! -x $link || $(readlink "$link") != "$target" ]]; then
+    echo "FAIL: $cli must link to $target (found ${link:-no command on PATH})" >&2
+    return 1
+  fi
+}
+
+check_skill_links() {
+  check_skill_cli slide-deck agents/writer/skills/slide-decks/scripts/deck.py
+  check_skill_cli doc-export agents/writer/skills/document-export/scripts/doc_export.py
+  check_skill_cli html-render agents/designer/skills/html-graphics/scripts/render.mjs
+}
+
+if [[ ${1:-} == --check-links ]]; then
+  check_skill_links
+  echo "ARTIFACT CLI LINKS OK"
+  exit 0
+fi
+
 for dep in "${DEPS[@]}"; do
   echo "== dep $dep"
   bash "$REPO_ROOT/deps/$dep.sh"
 done
+check_skill_links
 
 WORK="${1:-$(mktemp -d)}"
 mkdir -p "$WORK"

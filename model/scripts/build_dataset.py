@@ -325,7 +325,7 @@ def load_capability_triggers(caps_dir: Path) -> dict[str, list[str]]:
 
 
 def load_skill_semantic_phrases(repo: Path) -> dict[str, list[str]]:
-    """The `semantic(...)` phrases of every skill, shared and agent-owned.
+    """The `semantic(...)` phrases of every agent-owned skill.
 
     Skills use the same embedding model for their `semantic(phrase, threshold)`
     rule — see `octomind/src/mcp/runtime/skill.rs`. The phrases are the same
@@ -1060,7 +1060,7 @@ def main() -> int:
     root = Path(__file__).resolve().parents[1]
     repo = Path(__file__).resolve().parents[2]
     ap.add_argument("--repo", type=Path, default=repo,
-                    help="tap checkout holding capabilities/, skills/ and agents/")
+                    help="tap checkout holding capabilities/ and agents/<name>/skills/")
     ap.add_argument("--intents", type=Path, default=root / "data" / "intents.jsonl",
                     help="optional LLM-generated paraphrases (from augment_llm.py)")
     ap.add_argument("--pairs-out", type=Path, default=root / "data" / "pairs.jsonl")
@@ -1154,6 +1154,14 @@ def main() -> int:
     agents = [a for a in agents if any(r["split"] == "train" for r in briefs_by_agent.get(a["tag"], []))]
     if not agents:
         raise SystemExit(f"no training briefs in {args.agent_briefs}. Run: uv run python scripts/augment_agents.py")
+    skills = skill_rules.load_skills(args.repo)
+    owned = skill_rules.owned_briefs(
+        (row for rows in briefs_by_agent.values() for row in rows), skills, args.agent_briefs,
+    )
+    skill_briefs: dict[str, list[dict]] = {}
+    for row in owned:
+        skill_briefs.setdefault(row["agent"], []).append(row)
+
     n_agent_pairs, n_agent_triplets = write_agent_dataset(
         agents,
         briefs_by_agent,
@@ -1167,12 +1175,8 @@ def main() -> int:
     print(f"wrote {len(agents)} agent texts to {args.raw_agents_out}, {n_agent_pairs} brief pairs to "
           f"{args.agent_pairs_out}, {n_agent_triplets} triplets to {args.agent_triplets_out}")
 
-    phrases_by_skill = load_skill_semantic_phrases(args.repo)
-    skill_names = set(skill_rules.load_skills(args.repo))
-    unknown_skills = sorted({s for rows in briefs_by_agent.values() for r in rows for s in r.get("skills", [])} - skill_names)
-    if unknown_skills:
-        raise SystemExit(f"{args.agent_briefs} names skills that do not exist: {unknown_skills}")
-    n_skill_pairs, without_phrases = write_skill_brief_pairs(briefs_by_agent, phrases_by_skill, args.skill_pairs_out)
+    phrases_by_skill = skill_rules.semantic_phrases(skills)
+    n_skill_pairs, without_phrases = write_skill_brief_pairs(skill_briefs, phrases_by_skill, args.skill_pairs_out)
     print(f"wrote {n_skill_pairs} skill pairs to {args.skill_pairs_out}")
     if without_phrases:
         print(f"warn: {len(without_phrases)} skills carried by briefs have no semantic() phrase and get no pairs: "

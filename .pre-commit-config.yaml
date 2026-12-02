@@ -32,7 +32,7 @@ repos:
         name: Lint skill definitions
         language: script
         entry: scripts/lint-skills.sh
-        files: ^(skills|agents/[^/]+/skills)/.*/SKILL\.md$
+        files: ^(skills/|agents/[^/]+/skills/[^/]+/SKILL\.md$)
         pass_filenames: false
 
       - id: lint-workflows

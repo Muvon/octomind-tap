@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Lint all skill manifests: skills/*/SKILL.md (shared) and agents/*/skills/*/SKILL.md (owned)
+# Lint all skill manifests: agents/*/skills/*/SKILL.md
 # Validates per the AgentSkills specification (https://agentskills.io/specification):
-#   1. File exists at skills/<name>/SKILL.md or agents/<agent>/skills/<name>/SKILL.md
+#   1. No root skills/; every skill lives at agents/<agent>/skills/<name>/SKILL.md
 #   2. Valid YAML frontmatter (delimited by ---)
 #   3. Required fields: name, title, description
 #   4. name: lowercase letters, numbers, hyphens only; no leading/trailing hyphen; max 64 chars
@@ -9,20 +9,27 @@
 #   6. description: 120–155 chars
 #   7. Optional fields validated if present: license, compatibility (max 500 chars), allowed-tools
 #   8. Directory name matches the `name` field in frontmatter
-#   9. Every reference/<file> cited in the body exists (skill-local, or skills/<other>/reference/)
-#  10. Ownership: an owned skill sets no `domains:`; a shared skill is bound to two or
-#      more agents or has no `domains:`; a skill name exists in one place only
+#   9. Every reference/<file> cited in the body exists
+#  10. The namespace directory owns the skill; no `domains:` and no duplicate names
 #
 # Usage:
 #   scripts/lint-skills.sh                        # lint all skills
-#   scripts/lint-skills.sh skills/git-workflow    # lint specific skill dir(s), either location
+#   scripts/lint-skills.sh agents/developer/skills/git-workflow  # lint specific skill dir(s)
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ERRORS=0
 
+ROOT_SKILLS="$REPO_ROOT/skills"
+if [[ -L $ROOT_SKILLS || ( -e $ROOT_SKILLS && ! -d $ROOT_SKILLS ) ]] ||
+  [[ -d $ROOT_SKILLS && -n $(find "$ROOT_SKILLS" -mindepth 1 -maxdepth 1 -print -quit) ]]; then
+  echo "  ✗ ROOT_SKILLS_FORBIDDEN: remove root skills/ material; all skills belong under agents/<agent>/skills/"
+  exit 1
+fi
+
 # Collect skill dirs to lint
+SKILL_DIRS=()
 if [[ $# -gt 0 ]]; then
   SKILL_DIRS=("$@")
 else
@@ -41,12 +48,6 @@ lint_skill() {
   local rel="${skill_dir#"$REPO_ROOT/"}"
   local skill_md="$skill_dir/SKILL.md"
   local ok=1
-
-  # A skill directory sits directly under skills/ or agents/<agent>/skills/
-  if [[ ! $rel =~ ^(skills|agents/[^/]+/skills)/[^/]+$ ]]; then
-    echo "  ✗ path: skills must be at skills/<name>/ or agents/<agent>/skills/<name>/ (got $rel)"
-    ok=0
-  fi
 
   # SKILL.md must exist
   if [[ ! -f $skill_md ]]; then

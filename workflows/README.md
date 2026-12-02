@@ -92,12 +92,11 @@ Octomind to preload; naming a skill in prompt prose does not preload it.
 State the task, decisions, and output contract in the prompt instead of
 repeating the preload list.
 
-Use the skill's bare name whether it is stored under `agents/<ns>/skills/`
-(owned by that namespace) or in `skills/` (shared, bound to the namespaces in
-its `domains:`). The step's `role` must belong to an eligible namespace; a
-shared skill without `domains:` can be preloaded by any role. This keeps a
-public workflow portable: anyone with the same taps can run it. Local workflow
-files may use local config roles freely.
+Use the skill's bare name from `agents/<ns>/skills/`. A tap skill can be
+preloaded only by a step whose `role` belongs to its owner namespace. To get
+work from another field, put it in a step run by that specialist and pass the
+result forward. Local workflow files may use local config roles; project and
+user skills are separate from the tap skill catalog.
 
 ## Structure
 

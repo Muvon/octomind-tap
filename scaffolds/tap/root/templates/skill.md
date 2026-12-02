@@ -5,9 +5,7 @@ description: "<What this skill does and when it should activate.>"
 license: MIT
 compatibility: "<Required tools, operating systems, or network access.>"
 # capabilities: core
-# Location: agents/<ns>/skills/<name>/SKILL.md for a skill one namespace uses (no domains line),
-# or skills/<name>/SKILL.md for a skill two or more namespaces use, with:
-# domains: developer devops
+# Location: agents/<ns>/skills/<name>/SKILL.md. Omit domains; the directory binds the skill.
 # rules:
 #   - file(Cargo.toml) content(<keyword>)
 #   - content(<keyword>)

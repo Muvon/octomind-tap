@@ -140,7 +140,7 @@ flowchart TD
 
 ### Skills carry the specialties
 
-Each specialty procedure (QA test planning, contract review for one jurisdiction, lifecycle email) is a skill, owned or shared as defined in [Namespaces, base agents, variants, and skills](#namespaces-base-agents-variants-and-skills). An owned skill is bound to its namespace by location, so its frontmatter has no `domains:` line. The `domains` gate of a capability lists namespaces too. A shared skill with no `domains:` is never loaded automatically. A skill is addressed by its bare name everywhere, so a skill name exists once in the tap. A skill loads in four ways:
+Each specialty procedure (QA test planning, contract review for one jurisdiction, lifecycle email) is a skill of one [namespace](#namespaces-base-agents-variants-and-skills). Its location under the namespace binds it; tap skill frontmatter has no `domains:` field. The separate `domains` gate in capability configuration is unchanged. A skill is addressed by its bare name, which is unique in this tap. Within the owner namespace, a skill loads in four ways:
 
 - automatically, when the user's message matches its `rules:`;
 - from a workflow step that lists it in `skills = [...]`;
@@ -149,7 +149,7 @@ Each specialty procedure (QA test planning, contract review for one jurisdiction
 
 A skill can bring tools with it: `capabilities:` in its frontmatter loads them on activation. A tool that only one specialty needs is declared by that skill, not by the agent.
 
-For example, `designer` owns `design-apple-apps` for native interaction design; `developer` owns `programming-ios`, `programming-osx` and `programming-swift` for implementation. Both base agents already have `webfetch` for primary sources. Only the engineering skills request the Swift toolchain; it does not supply a full Xcode installation, Apple SDKs or a simulator. An independent design review uses the existing `developer` → `designer` handoff, not a second Apple agent or a reverse delegation.
+For example, `designer` owns `design-apple-apps` for native interaction design; `developer` owns `programming-ios`, `programming-osx` and `programming-swift` for implementation. Both base agents already have `webfetch` for primary sources. Only the engineering skills request the Swift toolchain; it does not supply a full Xcode installation, Apple SDKs or a simulator. For independent design review, check the caller’s `# Uses:` header and delegate to the design specialist where permitted; do not create a second Apple agent or import its skills.
 
 `session(<word>)` rule checks exist in Octomind, but a tap-run session is named `tap-<agent name>-<hex>`, so they cannot tell specialties apart. Tap skills use message checks.
 
@@ -159,7 +159,7 @@ An agent that declares the `orchestration` capability can delegate with the `tap
 
 - Copies. The agent can start copies of itself: `role` set to its own tag. An agent with a `# Uses:` header starts a copy only with `role` set to its own tag: a `tap` run without `role` is matched among the agents it reaches and never picks the caller. An agent with no header starts a copy when `role` is omitted. A base agent that declares `orchestration` also reaches its own variants without a header. Each copy is a fresh session of the same agent. `readonly: true` starts a read-only copy that scouts before a large change or reviews finished work independently. Several writable copies can run at once for independent parts, each on its own files. A copy cannot start further copies.
 - Session variants. Create a session variant with `tap(action="create", name=slug, description=description, system=system, tools=tools)`. Use a variant slug for `name`, list exact tool names (no wildcards) in `tools`, and pass `model` only to override the model. Run it with `tap(action="run", role=returned_tag, prompt=task)`. Only after the user explicitly approves saving that variant, call `tap(action="persist", role=returned_tag)`.
-- Other agents. The `# Uses:` header is a header comment next to `# Title:` and `# Description:`: `# Uses: <entry>[, <entry>…]`. The header exists only on a base agent; a variant has none. An entry is `<ns>`, `<ns>:<variant>` or `*` for every other agent. The header sets which other agents this agent's `tap` runs can be matched to. An agent with the header declares `orchestration`. `assistant` is the only agent with `# Uses: *`: it is the main entry point and hands tasks across all fields. Every other agent with the header lists only the agents that take over a part of its own work: an entry needs a part of this agent's deliverable that routinely belongs to that agent's field, and a request that lies wholly in another field goes through `assistant` instead. The entries: `developer` → `designer`, `security-analyst`; `devops` → `security-analyst`; `security-analyst` → `lawyer`; `pm` → `developer`, `designer`, `analyst`; `founder` → `lawyer`, `sales-rep`; `marketer` → `writer`, `seo`, `designer`, `producer`; `merchant` → `designer`, `developer`, `seo`; `ai-engineer` → `lawyer`; `academic` → `analyst`; `community-manager` → `developer`; `hr` → `lawyer`; `sales-rep` → `lawyer`; `support-agent` → `developer`; `writer` → `seo`. `designer`, `seo`, `producer`, `analyst` and `octomind` declare `orchestration` with no header: they only start copies of themselves. Hand-offs run one way and no agent lists `assistant`, so `USES_CYCLE` passes. `grep '^# Uses' agents/*/default.toml` lists them all.
+- Other agents. The `# Uses:` header is a header comment next to `# Title:` and `# Description:`: `# Uses: <entry>[, <entry>…]`. The header exists only on a base agent; a variant has none. An entry is `<ns>`, `<ns>:<variant>` or `*` for every other agent. The header sets which other agents this agent's `tap` runs can be matched to. An agent with the header declares `orchestration`. `assistant` is the only agent with `# Uses: *`: it is the main entry point and hands tasks across all fields. Every other agent with the header lists only the agents that take over a part of its own work: an entry needs a part of this agent's deliverable that routinely belongs to that agent's field, and a request that lies wholly in another field goes through `assistant` instead. An agent with orchestration and no header starts copies of itself. Hand-offs must not form a cycle (`USES_CYCLE`). Inspect the current graph with `grep -H '^# Uses:' agents/*/default.toml`.
 - Matching. `tap` matches a task to an agent by comparing the brief with each reachable agent's `# Title:` and `# Description:`, so those headers must say the kind of work and the deliverable in the words a task brief would use.
 - What the delegate is told. Octomind adds a `<delegated_run>` section to every `tap` child: nobody can answer it mid-run, so it does not ask, takes the most reasonable reading, states its assumptions, leaves a step reserved for the user's explicit yes undone unless the brief names that step, and leads its final message with the outcome. Piped, JSONL and workflow runs get the same no-ask rules in `<autonomy>`. The brief carries the task, evidence, constraints and acceptance checks. Neither the brief nor the agent prompt repeats these rules; see "Runs nobody can answer are octomind's job" in `AGENTS.md`.
 
@@ -184,14 +184,13 @@ These words mean the same thing in every document of this tap.
 - The base agent of a namespace is `agents/<ns>/default.toml`, tag `<ns>`.
 - A variant is `agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`.
 - An owned skill is `agents/<ns>/skills/<skill>/SKILL.md`. One namespace uses it, and the base agent and every variant of that namespace get it.
-- A shared skill is `skills/<skill>/SKILL.md`. Two or more namespaces use it, and its `domains:` line names them.
 
 How the tap is built:
 
 1. An agent covers a whole field of work and does the work itself. Its tag is `<ns>` and its file is `agents/<ns>/default.toml`.
-2. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace. A skill that two or more namespaces use is shared. Skills are the default: this tap has 34 base agents and no variants.
+2. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace. For work belonging to another field, delegate to its specialist through `tap(action="run")` where authorized, or run that agent directly. Skills are the default: this tap has 34 base agents and no variants.
 3. A variant is the exception. Octomind supports variants. This tap's lint rejects them (`AGENT_VARIANT`); a private tap may use them.
-4. A base agent that declares `orchestration` reaches the variants of its own namespace without a header. The `# Uses:` header exists only on a base agent. In this tap `assistant` hands tasks across all fields; other agents with the header list only the agents that take over part of their own work, for example `writer` hands SEO work to `seo`.
+4. A base agent that declares `orchestration` reaches the variants of its own namespace without a header. The `# Uses:` header exists only on a base agent. In this tap `assistant` hands tasks across all fields; other agents with the header list only the agents that take over part of their own work.
 
 Skill or variant. Make a variant only when a skill cannot do the job, that is, when the agent needs one of these:
 
@@ -237,11 +236,11 @@ In the user's Octomind config, `[taps]` sets the model for one agent:
 | `DOMAINS_REMOVED` | `{{DOMAINS}}` appears in `system` |
 | `USES_INVALID` | a `# Uses:` entry is empty, malformed, repeated, or the agent itself |
 | `USES_UNKNOWN` | a `# Uses:` entry has no `agents/<name>/default.toml` |
-| `SKILL_REF_UNKNOWN` | a prompt names a skill that has no `SKILL.md` in `skills/<name>/` or `agents/<agent>/skills/<name>/` |
+| `SKILL_REF_UNKNOWN` | a prompt names a skill that has no `SKILL.md` under `agents/<namespace>/skills/<name>/` |
 | `USES_CYCLE` | agents use each other in a loop; the message shows the loop |
 | `USES_NO_ORCHESTRATION` | an agent with a `# Uses:` header does not declare `orchestration` |
 
-`lint-skills` fails with `DOMAIN_UNKNOWN` when a skill's `domains:` entry is not an agent namespace, with `OWNED_SKILL_HAS_DOMAINS` when a skill under `agents/<agent>/skills/` has a `domains:` line, with `SHARED_SKILL_SINGLE_DOMAIN` when a skill in `skills/` is bound to only one agent (move it under that agent), and with `SKILL_NAME_DUPLICATE` when one skill name exists in more than one place. `lint-workflows` fails with `ROLE_FORMAT` when a step `role` is not a base agent name (this tap has no variants), and with `ROLE_NOT_FOUND` when it names no agent. It fails with `SKILL_NOT_FOUND` when a step preloads a skill that has no `SKILL.md`, and with `SKILL_DOMAIN_MISMATCH` when the step's `role` is not an agent the skill is bound to (the owner of an owned skill, or the `domains:` of a shared skill; a shared skill without `domains:` may be preloaded by any role). `lint-workflows` also fails with `READONLY_INVALID` when a step sets `readonly` to anything but `true` or `false`; `readonly = true` starts that step's agent with `--readonly`.
+`lint-skills` rejects tap skills outside a namespace directory (`SKILL_PATH`), a `domains:` field in tap skill frontmatter (`OWNED_SKILL_HAS_DOMAINS`), and duplicate skill names (`SKILL_NAME_DUPLICATE`). `lint-workflows` fails with `ROLE_FORMAT` when a step `role` is not a base agent name (this tap has no variants), and with `ROLE_NOT_FOUND` when it names no agent. It fails with `SKILL_NOT_FOUND` when a step preloads a skill that has no `SKILL.md`, and with `SKILL_OWNER_MISMATCH` when the step's role is not in the owner's namespace. `lint-workflows` also fails with `READONLY_INVALID` when a step sets `readonly` to anything but `true` or `false`; `readonly = true` starts that step's agent with `--readonly`.
 
 ---
 
@@ -336,7 +335,6 @@ Skills are reusable instruction packs stored in the tap. They follow the [AgentS
 
 ```
 agents/<ns>/skills/<skill-name>/      # owned skill: used by this namespace only
-skills/<skill-name>/                  # shared skill: used by two or more namespaces, or loaded by hand only
   SKILL.md        # Required: YAML frontmatter + instruction body
   validate        # Optional: executable script — validates LLM output quality
   scripts/        # Optional: executable scripts the skill references
@@ -344,7 +342,7 @@ skills/<skill-name>/                  # shared skill: used by two or more namesp
   assets/         # Optional: templates, config files, resources
 ```
 
-To place a new skill: one agent uses it, so it goes under that agent; two or more agents use it, so it goes in `skills/` with `domains:`. The skill directory holds the same files in either location.
+Put a new skill under the namespace that owns the deliverable, even if other fields need its result. Those fields ask the specialist to do the work; they do not preload or copy its skill.
 
 ### SKILL.md frontmatter
 
@@ -354,7 +352,6 @@ To place a new skill: one agent uses it, so it goes under that agent; two or mor
 | `title` | ✅ | 5–60 chars. Short human-readable label for the skill. |
 | `description` | ✅ | 120–155 chars. What the skill does and when to use it. |
 | `capabilities` | optional | Capabilities to auto-load when skill activates. Space-delimited or array: `versioning memory-read` or `["versioning", "memory-read"]`. Names must match `capabilities/<name>/` directories. |
-| `domains` | shared skills only | Names of two or more agent namespaces the skill is bound to — each value must exactly match an existing `agents/<name>/default.toml` (runtime compares against the running agent's namespace). Space-delimited or array. A shared skill without it is manual-only. An owned skill must not set it: its location binds it. |
 | `rules` | optional | Auto-activation rules — list of expressions evaluated against the project and conversation. See [Auto-activation rules](#auto-activation-rules). |
 | `license` | optional | License name or path to bundled license file. |
 | `compatibility` | optional | Max 500 chars. Environment requirements (tools, OS, network). |
@@ -365,13 +362,13 @@ To place a new skill: one agent uses it, so it goes under that agent; two or mor
 
 **Environment variable** — preload skills at session start:
 ```bash
-OCTOMIND_SKILLS=programming-rust,git-workflow octomind run developer
+OCTOMIND_SKILLS=programming-rust,spec-authoring octomind run developer
 ```
 Comma-delimited skill names. Activated permanently, no rules evaluated.
 
 **Workflow step** — a step lists the skills it depends on with `skills = ["spec-authoring"]`; they load when the step starts.
 
-**Auto-activation** — skills with a `rules:` frontmatter field are automatically evaluated on conversation events. The system scans the skills the current agent owns and the shared skills whose `domains` include its name, evaluates their rules, and activates matching skills. Already-active skills (including env-loaded) are skipped.
+**Auto-activation** — on conversation events, Octomind evaluates the current namespace’s tap skills that have `rules:` and activates matching skills. Already-active skills (including env-loaded) are skipped.
 
 **Manual activation** — the AI calls the `skill` MCP tool or user runs `/skill` command:
 
@@ -424,7 +421,7 @@ rules:
   - content(backend) workdir(rust-projects) # user mentions "backend" AND the path contains "rust-projects"
 ```
 
-Skills without `rules:` are manual-only — they never auto-activate.
+Skills without `rules:` cannot activate by a declarative match.
 
 ### validate script
 
@@ -441,13 +438,7 @@ When a skill declares `capabilities: versioning memory-read`, activating the ski
 
 ### Agent binding
 
-An owned skill belongs to the agent whose directory holds it and sets no `domains:` line. A shared skill's `domains` field limits auto-activation to the named agents:
-
-```yaml
-domains: developer devops
-```
-
-Matching is an exact comparison against the running agent's namespace: `developer` matches `agents/developer/default.toml`. A value that is not an existing namespace silently never matches — the skill will never auto-activate (`DOMAIN_UNKNOWN` in the lint). Shared skills without `domains` are manual-only.
+A tap skill belongs to the namespace whose directory holds it. Omit `domains:` in tap skills. For example, a skill in `agents/developer/skills/` is available to `developer` and its variants, not to other namespaces. The legacy top-level tap `skills/` directory is not discovered by Octomind, and the tap lints reject it. This migration does not change local `.agents/skills/`, Agent Plugin skills, Skills over MCP, or the capability `domains` gate.
 
 ### Validation
 
@@ -455,8 +446,8 @@ Matching is an exact comparison against the running agent's namespace: `develope
 # Lint all skills
 bash scripts/lint-skills.sh
 
-# Lint specific skills, shared or owned
-bash scripts/lint-skills.sh skills/git-workflow agents/developer/skills/spec-authoring
+# Lint specific skills, by directory
+bash scripts/lint-skills.sh agents/developer/skills/spec-authoring
 ```
 
 The lint script validates:
@@ -464,7 +455,7 @@ The lint script validates:
 - Required fields: `name`, `title`, `description`
 - `name` format and length constraints
 - `name` matches directory name and exists once in the tap
-- an owned skill has no `domains:`; a shared skill's `domains:` lists two or more agents
+- every skill is under its owner namespace and has no `domains:` field
 - `title` length (5–60 chars)
 - `description` length (120–155 chars) and `compatibility` length limits
 - Non-empty body after frontmatter
@@ -477,7 +468,7 @@ Skills and agents serve different purposes:
 
 | | Skill | Agent |
 |---|---|---|
-| **File** | `agents/<agent>/skills/<name>/SKILL.md` or `skills/<name>/SKILL.md` | `agents/<name>/default.toml` |
+| **File** | `agents/<agent>/skills/<name>/SKILL.md` | `agents/<name>/default.toml` |
 | **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run <name>` |
 | **What it provides** | Domain knowledge + capabilities + validation | Full role: model, tools, system prompt |
 | **Composable** | Yes — multiple skills per session | No — one role per session |
@@ -489,7 +480,7 @@ The agent column means a base agent. A variant of a namespace is the exception t
 
 Keep a role focused on a recognizable deliverable, its authority to act, and its baseline capabilities. Put reusable procedures, decision rules, examples, and output constraints in focused skills. Use a workflow to bind the input, skills, output, and checks for a repeatable job. Declare the required skills in the workflow step's `skills` field so activation has an explicit input.
 
-Describe the work in the role prompt. Octomind takes an owned skill’s namespace from `agents/<ns>/skills/`. A shared skill declares its eligible namespaces in `domains:`. Its `rules:` match requests within that scope. Keep the role's essential output and permission checks in the prompt so a direct run remains useful when discovery abstains or is disabled. Mention an exact skill name in the prompt when the skill itself is the subject of the work or when an exact manual reference is part of the role's contract. Keep workflow skill dependencies in `skills`. In step prompts and skill bodies, state the choice, evidence or output required instead of listing which skills to use. Retain literal identifiers in executable examples, resource paths and operator instructions that need them.
+Describe the work in the role prompt. Octomind takes a tap skill’s namespace from `agents/<ns>/skills/`. Its `rules:` match requests within that scope. Keep the role's essential output and permission checks in the prompt so a direct run remains useful when discovery abstains or is disabled. Mention an exact skill name in the prompt when the skill itself is the subject of the work or when an exact manual reference is part of the role's contract. Keep workflow skill dependencies in `skills`. In step prompts and skill bodies, state the choice, evidence or output required instead of listing which skills to use. Retain literal identifiers in executable examples, resource paths and operator instructions that need them.
 
 Before adding an agent, compare its authority, deliverables, callers, and behavior when no skill activates with those of an existing agent plus a skill. Name workflow roles and routing declarations by agent name. Check near-miss and unrelated inputs alongside intended activations. SkillRet finds that retrieval completeness drops as the number of required skills rises on its benchmark. Keep activation narrow and measure each required procedure's availability on representative tap tasks. [SkillRet, §5.3](https://arxiv.org/html/2605.05726v3#S5.SS3)
 
@@ -507,9 +498,9 @@ Controlled enterprise SOP experiments show sensitivity to missing decision conte
 
 ### Agent Binding (skills do not reach across agents)
 
-A skill belongs to the agent that holds it, or to the agents named in the `domains:` field of a shared skill, and stays inside that agent's field. Concretely:
+A tap skill belongs to the namespace that holds it and stays inside that field. Concretely:
 
-- **A skill one agent uses lives under that agent.** A shared skill binds two or more agents with `domains:`; a shared skill that names one agent fails the lint. `domains: marketer writer founder` couples one skill to three agents and is almost always wrong — give the skill to the agent that owns its deliverable, unless the agents really apply the same procedure.
+- **Give the skill to the namespace that owns the deliverable.** If another field needs that deliverable, hand off the task, not the instructions. In workflows, put the work in a step whose `role` belongs to the owner namespace.
 - **`compatibility:` describes environment only.** Tools, OS, network requirements. Not "Pairs with X agent" — pairing is the delegating agent's responsibility.
 - **The body does not name other agents.** If the work needs to continue elsewhere, describe it as a downstream concern owned by another field — without pinning a specific agent.
 

@@ -17,7 +17,7 @@ rules:
 
 ## Overview
 
-A tap registry holds agent manifests (`agents/<name>/default.toml`), capabilities with the dep scripts behind them (`capabilities/<name>/`, `deps/<org>/<tool>.sh`), and skills: owned skills under their agent (`agents/<name>/skills/<skill>/SKILL.md`) and shared skills (`skills/<skill>/SKILL.md`). This skill is the working method for creating and maintaining them so that everything shipped is lint-clean and resolves with `bin/load`.
+A tap registry holds agent manifests (`agents/<name>/default.toml`), capabilities with the dep scripts behind them (`capabilities/<name>/`, `deps/<org>/<tool>.sh`), and namespace-owned skills (`agents/<name>/skills/<skill>/SKILL.md`). This skill is the working method for creating and maintaining them so that everything shipped is lint-clean and resolves with `bin/load`.
 
 Use the matching artifact template and validation script. The local `config.toml`, workflow pipelines and AGENTS.md files are outside it.
 
@@ -35,7 +35,7 @@ Work in the current directory when it is a tap (it has `agents/` or `capabilitie
 
 1. Read the repo's AGENTS.md and look at two or three existing entities of the same kind before writing.
 2. Changing capability triggers or skill `semantic()` phrases changes the embedding corpus. Rebuild and evaluate it; a new model release takes effect only once `MODEL_REVISION` in octomind names the new hub commit and the calibrated thresholds ship with it.
-3. Reuse before creating: check `capabilities/` for an existing capability or provider before adding one, and `skills/` and `agents/*/skills/` before writing a skill, since a skill name exists once in the tap.
+3. Reuse before creating: check `capabilities/` for an existing capability or provider before adding one, and `agents/*/skills/` before writing a skill, since a skill name exists once in the tap. Reuse a procedure within its namespace; delegate the work if a different namespace owns it.
 4. Write the smallest correct change, then run the checks below for everything you touched and fix every failure before reporting.
 
 ### Checks
@@ -55,13 +55,12 @@ capabilities/<name>/config.toml    triggers (+ optional domains)
 capabilities/<name>/<provider>.toml  [deps], [roles.mcp], [[mcp.servers]]
 capabilities/<name>/default.toml   symlink to the active provider (real file for core and orchestration)
 deps/<org>/<tool>.sh + .md         installer + companion doc
-skills/<skill>/SKILL.md            shared skill: two or more namespaces, bound by domains
 workflows/<name>.toml              public workflows
 bin/load                           resolves capabilities into the merged manifest
 scripts/                           lint, validation, symlink setup, MCP pin management
 ```
 
-The agents are the directories under `agents/`, one per field of work. A new subject or format for an existing field is a skill under that namespace (a shared skill with `domains:` only when two or more namespaces use it); a new agent is added only for a new field of work, named by what it owns. A variant `agents/<ns>/<variant>.toml` (tag `<ns>:<variant>`) is the exception, for a private tap: make one only when a skill cannot do the job, because the agent needs its own system prompt and identity, capability set, model, or safety rules. The community tap's lint rejects variants (`AGENT_VARIANT`). Tapping or clicking a native app or a web page belongs to `operator`, writing or changing source to `developer`.
+The agents are the directories under `agents/`, one per field of work. A new subject or format for an existing field is a skill under that namespace; when another field needs the result, delegate the work to the specialist rather than sharing the skill. A new agent is added only for a new field of work, named by what it owns. A variant `agents/<ns>/<variant>.toml` (tag `<ns>:<variant>`) is the exception, for a private tap: make one only when a skill cannot do the job, because the agent needs its own system prompt and identity, capability set, model, or safety rules. The community tap's lint rejects variants (`AGENT_VARIANT`). Tapping or clicking a native app or a web page belongs to `operator`, writing or changing source to `developer`.
 
 ### Capabilities
 

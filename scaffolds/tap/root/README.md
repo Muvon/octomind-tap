@@ -35,7 +35,6 @@ bash scripts/check.sh
 | `agents/<ns>/skills/<skill>/SKILL.md` | Skills used by that namespace: its base agent and every variant |
 | `capabilities/<name>/` | Tool and dependency providers used by agents and skills |
 | `deps/<org>/<tool>.sh` | Idempotent dependency installers and companion documentation |
-| `skills/<skill>/SKILL.md` | Skills shared by two or more namespaces, bound with `domains:` |
 | `workflows/<name>.toml` | Multi-step pipelines run with `octomind workflow` |
 | `templates/` | Starting points for new tap artifacts |
 | `scripts/check.sh` | Local and CI validation entrypoint |
@@ -52,15 +51,16 @@ mkdir agents/<name>
 cp templates/agent.toml agents/<name>/default.toml
 ```
 
-Create a skill that only that namespace uses:
+Create a skill under the namespace that owns the work:
 
 ```bash
 mkdir -p agents/<name>/skills/release-process
 cp templates/skill.md agents/<name>/skills/release-process/SKILL.md
 ```
 
-A skill that two or more namespaces use goes in `skills/<skill>/SKILL.md` instead, with
-`domains:` naming those namespaces.
+Omit `domains:` from the skill. When another field needs the result, delegate
+the work to the specialist or run that agent directly instead of copying or
+loading its skill in a different namespace.
 
 Add a variant, `agents/<name>/<variant>.toml` with the tag `<name>:<variant>`,
 only when a skill cannot do the job: the agent needs its own system prompt and

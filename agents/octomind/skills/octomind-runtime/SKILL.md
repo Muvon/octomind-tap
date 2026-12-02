@@ -31,7 +31,7 @@ Two layers stack. Static comes from the role's manifest at boot; dynamic is what
 
 ### Tap resolution
 
-A tap is a Git repo or local directory holding `agents/<name>/default.toml`, `agents/<name>/skills/<skill>/`, `capabilities/<name>/`, `skills/<skill>/`, `deps/`, `workflows/`, and optionally `plugins/`. `octomind tap user/repo` clones `github.com/user/octomind-repo` into `<data_dir>/taps/user/octomind-repo`; `octomind tap user/repo <path>` links a local directory instead. The built-in tap (`[registry].tap`, default `muvon/tap`, at `[registry].ref`) is loaded after the taps the user added.
+A tap is a Git repo or local directory holding `agents/<name>/default.toml`, `agents/<name>/skills/<skill>/`, `capabilities/<name>/`, `deps/`, `workflows/`, and optionally `plugins/`. `octomind tap user/repo` clones `github.com/user/octomind-repo` into `<data_dir>/taps/user/octomind-repo`; `octomind tap user/repo <path>` links a local directory instead. The built-in tap (`[registry].tap`, default `muvon/tap`, at `[registry].ref`) is loaded after the taps the user added.
 
 Priority: user taps in the order added, then the built-in tap, then the personal tap (`<data_dir>/personal-tap`, local data where `tap(action="persist")` saves roles). The first tap providing a tag, skill, capability, or workflow wins. A capability can be pinned explicitly: `octomind/<name>` for the baseline tap, `<org>/<name>` for a connected tap.
 
@@ -84,9 +84,11 @@ At most four runtime-activated capabilities per session; activating a fifth disa
 
 ### Skills
 
-Discovery order, first name wins: tap `skills/` directories and each agent's `skills/` directory, `<workdir>/.agents/skills/`, `~/.agents/skills/`, Agent Plugin skill directories, then generated skills from learning evolution.
+Discovery order, first name wins: tap `agents/<ns>/skills/` for the current session namespace, `<workdir>/.agents/skills/`, `~/.agents/skills/`, Agent Plugin skill directories, then generated skills from learning evolution.
 
-Three activation methods: `OCTOMIND_SKILLS` preloads at session start; declarative `rules:` auto-activate on fresh user messages when `[skills] auto_activation` is on and the skill is bound to the session domain: owned by that agent by location, or listing it in `domains:` (or `*`); manual `/skill <name>` (toggles by exact name; `/skill`, `/skill <page>` and `/skill <glob>` list and filter) or `skill(action="use")`. With the Besydr plugin connected, Besydr's decision model may pick a skill from the domain pool when every rule abstained.
+A tap skill belongs to the namespace whose directory holds it, including its variants. Top-level tap `skills/` are ignored; omit `domains:` from tap skills. List, manual load, env/workflow preload, and automatic activation all use the owner namespace. Run or delegate to the specialist for work outside it. Project and user skills still use `domains:` (or `*`) to scope automatic activation, not manual loading. Capability `domains` is independent.
+
+Activation: `OCTOMIND_SKILLS` or workflow step `skills` preloads at startup; declarative `rules:` match fresh user messages when `[skills] auto_activation` is on; `/skill <name>` (toggle; `/skill`, `/skill <page>` and `/skill <glob>` list/filter) or `skill(action="use")` loads manually. Besydr may choose from the eligible skill pool when rules abstain.
 
 A connected MCP server that advertises skills also serves them: `skill(action="list")` shows them as `server:skill://…` references and `use` loads one only after the user approves a prompt, so an unattended run cannot load one. Supporting files need `use` plus `resource` and the returned `manifest`. They are never auto-activated.
 
@@ -114,7 +116,7 @@ Work the chain in order: is the capability in the role's `capabilities` list or 
 
 - [ ] Symptom traced to a stage: tap resolution, placeholders, capability activation, domain or env gate, or eviction?
 - [ ] Capability has non-empty `triggers`, and its `domains` match the session domain or are empty?
-- [ ] Skill auto-activation has `rules:` and is bound to the agent, by location or a matching `domains:` entry?
+- [ ] Skill has `rules:` for declarative activation, and is it under the session namespace (tap) or scoped by `domains:` (project/user)?
 - [ ] Local tool executable, extensionless, and carrying an `@description` header?
 
 ## Composition / References

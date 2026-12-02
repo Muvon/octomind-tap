@@ -201,11 +201,11 @@ if system_content:
 
 # ── Cross-reference integrity: tap paths and skill names cited in prompts ────
 # Agents run in the user's project directory, not the tap checkout, so a
-# tap-relative path (skills/x/…, capabilities/x/…, deps/x/…) can never be read
+# tap-relative skill, capability or dependency path can never be read
 # at runtime. Only the octomind agent works on the tap repo itself.
 prompt_text = f"{system_content}\n{role.get('welcome', '')}"
 if agent_name != "octomind":
-    tap_path_refs = re.findall(r'(?<![\w/.~-])(?:skills|capabilities|deps)/[^\s`\'")]+/[^\s`\'")]+', prompt_text)
+    tap_path_refs = re.findall(r'(?<![\w/.~-])(?:agents/[a-z0-9-]+/skills|skills|capabilities|deps)/[^\s`\'")]+/[^\s`\'")]+', prompt_text)
     if tap_path_refs:
         errors.append(f"TAP_PATH_REF: '{tap_path_refs[0]}' is a tap-relative path — unreadable from the project workdir at runtime. Reference the skill by name instead.")
 
@@ -216,7 +216,7 @@ for m in re.finditer(r'((?:`[a-z0-9<>-]+`(?:,\s*|\s+(?:and|or)\s+|\s+))+)skills?
         if '<' in skill_name:
             continue
         if not any((d / "SKILL.md").is_file() for d in tap_paths.find_skill_dirs(repo_root, skill_name)):
-            errors.append(f"SKILL_REF_UNKNOWN: '{skill_name}' skill has no SKILL.md in skills/{skill_name}/ or agents/<agent>/skills/{skill_name}/")
+            errors.append(f"SKILL_REF_UNKNOWN: '{skill_name}' skill has no SKILL.md in agents/<agent>/skills/{skill_name}/")
 
 # ── Agent header, delegation placeholders, and the '# Uses:' header ──────────
 header_lines = []

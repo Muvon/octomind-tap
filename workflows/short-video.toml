@@ -270,9 +270,34 @@ REVIEW-FAIL. Nothing after it.
 
 # ── 6. Package ───────────────────────────────────────────────────────────────
 [[steps]]
+name     = "disclosures"
+role     = "writer"
+skills   = ["content-disclosure"]
+readonly = true
+prompt   = """
+Review the publication disclosures for the short described below. Use the script,
+beats and review files named in the reports. For the intended platform, identify
+paid relationships and AI-generated media separately. Give the required wording,
+placement and platform settings, or identify the missing fact that prevents a
+decision. Do not infer consent or treat an unresolved requirement as approval.
+
+<brief>
+{{input}}
+</brief>
+<script_report>
+{{write}}
+</script_report>
+<review_report>
+{{review}}
+</review_report>
+
+Output only the disclosure checklist for the producer.
+"""
+
+[[steps]]
 name    = "package"
 role    = "producer"
-skills  = ["video-thumbnails", "video-spec-sheet", "content-disclosure"]
+skills  = ["video-thumbnails", "video-spec-sheet"]
 session = "fresh"
 prompt  = """
 The review loop is finished. Prepare the reviewed short for the platform the
@@ -281,7 +306,7 @@ plan names, under ./video-out/<slug>/. Upload nothing.
 Make:
 - a cover for the platform, from a frame of the master.
 - meta/post.md: title where the platform has one, caption and hashtags, within the platform's limits.
-- meta/publish-checklist.md: the angle; each `creator's claim` the person must confirm; which parts were made with AI and whether the platform's AI label is needed; the source of every footage file and of the music.
+- meta/publish-checklist.md: the angle; each `creator's claim` the person must confirm; the disclosures, platform settings and unresolved questions from the editorial review below; the source of every footage file and of the music.
 
 Then report in under 150 words: the path of the master, its size, frame rate and
 duration, the paths of the cover and the two files, and what the person must
@@ -300,4 +325,8 @@ remaining findings as a short list.
 <final_review>
 {{review}}
 </final_review>
+
+<disclosure_checklist>
+{{disclosures}}
+</disclosure_checklist>
 """

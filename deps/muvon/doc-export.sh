@@ -12,7 +12,7 @@ source "$DEPS_LIB/platform.sh"
 
 # The CLI is the document-export skill's bundled script; linking it onto PATH makes
 # it callable whether or not the skill is active in the session.
-SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../skills/document-export/scripts" && pwd)/doc_export.py"
+SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../agents/writer/skills/document-export/scripts" && pwd)/doc_export.py"
 BIN_DIR="${HOME}/.local/bin"
 LINK="${BIN_DIR}/doc-export"
 

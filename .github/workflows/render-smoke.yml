@@ -7,13 +7,13 @@ on:
   push:
     branches: [master, main]
     paths:
-      - 'skills/slide-decks/**'
-      - 'skills/document-export/**'
+      - 'agents/writer/skills/slide-decks/**'
+      - 'agents/writer/skills/document-export/**'
       - 'agents/coach/skills/resume-rendering/**'
       - 'agents/producer/skills/video-thumbnails/**'
       - 'agents/producer/skills/video-captions/**'
       - 'agents/developer/skills/repo-social-preview/**'
-      - 'skills/html-graphics/**'
+      - 'agents/designer/skills/html-graphics/**'
       - 'deps/lib/**'
       - 'deps/muvon/**'
       - 'deps/microsoft/playwright-chromium.*'
@@ -28,13 +28,13 @@ on:
   pull_request:
     branches: [master, main]
     paths:
-      - 'skills/slide-decks/**'
-      - 'skills/document-export/**'
+      - 'agents/writer/skills/slide-decks/**'
+      - 'agents/writer/skills/document-export/**'
       - 'agents/coach/skills/resume-rendering/**'
       - 'agents/producer/skills/video-thumbnails/**'
       - 'agents/producer/skills/video-captions/**'
       - 'agents/developer/skills/repo-social-preview/**'
-      - 'skills/html-graphics/**'
+      - 'agents/designer/skills/html-graphics/**'
       - 'deps/lib/**'
       - 'deps/muvon/**'
       - 'deps/microsoft/playwright-chromium.*'

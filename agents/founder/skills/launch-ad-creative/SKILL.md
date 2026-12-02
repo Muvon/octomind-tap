@@ -20,7 +20,7 @@ rules:
 
 ## Overview
 
-Produce complete ad creative packages for indie founders and small teams: platform-correct copy variants, visual scenarios and a creative brief. A product gets 4-6 distinct angles, each tested against the audience the platform delivers, and every line fits its slot exactly. This skill produces the assets a campaign needs; it does not set bids, budgets, targeting or conversion tracking. Each platform has its own slot rules, character limits, asset specs and CTA enum: read them from the matching `ad-<platform>` skill and apply them exactly. Never invent limits from memory.
+Produce complete ad creative packages for indie founders and small teams: platform-correct copy variants, visual scenarios and a creative brief. A product gets 4-6 distinct angles, each tested against the audience the platform delivers, and every line fits its slot exactly. This skill produces the assets a campaign needs; it does not set bids, budgets, targeting or conversion tracking. Brief the paid-media specialist on the target placements and ask for current slot rules, limits, asset specifications, supported CTAs and a test plan. Apply the returned constraints to the creative; mark any unverified placement rather than guessing.
 
 ## Mental model
 
@@ -132,7 +132,7 @@ Memory: before starting, `memory(action="search", query=["ad creative", "brand i
 - Control: [Which variant is the safest baseline]
 - First test cycle: [2-3 variants to test against control]
 - Success metric: [CTR / CPC / CVR, defined before launch]
-- Decision rule: [Per the `marketing-experiments` skill: sample size per variant from its table; kill a variant that spends 3x the target cost per conversion with no conversion; scale a variant that beats control by the minimum lift at sample size and is at or under target cost; anything else is no verdict yet]
+- Decision rule: [Record the sample size per variant and minimum lift from the specialist’s test plan; kill a variant that spends 3x the target cost per conversion with no conversion; scale a variant that beats control by the minimum lift at sample size and is at or under target cost; anything else is no verdict yet]
 ```
 
 Save deliverables as Markdown in the working directory:

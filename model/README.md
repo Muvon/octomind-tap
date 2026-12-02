@@ -27,8 +27,9 @@ The model:
   contrastive fine-tune. The runtime loads the ONNX graph with
   int8-stored weights (30 MB, fp32 arithmetic) and reads at most 512
   tokens of a text.
-- Measured 2026-11-28 on that graph (revision `109d5de0`), on x86 with
-  VNNI, at the constants octomind runs it with (threshold / margin):
+- On revision `109d5de0`, capability and agent routing were measured on x86
+  with VNNI (2026-11-28); skill activation was measured after namespace
+  isolation on Apple Silicon (2026-12-02). Runtime threshold / margin:
   0.68 / 0.05 for capabilities and skills, 0.66 / 0.05 for routing.
 
   | | Result |
@@ -38,10 +39,10 @@ The model:
   | Routing: brief ranks its own agent first (2,304 briefs, 33 agents) | 0.558 |
   | Routing: brief handed to its agent | 0.161 |
   | Routing: brief handed to a wrong agent | 0.028 |
-  | Skill: right one loaded for a task brief (1,920 brief-skill pairs) | 0.755 |
-  | Skill: loaded for a brief of other work (14,076 pairs) | 0.040 |
-  | Skill: right one loaded for an `eval_real` prompt (610 prompts) | 0.953 |
-  | Skill: loaded for an `eval_real` prompt of another skill | 0.031 |
+  | Skill: right one loaded for a task brief (1,908 brief-skill pairs) | 0.748 |
+  | Skill: loaded for a brief of other work (13,860 pairs) | 0.039 |
+  | Skill: right one loaded for an `eval_real` prompt (610 owner sessions) | 0.936 |
+  | Skill: loaded for an `eval_real` prompt of another skill (5,820 pairs) | 0.035 |
 
   `baseline/` holds the reports behind these numbers. The `eval_real`
   prompts are generated from the trigger phrases with typos and follow-up
@@ -89,7 +90,7 @@ gate).
 
 ## Pipeline
 
-    capabilities/*/config.toml  +  skills/*/SKILL.md  +  agents/<name>/skills/*/SKILL.md
+    capabilities/*/config.toml  +  agents/<name>/skills/*/SKILL.md
     +  agents/<name>/default.toml
                        │
                        ▼
@@ -202,8 +203,8 @@ production recipe.
 
 ## What's in the dataset
 
-`build_dataset.py` builds its artifacts from `capabilities/`, the shared
-`skills/`, the skills each agent owns (`agents/<name>/skills/`) and the 34 base
+`build_dataset.py` builds its artifacts from `capabilities/`, the skills
+each agent owns (`agents/<name>/skills/`) and the 34 base
 agents (`agents/<name>/default.toml`); `scripts/tap_paths.py` at the repository
 root lists them:
 
@@ -345,9 +346,11 @@ It also prints the point with the best handoff whose `wrong` stays under
 
 `scripts/eval_skills.py` replays the runtime's skill rule engine (keyword
 rules, `semantic()` thresholds and the margin between the two best
-candidates) on the briefs. For each brief the pool is the skills offered to
-its agent: the ones the agent owns and the shared ones whose `domains:` has
-it. `--model` takes a checkpoint directory, an `onnx/` directory or a hub id
+candidates) on the briefs. Each brief is scored against its agent's own
+skills. The skill evaluator and skill-pair builder report and ignore skill
+labels from other namespaces; the brief keeps its agent-routing label. The
+warning gives counts by split and identifies the specialist to delegate to.
+`--model` takes a checkpoint directory, an `onnx/` directory or a hub id
 with a revision (`muvon/octomind-embed@<sha>`). Three summary lines, for
 the keyword rules alone (`kw`), the full engine (`full`) and the full engine
 without the margin rule (`reach`), each give `own` (briefs that carry the
@@ -360,10 +363,17 @@ head a brief's `skills` list.
 The briefs are written by a model. `--real` scores real-user prompts in their
 place: the rows of `data/eval_real.jsonl` whose gold label is a skill, which
 `eval_gate.py` leaves out because it scores capability and null rows only.
-A prompt is scored once in a session of every agent its skill is offered to,
-and the last line counts the prompts scored and the ones skipped because
-their skill has no rule or no agent. Read both runs before a publish: a
-skill result on briefs alone has no real-user check.
+A prompt is scored once in its skill owner's session, and the last line
+counts the prompts scored and the ones skipped because their skill has no
+rule. Read both runs before a publish: a skill result on briefs alone has
+no real-user check.
+
+An ownership-only move preserves skill names and semantic phrases but changes
+the competing skills, the eligible briefs and the real-prompt denominator.
+Re-run both skill evaluations before comparing with or replacing the earlier
+skill baselines. Rebuild the dataset and review stale labels before the next
+fine-tune; an ownership move by itself does not change the embedding model's
+training inputs unless it changes eligible training pairs.
 
 ## Publish gate
 
@@ -444,7 +454,8 @@ You MUST retrain (and republish) whenever the supervision set changes:
 | Added a new capability (`capabilities/<new>/config.toml`)    | yes      |
 | Removed a capability                                         | yes      |
 | Edited `triggers = [...]` in any `config.toml`               | yes      |
-| Added or edited `semantic(...)` rules in any `SKILL.md` (owned or shared) | yes |
+| Added or edited `semantic(...)` rules in any `SKILL.md`     | yes |
+| Changed skill ownership without changing phrases or training pairs | no; re-evaluate skills |
 | Edited the `_oos` curated phrases in `build_dataset.py`      | yes      |
 | Added or removed an agent, or edited its `# Title:` / `# Description:` | yes |
 | Added briefs, or changed the `skills` of a brief                | yes      |

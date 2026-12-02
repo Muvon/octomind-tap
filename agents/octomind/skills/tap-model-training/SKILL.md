@@ -26,7 +26,7 @@ rules:
 
 ## Overview
 
-`muvon/octomind-embed` is the bi-encoder octomind uses for three decisions: scoring a user message against capability triggers, scoring it against the `semantic()` phrases of the skills offered to the running agent (the specialties inside a field are skills, in `skills/` and in `agents/<name>/skills/`), and scoring a delegated task brief against the "`<title>. <description>`" of each of the 33 routable base agents. Since 2026-09 it is `ibm-granite/granite-embedding-30m-english` (6 layers, 384-dim, CLS-pooled) given a short contrastive fine-tune; the runtime loads `onnx/model_quantized.onnx`, a 30 MB graph with int8-stored weights and fp32 arithmetic. When triggers, semantic phrases or agent titles and descriptions change, the model is stale. This skill covers retraining, calibration, publishing, and recovery.
+`muvon/octomind-embed` is the bi-encoder octomind uses for three decisions: scoring a user message against capability triggers, scoring it against the `semantic()` phrases of the skills offered to the running agent (each tap skill belongs to its namespace under `agents/<name>/skills/`), and scoring a delegated task brief against the "`<title>. <description>`" of each of the 33 routable base agents. Since 2026-09 it is `ibm-granite/granite-embedding-30m-english` (6 layers, 384-dim, CLS-pooled) given a short contrastive fine-tune; the runtime loads `onnx/model_quantized.onnx`, a 30 MB graph with int8-stored weights and fp32 arithmetic. When triggers, semantic phrases or agent titles and descriptions change, the model is stale. This skill covers retraining, calibration, publishing, and recovery.
 
 The cross-encoder reranker is intentionally not trained or shipped: at the current capability count it does not improve routing over a well-calibrated bi-encoder.
 
@@ -44,7 +44,8 @@ The fine-tune is a nudge with two phases. First 105 steps over the four capabili
 |--------|----------|
 | Added or removed a capability (`capabilities/<name>/config.toml`) | yes |
 | Edited `triggers = [...]` | yes |
-| Added or edited `semantic(...)` rules in any `SKILL.md`, shared or agent-owned | yes |
+| Added or edited `semantic(...)` rules in any namespace’s `SKILL.md` | yes |
+| Moved a skill between namespaces without changing phrases or eligible training pairs | no — rerun skill evaluations with the new owner pool |
 | Added briefs, or changed which skills a brief carries (`data/agent_briefs.jsonl`) | yes |
 | Edited the `_oos` curated phrases in `build_dataset.py` | yes |
 | Added or removed an agent, or edited its `# Title:` / `# Description:` | yes |

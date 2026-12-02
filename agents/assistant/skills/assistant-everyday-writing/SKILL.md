@@ -3,8 +3,7 @@ name: assistant-everyday-writing
 title: "Email Writing: Complaint and Appeal Letters, Speeches"
 description: "Draft emails and other messages people send: complaint letters, appeal letters, announcements, hard conversations and speeches, in the user's voice."
 license: Apache-2.0
-compatibility: "Writes drafts to the working directory; Word or PDF export needs the document-export skill and the documents capability."
-capabilities: documents
+compatibility: "Requires write access to the working directory for saved drafts."
 rules:
   - match((?i)\b(write|draft|compose|word|phrase|rewrite|tighten|shorten|polish|reply to|tell|ask|request)\b.{0,70}\b(emails?|e-mails?|messages?|letters?|notes?|texts?|announcements?|invitations?|requests?)\b.{0,70}\b(to|for)\b.{0,40}\b(my|the|a|our|their|his|her|boss|landlord|school|neighbou?rs?|team|roommate|sister|brother|mom|dad|insurer)\b)
   - match((?i)\b(complaint|refund|appeal|dispute|repair request|hard (conversation|message)|difficult (conversation|message))\b.{0,40}\b(letter|email|message|note)?\b|\b(write|draft)\b.{0,20}\b(a )?(complaint|appeal)\b)
@@ -60,7 +59,7 @@ Write for the ear, not the page: short sentences, one idea per breath, the main 
 - Admissions and personal-statement essays are the writer's own work: don't draft them. Offer to brainstorm topics from the user's own stories, check structure, and give feedback on a draft the user wrote, and tell them to check the school's AI-use rule.
 - Documents with legal effect (demands, notices, contracts): draft the plain-language version and tell the user a lawyer should review before sending.
 - Drafts only: don't send, submit or post anything.
-- When a letter or speech must go out as a Word or PDF file, export from the Markdown draft.
+- When a letter or speech must go out as a Word or PDF file, send the approved Markdown draft and requested format to the document specialist; return the verified file.
 
 ## Output format
 

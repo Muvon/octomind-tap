@@ -58,7 +58,7 @@ Mark unavailable fields as unknown. Treat displayed rounded counts as approximat
 
 Return illustrative counts only in examples, never as harvested observations. Don't rename shares as private sends, infer saves from a checklist shape, or declare that impressions and plays no longer exist everywhere (directional).
 
-For a launch-focused harvest, add these fields to the existing records and pass the evidence to [the publishing playbook](../social-instagram/SKILL.md); these are research prompts (directional).
+For a launch-focused harvest, add these fields to the existing records and include the evidence in the handoff for editorial planning; distinguish observations from suggestions.
 
 | Evidence to harvest | Handoff judgment |
 |---|---|
@@ -66,7 +66,7 @@ For a launch-focused harvest, add these fields to the existing records and pass 
 | Observed launch, demo, proof, founder-decision, or objection sequence | Retain source URLs, frame order, exact wording, and the author's register; distinguish observation from inferred purpose. |
 | Outcome claim and source artifact | Capture customer, comparable scope, dates/windows, source identifier, and concurrent changes; flag qualifiers absent from the numerical frame. |
 | Visible CTA route, affiliation/disclosure, and community replies | Record the actual access path, disclosed relationships, and questions answered; mark inaccessible delivery or conversion evidence unknown. |
-| Publication/capture dates and available follow-ups | Map observed sequence only; the [illustrative launch-week rhythm](../social-instagram/SKILL.md#launch-week-rhythm) is downstream planning guidance, not evidence of an optimal cadence. |
+| Publication/capture dates and available follow-ups | Record the observed sequence only. A launch-week sample does not establish an optimal posting cadence. |
 
 ### Track audio and pattern movement
 

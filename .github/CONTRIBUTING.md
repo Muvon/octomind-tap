@@ -22,7 +22,7 @@ Octomind fetches `agents/doctor/default.toml` from this repo and merges it into 
 
 The tap has one agent per field of work, for example `developer`, `devops`, `analyst`, `security-analyst`. Each agent has a namespace, the directory `agents/<ns>/`; its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. The name is lowercase letters, digits and hyphens. Skills are the default for anything smaller than a field: this tap has 34 base agents and no variants.
 
-- A specialty of an existing field (a procedure, a format, a jurisdiction, a platform; for example blood test interpretation for `doctor`) is a skill. An owned skill, used by one namespace, goes at `agents/<ns>/skills/<name>/SKILL.md`. A shared skill, used by two or more namespaces, goes at `skills/<name>/SKILL.md` with `domains:` naming them.
+- A specialty of an existing field (a procedure, a format, a jurisdiction, a platform; for example blood test interpretation for `doctor`) is a skill. Put it at `agents/<ns>/skills/<name>/SKILL.md` under the namespace that owns the work; omit `domains:`. If another field needs the result, ask the specialist.
 - A new field of work, with its own deliverables, is a new base agent.
 - A variant (`agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`) is the exception. Octomind supports it and this tap's lint rejects it (`AGENT_VARIANT`), so it belongs in a private tap. It is warranted only when a skill cannot do the job: the agent needs its own system prompt and identity, its own capability set (fewer or different tools), its own model, or its own safety rules. Extra instructions, or extra tools on top of the base agent, are a skill; `capabilities:` in its frontmatter brings tools.
 

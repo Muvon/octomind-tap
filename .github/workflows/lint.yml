@@ -42,6 +42,9 @@ jobs:
       - name: Lint all skills
         run: bash scripts/lint-skills.sh
 
+      - name: Check tap and scaffold skill ownership
+        run: python3 scripts/test-skill-ownership.py
+
       - name: Test landing page design routing and example contrast
         run: python3 scripts/test-landing-page-design.py
 

@@ -6,15 +6,16 @@ the lines are OR branches. `semantic(phrase)` or `semantic(phrase, 0.76)` asks
 whether the user message is close enough to the phrase: the trailing number is
 that phrase's threshold, not part of the phrase the model is trained on.
 
-Skills live in two places (`scripts/tap_paths.py` at the repository root): the
-shared `skills/<name>/` bound through `domains:`, and `agents/<ns>/skills/<name>/`,
-owned by the agent `<ns>` by location.
+Skills live under `agents/<ns>/skills/<name>/` and are owned by `<ns>` by
+location. Discovery is shared with the tap lints through `scripts/tap_paths.py`.
 """
 
 from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -26,14 +27,13 @@ import tap_paths  # noqa: E402
 SEMANTIC_DEFAULT_THRESHOLD = 0.68
 
 _CHECK = re.compile(r"(content|match|semantic|file|grep|env|bin|workdir|session)\(")
-_DOMAINS = re.compile(r"^domains:\s*(.+)$", re.M)
 _RULES = re.compile(r"^rules:\n((?:\s+- .*\n?)+)", re.M)
 
 
 @dataclass
 class Skill:
     name: str
-    domains: list[str]  # agents the skill is offered to; "*" = every agent
+    owner: str  # namespace the skill is offered to
     groups: list[list[tuple[str, object]]]  # rule lines; semantic args are (phrase, threshold)
 
 
@@ -69,20 +69,16 @@ def parse_semantic(arg: str) -> tuple[str, float] | None:
     return arg, SEMANTIC_DEFAULT_THRESHOLD
 
 
-def _parse_domains(value: str) -> list[str]:
-    value = value.strip()
-    if value.startswith("[") and value.endswith("]"):
-        return [p.strip().strip("\"'") for p in value[1:-1].split(",") if p.strip().strip("\"'")]
-    return value.split()
-
-
 def load_skills(repo: Path = REPO) -> dict[str, Skill]:
     skills: dict[str, Skill] = {}
     for skill_dir in tap_paths.skill_dirs(repo):
         text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
         frontmatter = text.split("---")[1]
         owner = tap_paths.skill_owner(repo, skill_dir)
-        domains_line = _DOMAINS.search(frontmatter)
+        if owner is None:
+            raise SystemExit(f"{skill_dir}: skill is outside the owned layout")
+        if skill_dir.name in skills:
+            raise SystemExit(f"{skill_dir}: duplicate skill name {skill_dir.name!r}")
         block = _RULES.search(frontmatter)
         groups: list[list[tuple[str, object]]] = []
         for rule_line in block.group(1).splitlines() if block else []:
@@ -96,9 +92,31 @@ def load_skills(repo: Path = REPO) -> dict[str, Skill]:
                     group.append((kind, arg))
             if group:
                 groups.append(group)
-        domains = [owner] if owner else _parse_domains(domains_line.group(1)) if domains_line else []
-        skills[skill_dir.name] = Skill(skill_dir.name, domains, groups)
+        skills[skill_dir.name] = Skill(skill_dir.name, owner, groups)
     return skills
+
+
+def owned_briefs(rows: Iterable[dict], skills: dict[str, Skill], path: Path) -> list[dict]:
+    """Drop stale skill labels without changing a brief's agent-routing supervision."""
+    owned, unknown, foreign = [], set(), Counter()
+    for row in rows:
+        labels = []
+        for name in row.get("skills", []):
+            skill = skills.get(name)
+            if skill is None:
+                unknown.add(name)
+            elif skill.owner != row["agent"]:
+                foreign[(row["agent"], name, skill.owner, row["split"])] += 1
+            else:
+                labels.append(name)
+        owned.append({**row, "skills": labels})
+    if unknown:
+        raise SystemExit(f"{path} names skills that do not exist: {sorted(unknown)}")
+    if foreign:
+        details = "; ".join(f"{agent}/{skill} [{split}]: {n}, delegate to {owner}"
+                            for (agent, skill, owner, split), n in sorted(foreign.items()))
+        print(f"{path}: ignored {sum(foreign.values())} non-owner skill labels: {details}", file=sys.stderr)
+    return owned
 
 
 def semantic_phrases(skills: dict[str, Skill]) -> dict[str, list[str]]:

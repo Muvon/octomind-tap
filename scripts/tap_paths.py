@@ -2,8 +2,7 @@
 
 Base agent:      agents/<ns>/default.toml  (tag `<ns>`)
 Variant:         agents/<ns>/<variant>.toml  (tag `<ns>:<variant>`; private taps only)
-Owned skill:     agents/<ns>/skills/<skill>/SKILL.md  (belongs to the namespace <ns> by location)
-Shared skill:    skills/<skill>/SKILL.md                (bound through `domains:`, or manual-only)
+Skill:           agents/<ns>/skills/<skill>/SKILL.md  (belongs to namespace <ns> by location)
 
 Import from a script, or list from shell:
   python3 scripts/tap_paths.py agents <repo-root>   # one manifest path per line
@@ -23,21 +22,24 @@ def agent_manifests(root):
 
 
 def skill_dirs(root):
-    """Every skill directory: the shared ones, then the ones owned by an agent."""
-    shared = sorted(p for p in (root / SKILLS_DIR).glob("*") if p.is_dir())
-    owned = sorted(p for p in root.glob(f"agents/*/{SKILLS_DIR}/*") if p.is_dir())
-    return shared + owned
+    """Every namespace's skill directories, sorted."""
+    return sorted(p for p in root.glob(f"agents/*/{SKILLS_DIR}/*") if p.is_dir())
 
 
 def find_skill_dirs(root, name):
-    """Skill directories called `name` in either location; more than one is a lint error."""
+    """Skill directories called `name`; more than one is a lint error."""
     return [p for p in skill_dirs(root) if p.name == name]
 
 
 def skill_owner(root, skill_dir):
-    """Namespace that owns the skill by location, or None for a shared skill."""
-    relative = skill_dir.resolve().relative_to(root.resolve())
-    return relative.parts[1] if relative.parts[0] == "agents" else None
+    """Namespace that owns the skill, or None outside the owned layout."""
+    try:
+        parts = skill_dir.resolve().relative_to(root.resolve()).parts
+    except ValueError:
+        return None
+    if len(parts) == 4 and parts[0] == "agents" and parts[2] == SKILLS_DIR:
+        return parts[1]
+    return None
 
 
 if __name__ == "__main__":

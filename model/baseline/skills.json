@@ -1,39 +1,39 @@
 {
   "model": "muvon/octomind-embed@109d5de02f48d5399213eb79b42b4755ea433572",
   "briefs": 2304,
-  "skills_counted": 152,
-  "skills_measured": 188,
+  "skills_counted": 151,
+  "skills_measured": 186,
   "split": "eval",
   "modes": {
     "kw": {
-      "own_hit": 1289,
-      "own_n": 1920,
-      "other_hit": 466,
-      "other_n": 14076,
-      "skills_ok": 66,
-      "skills": 152,
-      "right_rate": 0.6713541666666667,
-      "wrong_rate": 0.03310599602159704
+      "own_hit": 1264,
+      "own_n": 1908,
+      "other_hit": 435,
+      "other_n": 13860,
+      "skills_ok": 65,
+      "skills": 151,
+      "right_rate": 0.6624737945492662,
+      "wrong_rate": 0.031385281385281384
     },
     "full": {
-      "own_hit": 1450,
-      "own_n": 1920,
-      "other_hit": 562,
-      "other_n": 14076,
-      "skills_ok": 81,
-      "skills": 152,
-      "right_rate": 0.7552083333333334,
-      "wrong_rate": 0.039926115373685706
+      "own_hit": 1427,
+      "own_n": 1908,
+      "other_hit": 534,
+      "other_n": 13860,
+      "skills_ok": 80,
+      "skills": 151,
+      "right_rate": 0.7479035639412998,
+      "wrong_rate": 0.03852813852813853
     },
     "reach": {
-      "own_hit": 1460,
-      "own_n": 1920,
-      "other_hit": 584,
-      "other_n": 14076,
-      "skills_ok": 82,
-      "skills": 152,
-      "right_rate": 0.7604166666666666,
-      "wrong_rate": 0.04148905939187269
+      "own_hit": 1436,
+      "own_n": 1908,
+      "other_hit": 554,
+      "other_n": 13860,
+      "skills_ok": 81,
+      "skills": 151,
+      "right_rate": 0.7526205450733753,
+      "wrong_rate": 0.03997113997113997
     }
   }
 }

@@ -130,7 +130,7 @@ A workflow in this tap is `workflows/<name>.toml`. `bash scripts/lint-workflows.
 - `NOT_LISTED`: `workflows/README.md` lists the file; a full run also checks that the root `README.md` counts match the files.
 - `NO_STEPS`, `EMPTY_STEP_NAME`, `RESERVED_NAME`, `DUPLICATE_STEP`, `MIXED_KIND`: at least one step; unique non-empty names, none `input`; one kind flag per step.
 - `MISSING_PROMPT`, `MISSING_ROLE`, `ROLE_FORMAT`, `ROLE_NOT_FOUND`: each step has a prompt and a lowercase `role` without `:` that names an existing agent.
-- `SKILL_NOT_FOUND`, `SKILL_DOMAIN_MISMATCH`: each preloaded skill exists and is bound to the step's role (owned by that namespace, or listing it in `domains:`; a shared skill with no `domains:` fits any role).
+- `SKILL_NOT_FOUND`, `SKILL_OWNER_MISMATCH`: each preloaded tap skill is owned by the step role’s namespace. Run work from another field in a separate step as its specialist.
 - `UNKNOWN_VAR`, `ROUTE_VAR`: each `{{var}}` is `input`, a step name or an uppercase placeholder; in graph mode its producer runs on every route to the reader.
 - `CONDITION_MISSING`, `CONDITION_SHAPE`, `REGEX`, `CONDITION_OUTPUT`: each condition sets exactly one of `contains`/`matches`, a compiling regex, and an `output` naming a step.
 - `PARALLEL_SIZE`, `BRANCH_REF`, `MAX_ITERATIONS`, `MAX_TRANSITIONS`, `MAX_COST`, `READONLY_INVALID`: a parallel block has two or more sub-steps; branches name sub-steps; every loop sets `max_iterations` of 1–3; graph mode sets `max_transitions` of at least 1; `max_cost` is positive; `readonly` is `true` or `false`.

@@ -14,7 +14,8 @@
 #   9. max_cost, when set, is a positive number
 #  10. Listed in workflows/README.md; the root README workflow count is current
 #  11. `readonly`, when set on a step, is true or false
-#  12. `octomind workflow <file> --dry-run` passes (skipped when octomind is not installed)
+#  12. Every preloaded skill is owned by the step role
+#  13. `octomind workflow <file> --dry-run` passes (skipped when octomind is not installed)
 #
 # Usage:
 #   scripts/lint-workflows.sh                         # lint all workflows

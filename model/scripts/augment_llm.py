@@ -146,7 +146,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     root = Path(__file__).resolve().parents[1]
     repo = Path(__file__).resolve().parents[2]
-    ap.add_argument("--repo", type=Path, default=repo, help="tap checkout holding capabilities/, skills/ and agents/")
+    ap.add_argument("--repo", type=Path, default=repo, help="tap checkout holding capabilities/ and agents/<name>/skills/")
     ap.add_argument("--out", type=Path, default=root / "data" / "intents.jsonl")
     ap.add_argument("--provider", choices=["anthropic", "openai"], default="anthropic")
     ap.add_argument("--model", type=str, default="")

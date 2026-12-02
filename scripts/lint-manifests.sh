@@ -15,7 +15,7 @@
 #      {{SPECIALISTS}} / {{USES}} placeholders are rejected
 #      `# Uses:` lists `*` or existing base agent names, needs the `orchestration` capability, no loops
 #   9. Prompts must not cite tap-relative paths (skills/…, capabilities/…, deps/…) — octomind agent exempt
-#  10. Every `name` skill mentioned in prompts must exist at skills/<name>/SKILL.md or agents/<agent>/skills/<name>/SKILL.md
+#  10. Every `name` skill mentioned in prompts must exist at agents/<agent>/skills/<name>/SKILL.md
 #
 # Usage:
 #   scripts/lint-manifests.sh                  # lint all manifests

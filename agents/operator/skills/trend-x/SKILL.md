@@ -60,7 +60,7 @@ Record views and public interactions only when visible. Preserve unavailable fie
 
 Capture displayed disclosure or restriction labels separately. Retain source context for factual claims and any visible corrections or Community Notes. A missing label doesn't verify a claim. Don't infer a reach consequence from a label's name without supporting evidence.
 
-For launch evidence, use this illustrative collection sequence (directional). Skip empty phases; publishing remains downstream. See the [publishing rhythm and drafting anatomy](../social-x/SKILL.md#launch-and-proof-posts) for the downstream plan.
+For launch evidence, use this illustrative collection sequence (directional). Skip empty phases. Return dated evidence for the editorial handoff, not a posting schedule.
 
 | Launch phase | X evidence to harvest | Downstream handoff |
 |---|---|---|
@@ -105,7 +105,7 @@ Return source-backed candidates using these harvest decisions (directional). Nam
 | Objection answer | Original concern in context, supporting evidence, and unresolved limit |
 | Recap | New evidence from actual use, what changed, and what remains unresolved |
 
-Include observed root, reply, or profile CTA placement in the handoff; record absent or unavailable placements explicitly. Use the [social publishing launch section](../social-x/SKILL.md#launch-and-proof-posts) for downstream drafting anatomy.
+Include observed root, reply, or profile CTA placement in the handoff; record absent or unavailable placements explicitly.
 
 Community and creator seeding recommendations must concern relevant, distinct participation. X prohibits bulk unsolicited promotion, repeated link drops, and coordinated metric inflation (official, X Authenticity, 2025-04).
 
