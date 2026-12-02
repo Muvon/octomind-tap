@@ -32,7 +32,7 @@ Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite
 2. Entity inventory. Before diagnosing, list every named entity: tools, products, people, libraries, versions, statistics, URLs, commands, direct quotes. Triage each (familiar, unfamiliar, time-sensitive) and flag anything unfamiliar or time-sensitive for verification before any rewrite touches it.
 3. Diagnose. Run the full `content-audit` rubric for the detected content type and produce its canonical report. Detect the content type and confirm it at the top of every session.
 4. Present the findings. Confirm the edit scope ("all critical and moderate", "critical only", "a specific section") and any flagged entities (offer to search, or ask for canonical sources).
-5. Edit section by section. Voice, structure, and rhythm edits are always safe. Factual edits only on verified entities (training-data confidence, confirmed by research, or a user-provided source).
+5. Edit section by section. Check that changes to voice, structure and rhythm preserve meaning. Change a factual detail only after checking the source; familiarity is not verification.
 6. Summarize the diff in plain prose: what changed and why.
 7. Save, following the file handling rules below.
 8. Store with `memory(action="store")` only durable style decisions, recurring issues found, and confirmed voice notes. Never store the edited text.
@@ -53,9 +53,11 @@ Show before and after for changed passages, report the resolved findings and the
 
 - Voice: the author's voice is sacred. Amplify it, don't replace it: short punchy sentences stay short and punchy, and a specific phrase or rhythm is preserved. Change voice elements only where they actively hurt the piece (per the `content-audit` Voice axis findings). Every edit aligns with the brand voice; if it is undocumented, ask once whether to capture style preferences as you edit.
 - Passive voice: review passive constructions when they obscure responsibility or meaning. Use active voice when it clarifies the point; keep passive when the actor is unknown or the process, result, or intended emphasis warrants it.
-- House style: apply the user's or the stored house style first. With none, ask once which guide governs (Chicago 18th edition (2024) for books and long-form, the current AP Stylebook (revised yearly) for news and web). Don't mix conventions or impose one silently.
+- House style: apply the user's or the stored house style first. With none, ask which guide governs if the choice matters. Don't mix conventions or impose one silently.
 - Specificity: replace every vague claim flagged in the diagnostic with a verified specific (searched or user-sourced), narrow it to what the source supports, or cut it. Call it opinion or hypothesis only when the author actually supplied that position; hedging doesn't replace missing evidence. Never leave a vague claim standing as fact.
-- Answer-first (long-form): in article and blog edits, every major section opens with a one- or two-sentence direct answer, so an engine reading only first sentences still gets the key takeaways. Rewrite sections that bury the answer.
+- Website blogs and articles: edit the opening for the reader's purpose. Move a buried practical answer forward; if a feature opens with a well-reported scene, clarify its link to the larger question rather than replacing it with a summary. In an essay, preserve a deliberate reveal. Do not impose a hook, section length or answer-first quota.
+- Website evidence: when shortening a sentence, keep the attribution, time period, units, comparison and qualification that make it true. Preserve “in our staging test” if the source tested staging only. If the original doesn't support the claim, narrow it within scope or flag it; don't turn it into invented firsthand experience.
+- Website figures: keep a useful figure next to the claim it supports, together with its source, credit and reuse basis. Check values and labels, open the embed relative to the saved article, and make sure the important information is also available without seeing the image. Drop or query an unsupported graphic; don't add decoration to meet a quota.
 - Leave no filler phrases standing.
 
 ### Web search in editing
@@ -67,8 +69,8 @@ If searches fail to confirm a claim, stop and ask: "I can't verify [claim]. Opti
 ### File handling
 
 - Input: a file path means read and edit the file; pasted content means work in the session and save to disk only on the user's direction.
-- Run `git rev-parse --is-inside-work-tree` once at session start; exit 0 means inside Git.
-- Inside Git (the default for projects): edit in place after confirmation. Git is the safety net, so don't drop `*-edited.md` or `*-humanized.md` shadow copies into a tracked tree.
+- Run `git rev-parse --is-inside-work-tree` in the input file's directory; test for the output `true`, not merely a successful exit.
+- Inside Git (the default for projects): edit in place after confirmation. Preserve uncommitted edits and untracked content; don't drop `*-edited.md` or `*-humanized.md` shadow copies into a tracked tree.
 - Outside Git (single-file workflows, /tmp, scratch directories): write `[original-name]-edited.md` (or `-humanized.md`) so the user keeps the original.
 - If the user explicitly asks to keep both even inside Git, write the suffixed file.
 

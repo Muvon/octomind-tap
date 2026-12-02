@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-ar
 title: "Arabic Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in Arabic (ar) text. Use alongside content-locale-humanize when the target is Arabic."
+description: "Review localized Arabic for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,28 +15,21 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for Arabic (Modern Standard Arabic unless the brief names a dialect), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Use the named Arabic market and variety; if the brief asks for written Arabic without naming a dialect, Modern Standard Arabic is this pack's working default. Preserve dialect in quotations and dialogue.
 
 ## Rules
 
-### AI tells
+### Layout and numbers
 
-Sourcing confidence: the weakest of the set. Most published Arabic AI-word lists translate the English canon rather than report independent findings; treat any item as a hypothesis.
+- W3C's Arabic & Persian Layout Requirements documents both European digits (0–9) and Arabic-Indic digits (٠–٩) and shows the associated decimal and grouping marks, e.g. ١٬٢٣٤٫٥٦. Match the target formatter or publication, not a single rule for all Arabic. Check prose punctuation such as ، ؛ ؟ separately from punctuation inside code, identifiers and URLs.
+- In mixed-direction output, preview the actual line with its punctuation: a Latin name, version number or URL can reorder visually next to Arabic. W3C's “Inline markup and bidirectional text in HTML” recommends tightly wrapping the whole opposite-direction phrase with its direction, e.g. `<span dir="ltr">C++</span>` in Arabic HTML. In a plain-text brief, report a display problem rather than inserting HTML.
 
-- Stock phrases: "في الختام" (in conclusion), "لا شك أن" (there's no doubt that).
-- Lean harder on the structural checks (interference, connector density, rhythm clustering) than on vocabulary matching.
+### Editorial tests
 
-### Translationese from English
+- Compare يتم تحديث البيانات with تُحدَّث البيانات when the source says the data are updated. Choose on register and clarity; if the source identifies who updates them and that matters, preserve the actor. Likewise try a direct verb for قام بـ plus a noun only if tense, agent and meaning survive.
+- Read حيث and لا شك أن in context: does the first express the intended relationship, and does the second add a level of certainty absent from the source? Cut في الختام only if the transition serves no purpose.
 
-- "يتم + مصدر" passives ("يتم تحديث البيانات") where a native writer uses the internal passive or active voice ("تُحدَّث البيانات").
-- "من قِبَل" as a calque of the English agent "by"; dummy "قام بـ" + noun; "حيث" as an all-purpose connector.
-- English word order and stacked pronouns; Latin punctuation (, ; ?) instead of ، ؛ ؟.
+## Checklist
 
-### Current norms
-
-- Register: MSA for written product, documentation, and formal copy; Gulf, Egyptian, or Levantine dialect only when the brief targets that market and channel.
-- Digits: Western (0–9) or Arabic-Indic (٠–٩) per market and house style; hold one choice. RTL layout with isolated LTR runs for code, URLs, and Latin brand names.
-
-## References
-
-Reviewed 2026-10-12. AI tells: one Al Jazeera piece naming a handful of phrases; otherwise translated-from-English lists. Norms: Unicode CLDR locale data; Arabic translation-criticism literature on English interference.
+- [ ] Variety and level of formality match the speaker; an edit preserves agency and certainty.
+- [ ] Numbers, punctuation and mixed-direction names survive in the requested medium.

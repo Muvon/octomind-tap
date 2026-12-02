@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-es
 title: "Spanish Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in Spanish (es) text. Use alongside content-locale-humanize when the target is Spanish."
+description: "Review localized Spanish for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,33 +15,24 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for Spanish (es-ES and es-419 variants), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Identify the audience before selecting address forms. A regional label such as es-419 does not specify one country's pronouns, vocabulary or institutional style.
 
 ## Rules
 
-### AI tells
+### Address, spelling and punctuation
 
-Sourcing confidence: solid; convergent, independently reported sources.
+- RAE/ASALE, Diccionario panhispánico de dudas (DPD), “voseo”, §2: vos is not confined to the Río de la Plata; it is also used in, for example, Guatemala, Nicaragua and Costa Rica. Match the audience's form of address and its verb agreement. Follow the brief for tú, vos, usted and plural address rather than changing dialogue to one global form.
+- Ortografía básica, “Los signos de interrogación y exclamación”: enclose direct questions and exclamations in their opening and closing signs. Put the opening sign where the question starts: “Entonces, ¿qué hacemos?” In an ordinary running date, lowercase the weekday and month (Ortografía, §4.2.4.10.1).
+- DPD, “tilde”: the adverb solo is unaccented where there is no ambiguity; the accent is optional where the writer judges the adverb/adjective distinction ambiguous. The same option applies to pronominal este, ese and aquel in an ambiguous context, not to every demonstrative. DPD, “comillas”, recommends «…» first in print, with “…” inside when quoting a quotation.
+- DPD, “gerundio”: a following event is not automatically a faulty gerund. An immediate consequence or a clear logical succession can justify it. If the temporal order is unclear, use finite verbs that preserve it.
 
-- Overused words: crucial, explorar/exploraremos, desafíos, cautivar, considerar, enfrentar, adoptar; the calque "sumergirse en".
-- Connector pileup: además, sin embargo, por lo tanto, aunque, por otro lado.
-- Stock openers: "Es importante tener en cuenta…", "Vale la pena señalar que…", "En conclusión…".
-- Filler: muy, bastante, realmente, simplemente.
+### Editorial tests
 
-### Translationese from English
+- Compare “Los datos son procesados” and “Los datos se procesan” in context. When who processes the data matters, preserve the named actor instead of applying a passive-to-se substitution.
+- If several paragraphs begin “Es importante tener en cuenta…”, try starting with the information itself. Keep además or sin embargo when they carry addition or contrast. Verify the contextual sense of terms such as soportar in the actual product glossary; don't ban them as English lookalikes.
+- House choice for inclusive wording: follow the client's policy. Use a collective such as el personal only if it covers exactly the group in the source; don't import another institution's policy as a language rule.
 
-- Passive "ser + participio" where Spanish uses the pasiva refleja or active voice ("Los datos son procesados" → "Los datos se procesan").
-- Gerundio de posterioridad ("Se cayó, rompiéndose la pierna"); "en base a" (prefer "con base en", "según").
-- False friends: "aplicar a un puesto" (solicitar), "eventualmente" meaning finally, "remover" for quitar, "soportar" for ser compatible con.
-- Possessives with body parts and belongings; capitalized months and weekdays; Title Case headings.
+## Checklist
 
-### Current norms
-
-- Variant: vosotros only in es-ES; ustedes across es-419; voseo only when the brief targets Rioplatense audiences. Pick tú or usted once.
-- RAE: "solo" and demonstratives take no accent; since 2023 an accent is allowed where the writer judges there is real ambiguity. Opening ¿ ¡ are required. RAE prefers «…», then “…”.
-- Inclusive language: the RAE defends the generic masculine and rejects @, x, and -e endings ("todes"); Argentina barred inclusive forms in national public administration in 2024. Follow the client guide; otherwise use natural collective nouns (el personal, la ciudadanía) or paired forms sparingly.
-- Check doubtful usage with FundéuRAE and the Diccionario panhispánico de dudas.
-
-## References
-
-Reviewed 2026-10-12. AI tells: adslzone.net, genbeta.com, pageon.ai. Norms: [RAE](https://www.rae.es/), [FundéuRAE](https://www.fundeu.es/).
+- [ ] Address and verb forms fit the specific audience; signs delimit the correct span.
+- [ ] Optional or regional forms have not been marked wrong; changes retain actor, order and scope.

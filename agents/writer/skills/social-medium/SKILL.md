@@ -14,140 +14,23 @@ rules:
 
 ## Overview
 
-Write a useful story whose judgments belong to the named author. Start with supplied facts and proof, then the author's documented voice; use Medium register as the fallback. Apply `content-voice` for general editing, with the platform decisions below.
+Choose a Medium story when the reader needs a developed argument, a firsthand account or a reproducible walkthrough. For a reported guide or comparison, use `content-article` for research, structure and visuals alongside Medium's own rules. A brief essay can be complete; a feed introduction is a separate short draft. A request for a short social announcement is not permission to expand it into a generic blog post.
 
-## Mechanics and mental model
+## Rules and publishing decisions
 
-| Distribution | Meaning |
-|---|---|
-| Network | Reaches followers of the writer or publication. (official, Distribution Guidelines, 2026-06) |
-| General | Matches reader interests and related follows, including beyond the author's followers. (official, Distribution Guidelines, 2026-06) |
-| Boost | Human curators select stories for higher-priority distribution; no structural checklist guarantees selection. (official, Distribution Guidelines, 2026-06) |
+- Separate permission to publish from eligibility for wider distribution or the paywall. Medium distinguishes Network, General and Boost; human curators evaluate Boost and no layout guarantees it. Its guidance asks for an earned claim, reader value and a title/subtitle that accurately present the story. A cover is not required for Boost. Source: Medium Help Center, Medium’s Distribution Guidelines: How curators review stories for Boost, General, and Network Distribution, article 360006362473.
+- Review actual authorship. Disclose incorporated AI-generated prose within the first two paragraphs; identify generated imagery in its caption. Outlining, spelling/grammar checks and fact verification alone do not need disclosure. Predominantly generated writing with little human change cannot go behind the Partner Program paywall; AI-generated content is ineligible for General distribution. Disclosure does not make it Boost-eligible. Sources: Medium Help Center, Artificial Intelligence (AI) content policy, article 22576852947223; Medium Help Center, Medium’s Distribution Guidelines: How curators review stories for Boost, General, and Network Distribution, article 360006362473.
+- Choose a native story, a submission or syndication deliberately. The publication's own submission guidelines and live acceptance controls determine eligibility; submission is not acceptance. Only import work the author may republish. Import on the web backdates the story and sets the source canonical. Add up to five relevant topics, not five filler tags. Sources: Medium Help Center, How to submit a story to a publication, article 213904978; Medium Help Center, Importing a post to Medium, article 214550207; Medium Help Center, Using topics, article 214741038.
+- First-party promotion is allowed; third-party advertising and sponsorships are not, and affiliate links require disclosure. For a link to subscribe on the author's platform, place the required offsite notice immediately next to it. Obtain explicit consent from all parties before publishing private communications, even if names are redacted. Permission to include a link does not make a sales pitch eligible for broader distribution. Sources: Medium Help Center, Medium Rules, article 213477928; Medium Help Center, Medium’s Distribution Guidelines: How curators review stories for Boost, General, and Network Distribution, article 360006362473.
+- For paywall sharing, editor handoff and performance interpretation, use [reference/mechanics.md](reference/mechanics.md). A Friend Link grants access to a paywalled story; it doesn't remove the paywall for everyone. Source: Medium Help Center, About Friend Links, article 360006543813.
 
-Publication-editor Boost nominations closed on May 31, 2026; internal review continues and publications remain a discovery source. Don't pitch nomination access. (official, Nomination update, 2026-05)
+## House method: shape and voice
 
-Publication acceptance and authentic recommendations matter: Medium attributes most average-feed stories to human actions. (official, Curation era, 2026-07) Publication stories receive more presentations, views and reads in Medium's aggregate data, especially for smaller followings; this isn't an individual guarantee. (measured, Reader tips, n=Medium platform data with sample undisclosed, 2026-03)
-
-Permission to publish is separate from distribution eligibility. Current guidelines exclude content marketing/PR and stories primarily collecting traffic, signups, or sales from General distribution. They also limit General/Boost review to English; don't promise those routes for a localized story or change its audience just to pursue them (official, Distribution Guidelines, checked 2026-09-05).
-
-Open [reference/mechanics.md](reference/mechanics.md) when advising on earnings, interpreting performance evidence, planning launch cadence, preparing newsletter or technical assets, or checking a publication's submission controls.
-
-## Rules and format decisions
-
-Record the author's actual position and supporting source for each factual assertion before drafting. Don't invent experience, quotations, dates, or outcomes. Mark missing specifics with bracketed placeholders in example drafts; a draft with unresolved placeholders isn't publishable. Prefer omitting an unsupported claim when it adds nothing.
-
-### Destination and access
-
-| Situation | Choose |
-|---|---|
-| Small following; relevant publication accepts submissions | Submit a tailored draft; use audience fit and editorial quality. No follower threshold applies. (official, Worth it, 2026-02) |
-| Established relevant following; no editorial dependency | Consider solo publication for control; compare your own outcomes. (directional) |
-| No publication access, poor topic fit, or incompatible deadline | Publish a complete solo story and build a proof portfolio; pursue editorial relationships separately. (directional) |
-| Existing article on an owned domain | Use Import for syndication. It backdates publication and sets the original URL as canonical; inspect both before publishing. (official, Import, 2026-09) |
-| New argument or materially different reader problem | Write a native story; cite earlier work where relevant and avoid duplicate Medium versions. (directional) |
-| Discovery or buyer evaluation is the goal | Prefer free access; keep the article useful without visiting the destination. (directional) |
-| Eligible original work; member earnings are the goal | Consider a paywall; don't imply it creates a superior audience. Open the earnings reference first. (directional) |
-| Paywalled story needs unrestricted sharing | Use an author/editor Friend Link. Member reads can still earn; nonmember reads through that link don't. (official, Friend Links, 2026-09) |
-
-### AI disclosure and authorship
-
-Apply Medium's own categories, checked 2026-09-05: generated writing means predominantly AI-created prose with little human revision, improvement, or verification. Its FAQ exempts outlining, fact verification, and spelling/grammar assistance from disclosure; incorporating generated prose or images requires disclosure. (official, AI policy, checked 2026-09-05) Don't classify a spelling check as a generated story or claim that superficial rewording establishes independent authorship.
-
-| Actual contribution | Action |
-|---|---|
-| Human-authored material, including only the exempt assistance above | Preserve its evidence and voice; no invented disclosure or experience. |
-| Generated prose incorporated into the story | Describe the actual assistance within the first two paragraphs. (official, AI policy, 2026-09) |
-| AI-generated writing, even disclosed | Keep it off the paywall. It cannot receive General or Boost distribution. (official, AI policy, 2026-09; official, Distribution Guidelines, 2026-06) |
-| Undisclosed generated or assisted text | Resolve disclosure before publication; undisclosed text is restricted to Network. Paywall violations can remove paywall access or revoke enrollment. (official, AI policy, 2026-09) |
-| Author wants an original essay instead | Have the author develop the argument from their records and write it; reassess the finished contribution honestly. Surface rewording doesn't establish human authorship. (directional) |
-| AI-generated illustration | Identify its AI origin in the image caption; this is an explicit policy requirement, not an optional editor control. Don't present it as a photograph of an observed event. (official, AI policy, 2026-09) |
-| Synthetic narration proposed | Document its origin and verify the applicable audio requirements; do not infer them from the image-caption rule. (directional) |
-
-### Story anatomy and assets
-
-Write a title that names the subject and earned claim. Let the subtitle add scope or a limitation. Open on a documented event, a concrete finding, or the reader's actual problem. Build sections around evidence and decisions; end when the reader has the promised answer. (directional)
-
-Choose length by purpose: Medium accepts well-crafted short and long stories. Recent evidence is useful for timely analysis, but no universal recency window or argumentative headline is required. (official, Distribution Guidelines, 2026-06)
-
-Use descriptive headings in long guides. Structured stories receive an automatic web table of contents without a writer toggle; don't promise retroactive coverage. (official, Long reads, 2026-07)
-
-Prepare readable code blocks for short excerpts and a linked gist or repository for full examples; preview any embed and provide a text fallback. Give prerequisites and expected output from supplied evidence. Don't claim code was run unless a record proves it. These are packaging choices, not guarantees of editor support. (directional)
-
-Choose a cover that explains the subject. Supply an asset brief stating the image's purpose and source, with crop guidance. Write a factual caption, attribution, and useful alt text; verify rights and mobile readability. Don't manufacture screenshots or customer scenes. (directional)
-
-For private correspondence used as evidence, Medium requires explicit permission from all parties; removing names is not a substitute. Label paraphrases as paraphrases, and don't combine several people's statements into a direct quote (official, Medium Rules, checked 2026-09-05; quote handling: directional).
-
-Use all five topic slots when accurate fits exist; relevance beats broad popularity. Topic pills now appear at the story's top. (official, Reader tips, 2026-03; official, Writer newsletter, 2026-08)
-
-### Publication submission and recovery
-
-Read the live guide for accepted subjects, draft status, rights, AI rules, and submission method. Check length and formatting instructions. Publication controls can require a subtitle, preview image, shared topic, paywall status, or minimum reading time. (official, Submission controls, 2026-07)
-
-Match a relevant story topic to the publication's About-page topics. Topicless or unmatched drafts can receive an off-topic badge; the badge doesn't automatically reject them. (official, Off-topic badge, 2026-06)
-
-Editors may include an optional rejection reason in the status email. (official, Writer newsletter, 2026-08) Use these editorial decisions, not assumed platform reason codes:
-
-| Feedback | Next step |
-|---|---|
-| Subject or audience mismatch | Find a better-fit publication or publish solo. (directional) |
-| Named evidence or craft problem | Fix it; resubmit only under the publication's rules. (directional) |
-| Submission requirement missed | Correct the requirement without distorting the story. (directional) |
-| No explanation | Recheck the guide; move on without repeated editor mentions or duplicate submissions. (directional) |
-
-## Launch and proof posts
-
-Take a campaign brief before drafting: audience and buying situation; promise; available proof with sources; desired action and destination; campaign stage (teaser / launch day / proof / objection / recap); disclosure obligations. Accept a deliberate no-CTA choice. If proof is missing, draft an explanation or proposal without presenting it as a result.
-
-Use these qualitative length bands as craft guidance; they aren't word-count benchmarks. (directional)
-
-| Shape | Anatomy | Length band |
-|---|---|---|
-| Launch day | Reader problem → demonstrated change → availability and exclusions → optional next step. Remove the product name: the explanation should still teach something. | Compact to medium essay. (directional) |
-| Demo or artifact | Task → prerequisites → reproducible walkthrough → observed output → failure boundary and artifact link. | Medium to long guide. (directional) |
-| Customer proof | Baseline → intervention → sourced outcome with denominator and observation window → confounders and permission → evaluation path. | Medium to long case study. (directional) |
-| Founder decision / build in public | Decision → evidence considered → cost or unresolved tradeoff → next observation. Link installments as a developing record. | Compact to medium essay. (directional) |
-| Objection answer | State the buyer's objection accurately → test or explanation → conditions where it remains valid → optional evaluation link. | Compact to medium explanation. (directional) |
-| Recap | Compare intended outcome with observed result → limits of attribution → next decision. | Medium retrospective. (directional) |
-
-Put a relevant first-party link beside the artifact or at the earned ending; keep a profile link as a secondary path. State founder, employee, or commercial affiliation where it affects trust. First-party business and mailing-list links are allowed; traffic-first spam and third-party advertising or sponsorships are prohibited. Disclosure doesn't authorize a prohibited sponsored placement. (official, Medium Rules, 2026-09)
-
-Beside an offsite subscription link, state that it leaves Medium. Collect personal information through an external destination, not Medium comments or embedded collection fields; choose an external form that identifies its applicable terms and privacy policy. (directional, no numbers)
-
-Use consistent `utm_source`, `utm_medium`, and `utm_campaign`; distinguish links with `utm_content`. (official, Google URL builder, 2026-09) Measure destination actions separately from Medium engagement; attributed visits don't prove sales causation. (directional)
-
-Seed through relevant editorial relationships and willing readers who can recommend the work in their own words. Repost notes allow up to 280 characters and appear in followers' For You feeds. (official, Repost notes, 2026-07) Give context about the audience and useful passage. Don't script employee praise or trade claps. (directional)
-
-Prefer the accountable founder or practitioner byline for personal decisions; use a company publication for a maintained collection. This is a voice and ownership choice, with no verified founder-versus-brand reach multiplier here. (directional)
-
-## Voice on this platform
-
-Use connected essay prose with informative subheads. Keep technical register precise; let personal essays retain the author's natural contractions or fragments. Don't import a feed-thread rhythm of isolated dramatic lines. Start inside the subject instead of announcing what the article will cover. (directional)
-
-Apply `content-voice` to the reader's actual difficulty: unsupported claims, weak transitions, redundant passages, and unclear stakes. Preserve purposeful repetition and the author's sentence rhythm. Similar paragraphs, a three-part argument, or a dash are not defects by themselves; practitioner AI-tell lists supply prompts for review, not mandatory replacements. (directional)
-
-Adapt these practitioner prompts to the argument, without treating them as authorship tests: review empty contrast frames and reject deliberate mistakes (Aborn, 2026-07-10); remove padded triads while retaining meaningful lists and useful dashes (Cox, updated 2026-06); review repetitive cadence and redundant summaries while preserving purposeful rhythm and recaps (Gichigi, 2026-02-18). (directional, no numbers) Sources: [mechanics references](reference/mechanics.md#references).
-
-A question opening is valid when the essay genuinely investigates it. Correct miracle-fix narratives and unsupported claims of novelty rather than replacing them with another formula. Don't add typos, fake edits, or dramatic line breaks to manufacture a personal voice. (directional)
-
-Medium describes AI detection as unreliable and rejects phrase or punctuation tells as durable evidence. Treat provenance and disclosure as separate checks from prose quality. (official, Write for humans, 2026-08)
-
-## Cadence and engagement
-
-Choose a sustainable cadence and declare a response owner with an actual availability window before publishing. Write concise responses that address the passage and add relevant evidence; don't promise distribution or earnings from comments. (directional)
-
-Build toward a continuing editorial relationship if you have access. Without access, develop a solo series and improve the portfolio from real reader questions. Group related expertise stories in a List and link it from About; Medium documents Lists as browsable portfolios. (official, Self-promotion guide, 2025-11)
-
-Use the 160-character bio for your subject and relevant credentials; add a clear photo and expand About with context and links. (official, Reader tips, 2026-03) Medium reports more followers for completed bios without measuring each profile element separately. (measured, Reader tips, n=Medium platform data with sample undisclosed, 2026-03)
-
-For writer newsletters, prepare an accurate subscription promise. For publication newsletters, pitch the story's relevance to the editor; verify the available sending controls and access path. Don't promise automatic sends or infer per-story subscriber attribution from account totals. (directional)
-
-## What gets suppressed
-
-Medium prohibits repetitive promotional interactions, engagement brigades, bought or automated engagement, duplicate stories, and lightly modified templates; spam can be removed. (official, Medium Rules, 2026-09) Keep launch value in the story and apply the disclosure table before submission. Don't describe awkward prose as an account penalty or promise a formula for Boost.
+Decide what the reader can judge by the end. For a tutorial, give a copyable test and its limits; for a founder essay, show the actual decision and cost; for a case study, retain the baseline, measurement period, exclusions and any simultaneous change. Start with the evidence or question that makes this story worth reading. Don't require an anecdote, image, sales link or fixed length. Preserve distinctive author language that the record supports. Use descriptive subheads or a visual with a text equivalent when it helps explain the method. These are editorial ways to serve the reader, not Boost criteria. Sources: Medium Help Center, Medium’s Distribution Guidelines: How curators review stories for Boost, General, and Network Distribution, article 360006362473; Associated Press, Telling the Story, sections on quotations, corrections and fabrications; W3C WAI, Writing for Web Accessibility, tips on headings, links, text alternatives, transcripts and captions.
 
 ## Examples
 
-All scenarios below are illustrative, including their supplied facts. They are not actual customer evidence. Replace bracketed fields from records before publication; don't transfer these experiences to an author.
+House illustrations, not reported customer outcomes. Replace bracketed fields from author records. Proof stories still have to pass the promotion and disclosure gates.
 
 Disclosure example, only if true: “An AI writing tool helped draft the explanation. I checked it against the attached records.” Describe the actual contribution; this wording cannot make generated writing paywall-eligible.
 
@@ -211,28 +94,4 @@ Why it works: the service claim stays bounded instead of inventing a success sta
 
 ## Checklist
 
-- [ ] Title and first line deliver a clear subject; subtitle adds scope.
-- [ ] Central idea holds; chosen length serves the evidence.
-- [ ] Every specific comes from supplied proof; no unresolved example placeholders.
-- [ ] Evidence, author voice, and substance reviewed; useful structure and ending preserved without invented experience or mistakes.
-- [ ] AI contribution reviewed; required disclosure placed; paywall choice complies.
-- [ ] Publication guide and live controls checked; rejection/solo path ready.
-- [ ] Accurate topics selected within the documented limit.
-- [ ] Import date and canonical verified when syndicated; Friend Link tested when used.
-- [ ] Affiliation clear; first-party CTA and destination work; offsite subscription notice beside the link; personal information collected externally with applicable terms and privacy policy identified; promotion stays subordinate. (directional, no numbers)
-- [ ] Asset brief, credits, caption and alt text supplied; code and embeds previewed with fallbacks.
-- [ ] Newsletter or List package included when relevant; no assumed send automation.
-- [ ] Response owner and commitment window recorded; follow-up reply plan ready.
-- [ ] Stats source and comparison window specified; no invented CTR or completion claim.
-
-## References
-
-Dates identify source publication/update months; undated help pages use the validation month. Detailed sources and evidence limits: [mechanics reference](reference/mechanics.md#references).
-
-- [Distribution Guidelines](https://help.medium.com/hc/en-us/articles/360006362473-Medium-s-Distribution-Guidelines-How-curators-review-stories-for-Boost-General-and-Network-Distribution), 2026-06-29.
-- [AI policy](https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy), undated, checked 2026-09.
-- [Medium Rules](https://help.medium.com/hc/en-us/articles/213477928-Medium-Rules), undated, checked 2026-09.
-- [Reader tips](https://medium.com/medium-handbook/four-basic-tips-to-reach-readers-on-medium-3544b5397ff3), 2026-03-04.
-
-Re-validate when: distribution names or submission controls change; AI/paywall policy updates; stats or newsletter interfaces change; new format or performance reports appear.
-Validated: 2026-09
+Apply the authorship, rights, publication and access checks above. House handoff: preview headline, evidence, captions, links and actual access path; identify any evidence or permission still missing. Leave posting separate from the draft.

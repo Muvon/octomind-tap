@@ -317,9 +317,10 @@ calques, unnatural verb-object pairs, nominal chains, borderline term
 renderings. For EACH, run an exact quoted-phrase websearch per
 `content-locale-humanize`'s phrase-verification technique (quotes for exact
 match; scope to a native-language platform the audience uses when you can;
-also try unscoped). Real native hits → the phrase is fine, do NOT flag it.
-Zero / no results → it's a genuine finding: report it with a natural
-replacement, and verify that replacement the same way before proposing it.
+also try unscoped). Inspect each hit for the same sense, locale and register.
+No results means not found in this search, not incorrect. Report a correction
+only when a relevant source or contextual contrast supports it; otherwise mark
+the wording uncertain. Check any proposed replacement by the same standard.
 Do not flag a phrase as unnatural on intuition alone once you have a tool to
 check — and never claim a search verdict you didn't actually run. In each
 language's section list the phrases you verified with their verdict

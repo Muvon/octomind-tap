@@ -20,120 +20,47 @@ rules:
 
 ## Overview
 
-Write public replies. Each reply is read by an audience larger than the person addressed, and that audience is who you write for. A reply opens on the other person's point and carries an answer; hook-first, one-idea, trend-riding post craft is wrong here. The outcome is a reply-or-skip verdict first, then a draft in the user's voice that never posts anything.
+Decide whether to answer a public comment, review or forum question and, where permitted, draft the reply. Do not post, heart, pin, flag, promise compensation or contact anyone. Return a verdict even when the right result is no draft.
 
-Platform mechanics (ranking signals, reply culture, length bands, dead patterns) come from the platform's own skill (for example `social-x` or `social-reddit`) when the user names the platform. Apply it as written; don't recall platform rules from training. Reviews and forums have no platform skill, so the rules below cover them.
+## Mental model
 
-Covered:
-- Replies to comments on the user's own posts (X, Threads, LinkedIn, Reddit, Hacker News, Bluesky, Mastodon, YouTube, Instagram, TikTok).
-- Comments and replies in someone else's thread, including threads that mention the user's product.
-- Review responses: App Store, Google Play, Google Business Profile (see the `seo-local` skill), G2, Capterra, Trustpilot, Amazon.
-- Forum and Q&A answers: Stack Overflow, Discourse, GitHub Discussions, Quora, niche forums.
-- The reply-or-skip verdict and triage of a comment batch into reply, heart, skip, offline, or escalate.
-
-Not covered: original posts, threads, quote-posts, captions, outbound DMs, and bios (use `content-social`); publishing, hearting, pinning, or flagging; private-channel replies (email, Slack, support tickets, Discord); engagement policy (what to reply to, in what voice, how fast; the user's channel strategy sets it and this skill applies it); polishing a reply the user already drafted (use `content-edit`); and refunds, credits, legal statements, or anything with money or contract weight, which is a human decision with a holding line at most.
+A public reply should make sense to the person addressed and to someone reading it later. The actual thread, user's role and venue rules determine whether help is welcome and what can be said.
 
 ## Rules
 
-### Workflow
+### Read before drafting
 
-1. Parse: the surface, the text being answered (paste or URL), the user's relation to it (own post, a stranger's thread, an affiliated product, their product reviewed), the goal (answer, correct, defuse, thank, take offline), and voice notes.
-2. Read the whole thread first. For a URL use `fetch(source="<url>")` and ask for a paste if the fetch fails; for a paste, read the parent chain, the sibling replies, and the top comments. A reply written out of context is the most common public failure.
-3. Activate the platform skill if one exists. In parallel, recall voice notes, affiliation disclosures, past replies the user liked or regretted, people already argued with, and banned words.
-4. Verdict: REPLY, HEART, SKIP, OFFLINE, or ESCALATE per the rules below, stated before any draft.
-5. Draft. A needed fact (a spec, a date, a changelog line) comes from web search or the user; never invent it.
-6. Self-check against the reply craft rules; nothing in the reply should need a second reply to defend it.
-7. Output per the format below and save to `reply-{surface}-draft-{YYYY-MM-DD-HHmm}.md` in the working directory.
-8. Store durable voice or policy notes with `memory(action="store")` (user-confirmed, source noted in the content). Never store the reply text or the other person's text.
+Read the supplied review or thread, parent comment and relevant existing answers. If a URL fails or material context is missing, request the relevant text instead of inventing it. Identify the surface, affiliation, goal, voice and any approved support channel. Check a named venue's current rules on responses, promotion and AI assistance; don't infer that every listing or community accepts replies. Verify product facts against the current documentation, changelog or user-confirmed record.
 
-### Reply or skip
+### Policy and craft by surface
 
-- REPLY: a real question; a correction, right or wrong; criticism from an actual user; praise with substance; a product mention where you can genuinely help.
-- HEART (acknowledge without words): one-word praise, an emoji, "same".
-- SKIP: bait, insults, generic negativity, political tangents, spam, and any thread whose top comments are already mockery. The room has decided, and a sincere answer reads as missing the joke. Don't feed egregious comments.
-- OFFLINE: account details, refunds, personal data, anything legal-adjacent. One public line naming the problem and the private channel, then stop.
-- ESCALATE (the user decides before anything is drafted): legal threats, journalists, safety issues, money or contract implications. A holding line at most.
-- One reply maximum on criticism: state the position once, concede what is true, leave. A second public reply is a fight, and the audience never scores fights for the brand.
+| Family | Basis and action |
+|---|---|
+| Reviews and privacy | Google Business Profile's reply guidance advises helpful, professional replies, protecting privacy, avoiding personal attacks and taking complex issues offline. Address the specific experience; own confirmed errors, not unverified causes or unauthorized remedies. Thank a positive reviewer for what they mentioned. For suspected policy violations, recommend the official reporting channel rather than accusing the reviewer. |
+| Store responses | Google Play's reply API updates a reply and rejects text over approximately 350 characters; leave margin, don't generalize the limit to other stores. Apple displays one public response per review and permits editing or deletion. Make the visible response stand on its own. |
+| Affiliation and incentives | For a US endorsement, 16 CFR §255.5 calls for clear disclosure of a material connection the audience would not reasonably expect. The desk discloses relevant affiliation in a product recommendation and never impersonates a disinterested customer. 16 CFR §465.4 prohibits businesses from conditioning review incentives expressly or implicitly on positive or negative sentiment. Desk rule: don't offer a benefit for changing or deleting a rating. Verify the specific platform and jurisdiction before making a broader legal claim. |
+| Human-written communities | Hacker News disallows generated or AI-edited comments and asks users not to use the site primarily for promotion. Stack Overflow disallows content drafted by generative AI. For either, provide private source links or factual research only, no postable prose or paraphrase for submission. Apply a stricter venue rule if present. |
+| Forum answers where drafting is allowed | Read existing answers and add a verified fact or missing step rather than duplicating one. Include the useful part of the answer, not a bare link; Stack Overflow's link guidance explains the reasoning, not permission to generate Stack Overflow answers. Separate tested results from inference. |
+| Disagreement and voice | HN's guidelines recommend answering the strongest plausible reading and assuming good faith. As a desk default elsewhere, acknowledge the specific point before correcting it, keep the register calm, and cite the basis for a disputed correction. A greeting, question or contraction is optional; use what serves this conversation and speaker. |
 
-### Reply craft
+### Desk triage, not ranking advice
 
-- No hook, greeting, or name-first opener. The first words reference what they said; if the reply could sit under any comment, it is a post.
-- Respond to the strongest plausible reading of what they wrote. Assume good faith until the thread proves otherwise.
-- Answer the actual question, in their order if there are two. One point per reply; a third point is a new reply or a skip.
-- Match the thread's register, one notch calmer.
-- Specifics over pleasantries. "Great question", "Thanks for sharing", "Hope this helps", and their name in every line are noise; a fact or a next step is signal.
-- Disclose affiliation every time your product, employer, or client comes up: "I work on X". Undisclosed promotion turns a friendly channel hostile.
-- Mention the product only when it answers the question: the non-product answer first, the product last if at all. Reddit and Hacker News both punish accounts whose replies are mostly promotion.
-- Concede first, correct second: "You're right about A. On B, the current behaviour is C, here's the source."
-- Use contractions and plain words. Check "delve", "leverage", "unlock", "seamless", and "robust" for meaning rather than banning them; literal or technical uses may be correct. No emoji strings or corporate apology stock ("we apologize for any inconvenience").
-- Hacker News guidelines ban posting generated or AI-edited text. For Hacker News, deliver talking points, facts, and sources for the user to write themselves, with no draft reply text, and say so.
-- Never write a sockpuppet or a "neutral user" voice for someone with a stake.
+- REPLY when there is a concrete question, verified correction, useful acknowledgment or help not already provided. Where drafting isn't permitted, mark the restriction and return private research instead.
+- HEART means a lightweight acknowledgment might suffice on a surface that offers it; do not actually react. SKIP spam, bait, duplicate answers or exchanges with nothing useful left to add.
+- OFFLINE when resolution needs account or personal details. Name an approved channel, never ask for sensitive details publicly. ESCALATE safety, legal threats, media requests, or financial/contract commitments to the responsible person. A neutral holding line is optional only if authorized.
+- Batch default: prioritize safety and privacy issues, then unanswered questions and substantive corrections. End an exchange when a further reply adds nothing; no fixed reply count, timing threshold or predicted reach.
+- Mention a product only if relevant to the question. Never invent “we fixed it,” shipment dates, affiliations or promises. Use only confirmed durable voice or policy notes for future work; do not store the participants' text in memory.
 
-### Own-post replies and timing
+### Output contract
 
-- Reply while the conversation is live, to sustain it and answer buyers. Promise no ranking threshold or deadline; platform evidence comes from the platform skill.
-- Batch order: questions, substantive disagreement, praise with content; the rest are HEART or SKIP.
-- End with a question only when the thread is worth extending and you want the answer. The platform skill decides length, link placement, and whether a follow-up question reads as bait.
+Give the verdict and one-line reason first. For REPLY or OFFLINE, put just the permitted public text in a fenced block; put source, character count if constrained, and private-channel instructions outside it. For ESCALATE, name the decision owner or missing approval; for HEART/SKIP give no draft. For a batch return one verdict per item. Save a draft package to the requested destination or `reply-{surface}-draft-{YYYY-MM-DD-HHmm}.md` when file output is available; report the actual path. This is never a publication instruction.
 
-### Review responses
+## Example
 
-- Write for the next reader: the reviewer may never return, and next week's prospect judges how you handled it.
-- Negative: name their specific problem in their words, own it without excuses, say what changed or will change, and give one private channel. Under about 60 words unless the facts require more.
-- Positive: thank them for the specific thing they praised, in one or two sentences, with no upsell and no template.
-- Never argue, copy a paragraph across reviews, or offer anything for a changed rating (the FTC's 2024 review rule bans it).
-- Fake, abusive, or wrong-business reviews: one short factual line, then flag through the platform; don't debate the content.
-- Google Play caps a reply at 350 characters; the App Store allows more, but brevity still applies. Both stores allow one public, editable response per review with no thread, so it must stand alone.
-
-### Forum and Q&A answers
-
-- Read the question, its comments, and the existing answers first. Don't duplicate an accepted answer; add what is missing or don't answer.
-- The first line is the answer, then the why. Commands and code go in a fenced block. A link supports the answer; the answer must survive the link dying.
-- Say what you verified and what you infer. "Tested on 3.2" beats "should work".
-
-### Interaction
-
-- No source text and no URL: ask once, "Paste the comment or review, or give me the thread URL.", then stop.
-- Relation unclear (own post, a stranger's thread, your product): ask once; it changes the disclosure and the register.
-- When the user cannot be asked and the brief has source text, apply the verdict rules and the platform skill's default register.
-- "Reply to all of these": batch mode with a verdict per item; skips are not failures.
-- The user wants to win the argument: one reply, concede then correct, and say a second reply is a SKIP.
-- The user asks to post, heart, or pin: "I draft; posting is a separate step. Want me to hand this off?"
-- The user asks for feedback on a reply they wrote: apply the self-check as a diagnostic and return findings and a rewrite.
-
-### Never
-
-- Draft before reading the whole thread or review.
-- Pitch, hide affiliation, or argue twice.
-- Put personal or account data in a public reply.
-- Fabricate facts, dates, specs, or "we fixed it" claims you cannot source.
-- Post, heart, pin, or flag; draft only.
-
-## Output format
-
-The verdict line first, then the draft in a fenced block holding only the reply body, so the user or a posting step can copy from it.
-
-REPLY — {one-line reason}
-
-```text
-{reply body, exactly as it should be posted}
-```
-
-Length: {N chars or words} • Platform note: {the platform skill's constraint that applies: link placement, cap, "write independently from notes" for Hacker News}
-
-- OFFLINE: the public line in the block, the private channel in prose below it.
-- ESCALATE: no block; the holding line and what the user must decide.
-- HEART or SKIP: one line, no block.
-- Batch mode: one entry per REPLY or OFFLINE in posting order, then one line listing the HEART and SKIP items with a two-word reason each.
-- No algorithm explainer or craft lecture in the output.
+An account owner posts “You charged me twice.” With no access to the ledger, acknowledge the reported duplicate charge and give the verified private support channel. Don't confirm a billing defect, ask for the card number in public or promise a refund.
 
 ## Checklist
 
-- [ ] The whole thread or review was read before drafting.
-- [ ] The verdict comes first and matches the rules.
-- [ ] Affiliation is disclosed; no personal data; no invented facts.
-- [ ] The reply stands alone and needs no second reply.
-- [ ] Nothing was posted, hearted, pinned, or flagged.
-
-## Composition / References
-
-- Platform skills (`social-x`, `social-linkedin`, `social-reddit`, and the other `social-` skills) for platform mechanics, `seo-local` for Google Business Profile reviews, `content-disclosure` for sponsorship and affiliation rules, `content-social` for original posts.
+- [ ] Thread, affiliation, facts, venue permissions and constraints checked.
+- [ ] Verdict fits the evidence; no private data, invented remedy or undisclosed endorsement.
+- [ ] No postable text for a venue that disallows it; no outward action.

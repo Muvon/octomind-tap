@@ -32,12 +32,18 @@ Professional voice comes from a definite point, credible detail, and respect for
 
 ## Establish the brief
 
+Use Editors Canada’s Professional Editorial Standards (C1–C3) for register and scope, and the Reuters Handbook of Journalism for accuracy, quotations and attribution. The no-sample fallback below is house practice.
+
 - Identify the speaker, intended reader, task, venue, and source material. Use approved samples to understand register, terminology, humor, and level of detail; don't copy another person's identity or invent a persona.
 - With no voice samples, use clear, restrained prose and the supplied facts. Missing samples do not block an ordinary draft. Missing evidence blocks the unsupported claim.
 - Preserve numbers, names, quotations, dates, technical terms, conditions, and uncertainty. A polished sentence must not make the claim stronger.
 - First person is appropriate for experience or decisions the speaker supplied. Researching a product does not authorize “I tested it.” Don't invent customers, struggle, excitement, vulnerability, or quotations to create personality.
 
 ## Write for the reader
+
+For a web article, match the lead to what the reader needs and what the evidence can carry. A short how-to can open with the fix. A feature can open with a documented scene, then explain why it matters. A comparison can open with the choice the reader faces. Give the headline a clear promise, not a surprise the article never delivers. These are choices, not required slots (Purdue OWL, How to Write a Lead; Google Search Central, Creating Helpful, Reliable, People-First Content).
+
+Use the Google developer style guide and the Microsoft Writing Style Guide for precise, consistent terminology. For comparisons, the FTC’s policy on comparative advertising, 16 CFR § 14.15, calls for a clearly identified basis in ads. Naming the benchmark, conditions and limits in editorial prose is a house application of the same principle.
 
 - Lead with the useful fact, observation, answer, or decision. A hook should tell readers why the content matters and be paid off by the content; don't manufacture suspense around an ordinary fact.
 - Give enough context to understand the point without the planning brief. Explain unfamiliar terms once; preserve precise domain vocabulary when the audience needs it.
@@ -55,6 +61,8 @@ Professional voice comes from a definite point, credible detail, and respect for
 
 ## Rhythm and structure
 
+Editors Canada, Standards for Stylistic Editing C1–C3, calls for clarity, flow and register that fit the author’s purpose. The pattern list below is a house review aid: identify what the wording does to the passage, not who supposedly wrote it.
+
 - Read for comprehension and natural emphasis. Split an overloaded sentence or join choppy ones when it improves the logic. Don't enforce sentence-length alternation, contraction percentages, fragments, or punctuation quotas.
 - Contractions, fragments, lowercase, and slang should fit the author's register and venue. Correct accidental errors; never add typos, fake edit notes, broken grammar, or invented dialect as camouflage.
 - Use active voice when it clarifies responsibility; passive voice is useful when the actor is unknown or the process/result deserves focus.
@@ -68,7 +76,7 @@ Professional voice comes from a definite point, credible detail, and respect for
 - Read the parent post and relevant replies before answering. Add a specific answer or respectful correction; skip empty praise, imitation of the speaker, and unrelated promotion.
 - Give a legitimate CTA only when useful. Asking a real question or inviting a relevant action is different from manufactured engagement, false urgency, or a promised reward that cannot be delivered.
 - Keep commercial affiliation and required provenance disclosures visible. For US-facing endorsements, FTC guidance requires truthful experience and clear material-connection disclosures; platform controls alone may not communicate the relationship sufficiently. Check applicable local and platform rules.
-- Keep alt text descriptive and faithful to visible information; retain material chart labels or provide equivalent explanation. Review captions for names, negation, numbers, and timing. Accessibility fields are not keyword dumps or extra sales copy.
+- For an informative image, describe the information or function the reader needs in context, not everything visible. Put the essential values or relationships of a complex chart in an adjacent description or data table; use empty alt text for a purely decorative image. This follows W3C WAI’s Images Tutorials and Captions/Subtitles guidance. Review captions for names, negation, numbers, and timing. Accessibility fields are not keyword dumps or extra sales copy.
 - For another language, match local register and meaning rather than translating English catchphrases literally. Use contextual evidence or qualified review for uncertain idiom; low search frequency is not proof that a phrase is wrong.
 
 ## Examples
@@ -104,24 +112,11 @@ Use:
 - [ ] The opening delivers a specific point for the intended reader.
 - [ ] Every experience, result, and quotation belongs to the stated speaker and source.
 - [ ] Edits preserve scope, uncertainty, and technical meaning.
-- [ ] Headlines and openers are literal; every comparison names the alternative and the measure; sets name their members.
+- [ ] Headlines and openers make a promise the piece delivers; every comparison names the alternative and the measure; partial lists are marked as such.
 - [ ] Rhythm, formatting, and vocabulary serve comprehension without artificial quotas.
 - [ ] Platform participation, disclosure, accessibility, and publication conditions are satisfied.
 - [ ] The final copy is separate from internal source notes and unresolved questions.
 
 ## References
 
-Reviewed 2026-10-12. Apply source principles within their stated scope; they do not establish social-platform ranking factors. This is a review date, not a publication/update date for the sources below.
-
-- [GOV.UK clear-language guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/) — a public-service style guide supporting audience-focused clarity, not a universal brand voice; its A–Z "words to avoid" entry lists terms such as drive, robust, leverage, and deliver used for abstract things.
-- [NN/g: concise, scannable, and objective writing](https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/) — in a 51-user study, objective copy measured 27% more usable than promotional copy, and concise + scannable + objective 124%.
-- [Google developer style word list](https://developers.google.com/style/word-list) and [Microsoft: simple words, concise sentences](https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences) — filler adverbs, "use" over "utilize/leverage", one term per concept.
-- [FTC endorsement disclosures](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers) — US-facing endorsements and truthful experience.
-- [W3C image alternatives](https://www.w3.org/WAI/tutorials/images/decision-tree/) — communicate an image's purpose and relevant information.
-- [Google's AI-content guidance](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) — accuracy and reader value, not guaranteed traffic from “human” style.
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — descriptive catalogue of formulaic patterns; single signs prove nothing about authorship.
-- [Fact grounding](../content-grounding/SKILL.md) and [structured revision](../content-humanize/SKILL.md).
-
-Validated: 2026-10
-
-Re-validate when disclosure or accessibility guidance changes, or house voice guidance is revised.
+For audience, medium and idiom, use Editors Canada’s Standards for Stylistic Editing and the Google developer style guide’s Write for a Global Audience. For US endorsements, use the FTC’s Disclosures 101. Editorial prompts about samples, calls to action and separating review notes are house choices. Use `content-grounding` for verification and `content-humanize` for a structured revision.

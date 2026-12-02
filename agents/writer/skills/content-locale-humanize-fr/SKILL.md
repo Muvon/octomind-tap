@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-fr
 title: "French Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in French (fr) text. Use alongside content-locale-humanize when the target is French."
+description: "Review localized French for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,31 +15,22 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for French (fr-FR, fr-CA, fr-BE, fr-CH), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Establish the publication and locale (e.g. France or Québec) before changing spacing, vocabulary or forms of address. Distinguish a typographic convention from a change to the author's voice.
 
 ## Rules
 
-### AI tells
+### Typography and terminology
 
-Sourcing confidence: solid; convergent, independently reported sources.
+- In Québec copy following the OQLF's “Espacement avant et après les signes de ponctuation et les symboles”, put a no-break space before a colon. Before ; ! ? the table allows no space or a fine space; the Office itself uses no space. Do not apply this prescription automatically to French from France.
+- In French government design-system quotations, guillemets enclose the text with no-break spaces (Système de design de l’État, “Citation”, règles éditoriales). For another publisher, use its typesetting rules. Do not insert typographic spaces in literal commands or identifiers.
+- For the sense “to make sense”, the OQLF's “Faire du sens” recommends avoir du sens or être sensé. Choose the phrase that fits the sentence, rather than replacing every occurrence of faire or sens. Check fr-CA product terminology against its actual interface or the OQLF's Grand dictionnaire terminologique.
 
-- Connector pileup: de plus, en outre, par ailleurs, donc, cependant, ainsi, nearly every paragraph.
-- Calqued English metaphors: plonger dans, naviguer, s'embarquer.
-- Power words: crucial, essentiel, vital. Stock: en constante évolution, tapisserie, nuance, en conclusion.
-- Construction: "non seulement… mais aussi…" on repeat.
+### Editorial tests
 
-### Translationese from English
+- Choose tu or vous from the brief or approved material for the same audience. Preserve a deliberate switch between characters. For inclusive wording, apply the client's policy: the French circular of 21 November 2017 concerns official drafting, particularly texts for the Journal officiel, not all French-language publishing.
+- Compare “Cet article plonge dans…” with “Cet article décrit…” when the source promises a description; keep the metaphor if the writer develops it. Delete par ailleurs or cependant only if the transition still says what the source says. Repeated words in a passage do not establish its authorship.
 
-- Anglicisms: "faire du sens" (avoir du sens), "adresser un problème" (traiter), "supporter" for prendre en charge, "être en charge de" (être chargé de), "définitivement" for certainement, "opportunité" for occasion.
-- Passive chains and possessives where French uses the article; Title Case headings; "2ème" for 2e.
+## Checklist
 
-### Current norms
-
-- Typography (France): no-break space before : and narrow no-break space before ; ! ? and inside « ». Quebec (OQLF): no space before ; ! ?, space before :. Accented capitals (É, À) are standard.
-- Register: vous for most brand and B2B copy; tu only when the brand guide uses it. Hold one.
-- Inclusive writing: the 21 November 2017 circular excludes the point médian from official texts, and the Académie française opposes it. Follow the client guide; otherwise prefer doublets ("les candidates et les candidats") and epicene nouns.
-- fr-CA vocabulary follows OQLF (courriel, clavardage) where the audience is Québécois.
-
-## References
-
-Reviewed 2026-10-12. AI tells: alexiacontenuillimite.substack.com, startups-nation.fr, gpthuman.ai. Norms: [OQLF Vitrine linguistique](https://vitrinelinguistique.oqlf.gouv.qc.ca/), Académie française, Lexique des règles typographiques en usage à l'Imprimerie nationale.
+- [ ] Typesetting follows the named locale and medium; the actual product terms and speaker's address are intact.
+- [ ] Proposed edits distinguish a regional convention, a publisher preference and a shift in meaning.

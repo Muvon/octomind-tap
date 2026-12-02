@@ -3,7 +3,7 @@
 
     slide-deck new deck-pricing.md --title "Pricing that sells itself"
     slide-deck lint deck-pricing.md            # words per slide, bullets, alt text, notes
-    slide-deck render deck-pricing.md          # PDF + HTML + PNG previews + overflow check
+    slide-deck render deck-pricing.md          # PDF + overflow check
     slide-deck render deck-pricing.md --pptx   # also PowerPoint (slides as images)
 
 Runs a pinned Marp CLI through npx with this skill's themes (`octo` by default) and a local
@@ -87,7 +87,7 @@ Speaker or team · Date
 
 # of churned accounts leave in month two
 
-Source: billing data, Jan–Sep
+Illustrative data only; replace the number and name the real source.
 
 <!-- One number, one message. -->
 
@@ -103,7 +103,7 @@ Source: billing data, Jan–Sep
 
 What we need from this room, by when, and what it costs.
 
-<!-- The last slide stays up during Q&A: make it the ask, not "Thank you". -->
+<!-- For a decision meeting, leave the ask visible during questions. -->
 """
 
 
@@ -213,7 +213,7 @@ def cmd_lint(args, quiet=False):
         say("  front matter: no `theme:` (the octo theme ships with this tool)")
     size = front.get("size", "16:9")
     if size not in ("16:9", ""):
-        say(f"  front matter: size {size}; 16:9 fits projectors, video calls, and PDF readers best")
+        say(f"  front matter: size {size}; 16:9 is the starter default; check the intended display")
     word_cap = 90 if args.mode == "read" else 40
     deck_class = front.get("class", "")
     content = 0
@@ -467,7 +467,7 @@ def main():
     r.add_argument("--out-dir", help="output directory (default: next to the deck)")
     r.add_argument("--no-pdf", action="store_true")
     r.add_argument("--html", action="store_true", help="self-contained HTML deck")
-    r.add_argument("--pptx", action="store_true", help="PowerPoint with each slide as an image (exact look)")
+    r.add_argument("--pptx", action="store_true", help="PowerPoint with each slide as a rendered image")
     r.add_argument(
         "--pptx-editable", action="store_true", help="experimental editable PPTX (needs LibreOffice; lower fidelity)"
     )

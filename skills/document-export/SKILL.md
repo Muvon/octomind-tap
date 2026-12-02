@@ -10,92 +10,53 @@ rules:
   - semantic(export this proposal to word and pdf)
   - semantic(the rfp requires 12 point times new roman and one inch margins)
   - match((?i)\b(export|convert|save|render|turn)\b.{0,40}\b(pdf|docx|word)\b)
-  - match((?i)\b(page\s+limit|font\s+size|\d+\s*(pt|point)\s+font|(one|1)[\s-]inch\s+margins?)\b)
+  - match((?i)\b(page\s+limit|font\s+size|\d+\s*(pt|point)\s+font|(one|1)[\s-]inch\s+margins?)\b) match((?i)\b(submission|rfp|proposal|manuscript|document|word|docx|pdf)\b)
 ---
 
 ## Overview
 
-Buyers, recruiters, and portals receive files, not Markdown. This skill keeps one Markdown source and produces the Word and PDF versions from it with the formatting the recipient demands, then verifies the PDF the way a reviewer or a parser will see it. The `doc-export` command does the conversion and the checks; no hand-built HTML-to-PDF scripts, no "copy this into Word yourself".
+Deliver the requested DOCX, PDF or both from an editable Markdown source. The submission instructions decide compliance; a successful conversion only proves the converter wrote a file.
 
 ## Mental model
 
-- Source of truth: `<name>.md`. Edits happen there; both files are regenerated from it.
-- Word output takes its look from a reference document. `doc-export` builds one from flags (font, size, heading color, line spacing, paper, margins) or uses the client's template with `--reference`.
-- PDF output goes through Typst with the same settings: real text, embedded fonts, consistent spacing.
-- Checking is part of exporting: page count against the limit, every font embedded, a text layer that reads in order.
-
-`doc-export` is installed on PATH with the `documents` capability (the same file is the bundled `scripts/doc_export.py`, listed under Skill Resources). `doc-export <docx|pdf|reference|check> --help` lists options.
+Word and PDF use different layout paths. The local `doc-export` CLI builds DOCX with Pandoc and a reference DOCX, and PDF with Pandoc's Typst engine. Shared flags express the intended settings, not identical pagination. The bundled `scripts/doc_export.py` is the source for the commands, defaults and checks below.
 
 ## Rules
 
-### Pipeline
+### Capture the recipient's rules
 
-1. Read the formatting instructions first (RFP Section L or the submission guide, a portal's upload rules, a template the client sent). Write them down: font, size, margins, line spacing, paper, page limit, file type, file naming, what counts toward the limit.
-2. Write the Markdown with real headings (`#`, `##`) so Word gets heading styles and a navigation pane, tables as pipe tables, and footnotes as `[^1]`.
-3. Export both formats with identical settings:
+Use the submission guide, template or portal for the actual font, point size, spacing, paper, margins, page-count exclusions, formats and filenames. Record what is specified versus chosen. For an unconstrained business draft the CLI defaults to Calibri 11 pt, 1.15 spacing, US Letter and 1-inch margins (`style_flags`); these are local defaults, not a business, legal or geographic standard. Use `--paper a4` or other overrides when appropriate. Request only the formats needed; keep one editable source so corrections carry into each.
+
+### Write once, export for each target
+
+- Use semantic headings, pipe tables, footnotes such as `[^1]`, YAML title metadata and images such as `![Process overview](figures/process.png){width=80%}`. “Pandoc’s Markdown” in the Pandoc User’s Guide documents the syntax, not a guarantee of identical appearance. Use `--resource-path` for alternate image directories; use `--toc` and `--numbered` when the submission calls for them (`common_pandoc_args`).
+- Use the client's style file with `doc-export docx in.md -o out.docx --reference client.docx`. Pandoc’s documented `--reference-doc` option uses styles and document properties (including margins, header and footer), not the template body. Reproduce required cover text or forms separately. With `--reference`, the wrapper's generated-reference styling flags do not override that file (`cmd_docx`); inspect the result rather than trusting the summary line.
+- For reusable in-house Word settings, run `doc-export reference -o house.docx --font "Times New Roman" --size 12 --heading-color 0B3D91`. Without a supplied reference the wrapper generates one from the flags. A PDF does not inherit a DOCX template or its heading overrides; `cmd_pdf` sets paper, margins, main font, body size, line stretch and language.
+- Prefer portable Markdown; for a forced break use a format-specific raw attribute (Pandoc User’s Guide, `extension: raw_attribute`): an `{=openxml}` fenced block with `<w:p><w:r><w:br w:type="page"/></w:r></w:p>` for Word and an `{=typst}` block with `#pagebreak()` for PDF. Check both results when authoring both.
+- A mandated typeface is an exact requirement unless the recipient allows substitution. Check `typst fonts` first: `pdf_font` tries an installed mapped substitute if the requested font is absent and warns otherwise. Do not infer exact typeface, line breaks or page count from a fallback.
+
+### Inspect the deliverable, not just the source
+
+For a hypothetical limit of 20 pages, Times New Roman 12 pt, Letter and 1-inch margins:
 
 ```bash
-doc-export docx proposal.md -o "Acme_RFP-2026-117_Vol1_Technical.docx" --font "Times New Roman" --size 12 --margins 1in --paper us-letter
-doc-export pdf  proposal.md -o "Acme_RFP-2026-117_Vol1_Technical.pdf"  --font "Times New Roman" --size 12 --margins 1in --paper us-letter --max-pages 20
+doc-export docx proposal.md -o proposal.docx --font "Times New Roman" --size 12 --margins 1in --paper us-letter --max-pages 20
+doc-export pdf proposal.md -o proposal.pdf --font "Times New Roman" --size 12 --margins 1in --paper us-letter
+doc-export check proposal.pdf --max-pages 20 --text 30
 ```
 
-4. Read the `pdf` report: page count, page size, words in the text layer. Fix and re-export until it is clean.
-5. When the deliverable is Word only, still export the PDF once to count pages; Word may paginate a little differently, so leave a margin of half a page under a hard limit.
-
-### Formatting decisions
-
-| Situation | Setting |
-|---|---|
-| RFP specifies font, size, margins | Use exactly those; `--line-spacing 1.0` unless spacing is specified |
-| No instructions, business document | `--font Calibri --size 11 --line-spacing 1.15 --margins 1in` |
-| Formal letter, legal-style document | `--font "Times New Roman" --size 12 --margins 1in` |
-| Outside the US and Canada | `--paper a4` |
-| Client sent a Word template | `doc-export docx in.md -o out.docx --reference their-template.docx` |
-| House style reused across documents | `doc-export reference -o house.docx --font ... --heading-color 0B3D91`, then `--reference house.docx` |
-| Long proposal or report | `--toc`, and `--numbered` when the instructions number sections |
-
-Check the font exists before relying on it: `typst fonts` for PDF. When Calibri, Cambria, Arial, Times New Roman, or Courier New is missing, the PDF uses its metric-compatible clone (Carlito, Caladea, Liberation), so line breaks and page counts hold; any other missing font gets a warning. Word substitutes silently on the reader's machine when a font is missing, so prefer Calibri, Arial, Times New Roman, or Georgia for files that leave the organization.
-
-### Markdown that converts well
-
-- Page break: a raw block per format, e.g. `` ```{=openxml} `` with `<w:p><w:r><w:br w:type="page"/></w:r></w:p>` for Word and `` ```{=typst} `` with `#pagebreak()` for PDF.
-- Images: `![Caption](figures/arch.png){width=80%}`; pass `--resource-path` when images live elsewhere.
-- Title block: YAML front matter with `title`, `subtitle`, `author`, `date`.
-- Avoid raw HTML; it is dropped in both formats.
-
-### Verification
-
-`doc-export check file.pdf --max-pages N --text 30` reports:
-- pages over the limit,
-- fonts not embedded (some portals reject them),
-- little or no text (an image-only PDF: parsers and screen readers read nothing),
-- private-use glyphs (icon fonts that turn into junk characters in parsers),
-- the first lines of the text layer in reading order (contact details, headings, and bullets should come out in the order a reader expects).
+- Use the explicit `check` for PDF. `cmd_pdf` prints the report but does not propagate its findings as a failure; `cmd_check` returns nonzero on reported problems. With Poppler installed, `report` reads page count and size, looks for unembedded fonts, absent fonts/text and private-use glyphs, and prints the requested first nonblank extracted lines. Inspect suspicious glyphs, actual font names (`pdffonts`), margins, cropped tables, page breaks and figures in the rendered document; extraction is a smoke test.
+- For a hard DOCX limit, inspect the final DOCX in the recipient's required viewer. With `--max-pages` and LibreOffice available the wrapper attempts an estimated page count and warns on excess; a separate Typst PDF is not a measurement of the DOCX. Count only the sections defined by the submission rules. If the required viewer is unavailable, label its pagination unverified.
+- If accessibility is required, check the final format separately. W3C Technique PDF3, “Ensuring correct tab and reading order in PDF documents”, tests a tagged PDF's actual reading/tab order. Poppler's extraction is not a screen-reader, keyboard or accessibility-conformance test.
 
 ## Examples
 
-### Example 1: page limit
-
-❌ Draft exported once, sent: 21 pages against a 20-page limit; the evaluator stops reading at page 20, or the proposal is non-compliant.
-
-✅ `doc-export pdf ... --max-pages 20` flags 21 pages; tighten the weakest section, then re-export at 19 pages.
-
-### Example 2: font rules
-
-❌ "Converted to Word" with pandoc defaults: Aptos 12, blue headings, no page setup, against an RFP requiring Times New Roman 12 with 1-inch margins.
-
-✅ `doc-export docx ... --font "Times New Roman" --size 12 --margins 1in` sets theme fonts, sizes, and margins in the file itself.
+- The Word template already contains sample boilerplate → `--reference` will not copy its body. Put the required narrative in the Markdown; open the DOCX and check it against the template.
+- The PDF has 21 pages against a 20-page limit → verify what counts, shorten the text if needed and re-export. Don't shrink a mandated font or infer that Word also has 21 pages.
 
 ## Checklist
 
-- [ ] Formatting instructions captured before writing (font, size, spacing, margins, paper, page limit, naming).
-- [ ] One Markdown source; DOCX and PDF both regenerated from it with identical settings.
-- [ ] PDF report clean: within the page limit, fonts embedded, text layer present and in order.
-- [ ] Files named as the instructions require.
-- [ ] Both files and the Markdown source saved in the working directory.
-
-## Composition / References
-
-- [pandoc manual](https://pandoc.org/MANUAL.html)
-- [pandoc: --reference-doc](https://pandoc.org/MANUAL.html#option--reference-doc)
-- [Typst documentation](https://typst.app/docs/)
+- [ ] Recipient requirements and permissible defaults are recorded; filenames and formats match the request.
+- [ ] Source and final files are saved; the requested settings, including actual fonts and paper, were inspected in each required format.
+- [ ] PDF report and visual checks reviewed; final DOCX pagination checked in the required viewer or explicitly unverified.
+- [ ] No assertion of accessibility, portal acceptance or identical pagination rests on converter success.

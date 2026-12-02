@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-ko
 title: "Korean Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in Korean (ko) text. Use alongside content-locale-humanize when the target is Korean."
+description: "Review localized Korean for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,29 +15,22 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for Korean (ko-KR), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Anchor a Korean revision in the intended speaker, audience and product terminology. Evaluate the sentence in context rather than weighting its score by guesses about training data.
 
 ## Rules
 
-### AI tells
+### Spacing and terms
 
-Sourcing confidence: moderate.
+- The National Institute of Korean Language's 한글 맞춤법, articles 2 and 41, gives the principle of spaces between words but attaches a particle to the preceding word: 꽃이, 꽃에서부터. Correct 파일 을 to 파일을 in ordinary prose. Leave a deliberately displayed token or quoted erroneous input unchanged.
+- Check a disputed loanword spelling in the Institute's dictionaries. For example, the Korean Basic Dictionary lists 메시지 in the sense of a message, and the Institute’s 온라인가나다 answer on 콘텐츠 / 컨텐츠 gives 콘텐츠 as the standard spelling. Transcribe a product label as displayed when directing a reader to it.
 
-- Korean is a small share of typical LLM training data compared with English, so interference bleeds through more easily; weight interference and register findings slightly higher.
-- Connector pileup: 그리고, 하지만, 그래서 chaining sentences mechanically instead of letting the logic connect.
-- Adverb-modified generic verbs (-게, -이, -히) where a concrete verb would carry the meaning.
-- 중요한 / 중요하다 measured as disproportionately overused against native baselines.
+### Editorial tests
 
-### Translationese (번역투)
+- Compare the actual surrounding notices before choosing 합니다체 or 해요체. Stay with the same relationship when addressing the same reader; preserve a shift to a quoted speaker. Do not assume every consumer interface uses one speech level.
+- If every sentence starts with 그리고, 하지만 or 그래서, identify which joins express addition, contrast or result. Keep the necessary ones. Likewise test a phrase such as 파일을 통해 against what the file does in this particular instruction.
+- For repeated 그/그녀, -들 or a passive formed with 에 의해, try a version with a clear actor and referent. Reject the edit if it changes who acted or whether the source specifies plurality. 중요한 is not a defect merely because it appears twice.
 
-- "~에 의해" passives, "~을/를 가지다" for "have", "~에 있어서", "~하는 것이 필요하다", and "~를 통해" everywhere.
-- Pronouns 그/그녀 and plural -들 where Korean leaves them implicit; stacked -적 adjectives.
+## Checklist
 
-### Current norms
-
-- Speech level: 합니다체 for formal documents and notices, 해요체 for most consumer apps and UI; pick one and hold it.
-- Word spacing (띄어쓰기) and loanword spelling (외래어 표기법: 콘텐츠, 메시지) follow the National Institute of Korean Language; spacing errors read as machine output immediately.
-
-## References
-
-Reviewed 2026-10-12. AI tells: rebrandb.com, zdnet.co.kr, curious-500.com. Norms: [국립국어원](https://www.korean.go.kr/).
+- [ ] Spacing and loanword corrections have a rule or dictionary entry; UI labels remain recognizable.
+- [ ] Speech level, plurality, agency and logical links survive the rewrite.

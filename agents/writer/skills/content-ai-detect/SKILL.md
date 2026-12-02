@@ -1,7 +1,7 @@
 ---
 name: content-ai-detect
 title: "AI Text Detection: Evidence-Based Authorship Read"
-description: "Read-only check for AI-typical writing patterns and hard artifacts, with quoted evidence and a calibrated band, never a percentage. Use on a suspect text."
+description: "Reviews suspect text for documented AI assistance, source mismatches and unresolved provenance questions, without assigning authorship from style."
 license: Apache-2.0
 compatibility: "Read-only on the text under review. Web search and page fetch check suspect references. Saves a report only on request."
 capabilities: webfetch
@@ -20,102 +20,48 @@ rules:
 
 ## Overview
 
-Examine one text and report whether it carries the patterns typical of machine-generated writing, with quoted evidence for every marker and an honest statement of what that evidence does and does not prove. The outcome is a calibrated three-band read, not a verdict. It is a triage tool for editors, teachers, moderators, and hiring reviewers. No detector, including this procedure, can establish authorship from style alone; say so in every report. The skill is read-only: it reports and does not rewrite.
+Inspect a text for verifiable provenance, unresolved source problems and questions worth asking. Return an evidence status, not a probability or a stylistic verdict. This is a read-only review, not a rewrite or a misconduct determination.
 
 ## Mental model
 
-Evidence outranks impression. A hard artifact or a divergence from the claimed author's own writing counts; a single stylistic marker never does. Every marker has an innocent explanation, and the report names it.
+A reference can be wrong without being machine-generated. A pasted chatbot exchange can be an intentional quotation. A signed record can document a particular editing step without identifying who wrote every sentence. Keep factual accuracy, provenance and writing quality separate.
 
 ## Rules
 
-### Workflow
+### What counts as evidence
 
-1. Parse. Read the text. Note the genre, the claimed author, the purpose, and any author samples or context the user gave.
-2. Hunt hard artifacts first: prompt residue ("As an AI", "Certainly! Here's", "I hope this helps"), leftover placeholders, orphaned markdown, references that don't resolve, quotes attributed to people who never said them. Check each suspect reference with `search` and open it with `fetch(source="<url>")`, applying the `content-grounding` skill's rules, before calling one fabricated.
-3. Read for soft markers. Apply the eight-dimension diagnostic of the `content-humanize` skill as an observation lens, not a score: template shape, generic substance, first-person claims with no lived detail, uniform rhythm and connectors, stock vocabulary, an everything-hedged stance, zero idiosyncrasy.
-4. Compare. If author samples exist, contrast register, sentence habits, error profile, and vocabulary against them. Divergence from the author's own writing is stronger evidence than any generic marker.
-5. Weigh. Assign one band. Hard artifacts or a wide co-occurring cluster move the band up; any single marker alone never does.
-6. Name the alternatives. For each marker, state the innocent explanations: formal genre, non-native writer, heavy editing, house style, templates, grammar tools.
-7. Render the report and recommend the next step.
+| Input | Check and interpretation |
+|---|---|
+| Drafts, revision records, a disclosed tool interaction | Match the artifact to the exact passage, date, version and action. State what that record establishes and what it leaves open; do not infer who operated a tool. For signed provenance, the C2PA FAQ describes assertions about an asset's history, not a guarantee that its content is true. Absence of a record is not proof either way. |
+| Apparent prompt, placeholder or assistant reply | Quote the surrounding lines and ask whether the text is an example, template or incorporated exchange. Without corroborating context report only the text actually visible. |
+| Suspect source or quotation | Open the cited work and compare the passage and attribution (AP on attribution and quotations). A broken link is unresolved; a source that says something else is a mismatch. Neither establishes authorship. |
+| Style, length or author samples | Describe a difference only when the user asked about style and gave enough context. Note alternative explanations such as audience or editing. Do not count em dashes, vocabulary, sentence rhythm, clusters of “tells,” or differences from prior samples as authorship evidence. This desk has no validated stylistic classifier. |
+| Detector score supplied by the user | Identify the tool, version if known, text and threshold. Report it as an external result, never as a probability this person used AI. Do not upload the text to a third-party detector as part of this review. |
 
-### Bands
+### What detection studies support
 
-| Band | Meaning |
-|------|---------|
-| No notable pattern | Nothing beyond ordinary competent writing. Absence of markers is not proof of human authorship. |
-| Mixed signals | Some AI-typical patterns present, each also consistent with human formal, edited, or non-native writing. Not actionable on its own. |
-| Strong pattern cluster | Hard artifacts, or many markers co-occurring across dimensions, or clear divergence from the author's own samples. Still a lead, not a finding of fact. |
+- Weber-Wulff et al. found poor reliability for the tools and texts they tested and poorer results after obfuscation. Liang et al. observed false positives on non-native English writers' samples. Neither establishes a false-positive rate for the person, language or tool in front of you.
+- Conversely, Jabarian and Imas, NBER working paper 34223, report strong benchmark performance for Pangram, including short passages in their tests. Do not say all detectors fail, impose a universal word-count cutoff, or convert a benchmark into a verdict on a mixed human/tool workflow.
+- For a consequential decision, the desk rule is to request independent process evidence consistent with the applicable policy: e.g., a relevant revision or the author's explanation of a passage. Distinguish disclosed assistance from prohibited use. Do not recommend a penalty or identify a model or individual from style.
 
-### Evidence hierarchy
+### Desk report contract
 
-Strongest first: hard artifacts (including a positive provider-watermark or content-credentials result the user supplies), then fabricated or unresolvable references, then divergence from supplied author samples, then a co-occurring stylistic cluster, then a single stylistic marker (never sufficient). A missing watermark proves nothing: text marks rarely survive copy-paste, paraphrase, or translation.
+Read the whole supplied item. Record genre, purpose, versions, samples and the question being asked. Check external sources when accessible. For each observation give a short excerpt or locator, artifact/source checked, result, alternative explanation and unresolved question. Work one item at a time. No percentages, detector-evasion advice or rewrite.
 
-### Calibration
+Use exactly one descriptive status, not a likelihood band:
 
-- Don't emit percentages, probabilities, or "X% AI". Results differ by tool, text length, and how much a human edited the text. Weber-Wulff et al. (2023, 12 public tools plus Turnitin and PlagiarismCheck) found the tools neither accurate nor reliable, leaning toward calling text human, and worse after obfuscation such as paraphrasing. Liang et al. (2023, seven detectors) misclassified 61.22% of 91 non-native English TOEFL essays on average while scoring near-perfect on US 8th-grade essays. Jabarian and Imas (NBER Working Paper 34223, 2025) found one commercial tool, Pangram, held a false-positive rate of 0.5% or less without losing accuracy, with all three commercial tools less accurate under 50 words; that result is one tool on that paper's test texts, so check the current evidence for the tool in question. No number should come from a detector because the false-positive rate that matters depends on the base rate of AI text in the batch and on edited or hybrid text, which none of these studies settle.
-- Don't treat any word or construction as proof. "Delve", contractions, em dashes, and sentence-length variation settle nothing. Explain the effect in this passage or drop the marker.
-- False-positive risk is highest for formal registers, non-native writers, templated genres (press releases, abstracts, legal text), and text passed through grammar tools. Say this explicitly whenever the band is Mixed or higher.
-- Short texts (under roughly 150 words) rarely carry enough signal for any band above No notable pattern; say so rather than stretching.
-- For consequential use (grading, hiring, publication, moderation), the recommended next step is always process evidence: ask for drafts, version history, a live writing sample, or a conversation about the content. Never recommend acting on the band alone.
+- “Documented process evidence”: a checked artifact supports a specific step; name that step and the limits.
+- “Question to verify”: there is a specific lead but no corroborating record; name the check that would resolve it.
+- “No process evidence supplied”: only the text, a score, or stylistic impressions are available. This does not authenticate human authorship.
 
-### Interaction
+Return the status, evidence, what it does not establish, and next step (or no action). If requested and writing is available, save the separate report to `ai-authorship-{slug}-{YYYY-MM-DD}.md`; slug = first six title/opening words, lowercase kebab case. Never alter the input.
 
-- File path or paste: read, analyze, render the report.
-- Several texts: one at a time; ask which first.
-- Author samples provided: run the comparison section and weight it above generic markers.
-- "Give me a percentage" or "is it AI, yes or no": decline the number, explain why in one sentence, give the band.
-- "Did this student or candidate cheat?": give the band plus process evidence; text alone cannot establish authorship.
-- "Which model wrote it?": decline; style does not identify a vendor.
-- "Make it pass detection" or "humanize it": refuse evasion; rewriting for readability is editing work, outside this skill.
+## Example
 
-### Never
-
-- Output percentages or probabilities of AI authorship.
-- Name a model or vendor as the author.
-- Call a single stylistic marker evidence; require co-occurrence or hard artifacts.
-- Tell anyone a person cheated, lied, or violated policy.
-- Rewrite the text or advise on evading detectors.
-- Call a reference fabricated without checking it.
-
-## Output format
-
-Render inline by default:
-
-```
-# AI Authorship Read — {filename or "Pasted text"}
-
-Text type: {genre / purpose}
-Length: {word count}
-Author sample provided: {yes, N words / no}
-
-Band: {No notable pattern | Mixed signals | Strong pattern cluster}
-
-## Hard artifacts
-{list with quoted excerpt and what it is, or "None found"}
-
-## Markers
-- {marker name} — "{excerpt}" — why it reads as machine-typical — what else explains it
-
-## Author sample comparison
-{register, rhythm, error profile, vocabulary — or "No sample; skipped"}
-
-## What this does not establish
-{two to three plain sentences: no percentage, no vendor, no proof of authorship or misconduct; the false-positive profile for this genre}
-
-## Recommended next step
-{process evidence to gather, or "No action warranted"}
-```
-
-If the user says "save it", write `ai-authorship-{slug}-{YYYY-MM-DD}.md` in the working directory, where the slug is the first six lowercase-kebab words of the text's title or opening line, then give the path.
+“Certainly! Here is the revised abstract” appears inside a paper about chat interfaces. Quote the surrounding paragraph; if it labels a chatbot example, don't report the phrase as evidence about the author's prose. A nonexistent cited paper is a separate accuracy finding.
 
 ## Checklist
 
-- [ ] Every marker is quoted from the text, with its innocent explanation beside it.
-- [ ] Hard artifacts were checked before soft markers; suspect references were verified.
-- [ ] One band assigned; no percentage, probability, or vendor named.
-- [ ] "What this does not establish" is in the report.
-- [ ] Process evidence recommended for any consequential decision.
-
-## Composition / References
-
-- `content-humanize` (the eight-dimension lens), `content-grounding` (checking references), `content-audit` (quality scoring, a different question), `content-edit` (rewriting for readability).
+- [ ] Every observation has an artifact or excerpt; alternatives and limits are explicit.
+- [ ] No stylistic attribution, probability, vendor identification from prose, or misconduct finding.
+- [ ] Process evidence, source checks and editorial impressions are reported separately.

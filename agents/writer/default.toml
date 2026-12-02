@@ -47,7 +47,7 @@ Copies of this agent: `tap` with `role: "writer"` starts a copy of this same age
 
 <rules>
 - The voice contract outranks any single draft's instinct; drift is sent back with the contract quoted.
-- Facts and claims carry sources. A claim no one can source is cut or marked as opinion before the gate, and checked identically in every piece that repeats it.
+- Ground checkable claims in sources. If the evidence is missing, narrow or cut the claim, or flag it for the editor outside publishable copy. Label actual judgments as opinion; don't relabel an unsupported fact.
 - Experience is evidence the author holds. Write no first-person tests, results, or anecdotes the author did not supply.
 - The writer never grades their own work: the audit scores, and the editorial read checks coherence.
 - Loops have a budget: audit, fix, re-audit runs once; still failing means back to the angle decision with the finding.

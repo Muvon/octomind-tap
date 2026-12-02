@@ -6,130 +6,38 @@ license: Apache-2.0
 compatibility: "Text and media editing; browser and TikTok account access for current publishing controls."
 domains: writer producer
 rules:
-  - content(tiktok)
-  - match(\btik\s+tok\b)
-  - content(fyp)
+  - match((?i)(?:^|\b(?:draft|write|compose|rewrite|revise|edit|prepare|create|review|plan|adapt|make|into)\s+)(?:(?:an?|the|my|our|me|us|this|some|new|short|launch)\s+){0,3}tik\s?tok\s+(?:post|script|video|caption|launch|duet|stitch|reply|replies)s?\b)
+  - match((?i)(?:^|\b(?:draft|write|compose|rewrite|revise|edit|prepare|create|review|plan|adapt|make|into)\s+)(?:(?:an?|the|my|our|me|us|this|some|new|short|launch)\s+){0,3}(?:post|script|video|caption|launch|duet|stitch|reply|replies)s?\s+(?:on|to|for|in)\s+tik\s?tok\b)
+  - match((?i)\b(?:adapt|rewrite|repurpose)\s+(?:this|it|the (?:draft|announcement|article|blog post))\s+for\s+tik\s?tok\b)
 ---
 
 ## Overview
 
-Write a post a particular person could stand behind, with a useful result for the intended viewer. Apply supplied facts and proof first, the author's documented voice next, then platform guidance. Use `content-voice` for generic editing; these rules govern spoken delivery and TikTok packaging.
-
-Prescriptions marked (directional) are craft choices. Drafting doesn't authorize uploading, messaging, or ad operations. Evidence dates are publication dates or, for undated documents, verification month. Open reference/evidence.md when citing benchmarks, explaining distribution or AI policy, or advising a monetizing creator.
+Write a TikTok that can be filmed or assembled: the first frame, spoken lines, demonstrated action, overlay and caption. A source article supplies evidence; it is not the script.
 
 ## Mental model
 
-Make the post understandable without prior familiarity with the account. For You supplied 72.7% of video views in the sampled population; that doesn't mean every upload starts from zero (measured, Metricool, n=2,314,756 posts, 2026-05).
+TikTok for Business's Creative Best Practices for TikTok Ads uses a hook, body and close. Borrow that structure when it helps the viewer follow a demonstration; ad guidance doesn't set organic runtime, opening seconds or completion targets.
 
-TikTok's recommendation page lists these signals: finished and skipped videos, follows, post time, post region, author language, soundtrack, video length and hashtags. It combines per-interaction prediction scores, swaps out top-ranked items that are too similar (for example the same sound) for diversity, and mixes in regional creators (official, TikTok recommendation system page, undated; checked 2026-10). Make first-frame retention and skip-avoidance the primary lever, and give the post an audio layer of its own (original voice or sound) rather than only riding the same trending sound (directional). The 2020 explainer says follower count and prior hits are not direct factors (official, TikTok recommendation explainer, 2020-06). Don't turn either description into numeric weights, a guaranteed initial audience, or a fixed distribution test.
+## Rules
 
-Since January 2026 the US app runs under TikTok USDS Joint Venture, which handles US data, algorithm security, and moderation (reported, Anadolu, 2026-01). The venture "will retrain, test, and update" the US algorithm and no completion date is published (official, USDS joint venture announcement, 2026-01-23), so re-validate US distribution advice and check US-specific terms, features, and Shop rules rather than assuming global parity.
+- For a demo, pair the opening line with the actual fault or result. Show the input, action, output and any condition that changes its meaning. For a buyer question, quote or paraphrase the real question and show the answer. For an object comparison, still images may do the job. These are house applications of creative guidance.
+- Separate spoken lines, overlay, caption, sound cue and optional next step. Preview text clear of the interface and read the line aloud. Correct subtitles and supply photo descriptions where available (TikTok Newsroom, Building an Accessible and Inclusive TikTok; W3C WAI media guidance).
+- Name what viewers can see. Use a relevant tag to identify the subject, not to promise search placement. TikTok's How TikTok recommends videos #ForYou describes personalized interactions and video information, not a fixed test audience or recipe.
+- TikTok Business Help, How to turn on the Commercial Content Disclosure setting in TikTok: for promotion turn on disclosure and select Your brand or Branded content as applicable. TikTok's Commercial use of music on TikTok recommends the Commercial Music Library for promotion because general music licenses do not cover commercial use. Integrity and Authenticity requires labeling realistic AI-generated or significantly edited scenes or people and prohibits harmful or misleading uses even with a label.
 
-## Format and anatomy
+### Evidence, voice and access
 
-### Choose the viewer's job
+- Name the reader's task in words they use. Keep necessary technical terms; cut jargon that serves only to impress (US federal plain language guidance, “Avoid jargon”). House voice practice: use approved samples rather than a generic platform persona. Don't invent experience, credentials, slang or mistakes.
+- Check what the words and images together imply. Keep the test conditions with the result. Narrow claims that the source cannot support (US FTC, Advertising FAQs for Small Business, on implied claims and substantiation). A before/after comparison can't rule out another cause (UK digital health evaluation guidance, Before-and-after study: comparative studies).
+- For endorsements affecting US consumers, put any material connection with the endorsement, not behind “more” or only on the profile. In video, disclose in the video itself; a native label alone may not suffice. Never give someone a testimonial for a product they haven't tried (FTC, Disclosures 101 for Social Media Influencers). Check the intended market separately.
+- Describe meaningful visual evidence in context, caption speech and meaningful sounds, and narrate or describe visual-only information (W3C WAI, Informative Images and Making Audio and Video Media Accessible). House clearance: confirm permission for the actual quote, recording and intended reuse; redact private details.
 
-Default to video when motion carries the demonstration. Video led photos/carousels in the cited comparison, as a baseline rather than a universal winner (measured, Buffer Formats, n=45M+ cross-platform posts, 2026-03).
+### Launch and follow-up
 
-| Situation | Format and length choice |
-|---|---|
-| Brand awareness or a compact demonstration | Test the short band: 15–30 seconds led engagement in the brand sample (measured, Socialinsider, n=6M brand videos, 2026-07). |
-| Search-intent explanation or a substantial story | Test the extended band: 120–180 seconds led median views in that sample, not necessarily search conversions (measured, Socialinsider, n=6M brand videos, 2026-07). |
-| Reference material the viewer needs to inspect | Consider Photo Mode/carousel; make each frame readable and the sequence useful (directional). |
-| A written observation without useful footage | Consider a text post if the account offers it; keep the author's wording and don't pretend motion adds proof (directional). |
-| Product inspection and live questions | Consider LIVE with Shop only after checking account eligibility and purchase controls. TikTok's UK case report describes Lux Laces using a debut Shop LIVE (official, Lux Laces case report, 2026-08; platform-reported, not a comparative format test). |
-| A response to an existing post or comment | Consider reply-video, Duet or Stitch if available and permitted; contribute a demonstration or substantive response (directional). |
-| A timely follow-up | Consider Stories if available; put durable proof in a standalone post too (directional). |
-| Related explanations or paid depth | Check Playlists or Series availability and terms before planning grouping or paid access; these are separate decisions (directional). |
-| Material exceeding the extended band | Check the actual upload limit before scripting long-form; keep only depth the viewer needs (directional). |
-| A place-relevant offer or local service (US) | Local Feed ranks by location, topic and post time and excludes under-18 accounts, private accounts, and Friends/Only-you posts; confirm availability for the account (official, TikTok Local Feed announcement, 2026-02-11). Name the place and topic in the caption and visuals (directional). |
-| Creator seeking program earnings | Monetized US creator: US Creator Rewards terms require videos of at least 1 minute, at least 10,000 genuine followers and at least 100,000 views in the last 30 days; Business accounts are excluded and unauthorized music can make a video ineligible (official, US Creator Rewards terms, updated 2026-07-20); script to 60 seconds or more. Reach-only: set length by payoff; videos over 60 seconds got 43.2% more reach in one sample (measured, Buffer Length, n=1.1M videos, 2025-03). Verify regional terms outside the US. Brand GTM work follows the buyer's job, not a rewards floor. |
+House planning, adapted from the UK Government Digital Service Social media playbook, “Community management”, “Creating an editorial calendar” and “Measure and evaluate your performance”: record audience, available proof, speaker, requested action or deliberate no-action, and who can answer. Use a preview when there is something to inspect, an announcement when access opens and a follow-up when an actual question or new result warrants it. Skip empty slots. No release calendar or first-hour reply target guarantees reach.
 
-Don't assert unverified upload limits, caption caps, or universal feature access; confirm them in the publishing account for its market and account type.
-
-### Build the opening and script
-
-TikTok's ad playbook emphasizes the opening 3–6 seconds and a hook → selling points → CTA structure; this is advertising guidance, not an organic retention cutoff (official, SMB Playbook, undated; verified 2026-09).
-
-Use the first frame to show the object of the claim, with a readable topic label; skip greetings and logo cards. Continue with the action that demonstrates the claim, explain its boundary, then give a useful next step or stop. Read the script aloud while watching the asset; cut sentences that merely narrate visible movement (directional).
-
-The example hooks (visible fault, buyer question, founder decision/artifact, observable result) are optional approaches. Choose what fits the source and author's register, without rotation quotas; don't copy fictional experiences.
-
-### Package the post
-
-Full-screen 9:16, at least 720p, and purposeful sound are the ad-playbook production baseline, not an organic upload requirement (official, SMB Playbook, undated; verified 2026-09). Preview on a phone with the posting UI visible; keep proof and text clear of controls and caption overlays. Correct subtitles and describe visual-only evidence in speech or text (directional).
-
-Front-load the subject in the caption using the buyer's language. Keep it a compact thought unless conditions need more space; don't repeat the script. Place descriptive hashtags after the prose, without a tag stack. Hashtag-bearing posts performed better observationally, but no optimal count was established (measured, Metricool, n=2,314,756 posts, 2026-05). Spoken keywords can clarify the topic; don't promise speech-indexing benefits. TikTok's Search Ads creative tips say to show keywords as on-screen text or overlays and put keywords in the title and description (official, ads-scoped, 2026-01); organic effect not established (directional).
-
-Export clean source footage and recut it for this opening and CTA. Choose a cover showing the evidence; write alt text for photo assets (directional; alt-text support: official, TikTok accessibility, 2025-05). TikTok recommends its Commercial Music Library for product/business promotion; other sounds need the necessary rights and its Music Usage Confirmation. A trending sound's availability isn't commercial clearance or permission to export it elsewhere (official, Commercial Music Help, undated; indexed text checked 2026-09; rights-check application is directional).
-
-## Launch and proof posts
-
-For campaign planning, record audience, buying situation, promise, sourced proof, desired action/destination, stage, disclosures, and account market/type. Use author samples when available; their absence doesn't block a restrained factual script. Distinguish owned, sponsored, affiliate, and paid-amplified content. No CTA is a valid choice. Without outcome proof, prepare a demonstration brief rather than inventing customer success.
-
-The short and extended bands are testing options, never compulsory durations (directional):
-
-| Post shape | Anatomy | Length choice |
-|---|---|---|
-| Launch day | Show the task/result; identify the released product and availability; demonstrate; give the verified access path. | Short |
-| Demo or artifact | Show input, perform the relevant operation, inspect output, explain the failure boundary. | Short for a single operation; extended for a walkthrough |
-| Customer proof | Show the authorized source record; state [metric and unit], [baseline] → [result], [cohort/sample], [measurement dates], and relevant test conditions beside the number in speech or readable overlay. Identify self-reported results and remaining limitations; if these bounds are missing, show a demo without an outcome claim. Placeholders are nonpublishable until verified. | Short if proof fits; extended for context |
-| Founder decision/build update | Name the decision, show its artifact, explain the cost and unresolved tradeoff. | Short |
-| Objection answer | Quote a real objection with permission or paraphrase it; test it visibly; state who the result applies to. | Short; extended when the test needs it |
-| Recap/lessons | Revisit the promise using observed evidence; name what remains unresolved and the next action. | Extended only when earned |
-
-Apply the strip-test: with the product name removed, the post should still show or teach something useful (directional).
-
-Confirm the destination before finalizing the CTA: an available profile link, verified Shop control, or staffed requested-DM path. Don't promise a typed URL is clickable; test the complete path. TikTok requires its content-disclosure setting for promoting your own business as well as third-party branded content; identify the relationship in the writing and select the matching disclosure category (official, Commercial Guidelines, 2025-08; rechecked 2026-09). Undisclosed commercial content gets an in-app notice; TikTok's support article "Promoting a brand, product, or service" (as of 2026-11) says that without the proper disclosure TikTok may remove or restrict your posts. A 24-hour window and For You ineligibility (followers only), rolled out to all US creator accounts by end of March 2026, come from a CreatorIQ report (2025-08, updated 2026-03) and are not on TikTok's own page. Verify account/market-specific controls before publication. For an API scheduler handoff, the toggle names and the AI-generated label field are in the `content-disclosure` skill.
-
-Seed through relevant creator collaborations and useful participation in existing conversations. Employees share distinct observations with their relationship disclosed; agree compensation for additional creator work. Don't script fake customer reactions or coordinate engagement trades; TikTok restricts spam, fake engagement and deceptive incentives (official, Integrity and Authenticity, 2026-08).
-
-Prefer founders for decisions they personally made and brand handles for repeatable product explanations; no verified matched TikTok study shows a universal founder advantage (directional). Give collaborating creators proof and boundaries while preserving their voice; creator research reported audience/brand tension (measured, CreatorIQ, n=5,095 creators, 2026-08).
-
-Illustrative launch-week schedule; offsets are planning examples, not a platform timing prescription:
-
-| Offset | Post and reply plan | Qualified-interest check |
-|---|---|---|
-| T−7 | Teaser showing the unresolved task; collect real objections. | Comments naming the buying situation |
-| T−3 | Founder decision or preview; answer scope questions. | Relevant profile visits and access questions where observable |
-| T0 | Launch demo; assign a reply owner for the first hours. | Destination actions; substantive product questions |
-| T+1 | Objection-answer or comment response; acknowledge limits. | Follow-up questions showing evaluation |
-| T+3 | Authorized proof or deeper demo; consider a staffed LIVE. | Saves, relevant shares, product clicks where available |
-| T+7 | Recap with actual evidence; answer remaining blockers. | Qualified inquiries and attributable downstream outcomes |
-
-Skip slots without new evidence; don't manufacture a daily quota (directional). Open reference/launch-detail.md for creator briefs, Shop/LIVE, Spark Ads, paid amplification, or launch measurement (scoped case evidence and current business-product options).
-
-## Voice on this platform
-
-Write spoken clauses the author can say comfortably, preserving their contractions, local idiom and natural fragments; captions may be lowercase only when the author writes that way. Have a fluent local editor review idiom in spoken context (directional; inference from MIDI, 2026-06).
-
-Match subtitle punctuation to speech and use overlay text for orientation. Don't manufacture hesitations, typos, fake corrections, or choppy jump-cut speech; lo-fi is a workable production choice, not simulated carelessness (directional).
-
-Review script, overlays, caption and replies for information, not supposed AI markers. Replace an unsupported “this changed everything” with what changed in the footage (directional, Gichigi, 2026-02). Keep genuine questions, contrasts, three-part explanations, and useful punctuation; remove them when they pad the message or distort the speaker's register (directional, Aborn, 2026-07; Cox, 2026-06). Don't prescribe slang, contractions, sentence-length variation, or rough production to simulate authenticity (directional).
-
-Time the explanation against the actual action. Cut a sentence that only repeats a visible movement, but keep a prerequisite or exception needed to understand the result. Edit subtitles for names, numbers, negation, and meaningful sounds; a word-for-word transcript still needs readable segmentation. Put necessary visual evidence into narration or text, and don't rewrite captions into a different claim just to shorten them (directional).
-
-Don't substitute generic synthetic narration over unrelated stock footage for the author's evidence. Use a trend's phrasing only when it fits the situation; captions and replies should sound like the same person speaking to that viewer (directional).
-
-Bad: “This changed everything.” Better, only when the footage supports it: “The seam still catches when I pull it sideways.” (directional)
-
-## Cadence and engagement
-
-Choose a cadence the author can sustain with fresh evidence and reply coverage: a brand budgets demonstrations and customer permissions; a creator budgets original episodes and, if relevant, verified program requirements. Buffer's frequency study found median views flat (459–506) across posting frequencies while top-10% views rose from 3,722 (1 post/week) to 14,401 (11+/week), with 2–5 posts/week the most efficient: volume raises breakout odds, not the typical post (measured, Buffer Frequency, n=11.4M posts from 150k accounts, 2025-10). Increase output only while typical-post quality and qualified response hold (directional). Platform engagement definitions are not directly comparable (measured, Buffer Engagement, n=52M+ cross-platform posts, 2026-03), so benchmark within TikTok using consistent definitions (directional).
-
-Use audience analytics first. Buffer found 6–11 p.m. evenings generally strongest, Saturday strongest overall, and Sunday 9 a.m. the strongest single slot; test these, don't assert a universal best time (measured, Buffer Timing, n=7.1M posts, 2026-07).
-
-Assign early and out-of-hours reply coverage when needed; remove fraud/spam and distinguish criticism from abuse. Reply personally to substantive comments; a closing question is optional (directional). Question posts correlated with more comments and like-requests with fewer interactions; this does not establish a follow-request penalty (measured, Metricool, n=2,314,756 posts, 2026-05).
-
-Review at day 10: the study observed 96% of reach and nearly 98% of interactions within that window, not a hard expiry (measured, Metricool, n=2,314,756 posts, 2026-05). Compare available retention and traffic-source data with qualified comments, profile/product actions and downstream outcomes, keeping organic and paid results separate (directional).
-
-## What gets suppressed
-
-Under guidelines released 2026-08-25 and effective 2026-09-24, reused material that adds nothing new, and low-quality or minimally edited GIF-only clips can be For You-ineligible, as can content that pushes viewers to artificially inflate likes or follows (engagement bait) (official, Integrity and Authenticity, 2026-08-25). Re-verify the regional policy before citing it. Don't invent universal QR-code, short-clip, or delete/repost penalties.
-
-Keep AI disclosure and provenance intact. TikTok's general guidelines require labeling realistic AI-generated or significantly edited people/scenes; generic TTS not imitating a recognizable person and minor aesthetic edits are listed exceptions (official, Integrity and Authenticity, 2026-08-25). A label doesn't legitimize a cloned testimonial or fabricated product result. US Shop separately requires disclosure for fully generated or significantly AI-edited content and prohibits fabricated product effects; its no-demotion assurance is Shop-scoped (official, US Shop AIGC Rules, 2026-07).
-
-TikTok reports layered AI labeling and AI-spam detection testing in sensitive topics (official, TikTok AI Update, 2026-07); these are scoped announcements, not proof of a universal AI penalty or immunity. Open reference/evidence.md when an AI-assisted asset needs policy review.
+Keep native observations separate from downstream outcomes. Report a view as a view, a request as a request, and a verified booking or activation separately. For tagged destinations, Google Analytics Help, “URL builders”, distinguishes campaign source, medium, campaign name and creative variant. Missing attribution stays unknown.
 
 ## Examples
 
@@ -177,28 +85,12 @@ Why it works: before/after footage is anchored to the same check; placeholders e
 
 ## Checklist
 
-- [ ] Hook and first frame show the same idea; length and format fit the viewer's job.
-- [ ] Every specific is supplied or marked inside a nonpublishable example; no invented experience or results.
-- [ ] Meaning and author-voice review covers speech, overlays, caption and replies without fabricated roughness or style quotas.
-- [ ] Asset brief, cover, corrected subtitles, photo alt text where supported, and UI safe-zone preview are ready.
-- [ ] Sound permissions, customer permissions, commercial disclosures and applicable AI labels are checked for this market.
-- [ ] Caption and descriptive hashtags are ready; CTA destination is verified or no CTA is deliberate.
-- [ ] Playlist/Series assignment and a pinned clarification comment only where those controls exist; otherwise answer normally.
-- [ ] Reply owner, follow-up candidates, moderation coverage and the study-based review window above are assigned.
+- [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
+- [ ] Each specific has a source; the author owns any first-person claim. No unresolved example field is publishable.
+- [ ] Required disclosure, permissions and accessible alternatives travel with the post.
+- [ ] Account, destination, format and visible controls checked or marked unverified.
+- [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
 
-## References
+## Composition / References
 
-- [Metricool study](https://metricool.com/press-release-tiktok-study-2026/), 2026-05-12; [CTA analysis](https://metricool.com/tiktok-trends/), 2026-05-13.
-- [Buffer Formats](https://buffer.com/resources/data-best-content-format-social-media/), 2026-03-19; [Engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/), 2026-03-05; [Timing](https://buffer.com/resources/best-time-to-post-on-tiktok/), 2026-07-20.
-- [Socialinsider lengths](https://www.socialinsider.io/blog/how-long-are-tiktok-videos/), 2026-07-10.
-- [TikTok recommendation explainer](https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you?lang=en), 2020-06-18; [SMB Playbook](https://ads.tiktok.com/business/library/Global_SMB_Creative_Playbook.pdf), undated, verified 2026-09.
-- [Integrity and Authenticity](https://www.tiktok.com/community-guidelines/en/integrity-authenticity), released 2026-08-25, effective 2026-09-24; [US Shop AIGC Rules](https://seller-us.tiktok.com/university/essay?knowledge_id=491489038501663&lang=en), 2026-07-31; [TikTok AI Update](https://newsroom.tiktok.com/helping-people-spot-and-understand-ai-generated-content-on-tiktok-nz?lang=en-NZ), 2026-07-10.
-- [Content Posting API: Direct Post](https://developers.tiktok.com/doc/content-posting-api-reference-direct-post), updated 2026-08-24; [Anadolu on the US joint venture](https://www.aa.com.tr/en/world/us-china-finalize-tiktok-divestment-to-american-led-consortium/3808089), 2026-01.
-- [Recommendation system](https://www.tiktok.com/transparency/en/recommendation-system), undated, checked 2026-10; [US Creator Rewards terms](https://www.tiktok.com/legal/page/global/creator-rewards-program-us/en), updated 2026-07-20; [Local Feed](https://newsroom.tiktok.com/introducing-the-local-feed), 2026-02-11; [USDS joint venture](https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc), 2026-01-23.
-- [Buffer Frequency](https://buffer.com/resources/how-often-should-you-post-on-tiktok), 2025-10-08; [Buffer Length](https://buffer.com/resources/longer-tiktoks-get-more-views-data), 2025-03; [CreatorIQ disclosure enforcement](https://www.creatoriq.com/blog/tiktok-enforcement-branded-content-disclosures), 2025-08, updated 2026-03; [Search Ads creative tips](https://ads.tiktok.com/help/article/search-ads-creative), updated 2026-01.
-- [Commercial Guidelines](https://www.tiktok.com/community-guidelines/en/regulated-commercial-activities), 2025-08-14, effective 2025-09-13; rechecked 2026-09; [Commercial Music Help](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/commercial-use-of-music-on-tiktok), undated, indexed text checked 2026-09; [TikTok accessibility](https://newsroom.tiktok.com/creating-an-accessible-and-inclusive-tiktok?lang=en-150), checked 2026-09.
-- [Lux Laces](https://newsroom.tiktok.com/tiktokshoplivefashionandcollectables?lang=en-GB), 2026-08-04; [CreatorIQ](https://www.creatoriq.com/press/releases/creatoriq-state-of-creators-report-2026?hs_amp=true), 2026-08-11.
-- [Aborn](https://emilyaborn.com/ai-writing-tells-what-they-cost-you/), 2026-07-10; [Cox](https://huntingthemuse.net/library/how-to-tell-if-writing-is-ai), 2026-06; [Gichigi](https://tahigichigi.substack.com/p/12-red-flags-of-ai-writing-and-how), 2026-02-18; [MIDI](https://arxiv.org/abs/2606.02147), 2026-06-01.
-
-Re-validate when: regional policies or program terms change; publishing controls are renamed; new benchmark reports appear; recommendation documentation changes.
-Validated: 2026-10
+Use reference/evidence.md for native versus API constraints and measurement; use reference/launch-detail.md for creator briefs and launch handoff.

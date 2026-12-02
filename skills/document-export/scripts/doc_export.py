@@ -8,8 +8,8 @@
 
 DOCX goes through pandoc with a reference document built from the flags (theme fonts, body and
 heading sizes, heading color, line spacing, page size, margins). PDF goes through pandoc's Typst
-engine with the same settings. `check` reports page count, page size, embedded fonts, and the
-first lines of the text layer, which is what applicant tracking systems and search indexes read.
+engine with its own metadata settings. `check` reports page count, page size, embedded fonts, and the
+first nonblank lines extracted by pdftotext, not a simulation of every reader or indexer.
 Needs pandoc 3.1.2+, typst, and poppler-utils. Stdlib only, Python 3.9+.
 """
 
@@ -23,7 +23,7 @@ import zipfile
 from pathlib import Path
 
 PAPER = {"us-letter": (12240, 15840), "a4": (11906, 16838)}  # twips
-# Open clones with the original's character widths, so line breaks and page counts stay the same.
+# Local fallback choices when the requested family is unavailable; verify the final layout.
 METRIC_CLONES = {
     "calibri": "Carlito",
     "cambria": "Caladea",
@@ -253,14 +253,14 @@ def report(path, max_pages, text_lines):
         print("  fonts not embedded: " + ", ".join(not_embedded))
         problems += 1
     if pages and not (fonts and words):
-        print("  no text layer: the PDF is image-only; parsers will read nothing")
+        print("  no fonts or no extractable words detected; inspect the PDF and its text layer")
         problems += 1
     if re.search(r"[-]", text):
-        print("  private-use glyphs in the text layer (icon fonts); parsers see junk characters")
+        print("  private-use glyphs in the extracted text; check their meaning and reading order")
         problems += 1
     if text_lines:
         lines = [ln for ln in text.splitlines() if ln.strip()][:text_lines]
-        print("  text layer, in reading order:")
+        print("  first nonblank lines extracted by pdftotext:")
         for ln in lines:
             print("    " + ln.strip())
     return problems

@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-de
 title: "German Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in German (de) text. Use alongside content-locale-humanize when the target is German."
+description: "Review localized German for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,33 +15,23 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for German (de-DE, de-AT, de-CH), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Set the intended market (e.g. Germany, Austria or Switzerland) and form of address from the brief. A quotation, legal name or interface label is not free prose to normalize.
 
 ## Rules
 
-### AI tells
+### Orthography and address
 
-Sourcing confidence: blog convergence only, not corpus research; treat as a weaker prior than Spanish or French.
+- The Rat für deutsche Rechtschreibung's Amtliches Regelwerk, §§65–66: capitalize formal Sie, Ihr and their inflections (Ihnen); ordinary du, ihr, dein and euer are lowercase, with capitalization also permitted for direct address in letters. Select du or Sie from approved copy, not an assumption about an industry.
+- For a translated heading apply German capitalization to its components, including its first word, nouns and proper names (§§53, 55, 59), rather than capitalizing every major word. In Switzerland and Liechtenstein ss can be used in place of ß (§25 E2): Strasse is not a spelling error there. For Swiss federal texts, the Federal Chancellery’s Schreibweisungen, §2.1.1, uses «…»; check the publication before changing quotation marks elsewhere.
+- Distinguish an ordinary genitive (Peters Brille) from a name whose spelling must be retained: §80 gives uses and exceptions for the apostrophe. Do not globally delete apostrophes from product or business names. For a split English-style compound, check the official word list: it gives Marketingexpertin (§37) and Marketing-Expertin (§45), not Marketing Expertin.
+- The Rat's 2024 statement on the revised rules places internal gender markers such as * and : outside the core of official orthography; this is not a nationwide ban on a client's usage. Apply the publication's policy. If none is supplied, a neutral term such as Team is an option only when it names the same people.
 
-- Power adjectives: nahtlos, ganzheitlich, innovativ, zunehmend, zweifellos, zweifelsohne, letztendlich, hochwertig, effizient, skalierbar, unzählig, nuanciert.
-- Connector pileup: ferner, folglich, darüber hinaus, insbesondere, dennoch, daher, zudem, hingegen, infolgedessen.
-- Opener tic: "Ein weiterer wichtiger Aspekt …" on consecutive paragraphs. Stock closers: "Insgesamt", "Zusammenfassend ist festzuhalten".
-- Rhythm: sentences clustering at 15–25 words throughout.
+### Editorial tests
 
-### Translationese from English
+- If two paragraphs start “Ein weiterer wichtiger Aspekt …”, try opening the second with the actual point. Keep a connector such as hingegen where it supplies a contrast. Neither the phrase nor a sentence-length band identifies authorship.
+- Test a passive or von chain by naming the actor from the source, not an inferred one. In a translation of “eventually noticed”, verify the intended timing and perception before choosing schließlich or bemerkte; a word resembling the English one is not sufficient evidence of an error.
 
-- "in 2026" instead of "2026" or "im Jahr 2026".
-- Split compounds ("Marketing Strategie") instead of "Marketingstrategie" or "Marketing-Strategie"; genitive apostrophes ("Peter's").
-- Title Case headings; German capitalizes nouns only.
-- Passive and "von" chains mirroring English; possessive pronouns where German uses the article.
-- False friends: "realisieren" for bemerken, "eventuell" for schließlich, "Sinn machen" (now common, but "Sinn ergeben" reads better in formal text).
+## Checklist
 
-### Current norms
-
-- Register: choose du or Sie from the brand guide (consumer tech often du; B2B, finance, and public sector usually Sie), never mix, and capitalize Sie/Ihr.
-- Gender-inclusive language: the Rat für deutsche Rechtschreibung's rules in force since 1 July 2024 treat word-internal characters (Genderstern, Doppelpunkt, Unterstrich) as outside core orthography, and several Länder bar them in schools and administration (Bavaria and Hesse from 2024, Saxony from August 2025). Follow the client guide. Without one, use neutral forms (Studierende, Team, Fachleute) or paired forms consistently; don't add or strip gender characters on your own.
-- Regional: de-CH uses ss for ß and «…» quotes; de-AT vocabulary (Jänner, heuer) where the audience is Austrian.
-
-## References
-
-Reviewed 2026-10-12. AI tells: walterwrites.ai, the-decoder.de, eology.de. Norms: [Rat für deutsche Rechtschreibung](https://www.rechtschreibrat.com/), Duden.
+- [ ] Region, address and institutional policy are identified; names remain intact.
+- [ ] Each proposed edit to a connector, passive or repeated adjective preserves the logical relation.

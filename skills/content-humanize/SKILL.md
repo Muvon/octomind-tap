@@ -27,20 +27,20 @@ Use when a draft feels generic, inflated, repetitive, or unlike its intended aut
 
 ## Mental model
 
-The goal is trustworthy, readable work, not text that fools a classifier. Facts and permitted authorship come before fluency. Use [content-voice](../content-voice/SKILL.md) for everyday writing choices and [content-grounding](../content-grounding/SKILL.md) for verification.
+The goal is trustworthy, readable work, not text that fools a classifier. Facts and permitted authorship come before fluency. Use `content-voice` for everyday writing choices and `content-grounding` for verification.
 
 ## Evidence and scope
 
-- Research checked 2026-10-12. AI-text detectors beat chance but carry real error rates and degrade on edited, paraphrased, or translated text (Weber-Wulff et al. 2023: none of 14 tools reached 80% accuracy). Findings also depend on language and setup: a 2026 Czech study found no systematic non-native bias in current detectors, unlike earlier English studies. Neither result gives a safe score, threshold, or punctuation formula.
+- Weber-Wulff et al., Testing of Detection Tools for AI-Generated Text, found reliability problems in the tools they tested. Do not infer who wrote a passage from a detector score, a word choice, or one punctuation mark.
 - Pattern lists such as Wikipedia's "Signs of AI writing" (inflated significance, vague attributions, "-ing" significance tails, forced triads, "not just X but Y" contrasts, boldface and inline-header lists) are review prompts. That guide itself warns that single signs prove little and that hiding signs without fixing sourcing only makes problems harder to find.
 - Don't label a draft “80% human,” invent perplexity/burstiness thresholds, or claim that grammar, contractions, em dashes, or sentence variation prove authorship. Don't promise detector avoidance.
-- Google judges accuracy, quality, and value regardless of how text was produced, but mass-produced or mass-rewritten pages without added value fall under its scaled content abuse policy, and its October 2026 guidance asks for manual fact-checking of AI output. E-E-A-T is not a single ranking factor, and quality-rater scores do not directly set rankings. Don't attach unsourced traffic multipliers or search-update claims to this editing process.
+- For website drafts, check generated facts, quotations, figures and metadata against their sources before publishing. Google Search Central’s guidance on using generative AI content emphasizes accuracy, quality and relevance, not smoother prose as a ranking tactic.
 - Check the destination's actual authorship and disclosure rules before rewriting publishable prose. Some communities restrict AI-generated or AI-edited posts; for legal disclosure duties (the EU AI Act among them) see the `content-disclosure` skill. A stylistic rewrite does not change those obligations. Where necessary, provide research notes and leave prohibited public prose to the human author.
 - Keep the requested scope. Editing voice does not authorize changing the speaker's opinion, results, product claims, affiliation, or source. If a claim is uncertain, verify or flag that specific claim while progressing on independent edits.
 
 ## Eight-dimension diagnostic
 
-For each dimension, record “clear,” “needs revision,” or “evidence missing,” with a short excerpt and a reason. Prioritize factual/authorship problems over stylistic preferences. Do not sum these statuses into a detection or publication score.
+The eight dimensions and status labels are house review tools, not a validated scale. For each dimension, record “clear,” “needs revision,” or “evidence missing,” with a short excerpt and a reason. Prioritize factual/authorship problems over stylistic preferences. Do not sum these statuses into a detection or publication score.
 
 | Dimension | Check |
 |---|---|
@@ -57,6 +57,8 @@ A word or construction alone is not a defect. Explain its effect in this passage
 
 ## Seven-pass rewrite
 
+The seven passes are a house sequence, not requirements from a professional body. Source fidelity, speaker, precision and the final comparison follow Reuters’ principles of accuracy and attribution. For substance, register, rhythm and endings, apply Editors Canada’s Standards for Stylistic Editing C1–C3: fix the specific loss of clarity or flow without rewriting the author’s position. For web structure, links and image alternatives, apply W3C WAI’s Writing for Web Accessibility.
+
 1. Preserve the factual contract. Mark claims and source gaps; lock quotations, measurements, disclaimers, and conditions that cannot change without evidence.
 2. Find the point. Move the answer, observation, or supported claim forward. Remove repetitive setup, inflated significance, and material unrelated to the reader's task.
 3. Make language precise. Replace vague modifiers with supplied facts, use direct verbs, and keep consistent terminology. Don't add numbers, anecdotes, or causal claims to make the prose vivid.
@@ -65,7 +67,7 @@ A word or construction alone is not a defect. Explain its effect in this passage
 6. Adapt the medium. Rework spoken text for delivery, replies for their actual parent, and posts for the destination's format and audience. Review alt text, captions, link context, and disclosures separately.
 7. Compare against the source. Check for invented experience, stronger certainty, omitted limitations, changed dates, or inaccurate CTA destinations. Resolve substantive findings before polishing again; don't keep rewriting solely to improve a self-assigned score.
 
-For a short post, these are quick checks, not seven mandatory full rewrites. Stop when the identified problems are resolved. If evidence or intent remains missing, report it instead of manufacturing a smoother answer.
+For a website feature, preserve a sourced scene or useful figure: cut repeated setup around it before replacing it with a summary. For a short post, these are quick checks, not seven mandatory full rewrites. Stop when the identified problems are resolved. If evidence or intent remains missing, report it instead of manufacturing a smoother answer.
 
 ## Examples
 
@@ -95,16 +97,6 @@ When a diagnostic is requested, report the affected dimensions, excerpts, fixes,
 - [ ] Before/after examples preserve meaning; unresolved facts are identified.
 - [ ] Final prose and internal review notes are clearly separated.
 
-## References
+## Composition
 
-Review date: 2026-10-12; this is not a publication/update date for the sources below.
-
-- [Al Ali et al., EACL 2026](https://aclanthology.org/2026.eacl-srw.20/) — language-specific detector evaluation; do not generalize its Czech findings to every language or platform.
-- [Weber-Wulff et al., Testing of detection tools for AI-generated text (IJEI 2023)](https://doi.org/10.1007/s40979-023-00146-z) — accuracy and false positives across 14 detectors.
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) — descriptive pattern catalogue, not proof of authorship.
-- [Google AI-content guidance](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) and [people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
-- [GOV.UK clear-language guidance](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/) — an example of professional plain language.
-
-Validated: 2026-10
-
-Re-validate when the cited detector research is revised, Google guidance or AI-disclosure law changes, or the diagnostic/workflow is revised.
+Use `content-voice` for drafting. Use the diagnostic when a revision needs an explanation tied to a passage.

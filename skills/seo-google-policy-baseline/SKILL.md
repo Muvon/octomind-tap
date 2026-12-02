@@ -3,7 +3,7 @@ name: seo-google-policy-baseline
 title: "Google Search Policy Fact Log"
 description: "Dated log of Google Search facts: core and spam updates, site reputation policy, FAQ and HowTo status, AI report, llms.txt. Cite it, don't recall."
 license: Apache-2.0
-compatibility: "Requires web fetch to re-check the sources below. Facts are as of 2026-11-15."
+compatibility: "Requires web fetch to re-check the sources below. Snapshot dated 2026-12-02."
 capabilities: websearch webfetch
 domains: seo writer
 rules:
@@ -17,56 +17,38 @@ rules:
 
 ## Overview
 
-Several SEO skills and agents quote Google policy and update facts. This skill holds one dated copy of each fact with its source, so the other files point here and do not carry their own. Use it to answer "what did Google say" and to date a claim before repeating it. Every fact below was read on the named Google page or on a news report of the status dashboard on 2026-11-15.
+Use this dated log to check what Google actually announced before writing an audit finding. It covers Google Search, not the behavior of other engines or a forecast of site-specific effects.
 
 ## Mental model
 
-A policy fact has a value, a date and a source. When any of the three is missing, the fact is a rumor. Google announces on developers.google.com/search and on the Search Status Dashboard; third-party sites describe the effects. Keep the two apart: quote Google for what changed, label outside readings as readings.
+Separate a publisher's policy, a rollout event, a report metric and an observation on a site. A date match between a rollout and a traffic change does not identify a cause. Google Search Central, “Google Search's core updates and your website”, describes broad system changes rather than a targeted penalty.
 
 ## Rules
 
-- Quote a fact from the log with its as-of date. When the task depends on it and a web tool is available, re-fetch the source first; the log is not live.
-- A fact absent from this log is unverified. Look it up on a Google page before stating it.
-- Don't turn a Google statement into a promise. "Not needed" means Google Search does not require it, not that other engines ignore it.
+House verification method: retrieve the named first-party document by title from its publisher, check its latest notice or dated incident, and record the as-of date, surface, location and limits of the statement. Distinguish policy wording from your interpretation; mark unavailable or conflicting current evidence Unverified.
 
-### Fact log (as of 2026-11-15)
+### Fact log: checked 2026-12-02
 
-| Topic | Fact | Source |
+| Family | Verified fact and boundary | First-party source to recheck |
 |---|---|---|
-| Core updates 2026 | March update ran 27 March to 8 April; May update ran 21 May to 2 June (start dates and durations as listed on the Search Status Dashboard, US/Pacific, as of 2026-11-15; the page shows durations, so end dates are start plus duration). A November 2026 core update started on 10 November 2026 and the dashboard showed no duration yet. Google gave no specifics on what changed. Outside analyses that saw aggregation-model sites (comparison, directory, job board) lose are readings, not Google statements. | Search Status Dashboard (status.search.google.com/summary); SEJ and Search Engine Roundtable completion reports |
-| Spam updates 2026 | Dashboard-reported runs: March (24 to 25 March, under a day), June (24 to 26 June), August (18 to 21 August), September (24 September to 8 October). The August update was described as a normal update with no new policy. | Search Status Dashboard history (status.search.google.com/summary, start dates and durations read 2026-11-15; end dates are start plus duration); Search Engine Roundtable, Search Engine Journal for the description of the August update |
-| Site reputation policy | Third-party content published mainly to use the host site's ranking signals breaks the policy. Since 30 August 2026 a manual action under it does not affect results shown in the EEA; the section may be treated separately and rank on its own merits. Outside the EEA a manual action affects results. Owners are still notified in Search Console. Post dated 28 August 2026. | Google Search Central blog 2026-08-28; spam policies |
-| FAQ rich results | Stopped showing in Google Search from 7 May 2026; the feature documentation was removed 15 June 2026. Since August 2023 they had shown only for well-known government and health sites. `FAQPage` markup stays valid schema.org; leaving it is harmless. | Google structured data changelog; Search Central blog 2023-08-08 |
-| HowTo rich results | Not shown on any device since 13 September 2023. | Search Central blog 2023-08-08 (updated) |
-| Other retired rich results | Check the Search Central structured data changelog and search gallery live before calling any other type retired; this log verifies only FAQ and HowTo. | developers.google.com/search/docs/appearance/structured-data/search-gallery |
-| Search Console AI report | The Generative AI performance reports launched 3 June 2026 and reached all sites by 31 August 2026. They count impressions of a site's URLs in generative AI features in Search and Discover; the post mentions no clicks. Dimensions: pages, countries, devices (Search only), dates. The data also stays in the overall performance report, so Web totals are not organic-only. | Google Search Central blog 2026-06-03 |
-| AI features guidance | Google's guide "Optimizing your website for generative AI features on Google Search" (published 2026-05-15 per the Search Central documentation updates page; the guide page itself shows no date) says: no new machine-readable or AI text files, markup or Markdown are needed to appear, and Google Search ignores them, so an `llms.txt` neither helps nor hurts there; no content chunking; no special schema.org markup; seeking inauthentic mentions "isn't as helpful as it might seem"; many pages made to manipulate rankings or AI answers violate the scaled content abuse policy. | developers.google.com/search/docs/fundamentals/ai-optimization-guide; developers.google.com/search/updates |
-| Scaled content abuse | Many pages generated mainly to manipulate rankings, "regardless of how" they are made; examples include generative AI pages with no added value, stitched or scraped content, and spreading it over several sites. | Google spam policies |
-| Link spam | Names paid links, link exchanges, automated links, and optimized-anchor links in guest posts or press releases; paid links need `rel="sponsored"`. | Google spam policies, link spam |
+| Core updates | The March rollout ran March 27–April 8, the May rollout May 21–June 2 and the November rollout November 10–24 (UTC). The entry titled “December 2026 core update” began November 24 and had no end timestamp at this check. Don't infer a targeted site class from these events. | Google Search Status Dashboard, Ranking history and incident feed: use the incident's actual begin/end, not an end date inferred from rounded duration. |
+| Spam updates | 2026 reported windows (UTC): March 24–25, June 24–26, August 18–21 and September 24–October 8. A rollout announcement is not evidence that Google added a policy or that a particular page violated one. | Google Search Status Dashboard, Ranking, incident entries named March, June, August and September 2026 spam update; Search Central, Spam policies for Google web search. |
+| Site reputation | The policy concerns third-party content published mainly to take advantage of the host's ranking signals, not all third-party work. From August 30, 2026 the manual-action impact does not apply to results for searchers inside the EEA; the affected section may be evaluated independently. Outside the EEA the action affects the relevant portion, not the whole site. Owners are still notified. | Search Central, Spam policies, “Site reputation policy”; Search Central blog, August 28, 2026 update to the site reputation policy. Geography is the searcher's, not the publisher's. |
+| FAQ and HowTo | Google stopped showing FAQ rich results May 7, 2026 and removed their documentation June 15. HowTo rich results stopped on desktop September 13, 2023 after the mobile removal. Don't report missing either as lost Google rich-result eligibility. Recheck any other type independently. | Search Central documentation updates, May 8 and June 15, 2026; Search Central blog, “Changes to HowTo and FAQ rich results”, September 14, 2023 update; current Search Central structured data search gallery. |
+| Search Console AI measurement | Dedicated generative AI reports announced June 3, 2026, worldwide rollout noted August 31. The announcement documents impressions in Search and Discover, with pages, countries, dates and (Search only) devices. These data remain in the overall performance report. Don't sum overlapping views or infer a prompt-level click from an impression. | Search Central blog, June 3, 2026, “Introducing Search Generative AI performance reports in Search Console”; Search Central, AI features and your website, performance section. Verify current dimensions before reporting. |
+| AI feature eligibility | A supporting link in Google's AI features requires a page indexed and eligible to appear with a snippet. No special structured data, Markdown or chunking is required; Google Search ignores llms.txt. Eligibility does not guarantee selection, and this says nothing about other engines. | Search Central, AI features and your website; Optimizing your website for generative AI features on Google Search; documentation updates, June 15, 2026. |
+| Scaled content and doorways | The test for scaled content abuse is large-scale creation primarily to manipulate rankings rather than help people, regardless of how content is made. Doorways target similar queries to funnel people to less useful intermediate destinations. Don't diagnose either from page count, AI use or a shared template alone. | Search Central, Spam policies for Google web search, “Scaled content abuse” and “Doorway abuse”. |
+| Link spam | Buying or selling links for ranking purposes, excessive exchanges and automated link creation are examples. Advertising or sponsorship links are permitted if qualified with rel="sponsored" or rel="nofollow". Don't call every paid placement a violation. | Search Central, Spam policies for Google web search, “Link spam”. |
 
 ## Examples
 
-- Wrong: "Google's AI guide says llms.txt is useless." Right: "Google Search ignores `llms.txt` (AI features guide, May 2026); this says nothing about other engines."
-- Wrong: "EEA sites are exempt from the site reputation policy." Right: "Since 2026-08-30 a manual action under it does not apply to EEA searchers; the policy and notifications remain."
-- Wrong: "Search Console shows AI Overview clicks." Right: "The Generative AI report shows impressions; clicks sit inside the overall Web totals."
+- “An EEA publisher is exempt” → “Check where the searcher is; the regional distinction concerns the effect of a manual action.”
+- “A November traffic dip proves a core-update penalty” → “The dates overlap. Check the site's affected pages, queries and other changes before proposing a cause.”
 
 ## Checklist
 
-- [ ] Each fact quoted carries its date or "as of" month.
-- [ ] A fact not in the log was checked on a Google page first, or marked unverified.
-- [ ] Outside readings of updates are labeled as readings.
-- [ ] No claim that Google ranks or ignores something that the sources do not state.
-- [ ] Time-sensitive tasks re-fetched the source before relying on the log.
+House reporting gate: attach source name and date to each policy finding; preserve platform, region, feature and report scope. If the question is about the current rollout or current feature availability, refresh the live source or explicitly limit the answer to the dated snapshot.
 
 ## Composition / References
 
-- Used by `seo-structural-audit`, `seo-content-audit`, `seo-link-audit`, `seo-keyword-research`, `seo-backlink-prospecting`, `seo-guest-posting`, `seo-content-refresh`, `seo-programmatic`, `seo-traffic-drop-diagnosis`.
-- [Google: AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
-- [Google: site reputation policy update, 2026-08-28](https://developers.google.com/search/blog/2026/08/update-site-reputation-policy)
-- [Google: Generative AI performance reports, 2026-06-03](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)
-- [Google: FAQ structured data](https://developers.google.com/search/docs/appearance/structured-data/faqpage)
-- [Google: FAQ and HowTo changes, 2023-08-08](https://developers.google.com/search/blog/2023/08/howto-faq-changes)
-- [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Google Search Status Dashboard](https://status.search.google.com/)
-- [SEJ: March 2026 core update complete](https://www.searchenginejournal.com/google-confirms-march-2026-core-update-is-complete/)
-- [Search Engine Roundtable: May 2026 core update done](https://www.seroundtable.com/google-may-2026-core-update-done-41435.html)
+Use the named incident, policy section or feature announcement in each row as the lookup key. Apply this log when auditing content, technical eligibility, links or a measured traffic drop; it is not an article-drafting procedure.

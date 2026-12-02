@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-th
 title: "Thai Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in Thai (th) text. Use alongside content-locale-humanize when the target is Thai."
+description: "Review localized Thai for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,29 +15,22 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for Thai (th-TH), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Use the register and calendar requested for the Thai audience; keep the speaker's relationship to the reader. Assess phrase grouping, not English sentence-length bands.
 
 ## Rules
 
-### AI tells
+### Spacing, dates and spelling
 
-Sourcing confidence: the weakest in this set. Searches found Thai AI-detection tools but no independently documented word- or phrase-level AI tells. Don't invent a plausible list to fill the gap; if a sourced list appears, add it here.
+- W3C's Thai Script Resources explains that spaces separate phrases rather than individual words. For example, do not introduce a space between every source-equivalent word in บันทึกไฟล์. Check longer text at phrase boundaries; preserve spaces and punctuation that belong to code, names or quoted values.
+- Identify the calendar before changing a year. For modern dates requested in the Thai Buddhist Era, 2026 CE corresponds to 2569 BE; the year offset is +543 in the Thai Buddhist chronology documented by Java's ThaiBuddhistChronology. Do not apply an automatic conversion to a Gregorian requirement, a historical date without calendar context or a version string.
+- For uncertain ordinary spellings consult the Royal Society's พจนานุกรม ฉบับราชบัณฑิตยสถาน; preserve official names as named. Prefer the established project treatment for transcribed foreign words.
 
-### Translationese from English
+### Editorial tests
 
-Lean on the structural checks, which are unusually visible in Thai:
+- Compare a ถูก construction with an active version only if the source supplies an actor. Keep it when emphasizing the affected person or thing matters. Where การ or ความ repeats, try a verb and verify the new sentence still names the same action or concept.
+- Assess คุณ, เขา, มัน and polite particles such as ครับ or ค่ะ in the actual speaker's voice. Omit a pronoun only if the referent stays clear. Don't infer gender or add politeness on behalf of an unidentified system voice.
 
-- English sentence structure carried over: Thai has no articles or tense inflection and topicalizes differently.
-- ถูก-passives copied from English; native Thai reserves ถูก mostly for adverse events and otherwise prefers active or topic-first sentences.
-- Pronouns Thai would drop (คุณ, เขา, มัน) and stacked การ/ความ nominalizations mirroring English abstract nouns.
-- Rhythm is hard to judge by eye without word spaces; read for natural clause breaks rather than word counts.
+## Checklist
 
-### Current norms
-
-- No spaces between words; a space marks a clause or sentence break, full stops are not used in running text, and English-style comma density reads as translated.
-- Polite particles (ครับ/ค่ะ) are gendered: in UI and documentation either avoid them or follow the brand voice, consistently.
-- Spelling and transliteration follow the Royal Society of Thailand; formal and government contexts use Buddhist Era years (CE + 543).
-
-## References
-
-Reviewed 2026-10-12. No solid per-language AI-tell sourcing found. Norms: Royal Society of Thailand (ราชบัณฑิตยสภา) dictionary and transcription rules.
+- [ ] Checked phrase breaks, spellings and target calendar without altering literals.
+- [ ] Changes to particles, pronouns or agency are supported by the brief or the source passage.

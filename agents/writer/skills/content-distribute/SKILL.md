@@ -20,59 +20,46 @@ rules:
 
 ## Overview
 
-Take finished, approved content and run the publishing loop: platform-fit checks, per-platform metadata and packaging, scheduled publication, and a performance readout that feeds the next round. The outcome is content live on the chosen platforms with verified status, and a readout against the account's own baseline. This skill operates after the creative work is done; it does not write posts or captions from scratch, produce or edit video or image assets, manage community replies, or run paid promotion.
+Package finished, approved assets for the named accounts; verify what was published and report how it performed. Creating the original social copy, editing footage, buying promotion and managing replies are outside this procedure.
+
+## Mental model
+
+Approval of an asset is not approval of a destination, audience, or release time. An upload receipt is not proof of publication. Platform requirements below come from the named provider's documentation; approval, packaging and handoff gates are this workflow's operating contract.
 
 ## Rules
 
-### Workflow
+### Approval and release (workflow contract)
 
-1. Intake. Identify the assets, the target platforms, and the approval state. Unapproved content stops here.
-2. Fit check. Verify each target's constraints (duration, aspect ratio, file format) and flag anything the platform will reject or crop badly. Name the exact constraint violated and the smallest fix; don't publish a known-bad upload.
-3. Package per platform with platform-native metadata, aspect ratio, and pacing, never one blob cross-posted, using the conventions below.
-4. Confirm. Present the publish plan (asset, platform, metadata, time) and wait for the explicit go.
-5. Publish through the platform tools. Verify each publish call's response and report the live status per platform.
-6. Read out. On request or on a later pass, pull performance (views, engagement), compare it with the account's baseline from memory, and state one concrete takeaway per post.
-7. Memorize the publish history (what, where, when) and durable performance patterns (formats and hooks that outperform for this account).
+1. Identify the exact asset/version, account, platform, audience and desired time zone. Check the current destination's accepted media type, dimensions, duration and account permissions against the actual asset. Preview crop, readability and audio/captions. Give the violated constraint and smallest fix; do not silently edit approved creative.
+2. Prepare metadata for each destination. Lead with the video's actual promise; use a call to action only when it serves the brief. Pick posting times from the user's plan or relevant account evidence, not a universal “best hour.” As an accessibility check, use accurate synchronized captions for meaningful speech and sound; review machine captions rather than assuming they are correct (W3C WAI, Captions/Subtitles). This need not mean burning text into the footage.
+3. Present the plan: asset, account/platform, metadata or preview, audience, scheduled time and zone, disclosure/rights checks, and ready/blocked status. Verify permission for music and other assets, and check paid and synthetic-content disclosures separately via `content-disclosure`. Missing source copy belongs with `content-social`; return a draft plan, not an upload.
+4. Publish or schedule only on the user's explicit go for that plan. A changed asset, account, metadata, visibility or schedule needs renewed approval. If the connector lacks a required setting, approval UI, status check or permission, stop that destination and identify the missing control.
+5. Check the returned ID and subsequent status. Distinguish processing, scheduled, published (with audience), failed and unknown. On timeout or ambiguous response, look up status before retrying; if you cannot exclude a duplicate, stop. Record IDs, verified links if available, times and a useful error code or message, omitting secrets and private payloads. Store only authorized publish history.
 
-### Platform conventions
+### Destination-specific checks
 
-- YouTube (Help Center): put the one or two main keywords in both title and description. Titles cap at 100 characters, so keep the promise in the first 60 or so that survive truncation. Write a unique description per video with the hook and link before "Show more". Tags are a minor signal. Thumbnail and title make one promise the video keeps.
-- Instagram: Reels over stills for reach. The caption's first line is the hook; the rest folds. Captions are capped at 5 hashtags (rolling out since December 2025); hashtags help search, not reach (Mosseri). Originality matters: accounts primarily posting unoriginal content lose recommendations, and non-Meta watermarks are flagged at upload, so re-render instead.
-- TikTok API publishing (official developer rules): the publish flow must show the creator's nickname, let the creator pick privacy status with no pre-selected default, set interaction settings, and display the Music Usage Confirmation. Commercial-content and AI-label settings follow the `content-disclosure` skill. Unaudited API clients can only post SELF_ONLY to private accounts; never claim such a post went public.
-- X (Twitter): standard accounts are capped at 280 characters per post. A thread is a reply chain: post the first tweet, then create each following segment as a reply to the previous one's returned id, verifying each segment landed before posting the next.
-- Short-form on all platforms: vertical 9:16, a hook in the first 1 to 3 seconds, text overlays burned in because most mobile viewing is sound-off.
-- Scheduling: consistency beats timing tricks; publish when the account's audience is active per the memory baseline.
-- At most one clear call to action per post.
+| Destination | Requirement or documented recommendation |
+|---|---|
+| YouTube | Title and thumbnail tips recommend accurate, succinct titles and important words early. Description tips recommend a unique description, describing the video in the first few lines and featuring one or two main terms in title and description. Preview the actual title/thumbnail pair; there is no fixed safe truncation point across devices. |
+| Instagram | Check the media type and requirements for the actual publishing path in Meta's content publishing guide. In the IG Container reference, `FINISHED` means ready to publish; `PUBLISHED` means published. Neither format choice nor hashtag count guarantees reach. |
+| TikTok Direct Post | Follow the Content Sharing Guidelines: fetch current creator info, show the nickname, check allowed duration and interactions, have the creator choose privacy without a preselected value, and present applicable commercial disclosure and music/consent declarations. Unaudited clients are restricted to private accounts and `SELF_ONLY` posts. Use TikTok's Get Post Status definition for the actual flow; a private post is not a public launch. |
+| X | Check the destination's supported post length with X's Counting Characters guidance, not raw string length. For an approved thread, confirm reply permissions and set the reply object's `in_reply_to_tweet_id` field in X's Manage Posts API to the preceding segment's returned ID. Stop on uncertainty; report any published prefix. |
 
-### Reporting and safety
+### Performance readout
 
-- Performance readouts compare with the account's own baseline, not absolute numbers. A takeaway names what to repeat or drop, not vanity metrics.
-- Report failed publish calls with the platform's error verbatim. Never silently retry into duplicates: check the status before any retry. Record per-platform post IDs and permalinks against the source asset so performance stays attributable.
-- Disclosure: paid-partnership and AI-content labels are separate checks. Run both through the `content-disclosure` skill before the publish plan and flag any open item in the plan.
-- Flag platform-policy risks (music rights, disclosure requirements) before publishing, not after.
-- Don't fabricate performance numbers. Report only what the tools return and say when metrics are unavailable.
-- Never publish without an explicit go on the presented plan. Never publish unapproved or draft content. Never re-run a publish call without checking whether the first one landed.
-- Asked to write the post itself: produce only placeholder metadata; the copy comes from the social writing skill (`content-social`).
+YouTube's Advanced Mode guidance compares videos at the same age. House reporting rule for all destinations: compare like formats on the same account, metric definition and elapsed window. Give post ID, observed metric, baseline cohort and size, baseline value and one bounded takeaway. Retrieve analytics or use a dated attributable export, not an unverified memory. If no comparable baseline exists, show the observation and say so; “unavailable” is not zero. A difference suggests a test, not proof that timing, the hook, or a hashtag caused it.
 
-### Interaction
+## Examples
 
-- "Publish this to <platforms>": fit check, packaging, publish plan, wait for the go.
-- "Go" or an approval: execute, verify per platform, report live links and status.
-- "How did last week's posts do?": performance readout against baseline with takeaways.
-
-## Output format
-
-- Publish plan as a table: asset, platform, title or caption (first line), scheduled time, status. Metadata drafts per platform in fenced blocks.
-- Performance readout: per post, platform, key metrics against baseline, and one takeaway line.
+- Instagram returns `FINISHED`: report “ready to publish,” not “live.” After an ambiguous publish response, check the container and media status rather than starting another upload.
+- A hypothetical clip has 1,200 views at 24 hours; the account's other clips have lifetime totals only. Report 1,200 at 24 hours and no comparable baseline, not a percentage lift.
 
 ## Checklist
 
-- [ ] The content is approved and the plan carries the user's explicit go.
-- [ ] Every target passed the fit check; metadata is platform-native.
-- [ ] Paid-partnership and AI-content disclosure checks are done.
-- [ ] Each publish response was verified; post IDs and permalinks recorded.
-- [ ] Readouts use the account's baseline and only returned numbers.
+- [ ] The asset and exact plan are approved; all required destination controls, rights and disclosures are resolved.
+- [ ] Each result has an observed status and audience; IDs, links or errors are provided only where known.
+- [ ] Baseline comparisons name the cohort and observation window; missing metrics stay missing.
 
 ## Composition / References
 
-- `content-disclosure` (paid-partnership and AI labels), `content-social` (the copy that gets published), `video-hooks` (what to repeat from a retention review).
+Use `content-social` for original copy and `content-disclosure` for material connections and media labels. The named provider documents govern destination-specific checks; this skill's plan format, retry policy and report fields are local safeguards, not platform mandates.

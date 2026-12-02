@@ -24,100 +24,74 @@ rules:
 
 ## Overview
 
-Pick the page format the searcher expects before writing a word. Google, Bing, and the AI answer engines that build on their indexes reward the page that does the searcher's task best, and the task decides the shape: steps for a how-to, a verdict and a table for a comparison, a definition in the first sentence for a glossary entry. Use this skill when planning, outlining, drafting, or refreshing an article or blog post meant to rank and be cited. Answer-first passage craft and crawler setup live in `content-geo`; claim verification lives in `content-grounding`.
+Choose an article format that lets the reader finish a task. Search results are one source of evidence about intent; a dominant format is not a ranking requirement. Use this skill for search-led planning, drafting and refreshes, not to impose a search-led opening on every article.
+
+For a short website post, choose one useful answer, example or update and include the evidence and qualification it needs. For a long article, organize several related decisions, comparisons or steps with headings, methods and exceptions. Length follows the reader's task; a brief post need not carry the full guide template.
 
 ## Mental model
 
-Three questions settle a piece: what the searcher wants to do (know, compare, decide, do, go), what shape the current results page rewards, and what this author can add that the ranking pages lack. Format follows the first two; whether to publish at all follows the third. Google's AI guide frames the third as commodity versus non-commodity content: a page "based on common knowledge, which could originate from anyone" competes with every other page and with the AI answer itself, while "unique expert or experienced takes" give engines a reason to cite it. Experience is evidence the author holds (tests, photos, data, decisions, failures), never a tone the writer adds.
+Ask: what does the reader need to do, what evidence supports that reading, and what can this author add? The ONS user-needs guide starts with an evidenced need, not an assumed solution. Google's people-first questions ask whether a page provides original information, analysis or experience and leaves the reader satisfied.
 
 ## Rules
 
-### Read the results page first
+### Read the results before proposing a shape
 
-1. Classify intent from the query and its results, not the keyword alone: Know (explain), Know Simple (one-line answer), Do (task, download, calculate), commercial investigation (compare, choose), Website (a specific brand or page), Visit (local). A query can carry two.
-2. In the top 10, note the dominant content type (guide, list, product page, tool), format (steps, table, list, essay), and angle (for beginners, cheapest, tested, this year). Match the type and format; differ on the angle.
-3. Note the features: AI Overview, People Also Ask, Discussions and forums, video, shopping, Top stories. The web search tool is not Google; Google-only features stay unverified without a screenshot, Search Console data, or a SERP-data tool.
-4. Note the dates on ranking pages. Breaking news, recurring events, current prices, and product models need fresh pages; evergreen explanations do not.
-5. Name the gain this piece adds in one sentence. If you can't, report that before drafting instead of writing a commodity page.
+- Following Ahrefs' intent analysis, inspect content type, format and angle on a sample of actual results. Note the query, surface, locale and date. Are people learning, comparing, choosing, doing, navigating to a site or looking for a place? Treat this as a working interpretation, not Google's official taxonomy. When results are mixed, describe both plausible tasks; weigh reader research or the brief before choosing.
+- House evidence rule: a general web search is not a capture of a particular Google results page. Name features such as AI Overviews, shopping or People Also Ask only if the observed result or a source that explicitly measures that feature supports it. A forum result is a lead to investigate, not proof that all readers want an anecdote.
+- State what this page contributes: a tested procedure, a decision criterion, primary data, a worked example or a better explanation. Check dates when the decision depends on current versions, prices or events. If there is no useful contribution, report the gap rather than padding to match competitors.
 
 ### Format by intent
 
-| Intent signal | Format | Must include | Fails when |
-|---|---|---|---|
-| "how to", "set up", "fix" (Do) | How-to / tutorial | Prerequisites, numbered steps with the expected result after each, troubleshooting for the errors people actually hit, versions tested | Setup prose before step 1; steps nobody on the team ran |
-| "best", "top N" (commercial) | Best-of list | Selection criteria and a how-we-chose or how-we-tested note; per pick: who it suits, key facts, price with an as-of date, one drawback, first-hand evidence | Paraphrased manufacturer specs; your own product ranked first without disclosed criteria |
-| "X vs Y" (commercial) | Comparison | Verdict in the first screen, comparison table, "choose X if / choose Y if", where each loses, test data or sourced specs | A hedged no-verdict ending; undisclosed affiliation |
-| "alternatives to X" (switching) | Alternatives page | Why people leave X, criteria, X's real strengths, when not to switch, disclosure of who wrote it | One templated page per competitor |
-| "[product] review" | Single review | Own photos or screenshots, measurements, benefits and drawbacks from own use, comparison to rivals and to the previous model, who should skip it | Reviewing a product nobody on the team used |
-| Broad topic, many sub-questions (Know) | Guide / pillar | One section per real sub-question, each answering first and standing alone; table of contents; links to deeper cluster pages | Padding to a length target; duplicating what cluster pages cover in full |
-| "what is X" (Know Simple) | Glossary / definition | Definition in the first sentence, then what the one-line answer can't give: example, misconception, edge case, related terms | A page that is only the definition; mass-produced term pages |
-| "statistics", "benchmark", "survey" | Data study | Method up front: sample, dates, tools, limits; key numbers in HTML text and tables; charts with a text summary; downloadable data; a named author | Data shown only in images or PDFs; numbers without a denominator |
-| "case study", "how [company] did X" | Case study | Starting point, what was done, measured result with timeframe, what failed, named customer with permission, what results are typical | Exceptional results presented as typical; undisclosed incentives |
-| Many short related questions | FAQ page | Real customer or support questions; each answer's first sentence stands alone | Boilerplate questions written to hold keywords |
-| "template", "checklist", "example" (Do) | Template / checklist | The usable artifact in HTML, a filled-in example, how to adapt it | Core content only inside a PDF or image |
-| "calculator", "estimate", "how much" (Do) | Calculator-style page | Your own logic with formula, assumptions, and sources visible; a worked example; limits; expert review on money or health topics | An embedded third-party widget with nothing added; near-identical variants per city or number |
-| Recent event or release | News / update | Visible date and byline, what changed and when, what it means for the reader, link to the primary announcement | Re-dated old posts; speculation stated as fact |
-| Contested question, strategy | Opinion / analysis | Clear thesis, the author's credentials or stake, evidence per claim, the strongest counterargument | Generic takes; claimed expertise the author lacks |
+The shapes below are editorial templates, not engine rules. The source column grounds the underlying task or evidence standard; the suggested layout, sequence and choice of examples are house defaults. Omit a component that doesn't help the reader; do not omit a material condition, limitation or disclosure.
 
-Mixed results page: serve the dominant format and cover the runner-up in a section. Forum threads on top: searchers want lived experience, so lead with the author's own account or recommend joining those communities over another explainer.
+| Reader task | Suggested format and useful elements | Basis |
+|---|---|---|
+| Complete a task / learn by doing | How-to: prerequisites, ordered actions, success checks, tested versions and actual failure modes. Tutorial: a guided exercise with an achievable learning outcome. Do not imply you ran steps you got from docs. | Diátaxis: four documentation needs; Google: writing procedures |
+| Choose from “best” options | List: state selection criteria and exclusions; give each pick's fit, drawback, evidence and current cost if relevant. Explain recommendations; don't score your own product first by default. | Google: high-quality reviews |
+| Compare X and Y / switch from X | Comparison: give a conditional verdict and comparable facts in a table. Alternatives: include X's strengths and when not to switch. Attribute specs separately from measurements; state relevant affiliations. | Google: review comparisons; FTC Endorsement Guides, material connections |
+| Assess one product | Review: identify the author's experience, comparisons, decision factors, evidence, benefits, drawbacks and who should skip it. Without hands-on evidence, offer a sourced overview rather than a purported hands-on review. | Google: high-quality reviews |
+| Understand a field, term, or recurring question | Guide: map the sub-questions and link to deeper work. Glossary: definition, example and useful distinction. FAQ: answer actual questions evidenced by search, support or interviews. Don't manufacture keyword variants. | ONS: user needs; Diátaxis: reference vs explanation |
+| Evaluate statistics or a benchmark | Data study: identify sample, dates, method, units, denominator and limitations; give a text/table equivalent for charts. Offer shareable underlying data where appropriate, not identifiable private records. | ASA: integrity of data and methods; AAPOR: survey transparency |
+| Learn from a real project | Case study: starting point, intervention, observed result and timeframe, constraints, what failed or transferred. Get permission for private customer material. Don't imply an exceptional outcome is typical. | UK planning team's case-study research; for US ads, FTC Endorsement Guides |
+| Reuse a template, checklist or calculation | Provide a usable artifact, worked example and adaptation notes. For estimates, show the formula, inputs, assumptions, sources and limits; obtain fitting review for consequential advice. | ONS: design for the user need; ASA: methods and limitations |
+| Understand a change / assess a disputed idea | News: identify what changed, when, who confirmed it and what remains unknown. Analysis/opinion: identify the author's thesis and stake, evidence, and strongest material counterargument; distinguish reporting from opinion. | Reuters: sourcing, attribution, opinion and analysis |
 
-### Experience comes from the author
+### Firsthand evidence and methodology
 
-- First-hand claims ("we tested", "I ran", "in our account") need the author's record: notes, data, screenshots, logs, or that person's explicit account. Researching a product is not using it. Google's rater guidelines rate a page built on "a false claim of personal, independent testing" Lowest and overstated experience Low; the FTC's 2024 rule bans reviews from people without actual experience.
-- Before drafting a format that needs experience (review, comparison, best-of, how-to, case study), ask the author once, as a short list: what they did and when, versions and settings, numbers, what went wrong, photos or screenshots, who else was involved.
-- If the author can't supply it, change the format (reported synthesis, interview, labelled opinion), add a named expert's input with consent, or leave a placeholder such as `[FIRST-HAND: result of the 30-day test]` in internal drafts. Placeholders never ship.
-- Tests, rankings, and reviews carry a methodology note: who tested, what was bought or provided free, how long, the weighted criteria, what was excluded, when it was last re-checked.
-- Images: write a shot list of original screenshots or photos, captioned with what each proves. Stock images prove nothing; alt text describes the image, not keywords.
-- How the piece was made: Google suggests AI or automation disclosure where readers would reasonably ask "How was this created?" Be specific about what the AI did, what a human checked, and which sources were used; in trust studies, vague AI labels cost more reader trust than disclosures that list sources.
-- Bylines name a real person with a bio page and credentials that fit the topic; money and health topics need fitting credentials or a named expert reviewer. Never invent authors, credentials, or headshots.
+Google's review guidance recommends evidence of actual experience and measured comparisons; its Who, How and Why guidance recommends clear authorship where expected and describing AI or automation where readers would reasonably ask how something was made. The FTC Endorsement Guides distinguish the endorser's actual experience from claims made on their behalf.
 
-### Depth, titles, and intros
+House intake: ask once for who did what, dates, versions/settings, test logs or photos, criteria, failures, funding/free products and exclusions that matter. State the actual method, not a fictional test protocol. Identify relevant authors or reviewers accurately; for financial or health decisions seek appropriately qualified review. Without the record, change the format to reported synthesis, interview or labelled opinion. Mark gaps only in internal drafts; never invent identities or ship placeholders.
 
-- No word-count targets. Google's self-assessment asks whether you write to a word count because Google prefers one, and answers "(No, we don't.)" Cover what the task needs, match the scope of pages that satisfy the query, add the gain, and cut sections that only restate them.
-- Title tag: the page's real promise, specific, not exaggerated, with a year only if the content was re-checked for that year. Google sets no length limit but truncates by width and rewrites boilerplate, inaccurate, or stuffed titles. Keep the H1 close to the title.
-- Meta description: a unique one- or two-sentence summary of what the page delivers. Google builds most snippets from page content, so the intro matters more.
-- Intro: the answer, verdict, or result first, then who it's for and why to trust it, in a few sentences. Bing's guidelines ask for essential information near the top, and usability research shows readers scan the first lines and headings.
-- Headings say what the section answers; specific beats clever.
-- Internal links go only to real pages the user supplied or the sitemap lists, with descriptive anchors. Never invent internal URLs; write `[internal link: topic]` when the URL is unknown.
+### Editorial visuals
 
-### Dates and refreshes
+Choose the visual at the passage it clarifies; no visual quota or default hero. These production choices are house practice; the sources below govern the relevant evidence, rights and accessibility checks.
 
-- Show "Published" and, after a substantive change, "Last updated"; keep `datePublished` and `dateModified` in sync with them. Google's self-assessment flags changing dates "when the content has not substantially changed."
-- Refresh when facts, prices, versions, screenshots, or the results-page format have changed, or when impressions hold while clicks fall. Keep the URL and the original intent, re-verify every dated claim, add what changed, and list the changes.
-- Prefer updating or consolidating a weak page over publishing a near-duplicate; Google's core-update guidance calls deleting content a last resort.
+- Recognition: use a real screenshot or photo for the control or physical detail. Check the crop for private data, verify the rights basis and apply required credit. A search result is not a reuse licence (US Copyright Office: using others' work). Original field evidence is not interchangeable with a generated illustration; label schematics or generated artwork accurately (Reuters: attribution and reflecting reality).
+- Change over time: plot the verified series with units, dates and a nearby source (ONS: line charts, chart text). For two exact prices, use a small table if clearer. For a process, consider a labelled schematic of the documented steps.
+- Accessibility (W3C WAI Images Tutorial): choose the text alternative by image purpose; decorative images get empty alt text. Give a complex chart both a short identification and an adjacent or linked equivalent of the important values, scales and relationships.
+- Integration contract: use the site's asset folder and embedding convention; open the resolved image and check labels at narrow reading width. If rights, data or rendering are unresolved, use a text explanation/table or hand off a separate shot note. No guessed URLs or placeholder images.
+
+### Depth, metadata and refreshes
+
+- Cover the evidenced task. Google's self-assessment rejects a preferred word count and changing dates to seem fresh. Don't pad a definition or cut necessary evidence to meet an SEO length.
+- Write a specific, accurate title and clear main heading. Google may truncate displayed title links to device width. Write a unique page summary; snippets usually come from page content and can vary by query.
+- In a search-led introduction, put the result or qualified answer early; use headings meaningful on their own (NN/g: scanning). This is not a lead formula for news or narrative. Link to verified destinations with descriptive anchors; an unknown URL belongs in a handoff note, not the published page.
+- Keep visible dates and corresponding structured values consistent (Google: byline dates). Investigate stale facts, changed intent or traffic changes; a click decline alone doesn't diagnose stale copy. Prefer meaningful revision when the page remains useful (Google: core updates). House handoff: retain the URL and purpose where appropriate, recheck dated facts, and list substantive changes.
 
 ## Examples
 
-Query "notion vs obsidian for research notes". Wrong: a long explainer of each app ending "it depends on your needs". Right: a two-sentence verdict; a table of sync, offline use, price with an as-of date, plugins, and export; "choose Notion if / choose Obsidian if"; where each failed in the author's own six-week trial, with screenshots; a no-affiliation disclosure.
+“Notion vs Obsidian for research notes”: compare actual offline use, sync, export, and price at a stated date. Say who should choose which. Use “in our trial” only when the author supplied a trial; otherwise attribute each capability to its documentation.
 
-Query "what is a canary deployment". Wrong: the definition restated five ways to reach a length. Right: the definition first, then the rollout percentages and rollback trigger the team actually uses and the two failures they hit.
-
-Experience. Wrong: "We tested 12 VPNs for 30 days" when the brief contains no test. Right: ask the author for the test log; if none exists, retitle as "12 VPNs compared on published audits and pricing" with sources and an as-of date.
+“What is a canary deployment?”: give the definition and one illustrative rollout. Call it the team's rollout only if the team supplied the percentages and rollback trigger.
 
 ## Checklist
 
-- [ ] Intent classified; dominant type, format, and angle of the top results noted; Google-only features marked unverified without evidence.
-- [ ] Format chosen from the table, its must-include elements present, its failure modes absent.
-- [ ] The gain over ranking pages named in one sentence and visible in the first screen.
-- [ ] Every first-hand claim traces to the author's record; missing experience led to a format change or a placeholder, never invention.
-- [ ] Tests, rankings, and reviews carry a methodology note; affiliations and AI assistance disclosed where readers would ask.
-- [ ] No word-count padding; title, H1, intro, and headings state the real promise.
-- [ ] Internal links point only to known URLs.
-- [ ] Dates visible and honest; a refresh re-verified facts and listed what changed.
+- [ ] Reader task, evidence, format and original contribution are explicit; unobserved result features aren't reported.
+- [ ] Experience, test methods, claims, byline and disclosures match the available records.
+- [ ] The title promises what the page delivers; dates reflect real changes; links resolve.
+- [ ] Each visual has a purpose, cleared source, working embed and appropriate text alternative.
+- [ ] Unresolved evidence or assets stay outside the publishable draft.
 
 ## Composition / References
 
-Same-domain skills: `content-geo` (answer-first passages, crawlers, AI citation), `content-grounding` (claim triage and sources), `content-voice` (register and first-person ownership). Keyword selection and clustering belong to the SEO domain; this skill starts from a chosen query.
-
-Reviewed 2026-10-24. This is a review date, not a publication date for the sources below.
-
-- [Google: people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) (updated 2026-10-05): word count, dates, bylines, AI disclosure, fabricated creator profiles.
-- [Google: optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) (published 2026-05-15, updated 2026-07-10): commodity content, no ideal page length.
-- [Google: Write high quality reviews](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews) (updated 2025-12-10).
-- [Google Search Quality Rater Guidelines](https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf) (2025-09-11): 3.4 experience, 4.5.3 false testing claims, 4.6.6 low-effort AI content, 5.6 overstated experience, 12.7 intent, 18 freshness.
-- Google [title links](https://developers.google.com/search/docs/appearance/title-link), [snippets](https://developers.google.com/search/docs/appearance/snippet), [byline dates](https://developers.google.com/search/docs/appearance/publication-dates), [link anchors](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), and [core updates](https://developers.google.com/search/docs/appearance/core-updates).
-- [Microsoft: Optimizing your content for inclusion in AI search answers](https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers) (2025-10-08) and [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a).
-- [FTC rule banning fake reviews and testimonials](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials) (2024).
-- [NN/g: F-shaped reading](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/); [Toff and Simon 2024, AI labels and trust](https://doi.org/10.1177/19401612241308697).
-
-Re-validate when Google's people-first, reviews, or AI guidance, the rater guidelines, or Bing's guidelines change.
+`content-grounding` covers claim triage; `content-geo` distinguishes citation eligibility from measured visibility. Format and visual decisions are grounded above at their point of use; checklist items summarize those decisions, not additional ranking signals.

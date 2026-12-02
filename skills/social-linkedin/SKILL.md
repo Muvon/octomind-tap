@@ -6,125 +6,38 @@ license: Apache-2.0
 compatibility: "Browser and network access for source checks and LinkedIn previews."
 domains: writer producer
 rules:
-  - content(linkedin)
-  - match(\blinkedin\s+(post|comment|article|newsletter|launch|profile)\b)
-  - match(\bpost\s+(on|to|for)\s+linkedin\b)
-  - match(\bprofessional\s+post\b)
-  - match(\bcareer\s+post\b)
+  - match((?i)(?:^|\b(?:draft|write|compose|rewrite|revise|edit|prepare|create|review|plan|adapt|make|into)\s+)(?:(?:an?|the|my|our|me|us|this|some|new|short|launch)\s+){0,3}linkedin\s+(?:post|comment|repost|launch|(?:document |video )?caption|profile|replies)s?\b)
+  - match((?i)(?:^|\b(?:draft|write|compose|rewrite|revise|edit|prepare|create|review|plan|adapt|make|into)\s+)(?:(?:an?|the|my|our|me|us|this|some|new|short|launch)\s+){0,3}(?:post|comment|repost|launch|(?:document |video )?caption|profile|replies)s?\s+(?:on|to|for|in)\s+linkedin\b)
+  - match((?i)\b(?:adapt|rewrite|repurpose)\s+(?:this|it|the (?:draft|announcement|article|blog post))\s+for\s+linkedin\b)
 ---
 
 ## Overview
 
-Write LinkedIn content that expresses the author's actual judgment and helps a specific reader act. Apply supplied facts and proof first, then documented author voice, then platform conventions. Use `content-voice` for generic editing. Prepare copy and a publishing handoff; posting, scheduling, and outreach require a request for those actions.
+Draft a LinkedIn feed post, comment, document caption or launch update. Give a professional reader the decision or demonstration in the post itself. A full Article, newsletter issue or blog is a different deliverable.
 
 ## Mental model
 
-LinkedIn uses profile information and interaction history in retrieval and ranking; it publishes no universal comment multiplier or single dominant signal (official, LinkedIn Feed Engineering, 2026-03). Write for a reader's professional problem, rather than an imagined scoring formula (directional).
+LinkedIn's Professional Community Policies ask for professional, trustworthy contributions. Prefer a real decision, test or question to a performance of expertise. Readers should know what the author did, what changed, and what is still uncertain.
 
-Keep evidence labels with advice: official marks documented features or policy, measured marks observational cohorts (not causal promises), directional marks craft judgment. Keep sample scope and limitations when quoting a benchmark. Never combine vendor engagement rates into a universal target.
+## Rules
 
-Open `reference/mechanics.md` when selecting formats from benchmarks, checking feature availability, or explaining ranking and disclosure. Open `reference/launch.md` when preparing customer proof, a joint launch, paid-support copy, or attribution handoff.
+- Use a feed post for a decision, a comment for an answer to someone's argument, or a repost with commentary to credit and extend another person's work. State the professional consequence rather than announcing excitement. These are house format choices.
+- For a procedure, consider a document with a descriptive cover and readable steps; for a state change, use a labeled comparison or captioned recording. Use a poll only for a real question; volunteers aren't a representative sample. LinkedIn Help, Post and share updates, documents media, documents, polls, audience and comment settings and a 3,000-character post limit, not a target.
+- Choose the member for that person's decision and the Page for an organizational statement. LinkedIn's How LinkedIn Is Improving the Feed describes action against pods, automated comments and engagement bait. Don't script identical employee replies or move links into comments to chase promised reach.
+- LinkedIn Help, Label post as brand partnership, requires the Brand Partnership label for a post in exchange for value. Check the post settings and make the relationship clear. Add alternative text to images for accessibility documents the image alt-text control; review it before handoff.
 
-## Format and anatomy rules
+### Evidence, voice and access
 
-Standard posts allow 3,000 characters; Articles are a separate long-form feature (official, LinkedIn Post Help, 2026-08). Count the finished post including its link and disclosure. Use the shortest complete explanation (directional). AuthoredUp observed strong engagement medians at 1,301–2,500 characters (measured, AuthoredUp Length, n=372,126 personal-profile posts, 2026-08); Flypost found no measurable text-only length effect in its matched subset (measured, Flypost, n=121 paired creators, 2026-07).
+- Name the reader's task in words they use. Keep necessary technical terms; cut jargon that serves only to impress (US federal plain language guidance, “Avoid jargon”). House voice practice: use approved samples rather than a generic platform persona. Don't invent experience, credentials, slang or mistakes.
+- Check what the words and images together imply. Keep the test conditions with the result. Narrow claims that the source cannot support (US FTC, Advertising FAQs for Small Business, on implied claims and substantiation). A before/after comparison can't rule out another cause (UK digital health evaluation guidance, Before-and-after study: comparative studies).
+- For endorsements affecting US consumers, put any material connection with the endorsement, not behind “more” or only on the profile. In video, disclose in the video itself; a native label alone may not suffice. Never give someone a testimonial for a product they haven't tried (FTC, Disclosures 101 for Social Media Influencers). Check the intended market separately.
+- Describe meaningful visual evidence in context, caption speech and meaningful sounds, and narrate or describe visual-only information (W3C WAI, Informative Images and Making Audio and Video Media Accessible). House clearance: confirm permission for the actual quote, recording and intended reuse; redact private details.
 
-Put the concrete subject and stake in the opening. Follow with the evidence and its conditions; end with an appropriate next action or stop. Use paragraph breaks where the thought changes, without a staircase of isolated sentences (directional). Preview the actual mobile opening; treat published mobile/desktop fold estimates as approximate interface observations, not a guaranteed character budget (directional; AuthoredUp Length, 2026-08). Don't place a fictional fold marker after a fixed line.
+### Launch and follow-up
 
-| Reader need / available asset | Format and execution (directional unless marked) |
-|---|---|
-| Understand a decision or lived experience | Text post: show the supplied decision or experience and what informed it; retain relevant costs or unresolved questions when supported. |
-| Follow a procedure or inspect a mini-report | Native PDF document: make the cover promise specific, give each slide a substantive job, and finish with the usable takeaway. Choose slide count from the material. |
-| Inspect physical evidence or compare states | Image or multi-image post: label context and comparison conditions; make each image legible on a phone. Test portrait framing without cropping proof. |
-| See behavior or hear an explanation | Native captioned video: start with the task/result, show the operation, retain failure boundaries. Let necessary demonstration determine duration. |
-| Evaluate a launch | Announcement with a demonstration or artifact. Apply the strip-test below. |
-| Read a durable argument | Article: give it a specific title, sourced sections, and a feed introduction that delivers a useful finding. |
-| Return to a recurring subject | Newsletter brief: define the recurring reader promise and issue scope; confirm account availability before packaging it. Don't promise notification delivery or growth. |
-| Participate in a demonstration or discussion | Live: schedule an Event before broadcasting (official, LinkedIn Live Help, 2026-06). For audio-only requests, confirm the current event options before promising standalone Audio Events. |
-| Help decide between real alternatives | Poll: use meaningful options and explain who the answer applies to. Treat votes as self-selected input. |
-| Discuss someone else's work | Repost with commentary: name the original contribution, add a supported implication or disagreement, and credit the source. Avoid an empty reshare. |
+House planning, adapted from the UK Government Digital Service Social media playbook, “Community management”, “Creating an editorial calendar” and “Measure and evaluate your performance”: record audience, available proof, speaker, requested action or deliberate no-action, and who can answer. Use a preview when there is something to inspect, an announcement when access opens and a follow-up when an actual question or new result warrants it. Skip empty slots. No release calendar or first-hour reply target guarantees reach.
 
-Metricool observed stronger results for some document and multi-image formats than for video in its cohort (measured, Metricool, n=673,658 posts, 2026-04); AuthoredUp observed stronger document than video results in its personal-profile cohort (measured, AuthoredUp Formats, n=3M+ personal-profile posts, 2026-09). Test documents and multi-image posts; don't infer a universal video advantage (directional). Don't discard polls: Socialinsider reports 4.50% engagement for its Q2 table, but its collection dates conflict with that table's period (measured, Socialinsider, n=1.3M business posts, 2026-03; see reference caveat).
-
-Package image descriptions and alt text wherever supported. LinkedIn may supply automatic alt text, with no assignment alert on mobile; review every description, since a missing warning doesn't mean it is ready (official, LinkedIn Alt Text Help, reviewed 2026-09-05). For documents, include accessible text and a text summary if the uploader lacks per-slide descriptions. Supply corrected captions, an asset brief, and source permissions (directional).
-
-## Launch and proof posts
-
-For launch or proof planning, record the audience, buying situation, promise, available proof, desired action/destination, campaign stage, disclosures, and reply owner. Use author voice samples when available; their absence does not block a restrained, fact-bounded draft or routine edit. No CTA is valid. If essential proof is missing, narrow or withhold that claim while continuing supported work.
-
-Use problem framing before announcement and follow with deeper evaluation material. This follows LinkedIn's ramp, launch, and nurture guidance (official, LinkedIn Launch Guide, 2026-05). Bundle minor changes when they don't justify a distinct buyer story (directional; Oakley, 2026-03).
-
-Developed feed posts may start from the AuthoredUp band above, without padding; use shorter captions when the asset explains, and an Article when the argument exceeds the post limit (directional).
-
-| Shape | Anatomy | Length band |
-|---|---|---|
-| Launch day | Buyer task → available change → visible proof → eligibility/limitation → action | Short caption with proof asset; developed feed post otherwise |
-| Demo or artifact | Show task → demonstrate operation → state test conditions → offer access | Short caption; explanation in asset |
-| Customer outcome | Prior state → intervention → observed outcome with timeframe/denominator → confounders → source | Developed feed post |
-| Founder decision / build update | Actual choice and evidence; include a rejected alternative, cost, or next test only when supported and relevant | Short or developed feed post |
-| Objection answer | Specific buyer concern → evidence → cases where concern still applies → next step | Developed feed post |
-| Recap / lessons | Expected outcome → observed result → attribution limits → changed plan | Developed feed post; Article for detailed analysis |
-
-Strip-test announcement and proof posts: without the product name, the post should still show something useful; if not, add the artifact or explain the decision. A factual availability notice may stay short when availability itself serves the audience; don't invent a lesson (directional).
-
-Use a root-post link when the reader needs immediate access. If testing a first-comment link, publish a descriptive resource sentence immediately with the post, state where it is, and check visibility; this is publishing discipline with no proven ranking protection (directional). Link effects differed by account type: profile link posts had fewer impressions, Page link posts more (measured, Metricool, n=673,658 posts, 2026-04). Test qualified visits, not reach alone.
-
-Disclose material relationships and obtain consent for customer/partner attribution and reuse (directional). Content shared for money, free products/services, or other value requires LinkedIn's Brand Partnership label; its toggle works only on Public posts and resets Off for each new post. Don't bypass it through audience settings (official, Brand Partnership Help, reviewed 2026-09-05). LinkedIn recommends disclosing heavy AI reliance when non-obvious; this isn't a blanket AI-assistance labeling mandate (official, AI Help, reviewed 2026-09-05). Preserve C2PA Content Credentials; a missing provenance icon doesn't establish human origin (official, Credentials Help, reviewed 2026-09).
-
-Use genuine Collaborative Posts for joint work; members and Pages can invite up to five collaborators (official, LinkedIn Collaborative Posts, 2026-07). Give voluntary employee contributors their own experience angle. Don't organize reciprocal engagement rings, copy-paste praise, automated replies, or concealed endorsements (directional application of LinkedIn Authenticity, 2026-06). Open the launch reference for destination-specific voting rules and paid permissions.
-
-Prefer a founder or expert for personal decisions and discussion; keep the Page useful for verified product facts, shareable proof, and buyer evaluation (directional). Similar impressions per post, but higher profile engagement, were observed in Metricool's sample; a universal Page reach discount isn't supported (measured, Metricool, n=673,658 posts, 2026-04).
-
-Illustrative launch-week schedule, not a measured timing prescription; post only when new substance exists.
-
-| Illustrative day | Shape | Reply plan during first hours | Measure |
-|---|---|---|---|
-| T−7 | Buyer problem or founder decision | Author handles context questions | Relevant objections and reader roles |
-| T−3 | Artifact preview | Expert answers feasibility questions | Requests to inspect or try |
-| T0 | Launch demonstration | Staff product answers; check promised link immediately | Qualified comments and outbound clicks |
-| T+2 | Proof or objection answer | Return to unresolved questions | Evaluation requests and consenting DM conversations |
-| T+7 | Bounded recap | Answer late replies; acknowledge missing evidence | Qualified visits and attributed next actions |
-
-Review native clicks and media consumption where exposed alongside public reactions; public counts omit useful activity (measured, Metricool Press, n=673,658 posts, 2026-04). Keep inquiries separate from verified signups or opportunities. Supply consistent campaign tags and distinguish creative/link placement with `utm_content` (official, Google URL Builder, 2026-09 review, undated). Attribution implementation and publishing are downstream steps.
-
-## Voice on this platform
-
-Read supplied LinkedIn samples for formality and how the author explains a decision. Preserve that register; fall back to direct professional prose. Keep natural contractions and fragments without adding errors. Don't inject dropped articles, lowercase camouflage, fake edits, or typos to simulate humanity (directional; Aborn, 2026-07).
-
-| Surface | Register choice (directional) |
-|---|---|
-| Feed post | State the actual subject before institutional excitement. Retain the author's specific judgment and bounded uncertainty. |
-| Professional comment | Read the thread; address its claim with evidence or a useful clarification. Don't invent a matching workplace anecdote. |
-| Personal announcement reply | A sincere acknowledgment is enough. Don't turn another person's news into a pitch or forced question. |
-| Document / Article | Use structure for navigation; proofread labels and preserve technical precision. |
-| Profile headline / About | Name the work and whom it helps. Support credentials with evidence; make the next step clear. Avoid an invented founder persona. |
-| Connection note / DM / InMail | Refer to an observed buyer problem or actual conversation. Explain relevance and ask permission before sending a resource; don't treat a reaction as purchase intent (Venetz, 2026-07). |
-
-Review voice and substance, not supposed proof of authorship. Remove filler, repetitive suspense, unsupported “nobody talks about” claims, and generic conclusions. Keep meaningful contrasts, useful lists, ordinary questions, and summaries when they serve the professional reader; don't turn an editing heuristic into a word or punctuation ban (directional; Aborn, 2026-07; Cox, 2026-06; Gichigi, 2026-02). Preserve necessary uncertainty and actual tradeoffs (directional inference from StoryScope, 2026-08).
-
-Retain useful punctuation in the author's register; avoid dense em-dashes without imposing an artificial quota (directional; Cox, 2026-06). Add no errors. Use genuine records for personal stakes; request missing detail or remove the claim (directional; Lees, 2026-08). Open the mechanics reference for localization and detector limitations.
-
-## Cadence and engagement
-
-Choose sustainable frequency around available proof and reply capacity. Don't impose a daily maximum: Buffer's LinkedIn frequency analysis found gains at higher cadence (measured, Buffer Timing, n=2M posts, 2026-07). This doesn't justify repeated launch copy.
-
-Test audience-local afternoons/evenings against account history: Buffer found a 3–8 PM window, with Wednesday 4 PM and Friday 3–4 PM strongest (measured, Buffer Timing, n=4.8M+ posts, 2026-07). For global audiences, rotate tests across named audience timezones and compare like-for-like posts. Don't schedule solely from the author's timezone (directional).
-
-Assign an author or informed reply owner, cover the first hours, revisit later questions, and plan handoff beyond office hours (directional). Replying correlated with about 30% higher engagement (measured, Buffer Replies, n=72,000 LinkedIn posts, 2025-12). Half of impressions arrived within 48 hours in another cohort; that isn't a feed expiry or reply deadline (measured, Metricool, n=673,658 posts, 2026-04).
-
-Answer the question and add what is missing. Use a specific answerable prompt only when its answers will matter. Don't attach a question to every post (directional). Direct questions correlated with more comments (measured, Metricool, n=673,658 posts, 2026-04). Moderate spam and fraud links while preserving reasoned criticism (directional).
-
-Omit hashtags unless they clarify a topic or campaign; if useful, place them unobtrusively after the copy. Mention people only for a relevant contribution and with consent where appropriate. Promise no discovery boost or hashtag-feed access (directional).
-
-## What gets suppressed
-
-LinkedIn reduces wider distribution of apparently AI-generated content without perspective and acts on scaled automated comments or replies that merely restate a post (official, LinkedIn Authenticity, 2026-06). No cited policy establishes word-specific suppression or fabricated-story detection.
-
-LinkedIn explicitly targets “comment to agree” bait, repetitive low-substance posts, and videos unrelated to their accompanying text (official, Feed Update, 2026-03). A specific question with a useful answer is different from a demand for comments. Add the author's supported perspective; cosmetic rewording of an empty post does not address the published concern (directional).
-
-Treat a “Seems like AI slop” analytics tip as a revision cue, not a takedown or policy decision (official, AI Help, reviewed 2026-09-05). Diagnose weak substance before cosmetic edits. Don't describe legitimate stories, announcements, or promotional links as automatically prohibited (directional).
-
-The User Agreement bars bots or unauthorized automated methods that create, comment on, like, or share posts, send messages, or scrape (official, LinkedIn User Agreement, effective 2025-11-03). Hand drafts to a person or an approved API integration for publishing; don't plan automated comments, connection requests, or DMs.
+Keep native observations separate from downstream outcomes. Report a view as a view, a request as a request, and a verified booking or activation separately. For tagged destinations, Google Analytics Help, “URL builders”, distinguishes campaign source, medium, campaign name and creative variant. Missing attribution stays unknown.
 
 ## Examples
 
@@ -180,32 +93,12 @@ The service boundary replaces generic excitement and avoids promising every repa
 
 ## Checklist
 
-- [ ] Opening names the subject and stake; preview the real mobile fold.
-- [ ] Keep a single main idea; choose the format for its evidence and check current constraints.
-- [ ] Every specific is supplied or placeholder-marked; verify cited numbers, denominators, dates, and sources. Unfilled drafts aren't publishable.
-- [ ] Preserve documented author voice and useful structure; review substance without manufactured mistakes or style quotas.
-- [ ] Choose CTA or deliberate no-CTA; verify destination, campaign tags, and first-comment timing if used.
-- [ ] Check customer/partner consent, relevant mentions, and restrained hashtags.
-- [ ] Review affiliation, the current post's required Brand Partnership toggle, recommended heavy-AI disclosure, and Content Credentials.
-- [ ] Supply asset brief, readable assets, alt text/accessibility fallback, corrected captions, and source rights.
-- [ ] Assign reply and moderation coverage in audience timezones; include late follow-up and qualified-interest measures.
+- [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
+- [ ] Each specific has a source; the author owns any first-person claim. No unresolved example field is publishable.
+- [ ] Required disclosure, permissions and accessible alternatives travel with the post.
+- [ ] Account, destination, format and visible controls checked or marked unverified.
+- [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
 
-## References
+## Composition / References
 
-- [Feed Update](https://news.linkedin.com/2026/ImprovingTheFeed), 2026-03-12; [Alt Text Help](https://www.linkedin.com/help/linkedin/answer/a519856/adding-alternative-text-to-images-for-accessibility?lang=en), reviewed 2026-09-05.
-- [Brand Partnership Help](https://www.linkedin.com/help/linkedin/answer/a1627083), reviewed 2026-09-05.
-
-Dates identify publication/update unless marked review. Detailed sources and cohort caveats: [mechanics](reference/mechanics.md) and [launch execution](reference/launch.md).
-
-- [LinkedIn Feed Engineering](https://www.linkedin.com/blog/engineering/feed/engineering-the-next-generation-of-linkedins-feed), 2026-03-12; [Post Help](https://www.linkedin.com/help/linkedin/answer/a528176), 2026-08.
-- [LinkedIn Authenticity](https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin), 2026-06-04; [AI Help](https://www.linkedin.com/help/linkedin/answer/a1481496/best-practices-for-content-created-with-the-help-of-ai?lang=en), 2026-08, reviewed 2026-09-05; [Credentials Help](https://www.linkedin.com/help/linkedin/answer/a6282984?lang=en), undated, reviewed 2026-09.
-- [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement), effective 2025-11-03, reviewed 2026-10.
-- [LinkedIn Live Help](https://www.linkedin.com/help/linkedin/answer/a7460595), 2026-06-22; [Collaborative Posts](https://news.linkedin.com/2026/introducing-collaborative-posts-now-available-to-members-and-company-pages-on-linkedin), 2026-07-23; [Launch Guide](https://www.linkedin.com/business/marketing/blog/linkedin-ads/how-to-launch-a-product-on-linkedin), 2026-05-26.
-- [Metricool](https://metricool.com/linkedin-trends/), 2026-04-16; [Metricool Press](https://metricool.com/press-release-linkedin-study-2026/), 2026-04-14; [Socialinsider](https://www.socialinsider.io/social-media-benchmarks/linkedin), 2026-03-16.
-- [AuthoredUp Formats](https://authoredup.com/blog/best-performing-content-on-linkedin), 2026-09-02; [AuthoredUp Length](https://authoredup.com/blog/linkedin-character-limit), 2026-08-11; [Flypost](https://www.flypost.io/learn/linkedin-post-length), 2026-07-24.
-- [Buffer Timing](https://buffer.com/resources/best-time-to-post-on-linkedin/), 2026-07-22; [Buffer Replies](https://buffer.com/resources/linkedin-engagement-data/), 2025-12-04.
-- [Aborn](https://emilyaborn.com/ai-writing-tells-what-they-cost-you/), 2026-07-10; [Cox](https://huntingthemuse.net/library/how-to-tell-if-writing-is-ai), 2026-06; [Gichigi](https://tahigichigi.substack.com/p/12-red-flags-of-ai-writing-and-how), 2026-02-18; [Lees](https://www.housingwire.com/articles/taste-guts-receipts-ai-writing/), 2026-08-07; [StoryScope](https://arxiv.org/abs/2604.03136), 2026-08-10 revision.
-- [Oakley](https://dreamdata.io/blog/b2b-product-launches-should-be-campaigns-not-single-events), 2026-03-13; [Venetz](https://dreamdata.io/blog/leslie-venetz-why-your-b2b-outbound-is-killing-your-brand), 2026-07-03; [Google URL Builder](https://support.google.com/analytics/answer/10917952?hl=en), undated, reviewed 2026-09.
-
-Re-validate when feature names or composer controls change; disclosure/policy pages update; feed engineering changes; new vendor reports revise cohorts or findings.
-Validated: 2026-10
+For feed and composer checks use reference/mechanics.md; for partner, customer and follow-up copy use reference/launch.md.

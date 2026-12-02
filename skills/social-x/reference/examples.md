@@ -91,31 +91,6 @@ Illustrative brief: a scheduling-tool founder has documented a delayed calendar 
 Why it works: the decision shape names a real constraint and its buyer consequence.
 The author-voice rule allows a position without a moral closer or manufactured drama.
 
-## Review voice and substance
+## Edit for substance
 
-Use `content-voice` for generic editing. On X, inspect whether compression has replaced meaning with filler, empty suspense, or a closing slogan. Review emphasis words and punctuation in context; retain real contrasts, useful lists, ordinary questions, and summaries that help the reader. These practitioner heuristics aren't word bans, measured X reach penalties, or proof of authorship (directional; Aborn, Cox, Gichigi).
-
-Aborn rejects deliberate typos as evidence of human authorship. Keep documented register, including distinctive punctuation, without injecting mistakes (directional), citing Aborn, 2026-07. Lees recommends a real defended decision and its cost; use actual source records for that specificity (directional), citing Lees, 2026-08.
-
-StoryScope finds tidier, more explicitly explained narrative patterns in generated fiction. Reviewing a social post for a miracle-fix parable is an extrapolation, not a validated social-post detector (measured, StoryScope preprint, n=61,608 stories, 2026-08). Preserve unresolved tradeoffs because they belong to the evidence.
-
-MIDI finds conversational context helps idiom comprehension without eliminating language disparities. Ask a fluent local reviewer to check uncertain slang in context; that editing recommendation is an inference (measured, MIDI preprint, n=18 languages, 2026-06).
-
-Human manuscript editing changed detector scores in conflicting directions across systems; the research didn't study short social posts (measured, manuscript-detector preprint, n=135,389 manuscript pairs across 13 detectors, 2026-08). Don't use a detector threshold as the publishing gate. Check drafts, source records, and author approval (directional).
-
-## References
-
-- [Aborn, perceived AI tells](https://emilyaborn.com/ai-writing-tells-what-they-cost-you/), July 10, 2026, practitioner guidance.
-- [Cox, formulaic writing](https://huntingthemuse.net/library/how-to-tell-if-writing-is-ai), June 2026 revision, practitioner guidance.
-- [Gichigi, rhythm and closing patterns](https://tahigichigi.substack.com/p/12-red-flags-of-ai-writing-and-how), February 18, 2026, practitioner guidance.
-- [Lees, documented decisions and specificity](https://www.housingwire.com/articles/taste-guts-receipts-ai-writing/), August 7, 2026, practitioner guidance in a LinkedIn context; X application is directional.
-- [StoryScope](https://arxiv.org/abs/2604.03136), August 10, 2026 revision, fiction research.
-- [MIDI](https://arxiv.org/abs/2606.02147), June 1, 2026, idiom research.
-- [Manuscript editing and AI detectors](https://arxiv.org/abs/2608.26710), August 27, 2026, preprint.
-
-Re-validate when:
-- The author's approved register changes.
-- New research changes an editing heuristic's evidence or scope.
-- Format, policy, or algorithm changes affect an example's publishing context.
-
-Validated: 2026-09
+The examples illustrate house editorial choices: read each line against the supplied voice sample and scope of the claim. X's thread help supports connected posts; it doesn't establish an ideal thread length. For commercial copy apply FTC Advertising FAQs to what the whole message implies, and Disclosures 101 to the actual relationship. Keep useful structure; punctuation is not an authorship test.

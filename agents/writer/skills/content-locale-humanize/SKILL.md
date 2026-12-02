@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize
 title: "Locale-Native Humanization & Translationese Elimination"
-description: "Make translated text read as native: pattern-based diagnostic for translationese and AI-slop in any language. Use when polishing localized content."
+description: "Audit localized text for fidelity, idiom, terminology and target-locale conventions. Use for a native-fluency review or a source-grounded rewrite."
 license: Apache-2.0
 compatibility: "Language-agnostic; works on any target locale. Network access helps for exact-phrase usage checks."
 rules:
@@ -19,126 +19,74 @@ rules:
 
 ## Overview
 
-A translation can be accurate and still read as translated: stiff syntax, over-explicit connectors, a few statistically overused words, uniform rhythm, English conventions leaking through. Native readers feel it as "not written by someone who thinks in this language," and it costs the same trust an English AI-slop draft does. Use this skill to audit and fix translated or AI-generated text in any target language.
-
-Per-language word lists go stale and don't generalize, so this skill encodes structural patterns backed by translation-quality research (MQM, translation universals). Per-language calibration skills add sourced examples and current orthography norms; they are aids, not the boundary.
+Audit a translation against its source and the conventions of its intended readers. Deliver a localized revision or a diagnostic, as requested. A smooth sentence can still reverse an instruction; check meaning before style.
 
 ## Mental model
 
-Corpus research on translated text identifies four universals that hold across language pairs (Baker; Volansky, Ordan and Wintner 2015 report high classification accuracy from these features alone):
-
-- Simplification: shorter sentences, plainer words, lower lexical density, avoided subordination compared with native writing in the same register.
-- Explicitation: spelling out what a native writer leaves implicit; connectors linking ideas that need no link.
-- Interference (shining-through): source syntax, word order, idiom, or conventions bleeding into the target. Function-word and structure distributions alone identify translated text in corpus studies. Weight it heaviest.
-- Normalization: a distinctive voice flattened into safe, generic phrasing.
-
-AI-generated text in other languages shows the same meta-pattern seen in English: a handful of frequency-outlier "power words," connectors opening most paragraphs, sentences clustered in one length band, and English AI clichés calqued into the target (French "plonger dans," Spanish "sumergirse en," both doing the job of "delve into"). Multilingual models export English habits through translation. Check for the pattern; word lists only calibrate.
-
-Sourcing for per-language tells is uneven: say so in the report when it is thin, and never present a blog-sourced word list as corpus evidence.
+Use the brief, source, glossary and target-language examples to distinguish an error from a preference. For example, a repeated connector might be unnecessary, or it might express the condition on which an instruction depends. Quote the passage and show which reading changes. Volansky, Ordan and Wintner's “On the features of translationese” tests corpus-level hypotheses; it does not license classifying an individual sentence by its length or choice of words.
 
 ## Rules
 
-### Calibrate to the domain first
+### Calibrate to the domain
 
-Detect the domain (technical, legal, medical, marketing, academic, casual/UI, journalistic, literary; the same categories as content-translate's domain adaptation) and calibrate every dimension to it:
+House review order: establish the target locale (including script and region when relevant), audience, medium and requested register. Consult approved copy in the same genre. In technical or UI text, check commands, placeholders and visible labels against the product, including loanwords. In legal or medical text, preserve obligations, qualifications and the distinction between professional and patient-facing language. In academic work, preserve terms and citations; in marketing and literary work, allow a new image or sentence order only within the brief and without changing the claim or voice. Don't convert formal prose to speech to make it sound natural.
 
-- Technical: established English loanwords ("commit," "webhook," "endpoint") are native in most tech registers; don't flag them. Short direct sentences are normal. Flag missing or wrong standard terminology instead.
-- Legal: heavy subordination and formality are native; skip the rhythm penalty. Precision beats flow.
-- Medical: recognized terms verbatim; check patient-facing versus professional register.
-- Marketing: highest expectation of transcreation. Judge whether it lands with a native reader, not sentence-level fidelity.
-- Academic: formal register is native; terminology and citation format matter more than rhythm.
-- Casual/UI: shortest natural phrasing wins; brevity is not simplification.
+For a named language use the corresponding `content-locale-humanize-<code>` calibration when available: ar, de, es, fr, hi, it, ja, ko, pt, th, zh. Apply the same tests without a pack; where no locale authority or comparable text is available, say which decision is unresolved.
 
 ### Six dimensions
 
-Score each 0–10 (10 = fully native and faithful). Sum to X/60. Bands: Pass (48+), Borderline (34–47), Flagged (20–33), Critical (<20).
+MQM Council's “MQM-Core and Scorecard Design” and “Concrete Example without Formulas” distinguish errors of meaning, linguistic conventions and style, and illustrate project-specific scorecards. The six dimensions, severity decisions and bands below are this skill's reporting contract, not an MQM scoring model.
 
-Dual gate, borrowed from MQM: MQM weights errors exponentially (default Neutral 0, Minor 1, Major 5, Critical 25), normalizes penalty points per word, and compares against a project pass threshold. Here, any single Critical finding fails the audit regardless of band. A fluent but wrong translation is not a pass.
-
-1. Accuracy and completeness. Every claim, instruction, number, negation, and nuance present; nothing added or dropped. Mistranslation, omission, addition, untranslated fragments, and broken placeholders are Critical. Compare 2–3 load-bearing sentences against the source directly; back-translation catches only gross drift.
-2. Native fluency. Interference (clause order and nesting mirroring the source), calques, unnatural collocations, simplification, explicitation, rhythm clustering (3+ consecutive sentences in one length band, judged by the target language's own range: German tolerates longer sentences than Japanese), and the read-aloud test: would a native say this to a colleague?
-3. Register and formality. One T-V form, honorific level, or speech level held start to finish; formality fits purpose and audience; no politeness padding that softens a direct source statement.
-4. Terminology and consistency. Domain terms, brand names, and glossary entries identical every time. Flag an anglicism where the target has a standard native term, unless the loanword is the domain standard.
-5. Locale conventions. Quotes, spacing before punctuation, number and date formats, units, currency, script variant (zh-Hans vs zh-Hant), regional vocabulary, and heading case (English Title Case carried into es/fr/it/pt/de is an interference error). See content-translate's locale conventions table.
-6. AI slop and translationese. The same evaluative word (an adjective, adverb, or verb added for emphasis) repeated 3+ times; connectors opening more than about 1 in 4 paragraphs; the same paragraph-opener template section after section; English clichés calqued into the target. A word that names something (product, protocol, command, field, person) must repeat as often as needed; dimension 4 wins that conflict. Ask: does varying it change what is pointed at? If yes, leave it.
-
-### Per-language calibration
-
-Per-language skills (`content-locale-humanize-es`, `-fr`, `-de`, `-ja`, `-zh`, `-ar`, `-pt`, `-it`, `-ko`, `-hi`, `-th`) auto-load when the target language comes up. They add translationese patterns, AI tells, and current orthography norms. Add a language as a new skill; don't grow this file with per-language content. With no matching skill, run the same structural checks and reason as a native speaker of that language.
+1. Accuracy and completeness. Compare the source and target directly, including agency, negation, numbers, dates, conditions, omissions and additions. Check every supplied fact-ledger item, identifier and placeholder. Mark critical a changed instruction, missing ledger fact, broken substitution or other defect with material consequences. If no source is available, report accuracy unassessed; do not assign an overall pass.
+2. Native fluency. Trace a difficult clause to its referent and verb. If source word order, a calque or excess explanation obscures the relationship, try an idiomatic version and check it against the original. A long sentence, passive or loanword is not itself an error.
+3. Register and formality. Compare forms of address, speech level and directness with the brief and the speaker. Keep a deliberate change in dialogue; flag an unexplained switch addressed to the same reader.
+4. Terminology and consistency. Compare recurring terms with the approved glossary and actual interface. Keep referents stable; don't vary a name for rhythm. Allow grammatical inflection where appropriate without changing a literal label or machine-read token.
+5. Locale conventions. Check script, vocabulary, punctuation, heading case, units, dates, numbers and currency against the locale guide or target formatter. Unicode CLDR's locale data supplies formatting patterns, not editorial voice or permission to convert monetary values.
+6. Repetition and translationese. Read successive openings together. Remove a stock opener or repeated modifier only if it adds no contrast, emphasis or required meaning. Identify what the edit improves; do not infer authorship from repetition or score against an English frequency cutoff.
 
 ### Verify phrases against real usage
 
-When unsure whether a collocation is native, run an exact-phrase search in the target language (e.g. `"чувствительные данные"`, `"权限边界"`), scoped where possible to native sites in the domain, plus an unscoped search. Real hits on native-written pages: keep. None: rephrase and check the replacement the same way. Verify both suspicious phrases in the draft and phrases you rewrite into it. Keep a running list of verified-natural and verified-unused phrases. Reserve this for a handful of genuinely uncertain phrases per document, and never claim usage evidence you didn't check.
+Check a doubtful collocation, heading or recurring term first in the project's target-language material. If that does not settle it, look for the phrase and alternatives in comparable, edited material. Verify the sense, region, genre and surrounding sentence; a search snippet can mask a quotation or a different meaning. Record the query, source and passage that actually supports the decision. Use “not found in this search” or “unverified” when appropriate.
+
+Search-tool contract: Google Search Help's “Refine Google searches” documents quotation marks for an exact phrase and the site operator for a domain. Try a domain-specific and a wider search on a service that supports those operators; verify a proposed replacement in the same way. Search Central's “In-depth guide to how Google Search works” notes that indexing is not guaranteed. A hit attests an occurrence, not an endorsement; no hits do not prove a phrase is wrong.
 
 ### Fix passes
 
-Preserve every fact and instruction; rewrite phrasing, not content.
-
-1. Interference: source syntax and calques first, rewritten with native grammar and idiom, not word substitution.
-2. Frequency outliers: cut or vary repeated power words and connectors to a native writer's range.
-3. Rhythm: rebuild sentence-length variation to the target language's norms.
-4. Register lock: one formality level throughout.
-5. Locale conventions: punctuation, spacing, numbers, dates, units, heading case, script and regional vocabulary.
-6. Native-ear read: any sentence a native wouldn't say aloud gets rewritten.
+House edit sequence: (1) repair meaning and source-shaped syntax; (2) remove redundant modifiers or connectors; (3) split or join clauses where doing so clarifies a relationship; (4) check shifts in register; (5) apply the target conventions; (6) reread the result in context and compare it with the source and fact ledger. Stop when no evidenced finding remains. For standalone work, stop after two correction rounds and identify unresolved issues rather than cycling through synonyms; this is a time budget, not a finding about model performance.
 
 ### Report format
 
-```
-NATIVE-FLUENCY DIAGNOSTIC: [locale] — [filename or "Draft"]
-Word count: X (target) vs Y (source)
-Overall: X/60 — [band]; Critical findings: N
+When all dimensions can be assessed, score each from 0 to 10. House anchors: 10 = no supported issue; deduct for documented impact, not personal taste. Sum to X/60: Pass 48–60, Borderline 34–47, Flagged 20–33, Critical 0–19. A Critical finding blocks a pass at any score. The localization workflow also blocks on a Moderate finding; its requested verdict and output format take precedence. For missing evidence, show N/A for the affected dimension and no total rather than imputing a score.
 
-| Dimension | Score | Key findings |
+```
+NATIVE-FLUENCY DIAGNOSTIC: [locale] — [filename or Draft]
+Word count: [target vs source; identify counting method or say unavailable]
+Overall: [X/60 and band, or unassessed]; Critical findings: N
+
+| Dimension | Score | Key finding or evidence |
 |---|---|---|
-| Accuracy & completeness | X/10 | ... |
-| Native fluency | X/10 | ... |
-| Register & formality | X/10 | ... |
-| Terminology & consistency | X/10 | ... |
-| Locale conventions | X/10 | ... |
-| AI slop & translationese | X/10 | ... |
+| Accuracy & completeness | | |
+| Native fluency | | |
+| Register & formality | | |
+| Terminology & consistency | | |
+| Locale conventions | | |
+| AI slop & translationese | | |
 
-Findings (severity-ordered)
-[CRITICAL/MODERATE/MINOR] issue — source: "..." → target: "..." — fix direction
-
-What's working
-- ...
+Findings, Critical / Moderate / Minor: source → target; impact; proposed fix.
+What's working: [specific choice to preserve]
 ```
 
-### Evaluator caution
-
-LLM judges miss a large share of errors and favour output from their own model family; reference-free quality estimation is a weak hallucination detector, so fluent-but-wrong can outscore faithful-but-stiff. WMT now pairs MQM with ESA (error span annotation) for human evaluation, and automatic metrics (COMET, MetricX, GEMBA-MQM) are far more reliable for ranking systems than for judging an individual segment. Treat a Pass band as evidence, not a guarantee; for high-stakes or YMYL content, audit with a different model than the translator or a qualified human.
-
-More rounds are not more quality. Self-refinement studies (Self-Refine, TEaR, CorrectBench) find gains peak around the first correction pass and can decline by rounds 3–5. Cap at 2 rounds, then escalate to a cross-model check or a human.
+House severity: Moderate means an actionable defect that affects comprehension or breaches the brief without a critical consequence; Minor means local polish. Name the missing expertise if review is provisional. For a consequential legal, medical or safety instruction, request a qualified bilingual domain review rather than treating a score or second model as certification. Freitag et al., “Experts, Errors, and Context” (2021), evaluated two language pairs using professional translators with full document context; it does not validate this rubric.
 
 ## Examples
 
-Interference. Source (German): "...weil das System jede Anfrage validiert, bevor es sie verarbeitet."
-❌ "...because the system, before it processes it, validates every request."
-✅ "...because the system validates every request before processing it."
-
-Cross-lingual cliché.
-❌ French: "Dans cet article, nous allons plonger dans les subtilités de..."
-✅ "Cet article détaille..." or "Voyons comment...", whatever a French writer would actually open with.
-
-Frequency outlier.
-❌ Spanish: "...una función crucial..." / "...un papel crucial..." / "...un paso crucial..."
-✅ Use the word each context calls for ("fundamental," "decisivo," "central") or drop the modifier.
+- Fidelity overrides fluency: “Do not restart until the light is off” → a target saying “Restart when the light is on” changes the condition. Restore both the negation's effect and the required indicator state.
+- Interference: German “bevor es sie verarbeitet” → English “the system, before it processes it, validates every request” can become “the system validates each request before processing it.”
+- Redundancy: three Spanish headings use “crucial”. If “crucial” does not distinguish the steps, name the steps; if one is a mandatory safety check, retain that distinction.
 
 ## Checklist
 
-- [ ] Domain detected and dimensions calibrated to it.
-- [ ] Source and target compared directly on load-bearing sentences; every Critical finding listed.
-- [ ] Interference and calques checked before word-level slop.
-- [ ] Register held constant; locale conventions and heading case match the target.
-- [ ] Names and terms left identical even when repeated.
-- [ ] Uncertain phrases verified by real usage, not intuition; no fabricated usage claims.
-- [ ] Sourcing strength for per-language tells stated; at most 2 fix rounds.
-
-## References
-
-Reviewed 2026-10-12.
-
-- MQM: [scoring models](https://themqm.org/error-types-2/the-mqm-scoring-models/); Lommel, Uszkoreit and Burchardt 2013; Freitag et al. 2021 (arXiv:2104.14478); [ISO 5060:2024](https://www.iso.org/standard/80701.html); WMT25 metrics task (ESA and MQM).
-- LLM and metric evaluation: GEMBA-MQM (arXiv:2310.13988); xCOMET (arXiv:2310.10482); judge bias (arXiv:2306.05685, arXiv:2406.13439, arXiv:2410.21819); reference-free QE and hallucinations (arXiv:2208.05309).
-- Translation universals: Baker 1993; Laviosa 1998; Olohan and Baker 2000; Teich 2003; Baroni and Bernardini 2006; Koppel and Ordan 2011; Volansky, Ordan and Wintner 2015.
-- Iteration: Self-Refine (arXiv:2303.17651); TEaR (arXiv:2402.16379); CorrectBench (arXiv:2510.16062); M-MAD (arXiv:2412.20127).
+- [ ] Compared the target with the source and every ledger item; marked missing evidence rather than guessing.
+- [ ] Checked syntax, repetition, register, glossary and locale against the actual brief, including exceptions.
+- [ ] Tied each reported issue to a passage and a consequence, a named convention or an explicit project preference.
+- [ ] Verified doubtful replacements, preserved required repetition and applied the requested reporting gate.

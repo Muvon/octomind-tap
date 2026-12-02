@@ -77,6 +77,14 @@ Every audit returns the same axis set. Weight per axis varies by content type �
 | Topic fit | Niche/embedding fit and audience-cluster match for the content's intended surface. |
 | Answer-first / GEO | Each section leads with the answer in 1–2 sentences; extractable passages; sourced from `content-geo`. Blog and article only. |
 
+### Website blog and article audits
+
+For a blog or article written for the user's website, apply the axes to the commissioned form. Use the brief and the work the reader came to do, not a word-count boundary, to choose Blog or Article. If a workflow specifies its own axes or pass condition, use that contract.
+
+- Opening and structure: in a troubleshooting guide, locate the first usable answer. In a reported feature, trace the opening scene to the larger question it illuminates. In an essay, follow the argument to its payoff. Mark where the reader loses the thread; don't require each section to begin with a summary. Judge an answer-first passage only when the reader actually needs an answer there.
+- Evidence and voice: follow each consequential fact to the passage, measurement or firsthand account that supports it. Check speaker, context, units, time period and comparison. Distinguish a quotation from corroboration. Point to a real obstacle to comprehension; don't infer authorship, dwell time or search rank from prose or the desk's scoring weights.
+- Figures: open the asset relative to the saved page. Verify its labels, values, caption, source and reuse basis against the original. Check whether a reader who cannot see it can still recover its purpose and, for a chart, the important values or relationships from adjacent text, a description or a table. Decorative images need no descriptive alt text. Recommend an image only to answer a specific reader question; a text-only piece can pass.
+
 ### Axis weights by content type
 
 Normalise the per-axis 0–10 scores using these weights to get the 0–100 overall.

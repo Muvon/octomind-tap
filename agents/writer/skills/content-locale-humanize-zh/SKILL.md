@@ -1,7 +1,7 @@
 ---
 name: content-locale-humanize-zh
 title: "Chinese Native-Fluency Calibration"
-description: "Calibration anchors for AI-slop and translationese in Chinese (zh) text. Use alongside content-locale-humanize when the target is Chinese."
+description: "Review localized Chinese for meaning, register, spelling and locale conventions. Use with the native-fluency audit or when revising a translation."
 license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
@@ -15,29 +15,22 @@ rules:
 
 ## Overview
 
-Calibration anchors and current norms for Chinese (zh-Hans and zh-Hant variants), feeding content-locale-humanize's dimensions. A calibration aid, not the checklist; reason natively beyond it.
+Record both script and region (e.g. a Traditional Chinese interface for Taiwan). A script choice does not by itself determine the vocabulary, quotation style or layout of a particular publication.
 
 ## Rules
 
-### AI tells
+### Region, punctuation and terms
 
-Sourcing confidence: the best quantitative backing of any non-English language here; a Renmin University news-lab corpus study measured roughly 4x higher parallel-sentence-structure rates in AI-generated Chinese than in human writing. Phrase-level tells below are practitioner discourse.
+- W3C's Requirements for Chinese Text Layout distinguishes regional practice from script and distinguishes horizontal from vertical layout. In horizontal mainland copy the usual quotation nesting is “外层‘内层’”; Taiwan uses 「外層『內層』」. Do not change punctuation in a code sample or apply a mainland convention to all Simplified or Traditional text.
+- The same layout guide describes mainland GB/T 15834–2011 usage for book and chapter titles: 《…》 with 〈…〉 nested inside. It also describes the two-character span of …… and ——. Check their rendered width and continuity when the publication uses them; do not replace meaningful ASCII in commands or filenames. Treat spacing between Han and Latin text as a publication or renderer decision.
+- Compare actual labels: Apple's mainland and Taiwan editions of its macOS update instructions use “软件更新” and「軟體更新」respectively. Script conversion alone would not reproduce the Taiwan label. For other products, verify their own target-locale interface.
 
-- Overused contrast pivots "不是…而是…" and "不仅…更…". Both are native constructions; the tell is frequency, mirroring English "not X, but Y".
-- "首先…其次…最后" as a rhythm crutch when the content doesn't have exactly three steps.
-- Stock frames: "在当今…的时代", "值得注意的是", "总而言之"; parallel four-character slogans stacked for effect.
+### Editorial tests
 
-### Translationese (翻译腔)
+- Read 不是…而是… and 不仅…更… against the source: is it a correction, an addition, or neither? Keep parallel clauses when the balance is intentional. Drop 首先…其次…最后 only if their sequence is spurious; don't count parallel structures to infer authorship.
+- When several 的 phrases obscure which noun is modified, try splitting the clause. Compare 进行讨论 and 讨论 if nothing is lost. Removing 被, 一个 or a pronoun is useful only if agency, quantity and reference remain intact.
 
-- 被-passives where Chinese uses active or topic-comment structure.
-- Long 的 chains copied from English relative clauses; dummy verbs ("进行讨论" for "讨论", "作出决定").
-- Overused 当…的时候, 一个, and pronouns (他, 她, 它, 我们) that Chinese would drop.
+## Checklist
 
-### Current norms
-
-- Variant is more than script. zh-Hans (mainland, Singapore) vs zh-Hant (Taiwan, Hong Kong) differ in vocabulary (软件/軟體, 视频/影片, 网络/網路, 信息/資訊) and quotes (“” vs 「」); automatic script conversion is not localization.
-- Punctuation: full-width ，。、；：？！ per GB/T 15834-2011; 《》 for titles; …… and —— as two-character marks. Spacing between Chinese and Latin text or digits follows the house style (common in tech docs, not required by the national standard); hold it throughout.
-
-## References
-
-Reviewed 2026-10-12. AI tells: Renmin University 新闻坊 (RUC Journalism Studio) news-lab study; Chinese practitioner guides. Norms: GB/T 15834-2011 标点符号用法.
+- [ ] Script, regional vocabulary and layout were checked separately; literal strings match the product.
+- [ ] Edits preserve sequence, contrast, agency and referents rather than suppressing valid constructions.
