@@ -334,7 +334,7 @@ Skills are reusable instruction packs stored in the tap. They follow the [AgentS
 ### Directory layout
 
 ```
-agents/<ns>/skills/<skill-name>/      # owned skill: used by this namespace only
+agents/<ns>/skills/<skill-name>/      # owned skill: rule activation and preloads scoped to this namespace
   SKILL.md        # Required: YAML frontmatter + instruction body
   validate        # Optional: executable script — validates LLM output quality
   scripts/        # Optional: executable scripts the skill references
@@ -342,7 +342,7 @@ agents/<ns>/skills/<skill-name>/      # owned skill: used by this namespace only
   assets/         # Optional: templates, config files, resources
 ```
 
-Put a new skill under the namespace that owns the deliverable, even if other fields need its result. Those fields ask the specialist to do the work; they do not preload or copy its skill.
+Put a new skill under the namespace that owns the deliverable. Other namespaces can manually load its instructions by `namespace/name`, without its capabilities, resources, or validator. Work that requires the owner’s tools is still delegated to that specialist; do not copy the skill or preload it across namespaces.
 
 ### SKILL.md frontmatter
 

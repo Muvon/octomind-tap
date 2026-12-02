@@ -86,13 +86,13 @@ At most four runtime-activated capabilities per session; activating a fifth disa
 
 Discovery order, first name wins: tap `agents/<ns>/skills/` for the current session namespace, `<workdir>/.agents/skills/`, `~/.agents/skills/`, Agent Plugin skill directories, then generated skills from learning evolution.
 
-A tap skill belongs to the namespace whose directory holds it, including its variants. Top-level tap `skills/` are ignored; omit `domains:` from tap skills. List, manual load, env/workflow preload, and automatic activation all use the owner namespace. Run or delegate to the specialist for work outside it. Project and user skills still use `domains:` (or `*`) to scope automatic activation, not manual loading. Capability `domains` is independent.
+A tap skill belongs to the namespace whose directory holds it, including its variants. Top-level tap `skills/` are ignored; omit `domains:` from tap skills. Bare lookup, env/workflow preload, and automatic activation use the owner namespace. Manual `/skill` and `skill(action="list")` list tap skills from all installed agent namespaces. Use the listed `namespace/name` to manually load or forget another namespace’s skill. This loads instructions only, not capabilities, bundled resources, or validators. Run or delegate to the specialist when its tools are needed. Project and user skills still use `domains:` (or `*`) to scope automatic activation, not manual loading. Capability `domains` is independent.
 
 Activation: `OCTOMIND_SKILLS` or workflow step `skills` preloads at startup; declarative `rules:` match fresh user messages when `[skills] auto_activation` is on; `/skill <name>` (toggle; `/skill`, `/skill <page>` and `/skill <glob>` list/filter) or `skill(action="use")` loads manually. Besydr may choose from the eligible skill pool when rules abstain.
 
 A connected MCP server that advertises skills also serves them: `skill(action="list")` shows them as `server:skill://…` references and `use` loads one only after the user approves a prompt, so an unattended run cannot load one. Supporting files need `use` plus `resource` and the returned `manifest`. They are never auto-activated.
 
-The parser reads `name`, `description`, `compatibility`, `license`, `allowed-tools`, `capabilities`, `domains`, and `rules`; other keys are ignored, and a skill missing `name` or `description` is skipped. On activation, files under `scripts/`, `references/`, and `assets/` are listed with absolute paths and declared `capabilities` are enabled.
+The parser reads `name`, `description`, `compatibility`, `license`, `allowed-tools`, `capabilities`, `domains`, and `rules`; other keys are ignored, and a skill missing `name` or `description` is skipped. On full activation, files under `scripts/`, `references/`, and `assets/` are listed with absolute paths and declared `capabilities` are enabled.
 
 ### Agent Plugins
 

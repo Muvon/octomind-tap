@@ -35,7 +35,7 @@ Work in the current directory when it is a tap (it has `agents/` or `capabilitie
 
 1. Read the repo's AGENTS.md and look at two or three existing entities of the same kind before writing.
 2. Changing capability triggers or skill `semantic()` phrases changes the embedding corpus. Rebuild and evaluate it; a new model release takes effect only once `MODEL_REVISION` in octomind names the new hub commit and the calibrated thresholds ship with it.
-3. Reuse before creating: check `capabilities/` for an existing capability or provider before adding one, and `agents/*/skills/` before writing a skill, since a skill name exists once in the tap. Reuse a procedure within its namespace; delegate the work if a different namespace owns it.
+3. Reuse before creating: check `capabilities/` for an existing capability or provider before adding one, and `agents/*/skills/` before writing a skill, since a skill name exists once in the tap. Keep the procedure in its owner namespace. Manual `namespace/name` loading can borrow its text; delegate work that needs the owner’s tools.
 4. Write the smallest correct change, then run the checks below for everything you touched and fix every failure before reporting.
 
 ### Checks
@@ -60,7 +60,7 @@ bin/load                           resolves capabilities into the merged manifes
 scripts/                           lint, validation, symlink setup, MCP pin management
 ```
 
-The agents are the directories under `agents/`, one per field of work. A new subject or format for an existing field is a skill under that namespace; when another field needs the result, delegate the work to the specialist rather than sharing the skill. A new agent is added only for a new field of work, named by what it owns. A variant `agents/<ns>/<variant>.toml` (tag `<ns>:<variant>`) is the exception, for a private tap: make one only when a skill cannot do the job, because the agent needs its own system prompt and identity, capability set, model, or safety rules. The community tap's lint rejects variants (`AGENT_VARIANT`). Tapping or clicking a native app or a web page belongs to `operator`, writing or changing source to `developer`.
+The agents are the directories under `agents/`, one per field of work. A new subject or format for an existing field is a skill under that namespace; another field can manually borrow its instructions without changing its ownership, or delegate if the owner’s tools are needed. A new agent is added only for a new field of work, named by what it owns. A variant `agents/<ns>/<variant>.toml` (tag `<ns>:<variant>`) is the exception, for a private tap: make one only when a skill cannot do the job, because the agent needs its own system prompt and identity, capability set, model, or safety rules. The community tap's lint rejects variants (`AGENT_VARIANT`). Tapping or clicking a native app or a web page belongs to `operator`, writing or changing source to `developer`.
 
 ### Capabilities
 
