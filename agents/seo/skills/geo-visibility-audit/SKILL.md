@@ -81,6 +81,8 @@ House method: rank by decision importance, evidenced demand, affected scope, con
 
 Keep three ledgers: (1) search performance by named report, period and dimension, without adding overlapping views; (2) answer availability, mentions, recommendations and owned citations with counts, known denominators and coverage; (3) attributable visits and defined activations within a specified window, separated from sampled prompts. Use the local definitions and missing-data rules in `reference/audit-contract.md`, not vendor metrics with similar names.
 
+If the decision is whether a rollout increased referrals, use first-party engine-specific landing sessions and an untreated comparison. Sampled citations cannot answer that question, and raw referral growth can reflect platform growth (Watanabe and Nakayashiki, arXiv:2606.04362, §§5–6). Report a capture retest and a traffic experiment separately when both are requested.
+
 ## Examples
 
 - A provider search finds a Reddit thread. That is a candidate source to inspect, not proof that ChatGPT cited it.
