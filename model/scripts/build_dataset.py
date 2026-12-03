@@ -1285,7 +1285,8 @@ def main() -> int:
             # already structured to be self-contained.
             if label not in ("_oos",) and args.multi_turn_ratio > 0:
                 multi_turn_extras: set[str] = set()
-                for s in surfaces:
+                # The seeded RNG must see the same surfaces across Python hash seeds.
+                for s in sorted(surfaces):
                     mt = maybe_multi_turn(s, rng, args.multi_turn_ratio)
                     if mt is not None:
                         multi_turn_extras.add(mt)
@@ -1299,7 +1300,7 @@ def main() -> int:
             # already chat-shaped and not template-expanded).
             if label != "_oos" and args.typo_ratio > 0:
                 typo_extras: set[str] = set()
-                for s in surfaces:
+                for s in sorted(surfaces):
                     if rng.random() >= args.typo_ratio:
                         continue
                     typoed = realistic_typo(s, rng)

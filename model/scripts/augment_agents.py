@@ -172,13 +172,14 @@ def main() -> int:
         return 1
 
     roster = load_agents(args.repo)
-    agents = roster
+    # `plain` is a prompt baseline, not a target with routing training labels.
+    agents = [agent for agent in roster if agent["tag"] != "plain"]
 
     if args.only:
         allow = {x.strip() for x in args.only.split(",") if x.strip()}
-        agents = [a for a in roster if a["tag"] in allow]
+        agents = [a for a in agents if a["tag"] in allow]
         if len(agents) != len(allow):
-            raise SystemExit(f"--only names no agent: {sorted(allow - {a['tag'] for a in agents})}")
+            raise SystemExit(f"--only names ineligible routing targets: {sorted(allow - {a['tag'] for a in agents})}")
 
     done: set[tuple[str, str, str]] = set()
     if args.out.exists():

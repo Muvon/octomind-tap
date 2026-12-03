@@ -147,7 +147,7 @@ eval:
   # carries; both written by the dataset scripts.
   agents_path: data/raw_agents.jsonl
   agent_briefs_path: data/agent_briefs.jsonl
-  # Mirror octomind/src/mcp/orchestration/tap_route.rs ROUTE_THRESHOLD /
-  # ROUTE_MARGIN. Re-calibrate with calibrate_cpus.py after every retrain.
+  # Header-only comparison point for eval_route.py, not the runtime cascade.
+  # Check the cascade on held-out briefs with eval_route_cascade.py.
   route_threshold: 0.66
   route_margin: 0.05

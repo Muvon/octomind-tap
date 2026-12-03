@@ -32,7 +32,7 @@ The cross-encoder reranker is intentionally not trained or shipped: at the curre
 
 ## Mental model
 
-The three decisions have the same shape: rank the candidates by cosine, accept the winner only if it clears an absolute threshold and beats the runner-up by a margin, otherwise abstain. For capabilities the score is the mean of the top-3 trigger cosines; for skills it is the best cosine to a `semantic(phrase, threshold)` phrase, with the threshold of that rule; for agents it is the cosine to the agent text. The model, the corpus, and the constants are one system: retraining moves the cosine scale, so the constants must be recalibrated on the graph the runtime loads and shipped together with the weights.
+The three decisions have the same shape: rank the candidates by cosine, accept the winner only if it clears an absolute threshold and beats the runner-up by a margin, otherwise abstain. For capabilities the score is the mean of the top-3 trigger cosines; for skills it is the best cosine to a `semantic(phrase, threshold)` phrase, with the threshold of that rule; for automatic agent matching it is first the cosine to reachable agent headers (0.70 floor, 0.08 lead), then on abstention a 30/70 blend of header and best owned-skill metadata cosine (header alone without skills). The fallback requires a reachable winner at 0.62 or higher with a 0.06 lead over the whole catalog. The model, the corpus, and the constants are one system: retraining moves the cosine scale, so the constants must be recalibrated on the graph the runtime loads and shipped together with the weights.
 
 The fine-tune is a nudge with two phases. First 105 steps over the four capability and agent files in turn (capability pairs and triplets, agent pairs and triplets), then 105 steps over the agent files and the skill pairs (`skill_brief_pairs.jsonl`: a task brief against one `semantic()` phrase of the skill that holds its procedure): capability batches past about 50 start to cost accuracy on real prompts, while routing batches keep improving routing. The agent files use batches of 33, one text per agent, because each batch admits an agent text once. `bin/train` then sweeps a blend of the fine-tuned and base weights (WiSE-FT soup) and keeps the fine-tune or blend with the highest sum of capability gate accuracy, routing handoff rate and skill right-rate.
 
@@ -89,10 +89,11 @@ uv run python scripts/eval_runtime_gate.py --model checkpoints/<run>/onnx   # oc
 
 - `octomind/src/mcp/runtime/capability.rs` — `AUTO_ACTIVATE_THRESHOLD`, `AUTO_ACTIVATE_MARGIN`
 - `octomind/src/mcp/runtime/skill.rs` — `SEMANTIC_DEFAULT_THRESHOLD`, `SEMANTIC_MARGIN`
-- `octomind/src/mcp/orchestration/tap_route.rs` — `ROUTE_THRESHOLD`, `ROUTE_MARGIN`
-- `model/configs/default.yaml` — `eval.runtime_threshold`, `eval.runtime_margin`, `eval.route_threshold`, `eval.route_margin` (the publish gate and `eval_route.py` score at these)
+- `model/configs/default.yaml` — `eval.runtime_threshold`, `eval.runtime_margin` (publish gate); `eval.route_threshold`, `eval.route_margin` are the header-only baseline, not the runtime cascade.
 
-The model published 2026-11-28 runs at 0.68 / 0.05 for capabilities and 0.66 / 0.05 for routing, measured on x86 with VNNI. A graph can score the same text differently per CPU kind: the one shipped 2026-09 quantized activations per batch and was up to 0.08 apart between ARM and x86. The per-CPU dumps are the check that this has not come back, so add the ARM dump before changing these constants.
+Automatic routing now uses the `HEADER_*` and `RESCUE_*` constants in `octomind/src/mcp/orchestration/tap_route.rs`. `calibrate_cpus.py` reports only the header baseline for routing. Test the cascade at a fixed point on held-out briefs and runtime fixtures with `eval_route_cascade.py` before changing those constants.
+
+The 2026-11-28 revision was measured at 0.68 / 0.05 for capabilities and at the historical 0.66 / 0.05 header-only baseline for routing on x86 with VNNI. A graph can score the same text differently per CPU kind: the one shipped 2026-09 quantized activations per batch and was up to 0.08 apart between ARM and x86. The per-CPU dumps are the check that this has not come back, so add the ARM dump before changing these constants.
 
 ### Publishing
 
@@ -120,7 +121,7 @@ Build the incumbent from a local copy whose hashes match the hub, not from a fre
 Octolib serves a repo already in its cache without asking the hub whether it changed, and octomind asserts the loaded revision equals its pin. So a published graph reaches nobody until `MODEL_REVISION` in `octomind/src/embeddings/mod.rs` names the new commit, and an old build on a fresh machine must not pick up new weights under old thresholds. After the upload, one octomind commit carries:
 
 1. `MODEL_REVISION` → the full 40-character sha of the new hub main (`curl -s https://huggingface.co/api/models/muvon/octomind-embed/revision/main`).
-2. The recalibrated constants from `calibrate_cpus.py` — capability, skill, and `ROUTE_*`, mirrored in `model/configs/default.yaml`.
+2. The recalibrated capability and skill constants, and any cascade changes validated separately. Mirror the capability gate in `model/configs/default.yaml`.
 3. Nothing else, so the release notes say what changed.
 
 Then verify the artifact that landed is the one that was gated: the `onnx/model_quantized.onnx` LFS oid on the hub must equal `sha256sum` of the checkpoint file. A mismatch means the upload pushed a different export.
@@ -167,7 +168,7 @@ Publishing and forgetting `--write-baseline` leaves the next publish gating agai
 - [ ] Trigger, semantic-phrase or agent-description change → full rebuild with `--llm --resume`, not `--skip-build`?
 - [ ] Training run inside tmux or nohup?
 - [ ] Winner evaluated on holdout, `eval_real`, `eval_route.py` and `eval_skills.py` (eval briefs and `--real`); ONNX graphs exported and the small one scored?
-- [ ] Thresholds calibrated over dumps from every CPU kind and copied into `capability.rs`, `skill.rs`, `tap_route.rs`, and `configs/default.yaml`?
+- [ ] Capability and skill settings calibrated across CPUs, and routing cascade checked separately on the same graphs?
 - [ ] `eval_runtime_gate.py` reports PASS for octomind's fixtures?
 - [ ] Gate run against the incumbent rescored on the current corpus, with `eval_baselines.json` and `baseline/` rewritten and committed?
 - [ ] `bin/publish` passed the gate without `--force` on both the fp32 and the int8 graph?

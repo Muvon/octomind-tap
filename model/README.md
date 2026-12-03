@@ -13,12 +13,12 @@ Fine-tune one small ONNX bi-encoder that octomind uses for three decisions:
   agent and loads the best one when it clears that rule's threshold and
   leads the runner-up by a margin.
 - **Agent routing**: which agent should take a delegated task.
-  `octomind/src/mcp/orchestration/tap_route.rs` scores the task brief
-  against each reachable agent's "`<title>. <description>`" text and
-  hands the task over under the same threshold-plus-margin rule, with
-  its own constants. The tap has 34 base agents; the specialties inside a
-  field are skills, so the model's second job after capability activation
-  is to send a user message to the right skill's phrase.
+  `octomind/src/mcp/orchestration/tap_route.rs` first scores reachable
+  agent headers (`<title>. <description>`) at 0.70 with a 0.08 lead. On
+  abstention it scores every catalog agent with 30% header cosine and
+  70% best owned-skill title/description cosine (header alone if no
+  skills). A reachable winner needs 0.62 and a 0.06 lead over everyone,
+  including unreachable agents; otherwise no automatic handoff starts.
 
 The model:
 
@@ -29,8 +29,9 @@ The model:
   tokens of a text.
 - On revision `109d5de0`, capability and agent routing were measured on x86
   with VNNI (2026-11-28); skill activation was measured after namespace
-  isolation on Apple Silicon (2026-12-02). Runtime threshold / margin:
-  0.68 / 0.05 for capabilities and skills, 0.66 / 0.05 for routing.
+  isolation on Apple Silicon (2026-12-02). The scores below used 0.68 /
+  0.05 for capabilities and skills and the earlier header-only routing
+  baseline (0.66 / 0.05).
 
   | | Result |
   | --- | --- |
@@ -331,7 +332,7 @@ publish gate; whatever is in it becomes part of the regression test.
 
 ### Routing eval
 
-`scripts/eval_route.py` ranks every eval-split brief against the texts of all
+For the header-only baseline, `scripts/eval_route.py` ranks every eval-split brief against the texts of all
 33 routable agents, as a caller that reaches every agent sees them, and reports three
 numbers at the configured `eval.route_threshold` / `route_margin`:
 
@@ -341,6 +342,12 @@ numbers at the configured `eval.route_threshold` / `route_margin`:
 
 It also prints the point with the best handoff whose `wrong` stays under
 0.02, and the numbers per brief style.
+
+For the two-stage scorer, `scripts/eval_route_cascade.py` checks both the
+global pool and the pools from `# Uses:`. It can calibrate on one half of
+the brief families, then evaluate on the other half, an independent
+challenge, and the runtime fixtures. Use `--apply` with `--apply-index`
+to reuse a recorded operating point without refitting.
 
 ### Skill eval
 
@@ -401,7 +408,12 @@ weights:
 | Decision | octomind constants | Mirror in `configs/default.yaml` |
 | -------- | ------------------ | -------------------------------- |
 | capability activation | `capability.rs` `AUTO_ACTIVATE_THRESHOLD` / `AUTO_ACTIVATE_MARGIN`, `skill.rs` `SEMANTIC_DEFAULT_THRESHOLD` / `SEMANTIC_MARGIN` | `eval.runtime_threshold` / `runtime_margin` |
-| agent routing | `tap_route.rs` `ROUTE_THRESHOLD` / `ROUTE_MARGIN` | `eval.route_threshold` / `route_margin` |
+| agent routing | `tap_route.rs`: `HEADER_THRESHOLD` / `HEADER_MARGIN`, `RESCUE_THRESHOLD` / `RESCUE_MARGIN` | none; `eval.route_threshold` / `route_margin` are the header-only baseline |
+
+`calibrate_cpus.py` still calibrates the header-only diagnostic, not the
+routing cascade. Re-evaluate the cascade on held-out briefs and fixtures
+with `scripts/eval_route_cascade.py` on each CPU kind before changing its
+constants. Use a fixed point on the holdout; do not refit there.
 
 Every base has its own cosine scale, so the operating point moves with
 each retrain. Calibrate against `onnx/model_quantized.onnx`, because
@@ -428,10 +440,12 @@ check that this has not come back.
 
    For each decision it prints the point with the best accuracy on the
    worst machine, among the points that keep false activations under
-   the cap on every machine (capability `null_fpr` 0.03; routing wrong
-   handoffs 0.02).
+   the cap on every machine (capability `null_fpr` 0.03; header-only
+   routing wrong handoffs 0.02).
 
-3. Copy the constants into octomind and `configs/default.yaml`, then
+3. Copy the capability and skill constants into Octomind and mirror the
+   capability settings in `configs/default.yaml`. Check the cascade
+   separately as above, then
    check octomind's test fixtures against the new graph without a Rust
    build, on each CPU kind:
 

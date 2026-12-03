@@ -77,7 +77,7 @@ Every event carries `session_id`, `role`, `workdir`, `project`, `messages` (new 
 | `subagent.start` | before a subagent; `prompt` | `inherit` (a `note` is dropped) |
 | `command` | user ran a slash command the plugin declared | `output`; no `note`, no `plan` |
 | `status` | `/info` asks | `rows`; no `note`, no `plan` |
-| `judge` | Octomind asks for a judgement; `purpose` is `skills`, `capabilities`, `taps` or `compression` | `judgements`; only `usage`, `report`, `notice` besides |
+| `judge` | Octomind asks for a judgement; `purpose` is `skills`, `capabilities` or `compression` | `judgements`; only `usage`, `report`, `notice` besides |
 | `session.end` | session ends; `reason` | only `usage`, `report`, `notice` |
 
 `compact.after` and `subagent.end` are notifications: no answer, no effects. An effect an event does not allow is dropped and only the debug log says so; the rest of the answer counts.

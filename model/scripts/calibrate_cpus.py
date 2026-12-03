@@ -7,7 +7,7 @@ the lowest one across dumps.
 
   capability gate   octomind capability.rs AUTO_ACTIVATE_THRESHOLD / _MARGIN
                     (and skill.rs SEMANTIC_DEFAULT_THRESHOLD / SEMANTIC_MARGIN)
-  route gate        octomind tap_route.rs ROUTE_THRESHOLD / ROUTE_MARGIN
+  route gate        header-only diagnostic, not the runtime cascade
 
   uv run python scripts/calibrate_cpus.py scores/arm64.json scores/x86-sse.json scores/x86-vnni.json
 """

@@ -1,10 +1,11 @@
-"""Routing eval: does a task brief reach its agent under the runtime's rule?
+"""Routing eval: compare against the earlier header-only gate.
 
-Mirrors octomind/src/mcp/orchestration/tap_route.rs: the brief and each
-agent's "<title>. <description>" are embedded, agents are ranked by cosine,
-and the best one gets the task iff
+The brief and each agent's "<title>. <description>" are embedded, agents
+are ranked by cosine, and the best one gets the task iff
 
-  top1 >= ROUTE_THRESHOLD  and  top1 - top2 >= ROUTE_MARGIN
+  top1 >= eval.route_threshold  and  top1 - top2 >= eval.route_margin
+
+Use eval_route_cascade.py for the runtime's two-stage scorer.
 
 Every eval-split brief (`data/agent_briefs.jsonl`) is ranked against all base
 agents, as a caller that reaches every one of them sees them. Three numbers:
