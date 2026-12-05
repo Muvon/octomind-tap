@@ -11,6 +11,8 @@ rules:
   - match((?i)standard deduction)
   - match((?i)(isa|personal) allowance)
   - match((?i)1099-(nec|k|misc))
+  - semantic(what is the maximum I can contribute to my 401k this year)
+  - semantic(look up the current tax year allowances and thresholds)
 ---
 
 ## Overview

@@ -12,6 +12,8 @@ rules:
   - match((?im)\b(write|draft|build|plan|produce|design|create|suggest|put together)\b.{0,50}\b(cold\s+(email|outreach)|dms?|dm\s+templates|outreach\s+(kit|messages?)|testimonials?|social\s+proof|referral\s+loop|launch\s+(calendar|checklist))\b) match((?i)\b(no|zero)\s+(marketing\s+)?(customers|users|budget|testimonials|case\s+studies|audience|followers)\b|\bzero-user\b|\bwithout\s+paying\b|\bfree\s+channels\b|\bno-budget\b|\$0\b|\bbeta\b.{0,40}\b(users|testers)\b|\bpre-launch\b|\bpilot\s+users\b|\btry\s+my\s+beta\b)
   - match((?i)\b(first)\s+(\d+\s+)?(signups|users|testimonials|pilot users|customers)\b.{0,60}\b(without\s+paying|for\s+free)\b)
   - match((?i)\b(content-led|waitlist)\b.{0,60}\b(plan|signups|growth)\b.{0,60}\b(tutorials|threads|waitlist)\b|\bpre-launch\s+calendar\b)
+  - semantic(prepare us to post on Show HN and plan launch week)
+  - semantic(get our first users without paying for ads)
 ---
 
 ## Overview

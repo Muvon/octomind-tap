@@ -12,6 +12,7 @@ rules:
   - match((?i)can i take .* with .*)
   - match((?i)\b(drug|medication|medicine|supplement|herbal)s?\s+interactions?\b)
   - match((?i)\binteract\w*\b.{0,40}\b(drug|medication|medicine|pill|supplement|alcohol|grapefruit)s?\b)
+  - semantic(can I drink alcohol or eat grapefruit with this pill)
 ---
 
 ## Overview

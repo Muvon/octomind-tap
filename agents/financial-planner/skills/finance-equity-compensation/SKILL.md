@@ -13,6 +13,8 @@ rules:
   - content(83(b))
   - match((?i)stock options?)
   - match((?i)(restricted stock|equity compensation|exercise.{0,20}options))
+  - semantic(should I exercise my options now or wait)
+  - semantic(I got RSUs from my employer, what do I owe in taxes)
 ---
 
 ## Overview

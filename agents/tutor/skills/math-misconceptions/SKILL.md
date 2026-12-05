@@ -6,6 +6,8 @@ license: Apache-2.0
 rules:
   - match((?i)\b(keeps?|always)\b[^.!?\n]{0,30}\b(mix(es)? up|gets? wrong|confus\w*)\b[^.!?\n]{0,30}\b(fractions?|negatives?|signs?|variables?|exponents?|limits?)\b)
   - match((?i)\b(math|algebra|fractions?|statistics|calculus)\b[^.!?\n]{0,40}\b(misconception|confus\w*)\b)
+  - semantic(why do I always get negative numbers and signs wrong)
+  - semantic(explain why this common math rule is wrong with an example)
 ---
 
 ## Overview

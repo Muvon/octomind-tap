@@ -9,6 +9,8 @@ rules:
   - match((?i)\b(retrieval practice|spaced repetition|interleaving|active recall|learning styles?)\b)
   - match((?i)\b(flashcards?|anki)\b)
   - match((?i)\b(won'?t|doesn'?t|will not|can'?t)\s+(stick|remember|retain)\b)
+  - semantic(how can I study more effectively for my exams)
+  - semantic(what is the best way to memorize a lot of material)
 ---
 
 ## Overview

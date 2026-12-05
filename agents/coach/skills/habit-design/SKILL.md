@@ -10,6 +10,8 @@ rules:
   - match((?i)\b(cue|craving|response|reward)\b.{0,40}\b(cue|craving|response|reward)\b)
   - match((?i)\b(lapse|relapse|restart|streak)\b.{0,30}\b(recovery|plan|protocol|broke|collapsed)\b|\b(bad habit|bites? (her|his|my) nails|stress-?eat\w*)\b)
   - match((?i)\bhabits?\b.{0,80}\b(design|plan|protocol|cue|tiny|restart|recover\w*|replace\w*|streak|lapse|relapse|stick\w*|redesign)\b|\b(design|build|create|write|produce)\b.{0,30}\bhabits?\b)
+  - semantic(how do I make a new daily habit stick)
+  - semantic(I keep failing to stick to a new habit, how do I make it automatic)
 ---
 
 ## Overview

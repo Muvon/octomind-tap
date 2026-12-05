@@ -15,6 +15,7 @@ rules:
   - content(FMLA)
   - content(disability form)
   - match((?i)(write|draft|fill).*(letter|form).*(doctor|insurance|denial|leave))
+  - semantic(help me fill out the forms for medical leave)
 ---
 
 ## Overview

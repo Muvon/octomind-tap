@@ -9,6 +9,7 @@ rules:
   - match((?i)\b(rules|moderation|automod|code of conduct|ban|timeout|appeals?)\b[^.!?\n]{0,40}\b(discord|server|community|forum)\b)
   - match((?i)\b(tune|tuning|configure|adjust|tighten|update|revise)\b[^.!?\n]{0,25}\bautomod\b|\bautomod\s+(rules?|filters?|settings?|config\w*)\b)
   - match((?i)\b(verification level|automod\b[^.!?\n]{0,30}\blimits?)\b)
+  - semantic(tighten our automod filters after a spam wave)
 ---
 
 ## Overview

@@ -11,6 +11,9 @@ rules:
   - match((?i)\b(compa[- ]?ratio|range\s+penetration|offer\s+(letter\s+)?(math|package|comp\w*)|total\s+(comp|compensation))\b)
   - match((?i)\bflsa\b.{0,30}\bexempt\w*\b)
   - match((?i)\bsalary\s+range\b.{0,40}\b(posting|job\s+ad|job\s+description)\b)
+  - semantic(build salary bands and job levels for our company)
+  - semantic(work out the pay range and offer numbers for this role)
+  - semantic(do our pay ranges meet the state pay transparency law)
 ---
 
 ## Overview

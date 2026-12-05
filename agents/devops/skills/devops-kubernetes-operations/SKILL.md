@@ -10,6 +10,8 @@ rules:
   - match((?i)\b(kubernetes|k8s|k3s|eks|gke|aks)\b.{0,60}\b(deploy\w*|cluster|pods?|manifests?|rbac|autoscal\w+|hpa|upgrade|rollout|namespace)\b)
   - match((?i)\b(crashloopbackoff|imagepullbackoff|oomkilled|pending\s+pods?|evicted)\b)
   - semantic(my pods keep restarting in the cluster)
+  - semantic(deploy this service to our cluster with a Helm chart)
+  - semantic(why is my deployment stuck and not rolling out)
 ---
 
 ## Overview

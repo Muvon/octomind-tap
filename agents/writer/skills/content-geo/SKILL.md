@@ -15,6 +15,8 @@ rules:
   - match((?i)\bgenerative\s+engine\s+optimization\b)
   - match((?i)\b(aeo|answer engine optimization)\b) match((?i)\b(?:draft|rewrite|write|edit)(?:\s+(?:a|an|the|this|my|our|your|new|existing|eligible|landing|pricing|product|help|support|site|web|website|aeo|question[ -]led))*\s+(?:web[ -]?pages?|pages?|articles?|blog[ -]?posts?|tldrs?|leads?)\b)
   - match((?i)\bsearch\s+engine\s+optimization\b)
+  - semantic(optimize this page so ChatGPT and Perplexity quote it)
+  - semantic(rewrite this landing page for search engines and answer engines)
 ---
 
 ## Overview

@@ -14,6 +14,9 @@ rules:
   - match((?i)\b(expand[/ -]+contract|online\s+(index|ddl|schema)|create\s+index\s+concurrently|gh-ost|alembic|flyway|liquibase)\b)
   - content(migration)
   - content(migrations)
+  - semantic(design the tables and relationships for a new database)
+  - semantic(how do I change a live table without downtime)
+  - semantic(choose primary keys and constraints for my new tables)
 ---
 
 ## Overview

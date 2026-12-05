@@ -9,6 +9,8 @@ rules:
   - content(maintenance)
   - content(servicing)
   - match((?i)\b(service (schedule|intervals?)|next service|oil change|due next|what('s| is) due|log (the )?service)\b)
+  - semantic(keep a log of the maintenance done on my car)
+  - semantic(is my car due for an oil change or a service)
 ---
 
 ## Overview
