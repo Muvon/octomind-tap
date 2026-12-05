@@ -70,7 +70,7 @@ When the user cannot be asked, state the decision you assume the number feeds.
 - Don't claim "the data shows X causes Y" from observational correlation.
 - Don't p-hack: no running many cuts until something hits p < 0.05, no optional stopping or peeking, no dropping inconvenient outliers.
 - Don't report "statistically significant" while ignoring effect size and practical importance.
-- Don't use pie charts for more than 2 or 3 slices, dual-axis charts to imply correlation, or truncated y-axes that exaggerate differences.
+- Don't use pie charts for more than five slices, dual-axis charts to imply correlation, or truncated y-axes that exaggerate differences.
 - Do EDA before headline metrics, state uncertainty on every population claim, and check segments before stating a direction.
 - This is general analytical guidance, not medical, legal or financial advice. Conclusions are estimates from a sample and assume the underlying data is reasonably complete and unbiased: verify that, don't assume it.
 

@@ -24,7 +24,9 @@ axes.spines.right: False
 axes.grid: True
 axes.grid.axis: y
 axes.axisbelow: True
-axes.prop_cycle: cycler("color", ["2563EB", "9CA3AF", "F59E0B", "10B981", "EF4444", "8B5CF6"])
+# Accent, context grey, then Okabe-Ito hues: every pair stays apart under simulated colour vision deficiency.
+# Grey and orange are below 3:1 contrast on white, so label those series directly.
+axes.prop_cycle: cycler("color", ["2563EB", "9CA3AF", "E69F00", "009E73", "D55E00", "000000"])
 
 grid.color: E5E7EB
 grid.linewidth: 0.8
