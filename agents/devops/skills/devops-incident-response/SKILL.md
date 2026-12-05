@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Uses an error-tracking service, kubectl, docker and git history when available; otherwise names the missing signal."
 capabilities: versioning error-tracking docker kubernetes
 rules:
-  - match((?i)\b(post[\s-]?mortems?|blameless|sev[\s-]?[1-4]|(classify|assign|declare)\w*\s+(a\s+)?severity|blast\s+radius|incident\s+(response|command|commander|timeline|review|report|assessment)|active\s+incident|live\s+incident|resolved\s+incident|on[\s-]?call)\b)
+  - match((?i)\b(post[\s-]?mortems?|blameless|sev[\s-]?[1-4]|(classify|assign|declare)\w*\s+(a\s+)?severity|incident\s+(response|command|commander|timeline|review|report|assessment)|active\s+incident|live\s+incident|resolved\s+incident|on[\s-]?call)\b)
   - match((?i)\b(production|prod)\s+(is\s+)?(down|broken|outage|erroring|failing)\b|\boutage\b.{0,30}\b(users?|customers?|production|prod)\b)
   - match((?i)\b(errors?|5xx|500s|502s?|latency|p99)\b.{0,40}\b(spik\w+|surg\w+|jump\w+|regress\w+|elevated|throwing|rose|went\s+from)\b|\b(spike|surge)\s+in\s+(errors?|5xx|500s|latency))
   - match((?i)\b(alert|alerts|pager|pagerduty|sentry)\b.{0,60}\b(fired|firing|paged|triage|what\s+do\s+i\s+do|lit\s+up|shows)\b)

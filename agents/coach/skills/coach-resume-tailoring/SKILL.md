@@ -11,7 +11,6 @@ rules:
   - match((?i)\b(apply|address|resolve)\w*\b.{0,40}\bfindings\b|\baudit findings\b)
   - match((?i)\badapt\w*\b.{0,30}\b(conventions?|format)\b|\bwrite\b.{0,20}\bcover letter\b)
   - semantic(fit my resume to this job posting and write the cover letter, 0.74)
-  - semantic(apply the audit findings to my tailored resume, 0.72)
   - semantic(tailor my master resume to this job description and map the keywords)
   - semantic(list the gaps between my resume and what the posting asks for)
 ---

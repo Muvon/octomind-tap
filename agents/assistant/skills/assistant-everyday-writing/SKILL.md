@@ -5,11 +5,11 @@ description: "Draft emails and other messages people send: complaint letters, ap
 license: Apache-2.0
 compatibility: "Requires write access to the working directory for saved drafts."
 rules:
-  - match((?i)\b(write|draft|compose|word|phrase|rewrite|tighten|shorten|polish|reply to|tell|ask|request)\b.{0,70}\b(emails?|e-mails?|messages?|letters?|notes?|texts?|announcements?|invitations?|requests?)\b.{0,70}\b(to|for)\b.{0,40}\b(my|the|a|our|their|his|her|boss|landlord|school|neighbou?rs?|team|roommate|sister|brother|mom|dad|insurer)\b)
-  - match((?i)\b(complaint|refund|appeal|dispute|repair request|hard (conversation|message)|difficult (conversation|message))\b.{0,40}\b(letter|email|message|note)?\b|\b(write|draft)\b.{0,20}\b(a )?(complaint|appeal)\b)
-  - match((?i)\b(write|draft)\b.{0,25}\b(a )?(toast|eulogy|farewell speech|retirement speech|wedding speech|thank[- ]you note|condolence)\b)
-  - match((?i)\b(make|tighten|soften|shorten|rewrite|trim)\b.{0,30}\b(this|my|the|an)\b.{0,25}\b(email|message|draft|reply|note|letter)\b)
-  - match((?i)\b(can you )?(write|draft)\b.{0,40}\b(something|message|note)\b.{0,30}\b(kind|polite|warm|firm|clear|honest)\b)
+  - match((?i)\b(write|draft|compose|word|phrase|rewrite|tighten|shorten|polish|reply\s+to)\s+(me\s+)?(\w+\s+){0,4}(emails?|e-mails?|messages?|letters?|notes?|texts?|announcements?|invitations?)\b[^.!?\n]{0,70}\b(to|for)\s+(my|the|our|their|his|her|a)\b)
+  - match((?i)\b(complaint|refund|appeal|dispute|repair request|hard (conversation|message)|difficult (conversation|message))\s+(letter|email|message|note)\b|\b(write|draft)\b[^.!?\n]{0,20}\b(a )?(complaint|appeal)\b)
+  - match((?i)\b(write|draft)\b[^.!?\n]{0,25}\b(a )?(toast|eulogy|farewell speech|retirement speech|wedding speech|thank[- ]you note|condolence)\b)
+  - match((?i)\b(make|tighten|soften|shorten|rewrite|trim)\b[^.!?\n]{0,30}\b(this|my|the|an)\b[^.!?\n]{0,25}\b(email|message|draft|reply|note|letter)\b)
+  - match((?i)\b(can you )?(write|draft)\b[^.!?\n]{0,40}\b(something|message|note)\b[^.!?\n]{0,30}\b(kind|polite|warm|firm|clear|honest)\b)
   - semantic(draft a message I can send to a landlord or a school office, 0.72)
   - semantic(help me word a firm complaint letter to a company, 0.72)
   - semantic(write a heartfelt speech for a wedding or retirement party, 0.72)

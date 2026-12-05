@@ -6,9 +6,12 @@ license: Apache-2.0
 compatibility: "Needs web search; slide decks need the slide-deck CLI. Any OS."
 capabilities: shell slides
 rules:
-  - match((?i)\b(elevator\s+pitch|pitch\s+deck|investor\s+deck)\b)
-  - match((?i)\bpricing\s+(model|tiers?|page|strategy|plans?)\b)
-  - match((?i)\b(sales\s+page|partnership\s+(proposal|pitch))\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|create|make|design|prepare|polish|tighten|outline|produce|propose|rewrite|turn|need|want)\b.{0,50}\b(elevator\s+pitch|pitch\s+deck|investor\s+deck|(short|30[- ]second|one[- ]minute|\d+[- ]second)\s+(and\s+a\s+\d+[- ]second\s+)?(elevator\s+)?pitch|pricing\s+(model|tiers?|structure|page|strategy|plans?)|sales\s+page|partnership\s+(proposal|pitch))\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(set|choose|pick|decide|optimi[sz]e|restructure|test|raise|change|propose)\b.{0,30}\b(pricing|prices?|price\s+point|tiers)\b)
+  - match((?i)\b(how\s+(much|should)\b.{0,30}\b(charge|price)|what\s+(should|to)\s+(i|we)\s+charge)\b)
+  - match((?i)\b(value\s+statements?|objection\s+map)\b|\boutcome[- ]based\b.{0,30}\b(value|statements?|pricing)\b)
+  - match((?i)\b(short\s+pitch|pitch\s+i\s+can\s+say)\b)
+  - match((?i)\b(no idea|not sure|unsure)\b.{0,20}\bwhat\s+to\s+charge\b|\bsales\s+page\b.{0,60}\b(isn'?t\s+converting|rewrite)\b)
   - semantic(how should I price my product and what tiers should I offer, 0.70)
   - semantic(write a pitch deck outline for investors with ten to twelve slides, 0.69)
   - semantic(write my elevator pitch and a sales page for this product, 0.69)

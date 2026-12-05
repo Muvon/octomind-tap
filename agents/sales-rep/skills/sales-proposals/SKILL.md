@@ -8,10 +8,11 @@ capabilities: shell documents
 rules:
   - match((?i)\b(respond to|answer|shred|pull out|extract|go through)\b.{0,40}\b(rfp|rfq|rfi|tender|solicitation)\b)
   - match((?i)\b(bid[/ -]?no[- ]?bid|go or no-go|should we (even )?bid|compliance matrix|win themes?|color[- ]team|(pink|red|gold)[- ]team|pwin)\b)
-  - match((?i)\bsecurity questionnaire\b|\b(sig lite|caiq|hecvat)\b)
+  - match((?i)\b(complete|fill\s+(in|out)|answer|respond\s+to|draft|work\s+through|prepare)\b.{0,30}\bsecurity\s+questionnaire\b|\b(sig lite|caiq|hecvat)\b)
   - match((?i)\b(past[- ]performance|section [lm]\b|evaluation (factors|criteria)|evaluators?)\b)
   - match((?i)\b(write|draft|improve|review|outline)\b.{0,25}\b(proposal (outline|section|volume|response)|executive summary|technical (approach|volume)|management volume)\b)
   - match((?i)\b(rfp|rfq|solicitation)\b.{0,40}\b(draft|response|requirements?|bid)\b)
+  - match((?i)\b(rfp|rfq|tender)\b.{0,100}\b(every\s+requirement|requirements?\s+(into|checklist)|mandatory)\b)
   - semantic(should we bid on this rfp)
   - semantic(build a compliance matrix and win themes for this tender, 0.71)
   - semantic(draft the executive summary and technical approach for our bid, 0.75)

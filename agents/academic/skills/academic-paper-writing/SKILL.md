@@ -6,13 +6,13 @@ license: Apache-2.0
 compatibility: "Needs web search and page fetch to verify citations. Pandoc, Typst and poppler-utils are needed only for Word or PDF export. macOS/Linux."
 capabilities: filesystem-write shell documents memory-read memory-write
 rules:
-  - match((?i)\b(reviewers?|referees?)\b.{0,60}\b(comments?|responses?|reply|letter|points?|objections?|reports?|resubmi\w+)\b|\b(response|reply|rebuttal)\b.{0,30}\b(to\s+)?(reviewers?|referees?)\b|\brebuttal\s+letter\b)
-  - match((?i)\b(restructure|edit|tighten|polish|proofread|imrad)\b.{0,40}\b(paper|manuscript|abstract|intro\w*|discussion|methods?|results?|draft|section)\b)
-  - match((?i)\b(my|this)\s+(intro\w*|abstract|discussion|draft|methods?)\b.{0,60}\b(mess|restructure|rewrite|tighten|clarity|clearer)\b)
-  - match((?i)\b(write|draft|suggest|rewrite|tighten|sharpen)\b.{0,30}\b(abstract|titles?)\b|\bcover\s+letter\b.{0,60}\b(editors?|journals?|submission|manuscript)\b)
-  - match((?i)\b(walk\s+me\s+through|explain|decode|translate|make\s+sense\s+of)\b.{0,20}\b(this|the)\b.{0,30}\b(paper|methods?\s+section|study|statistics|jargon)\b)
-  - match((?i)\b(paper|manuscript)s?\b.{0,40}\b(over\s+my\s+head|dense|plain[- ]language)\b|\bplain[- ]language\s+decode\b)
-  - match((?i)\b(check|verify|validate)\b.{0,20}\b(my|the)\s+(citations?|references?|reference\s+list|bibliography)\b|\bcitations?\b.{0,40}\b(fake|hallucinat\w*)\b)
+  - match((?i)\b(reviewers?|referees?)\b[^.!?\n]{0,60}\b(comments?|responses?|reply|letter|points?|objections?|reports?|resubmi\w+)\b|\b(response|reply|rebuttal)\b[^.!?\n]{0,30}\b(to\s+)?(reviewers?|referees?)\b|\brebuttal\s+letter\b)
+  - match((?i)\b(restructure|tighten|polish|proofread|edit|imrad)\s+(my|our|this|the|an?)\s+([\w-]+\s+){0,4}(paper|manuscript|abstract|intro\w*|discussion|methods?|results?|draft|section)\b)
+  - match((?i)\b(my|this)\s+(intro\w*|abstract|discussion|draft|methods?)\b[^.!?\n]{0,60}\b(mess|restructure|rewrite|tighten|clarity|clearer)\b)
+  - match((?i)\b(write|draft|suggest|rewrite|tighten|sharpen)\s+(\w+\s+){1,3}(abstract|titles?)\b|\b(write|draft|prepare)\b[^.!?\n]{0,20}\bcover\s+letter\b)
+  - match((?i)\b(walk\s+me\s+through|explain|decode|translate|make\s+sense\s+of)\b[^.!?\n]{0,20}\b(this|the)\b[^.!?\n]{0,30}\b(paper|methods?\s+section|study|statistics|jargon)\b)
+  - match((?i)\b(paper|manuscript)s?\b[^.!?\n]{0,40}\b(over\s+my\s+head|dense|plain[- ]language)\b|\bplain[- ]language\s+decode\b)
+  - match((?i)\b(check|verify|validate)\b[^.!?\n]{0,20}\b(my|the)\s+(citations?|references?|reference\s+list|bibliography)\b|\bcitations?\b[^.!?\n]{0,40}\b(fake|hallucinat\w*)\b)
   - semantic(explain this research paper to me in plain language, 0.72)
   - semantic(restructure my manuscript and tighten the abstract before submission, 0.72)
   - semantic(help me answer reviewer comments with a point by point response, 0.72)

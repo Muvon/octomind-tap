@@ -9,7 +9,7 @@ rules:
   - content(meta description)
   - content(EEAT)
   - content(E-E-A-T)
-  - match(\b(audit|review|inspect)\s+.{0,40}(content|page|article|post)\b)
+  - match(\b(audit|review|inspect)\s+[^.!?\n]{0,40}(content|page|article|post)\b)
   - match(\b(on-?page|onpage)\s+seo\b)
   - match(\b(title\s+tag|meta\s+(description|tag)|heading\s+structure)\b)
   - match(\b(search\s+intent|intent\s+match|user\s+intent)\b)

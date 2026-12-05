@@ -5,13 +5,14 @@ description: "Plans product-led and hybrid SaaS growth: activation milestones, P
 license: Apache-2.0
 compatibility: "Needs the user's funnel and cohort numbers; web search helps compare how similar products solved the same leak. Plans only. Any OS."
 rules:
-  - match((?i)\bactivation\s+(rate|milestone|metric|funnel|event)s?\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(design|define|set|track|improve|raise|diagnose|measure|fix|find|analy[sz]e)\b.{0,40}\bactivation\s+(rate|milestone|metric|funnel|event)s?\b|\b(signup-to-activation|activation)\s+rate\s+(fell|dropped|is down|dipped)\b)
   - match((?i)\b(PQLs?|product[- ]qualified\s+leads?|PLG|product[- ]led\s+growth)\b)
   - match((?i)\bgrowth\s+(loops?|plans?|experiments?|backlog|strategy|ideas)\b|\b(experiment|test)\s+(backlog|ideas)\b)
-  - match((?i)\b(NRR|net revenue retention|CAC payback)\b|\bICE\b.{0,40}\b(scor\w+|rank\w*|backlog)\b|\b(scor\w+|rank\w*)\b.{0,40}\bICE\b)
-  - match((?i)\b(trial-to-paid|free[- ]trial|trial)\b.{0,40}\bconver\w*|\b(where|why)\b.{0,40}\b(people|users)\s+drop\s+off\b)
+  - match((?i)\b(NRR|net revenue retention)\b|\bICE\b.{0,40}\b(scor\w+|rank\w*|backlog)\b|\b(scor\w+|rank\w*)\b.{0,40}\bICE\b|\b(calculate|improve|model|fix|reduce)\b.{0,20}\bCAC\s+payback\b)
+  - match((?i)\b(trial-to-paid|trial)\b.{0,40}\bconver\w*|\b(where|why)\b.{0,40}\b(people|users)\s+drop\s+off\b)
   - match((?i)\bpredicts?\b.{0,40}\b(conversion|retention|churn)\b|\b(pricing[- ]page|upgrade path)\b.{0,40}\b(tests?|conversion)\b)
   - match((?i)\bchurn\w*\b.{0,80}\b(win-?back|expansion|plan)\b)
+  - match((?i)\b(review|advocacy)\s+(and\s+advocacy\s+)?program\b)
   - semantic(define the activation milestone and score product qualified leads, 0.70)
   - semantic(rank growth experiments by impact and ease for our product, 0.72)
   - semantic(explain our churn and expansion numbers and what to do about them)

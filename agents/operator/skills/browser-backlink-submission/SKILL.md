@@ -5,8 +5,8 @@ description: "Submit backlinks via a headless browser: directory forms, email ve
 license: Apache-2.0
 compatibility: "Requires a headless browser and file writing. Assumes a prospect list already qualified for safety and topical fit."
 rules:
-  - match((?i)\b(submit|post|add|list)\w*\b.{0,50}\b(backlinks?|directories|directory\s+listings?)\b)
-  - match((?i)\b(backlinks?|directories)\b.{0,50}\b(submission|prospect\s+list)\b)
+  - match((?i)\b(submit|post|add|list)\w*\b[^.!?\n]{0,50}\b(backlinks?|directories|directory\s+listings?)\b)
+  - match((?i)\b(backlinks?|directories)\b[^.!?\n]{0,50}\b(submission|prospect\s+list)\b)
   - match((?i)\bsubmit\s+(our\s+|the\s+)?(site|product|startup|tool|app|business|company)\s+to\b)
   - match((?i)\bdirectory\s+submission\b)
   - match((?i)\bsubmit\s+to\s+(\d+\s+)?directories\b)

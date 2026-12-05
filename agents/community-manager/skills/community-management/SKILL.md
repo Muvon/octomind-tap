@@ -6,14 +6,14 @@ license: Apache-2.0
 compatibility: "Reads live server activity through a connected Discord server when one is available; otherwise works from exports the user supplies."
 capabilities: messaging-discord memory-read memory-write variety
 rules:
-  - match((?i)\b(live|existing|connected|our)\b.{0,60}\b(discord|server|community)\b.{0,200}\b(audit|health|incident|raid|moderation review|automod|onboarding|churn|retention|lurkers?|metrics|ritual|playbook|code of conduct|rule changes?|announcement)\b)
-  - match((?i)\b(audit|review|tune|tuning)\b.{0,60}\b(live|connected)\b.{0,40}\b(discord|server|community)\b)
-  - match((?i)\b(recruit\w*|onboard\w*)\b.{0,40}\b(moderators?|mods|volunteers?)\b)
-  - match((?i)\b(mod[- ]?log|post-mortem|incident\s+(write-up|review|follow-up))\b)
-  - match((?i)\b(revive|revitali[sz]e)\b.{0,40}\b(community|discord|server)\b)
+  - match((?i)\b(live|existing|connected|our)\b[^.!?\n]{0,60}\b(discord|server|community)\b[^.!?\n]{0,200}\b(audit|health|incident|raid|moderation review|automod|onboarding|churn|retention|lurkers?|metrics|ritual|playbook|code of conduct|rule changes?|announcement)\b)
+  - match((?i)\b(audit|review|tune|tuning)\b[^.!?\n]{0,60}\b(live|connected)\b[^.!?\n]{0,40}\b(discord|server|community)\b)
+  - match((?i)\b(recruit\w*|onboard\w*)\b[^.!?\n]{0,40}\b(moderators?|mods|volunteers?)\b)
+  - match((?i)\b(post-mortem|incident\s+(write-up|review|follow-up))\b|\b(review|read|audit|check)\s+(the\s+|our\s+|my\s+)?mod[- ]?logs?\b)
+  - match((?i)\b(revive|revitali[sz]e)\b[^.!?\n]{0,40}\b(community|discord|server)\b)
   - match((?i)\b(moderators?|mods?)\s+(recruit\w*|onboarding)\b|\bprogram\w*\s+(engagement\s+)?rituals?\b)
-  - match((?i)\b(our|my)\s+(discord|server|community)\b.{0,80}\b(dead|quiet|healthy|health|talking)\b|\bhit by a\b.{0,15}\braid\b)
-  - match((?i)\b(playbook|code of conduct|rituals?|metrics|audit)\b.{0,80}\b(our|live|existing|connected)\b.{0,30}\b(discord|server|community)\b)
+  - match((?i)\b(our|my)\s+(discord|server|community)\b[^.!?\n]{0,80}\b(dead|quiet|healthy|health|talking)\b|\bhit by a\b[^.!?\n]{0,15}\braid\b)
+  - match((?i)\b(playbook|code of conduct|rituals?|metrics|audit)\b[^.!?\n]{0,80}\b(our|live|existing|connected)\b[^.!?\n]{0,30}\b(discord|server|community)\b)
   - semantic(we had a raid last night, write up the incident and what to change)
   - semantic(build a monthly health report for our community with engagement metrics, 0.77)
   - semantic(recruit volunteer moderators and set up weekly engagement rituals, 0.80)

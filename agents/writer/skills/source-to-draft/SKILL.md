@@ -5,12 +5,13 @@ description: "Trace a usable editorial angle to raw notes or transcripts, prepar
 license: Apache-2.0
 capabilities: variety
 rules:
-  - match((?i)\b(editorial brief|article outline|short blog draft)\b.{0,70}\b(from|using|based on)\b.{0,30}\b(raw notes|meeting notes|transcript|voice memo|brain[ -]?dump)\b)
-  - match((?i)\b(raw notes|meeting notes|transcript|voice memo|brain[ -]?dump)\b.{0,80}\b(into|as)\s+(an?\s+)?(editorial brief|article outline|short blog draft)\b)
-  - match((?i)\b(raw|rough|rambling|messy|scattered|bullet[- ]point|bullet|pasted|my|these|field|meeting|conference|interview|podcast|webinar|voice[- ]memo)\s+(notes?|transcript|recap|brain[- ]?dump)\b)
-  - match((?i)\b(turn|shape|convert)\b.{0,50}\b(notes|transcript|brain[- ]?dump|recap|memo)\b.{0,40}\b(into|as)\b)
-  - match((?i)\b(propose|pick|find|suggest)\b.{0,30}\b(angles?|the\s+real\s+story)\b)
-  - semantic(turn my rough notes into a blog post draft, 0.72)
+  - match((?i)\b(editorial brief|article outline|short blog draft)\b[^.!?\n]{0,70}\b(from|using|based on)\b[^.!?\n]{0,30}\b(raw notes|meeting notes|transcript|voice memo|brain[ -]?dump)\b)
+  - match((?i)\b(raw notes|meeting notes|transcript|voice memo|brain[ -]?dump)\b[^.!?\n]{0,80}\b(into|as)\s+(an?\s+)?(editorial brief|article outline|short blog draft)\b)
+  - match((?i)\b(raw|rough|rambling|messy|scattered|bullet[- ]point|pasted|my|these|field|meeting|conference|interview|podcast|webinar|voice[- ]memo)\s+(notes?|transcript|recap|brain[- ]?dump)\b[^.!?\n]{0,80}\b(blog|article|draft|editorial|angles?|story|brief|outline)\b)
+  - match((?i)\b(turn|shape|convert)\b[^.!?\n]{0,50}\b(notes|transcript|brain[- ]?dump|recap|memo)\b[^.!?\n]{0,40}\b(into|as)\s+(an?\s+|the\s+|my\s+)?([\w-]+\s+){0,2}(blog|article|editorial|brief|outline|draft|piece)\b)
+  - match((?i)\b(propose|pick|find|suggest|produce|give\s+me)\b[^.!?\n]{0,40}\b(angles?|the\s+real\s+story)\b|\bangles?\b[^.!?\n]{0,60}\b(transcript|notes|memo|interview|podcast)\b)
+  - match((?i)\b(hand-?off|source\s+intake)\b[^.!?\n]{0,60}\b(writer|piece|story|package|folder)\b|\b(brief|hand-?off)\s+for\s+(the|our)\s+([\w-]+\s+){0,2}writer\b)
+  - semantic(turn my interview transcript into an editorial brief with the angle, 0.76)
   - semantic(what is the story in this interview transcript, 0.72)
   - semantic(find the angle hidden in these interview notes, 0.72)
   - semantic(write a short post from this transcript without inventing details, 0.72)

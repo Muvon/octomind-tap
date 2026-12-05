@@ -5,10 +5,10 @@ description: "Enforcement ladder, channel structure, Discord permission names, A
 license: Apache-2.0
 compatibility: "Needs web access to re-check Discord limits before quoting them."
 rules:
-  - match((?i)\b(draft|write|design|revise)\b.{0,40}\b(automod\s+config\w*|moderation\s+(policy|rules)|escalation\s+ladder|server\s+rules|code of conduct)\b)
-  - match((?i)\b(rules|moderation|automod|code of conduct|ban|timeout|appeals?)\b.{0,40}\b(discord|server|community|forum)\b)
-  - content(automod)
-  - match((?i)\b(verification level|automod\b.{0,30}\blimits?)\b)
+  - match((?i)\b(draft|write|design|revise|create|produce|build)\b[^.!?\n]{0,60}\b(automod\s+config\w*|moderation\s+(policy|rules|playbook|procedure|ladder)|moderator\s+playbook|mod\s+playbook|escalation\s+ladder|server\s+rules|code\s+of\s+conduct|appeals?\s+(procedure|process)|reporting\s+(procedure|process)|evidence[- ]handling|(nsfw|spoiler|content)\s+polic\w+)\b)
+  - match((?i)\b(rules|moderation|automod|code of conduct|ban|timeout|appeals?)\b[^.!?\n]{0,40}\b(discord|server|community|forum)\b)
+  - match((?i)\b(tune|tuning|configure|adjust|tighten|update|revise)\b[^.!?\n]{0,25}\bautomod\b|\bautomod\s+(rules?|filters?|settings?|config\w*)\b)
+  - match((?i)\b(verification level|automod\b[^.!?\n]{0,30}\blimits?)\b)
 ---
 
 ## Overview

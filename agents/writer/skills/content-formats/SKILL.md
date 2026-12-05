@@ -9,7 +9,7 @@ rules:
   - content(listicle)
   - content(glossary)
   - content(pillar)
-  - match((?i)\b(write|draft|outline|plan)\b.{0,30}\btutorial\b)
+  - match((?i)\b(write|draft|outline|plan)\b[^.!?\n]{0,30}\btutorial\b)
   - match((?i)\b(search|user|query)\s+intent\b)
   - match((?i)\b(which|what|right|best)\s+(content\s+|article\s+|post\s+)?format\b)
   - match((?i)\bhow[-\s]to\s+(guide|article|post|tutorial)\b)

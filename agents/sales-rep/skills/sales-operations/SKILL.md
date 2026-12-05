@@ -11,12 +11,15 @@ rules:
   - match((?i)\b(research|look up|find info on)\b.{0,20}\b(lead|prospect|account)\b)
   - match((?i)\b(draft|write)\b.{0,20}\b(outreach|follow[- ]?up|intro email)\b.{0,30}\b(to|for)\b)
   - match((?i)\b(log|update|record)\b.{0,30}\bcrm\b)
-  - semantic(clean up duplicate contacts and stale deals in our CRM)
-  - semantic(research this lead and draft a follow up for my approval, 0.71)
-  - semantic(log my meeting notes in the CRM and schedule the next call, 0.69)
   - match((?i)\b(research|look up|pull|draft|write)\b.{0,60}\b(first-touch|intro|invite|confirmation|connection note)\b.{0,80}\b(approv\w+|look over|before it goes out|review)\b)
   - match((?i)\b(propose|set up|schedule)\b.{0,40}\b(meeting|call)\b.{0,60}\b(slots?|times?|invite|confirmation)\b)
   - match((?i)\b(open deals?|deals)\b.{0,40}\b(no (scheduled )?next step|closed this week|untouched)\b)
+  - match((?i)\b(research|pull|summari[sz]e)\b.{0,60}\b(recent|funding|leadership changes|hiring|signals?)\b.{0,80}\b(lead\s+brief|first-touch|email|one-page)\b|\blead\s+brief\b)
+  - match((?i)\b(crm\b.{0,20}\b(mess|duplicate)|duplicate\s+contacts|pipeline\s+(rundown|hygiene)|don'?t\s+have\s+a\s+next\s+step|lack\s+a\s+next\s+step|gone\s+quiet\s+for)\b)
+  - match((?i)\b(draft|write)\b.{0,40}\b(first-touch|connection\s+note|linkedin\s+message)\b.{0,160}\b(personali[sz]\w*|recent\s+(post|funding)|referencing|series\s+[a-d])\b)
+  - semantic(clean up duplicate contacts and stale deals in our CRM)
+  - semantic(research this lead and draft a follow up for my approval, 0.71)
+  - semantic(log my meeting notes in the CRM and schedule the next call, 0.69)
 ---
 
 ## Overview

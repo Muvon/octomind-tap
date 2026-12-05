@@ -7,13 +7,14 @@ compatibility: "Environment-independent. Web search and page fetch help with acc
 capabilities: webfetch variety
 rules:
   - match((?i)\b(rewrite|improve|write|review|audit|fix|tighten)\b.{0,30}\b(cold (email|call|outreach|message)s?|subject lines?|icp|targeting)\b)
-  - match((?i)\bcold (emails?|outreach|calls?|messages?)\b|\bsubject line (variants|options)\b)
+  - match((?i)\bcold (emails?|calls?|messages?)\b|\bcold outreach\b.{0,40}\b(sequence|emails?|messages?|script)\b|\bsubject line (variants|options)\b)
   - match((?i)\b(follow-?up|touch|touches)\b.{0,40}\b(sequence|cadence)\b|\b\d+-touch\b|\b(cold|outbound)\b.{0,15}\b(sequence|cadence|call opener|script)s?\b)
   - match((?i)\blinkedin\b.{0,40}\b(message|outreach|connect\w*|note|pitch|script)s?\b)
-  - match((?i)\b(landing in spam|going to spam|hitting spam|no replies|low reply rate|open rates? (dropped|fell)|nobody replies)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(fix|stop|diagnose|figure out|why)\b.{0,40}\b(landing in spam|going to spam|hitting spam)\b|\b(no replies|low reply rate|open rates? (dropped|fell)|nobody replies)\b|\b(emails?|messages?)\b.{0,30}\b(landing in spam|going to spam|hitting spam)\b)
   - match((?i)\b(ignored|no reply|never repl\w+|opened but)\b.{0,40}\b(email|prospects?|sequence)\b)
+  - match((?i)\b(connect(ion)?\s+note|connect\s+request)\b.{0,60}\b(follow-?ups?)\b)
   - semantic(rewrite my cold email so prospects reply)
-  - semantic(my cold emails get no replies, audit and rewrite them)
+  - semantic(my cold emails get no replies, audit and rewrite them, 0.71)
   - semantic(write a multi-touch outreach cadence on linkedin and email, 0.72)
   - semantic(write a call opener script for cold calling prospects)
 ---

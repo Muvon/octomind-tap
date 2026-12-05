@@ -5,8 +5,8 @@ description: "Find and qualify safe free backlink targets: resource pages, broke
 license: Apache-2.0
 compatibility: "Stack-agnostic. Requires websearch and webfetch for prospect discovery and qualification."
 rules:
-  - content(backlink)
-  - content(backlinks)
+  - match((?i)\b(get|build|earn|land|acquire|win|more|new|quality)\s+(\w+\s+){0,2}back-?links?\b)
+  - match((?i)\bback-?links?\b.{0,40}\b(opportunit\w*|prospects?|sources?|targets?|ideas?|campaign|strategy)\b)
   - content(linkbuilding)
   - match(\blink[\s-]?building\b)
   - match(\bfind\s+(places\s+to\s+)?backlink\w*)

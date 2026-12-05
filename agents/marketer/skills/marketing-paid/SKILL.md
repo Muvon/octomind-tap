@@ -6,9 +6,15 @@ license: Apache-2.0
 compatibility: "Needs web search to check current platform help pages. No ad-platform API is connected; the plan is applied by hand in the ad accounts. Any OS."
 rules:
   - match((?i)\b(set up|build|structure|plan|audit|fix)\b.{0,30}\b(google ads|meta ads|facebook ads|linkedin ads|tiktok ads|paid (search|social|media|ads)|ppc|ad campaigns?|ad account)\b)
-  - match((?i)\b(target CPA|tROAS|ROAS|break-?even CPA|bid strateg\w+|ad budget|media plan)\b)
-  - match((?i)\b(conversion tracking|conversions? api|enhanced conversions|consent mode)\b.{0,40}\b(ads?|paid|campaigns?)\b)
+  - match((?i)\b(target CPA|tROAS|ROAS|break-?even CPA|bid strateg\w+|ad budget)\b)
+  - match((?i)\b(conversion tracking|conversions? api|enhanced conversions|consent mode|capi)\b.{0,60}\b(ads?|paid|campaigns?|meta|google|shopify|attribution)\b|\b(ads?|paid|meta|google)\b.{0,60}\b(conversion tracking|conversions? api|capi)\b)
   - match((?i)\b(CPA|cost per acquisition)\b.{0,20}\b(high|too high|rising|up)\b)
+  - match((?i)\b(draft|produce|write|set up|create|decide|split|recommend|design|prepare|build|structure|plan|audit|fix|optimi[sz]e|reallocate|divide)\b.{0,80}\b(budget\s+(split|allocation|plan)|negative\s+keywords?(\s+plan)?|audience\s+targeting|cost-?cap|lowest-?cost\s+bidding|utm\s+naming|attribution\s+(window|plan)|campaign\s+structure|account\s+structure|weekly\s+(paid\s+)?(readout|report))\b)
+  - match((?i)\b(split|divide|allocate|reallocate)\b.{0,30}\$?\d[\d,k.]*\b.{0,40}\b(per\s+month|monthly|/month|a\s+month)\b.{0,60}\b(search|retargeting|meta|google|linkedin|tiktok|prospecting)\b)
+  - match((?i)\b(spend|spending|test)\b.{0,30}\$\d[\d,k.]*\b.{0,50}\b(meta|google|linkedin|tiktok|reddit)\b|\bhow\s+much\b.{0,40}\bprospecting\b.{0,20}\bretargeting\b)
+  - match((?i)\b(my\s+)?(google\s+ads|meta\s+ads|linkedin\s+ads)\b.{0,60}\b(conversions?|leads?|crm)\b|\b(weekly\s+report\s+format|report\s+format)\b.{0,40}\b(paid\s+ads|campaigns?)\b)
+  - match((?i)\b(apple\s+search\s+ads|google\s+local\s+services|linkedin\s+campaign|google\s+search\s+campaign)\b.{0,100}\b(readout|targeting|negative|budget|bidding|campaign)\b)
+  - match((?i)\$\d[\d,k.]*\s+to\s+test\s+(\w+\s+)?ads\b)
   - semantic(plan paid ad campaigns, bids and budget split, 0.73)
   - semantic(set up google ads campaigns with the right bids and budget, 0.70)
   - semantic(my cost per acquisition is too high on paid social, fix the account, 0.70)

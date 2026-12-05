@@ -5,12 +5,12 @@ description: "Develop a thesis statement: narrow a topic into a research questio
 license: Apache-2.0
 compatibility: "Any Octomind session with web search and page fetch. Works from the researcher's own topic, brief or document."
 rules:
-  - match((?i)\b(thesis|claim|argument|position)\b.{0,40}\b(contestable|arguable|defend|weak\s+points?|counterarguments?|objections?)\b|\b(contestable|arguable)\s+(claim|thesis)\b|\b(weak\s+points?|counterarguments?)\b.{0,40}\b(thesis|claim|argument)\b)
-  - match((?i)\b(argument|thesis)\s+(outline|skeleton|structure|map)\b|\b(outline|map\s+out)\b.{0,40}\b(argument|thesis|claim)\b)
-  - match((?i)\b(narrow\w*|refine|develop|turn|convert|rewrite|sharpen)\b.{0,50}\b(topic|research\s+questions?|thesis|claim|draft)\b)
-  - match((?i)\b(draft|test|assess|check|fix|improve|help\s+me)\b.{0,50}\b(thesis\s+statement|research\s+question|real\s+claim|provisional\s+thesis)\b)
-  - match((?i)\b(feasib\w+|researchab\w+|arguab\w+|specificity|doable)\b.{0,80}\b(research\s+question|thesis|capstone|project)\b|\b(research\s+question|thesis)\b.{0,60}\b(feasib\w+|researchab\w+|not\s+arguable)\b)
-  - match((?i)\b(stress[- ]test|diagnose|identify)\b.{0,40}\b(thesis|claims?|research\s+question)\b)
+  - match((?i)\b(thesis|claim|argument|position)\b[^.!?\n]{0,40}\b(contestable|arguable|defend|weak\s+points?|counterarguments?|objections?)\b|\b(contestable|arguable)\s+(claim|thesis)\b|\b(weak\s+points?|counterarguments?)\b[^.!?\n]{0,40}\b(thesis|claim|argument)\b)
+  - match((?i)\b(argument|thesis)\s+(outline|skeleton|structure|map)\b|\b(outline|map\s+out)\b[^.!?\n]{0,40}\b(argument|thesis|claim)\b)
+  - match((?i)\b(narrow\w*|refine|develop|turn|convert|rewrite|sharpen)\s+(my|our|this|the|an?|that|these|\w+'s)\s+([\w-]+\s+){0,3}(topic|research\s+questions?|thesis|claim|draft)\b)
+  - match((?i)\b(draft|test|assess|check|fix|improve|help\s+me\s+(draft|fix|sharpen|write|improve))\b[^.!?\n]{0,50}\b(thesis\s+statements?|research\s+questions?|real\s+claim|provisional\s+thesis)\b)
+  - match((?i)\b(feasib\w+|researchab\w+|arguab\w+|specificity|doable)\b[^.!?\n]{0,80}\b(research\s+question|thesis|capstone|project)\b|\b(research\s+question|thesis)\b[^.!?\n]{0,60}\b(feasib\w+|researchab\w+|not\s+arguable)\b)
+  - match((?i)\b(stress[- ]test|diagnose|identify)\b[^.!?\n]{0,40}\b(thesis|claims?|research\s+question)\b)
   - match((?i)\b(viva|thesis\s+defen[cs]e|defen[cs]e\s+(prep\w*|questions?)|mock\s+defen[cs]e|weakest[- ]claim)\b)
   - semantic(help me turn my topic into a research question and a thesis I can argue, 0.72)
   - semantic(is my research question narrow enough to be arguable and doable, 0.72)

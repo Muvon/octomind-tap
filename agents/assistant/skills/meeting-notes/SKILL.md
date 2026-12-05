@@ -6,11 +6,11 @@ license: Apache-2.0
 compatibility: "Reads transcripts and notes; local whisper-ctranslate2 for audio; writes minutes files in the working directory; calendar connector optional."
 capabilities: captions calendar
 rules:
-  - match((?i)\b(meeting minutes|meeting notes|minutes|action items?)\b.{0,50}\b(from|of|for|across)\b)
-  - match((?i)\b(transcript|voice[- ]memo|recording|call notes|1:1 notes|standups?|all-hands|kickoff|board prep|architecture review)\b.{0,80}\b(minutes|summary|summari[sz]e|decisions?|actions?|owners?)\b|\b(minutes|summary|summari[sz]e|decisions?)\b.{0,80}\b(transcript|voice[- ]memo|recording|standups?|meeting|call)\b)
-  - match((?i)\bwhat did we (decide|agree)\b|\b(search|past) meetings?\b.{0,40}\b(decided|decision)\b|\bwe decided\b.{0,20}\b(about|on)\b)
-  - match((?i)\b(agenda)\b.{0,50}\b(next|planning|unresolved|previous|meetings?)\b|\b(follow-through|open (action|items)|still open|promised to do)\b)
-  - match((?i)\b(recurring|weekly|monthly)\b.{0,30}\b(meeting|critique|sync|standup)\b.{0,50}\b(health|attendance|carry over|decisions)\b)
+  - match((?i)\b(meeting minutes|meeting notes|call notes)\b[^.!?\n]{0,50}\b(from|of|for|across)\b|\baction items?\b[^.!?\n]{0,40}\b(from|of)\b[^.!?\n]{0,30}\b(meeting|call|transcript|recording|standup)\b)
+  - match((?i)\b(transcript|voice[- ]memo|call recording|call notes|1:1 notes|standups?|all-hands|kickoff|board prep|architecture review)\b[^.!?\n]{0,80}\b(minutes|summary|summari[sz]e|decisions?|actions?|owners?)\b|\b(minutes|summary|summari[sz]e|decisions?|action items?)\b[^.!?\n]{0,80}\b(transcript|voice[- ]memo|recording|standups?|meeting|call|review notes|committee)\b)
+  - match((?i)\bwhat did we (decide|agree)\b|\bwhat was decided\b|\b(search|past) meetings?\b[^.!?\n]{0,40}\b(decided|decision)\b|\bwe decided\b[^.!?\n]{0,20}\b(about|on)\b)
+  - match((?i)\b(agenda)\b[^.!?\n]{0,50}\b(next|planning|unresolved|previous|meetings?)\b|\b(follow-through|open (action|items)|still open|promised to do)\b)
+  - match((?i)\b(recurring|weekly|monthly)\b[^.!?\n]{0,30}\b(meeting|critique|sync|standup)\b[^.!?\n]{0,50}\b(health|attendance|carry over|decisions)\b)
   - semantic(turn this meeting transcript into minutes with owners and dates, 0.72)
   - semantic(what did we decide about this in earlier meetings, 0.72)
   - semantic(extract action items with owners from this call recording, 0.72)

@@ -5,10 +5,13 @@ description: "B2B discovery calls and demos with SPIN selling: prep, SPIN questi
 license: Apache-2.0
 compatibility: "Environment-independent. Web search and memory help with account research and deal notes."
 rules:
-  - match((?i)\bdiscovery (call|calls|questions?|meeting|process)\b)
-  - match((?i)\b(prep\w*|plan|structure|frame|improve)\b.{0,30}\bdemos?\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(prep\w*|plan|run|write|build|design|structure|improve|coach|review|score|create|critique)\b.{0,40}\bdiscovery\s+(call|calls|questions?|meeting|process|guide)\b|\bdiscovery\s+(call|calls)\s+(guide|transcript|questions)\b)
+  - match((?i)\b(prep\w*|plan|structure|frame|improve|restructure|rebuild|reframe|rework|build|run)\b.{0,40}\b(demos?|demo\s+(plan|recap|outline|run-of-show))\b|\bdemos?\b.{0,60}\b(feature\s+tour|product\s+tour|stated\s+problem|quantified\s+problem)\b)
   - match((?i)\b(tire[- ]?kickers?|happy ears)\b)
   - match((?i)\b(battlecards?|talk[- ]to[- ]listen)\b)
+  - match((?i)\b(meddpicc|meddic|spin|gap\s+selling)\b)
+  - match((?i)\bqualification\s+(checklist|scorecard)\b|\b(is\s+this|whether\s+this)\b.{0,30}\b(opportunity|deal)\b.{0,30}\bqualified\b|\bqualified\s+or\b)
+  - match((?i)\bdiscovery\s+(call|meeting)s?\b.{0,60}\b(agenda|notes|transcript|questions|research)\b|\b(agenda|notes|transcript|questions)\b.{0,40}\bdiscovery\s+(call|meeting)s?\b|\b(my|our)\s+(last\s+)?discovery\s+call\b)
   - semantic(find the buyer's real pain and qualify the prospect on a first call, 0.72)
   - semantic(plan the demo so it focuses on the buyer's quantified pain, 0.70)
   - semantic(which MEDDPICC fields are still missing on this opportunity)

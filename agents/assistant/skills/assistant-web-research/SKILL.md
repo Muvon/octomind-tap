@@ -6,10 +6,10 @@ license: Apache-2.0
 compatibility: "Needs web search and page fetch; network access."
 capabilities: webfetch
 rules:
-  - match((?i)\b(research|investigate|look into|look up|dig (into|up)|find out|compile|gather|find)\b.{0,70}\b(sources?|cite[sd]?|citations?|links?|official|public|current|latest|reporting|studies|evidence|claims?|policies|compar\w+)\b)
-  - match((?i)\b(verify|fact[- ]check|cross[- ]check|trace|ground truth|backed by)\b.{0,50}\b(claim|this|that|statement|stat\w*|number|figure|story|research|origin)\b|\b(origin|earliest source)\b.{0,20}\b(of|for)\b)
-  - match((?i)\bcompar\w+\b.{0,60}\b(official|documentation|docs|policies|benchmarks?|pricing|sources?|cite|links?)\b)
-  - match((?i)\b(background brief|summari[sz]e)\b.{0,50}\b(criticisms?|public sources|reporting|disputed)\b|\bwhat'?s (solid|reliable) versus\b|\bsolid versus guesswork\b)
+  - match((?i)\b(research|investigate|look into|dig (into|up)|find|find out|compile|gather|produce)\b[^.!?\n]{0,120}\b(sources|sourced|cite[sd]?|citing|citations?|links|reporting|studies|policies)\b)
+  - match((?i)\b(verify|fact[- ]check|cross[- ]check|trace|ground truth|backed by)\b[^.!?\n]{0,50}\b(claims?|statements?|stat\w*|numbers?|figures?|story|research|origin)\b|\b(origin|earliest source)\b[^.!?\n]{0,20}\b(of|for)\b)
+  - match((?i)\bcompar\w+\b[^.!?\n]{0,60}\b(official\s+(docs|documentation|policies)|policies|sources|cite|links)\b)
+  - match((?i)\b(background brief|summari[sz]e)\b[^.!?\n]{0,50}\b(criticisms?|public sources|reporting|disputed)\b|\bwhat'?s (solid|reliable) versus\b|\bsolid versus guesswork\b)
   - semantic(research this question on the web and give me cited sources, 0.72)
   - semantic(fact check this claim across independent sources, 0.72)
   - semantic(compare how several companies describe their policies and cite links, 0.72)

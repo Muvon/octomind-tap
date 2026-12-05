@@ -5,10 +5,14 @@ description: "Craft an early-stage brand: names, positioning, messaging hierarch
 license: Apache-2.0
 compatibility: "Needs web search for competitor and trademark knockout research. Any OS."
 rules:
-  - match((?i)\b(name|names|naming|rename)\b.{0,25}\b(my|our|the|a)\s+(new\s+)?(product|startup|app|tool|company|brand|project|saas)\b)
-  - match((?i)\bpositioning\s+(statement|framework|strategy)\b|\bbrand\s+(identity|voice|guidelines?|messaging)\b)
-  - match((?i)\b(taglines?|messaging\s+(framework|hierarchy)|value\s+proposition)\b)
-  - match((?i)\blanding\s+page\s+(copy|headline|hero)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|define|develop|create|build|polish|need|want|give me|come up with|find|pick|choose|brainstorm|rewrite|refresh|help me find|help me write|nail|sharpen)\b.{0,40}\b(names?\s+(shortlist|options|candidates|ideas)|product\s+names?|brand\s+names?|a\s+name|ten\s+names?|\d+\s+names?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(name|rename)\b.{0,25}\b(my|our|the|a)\s+(new\s+)?(product|startup|app|tool|company|brand|project|saas)\b)
+  - match((?i)\b(brandable|name\s+(shortlist|candidates)|not already trademarked)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(produce|generate|figure out|write|draft|define|develop|create|build|polish|need|want|give me|come up with|find|pick|choose|brainstorm|rewrite|refresh|help me figure out|help me find|help me write|nail|sharpen)\b.{0,40}\b(positioning\s+(statement|framework|strategy)|brand\s+(identity|voice|guidelines?|messaging)|voice\s+and\s+tone|tone\s+(guide|of\s+voice)|messaging\s+(framework|hierarchy)|value\s+proposition|taglines?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|define|develop|create|build|polish|need|want|give me|come up with|find|pick|choose|brainstorm|rewrite|refresh|help me find|help me write|nail|sharpen)\b.{0,40}\b(landing\s+page\s+(copy|headline|hero)|hero\s+(section\s+)?(copy|headline)|cta\s+strategy)\b)
+  - match((?i)\b(landing\s+page|hero\s+section)\b.{0,40}\b(copy|cta\s+strategy|headline)\b.{0,60}\b(our|my)\s+(\w+\s+)*(app|product|tool|saas)\b)
+  - match((?i)\b(voice\s+and\s+tone|tone\s+guide)\b.{0,60}\b(examples|say\s+and\s+not\s+say)\b)
+  - match((?i)\b(figure out|help me with)\b.{0,30}\b(a\s+)?positioning\b|\bversus\s+them\b|\bhow\s+to\s+talk\s+about\s+us\b)
   - semantic(position my product against its competitors and write the messaging)
   - semantic(write the brand voice and messaging hierarchy for our product)
   - semantic(draft landing page headline and hero copy that states our value proposition, 0.72)

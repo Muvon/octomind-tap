@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Needs web search and the Canadian legislation database tools. Federal Acts are in the database; provincial law comes from CanLII."
 capabilities: legal-ca
 rules:
-  - match((?i)\b(charter (right|rights|section)|section \d+ charter|supreme court of canada|\d{4} SCC \d+|competition (act|tribunal)|criminal code of canada|section \d+ of the criminal code|code criminel|lcap|loi canadienne|légitime défense|federal government institutions)\b)
+  - match((?i)\b(charter (right|rights|section)|section \d+ charter|supreme court of canada|\d{4} SCC \d+|competition (act|tribunal)|criminal code of canada|section \d+ of the criminal code|code criminel|lcap|loi canadienne|federal government institutions)\b)
   - match((?i)\b(ottawa|toronto|vancouver|montreal|montréal|calgary)\b.{0,160}\b(act|statute|code|contract|agreement|lease|federal|regulat\w+|court|law)\b)
   - match((?i)\b(canada|canadian|ontario|quebec|québec|british columbia|alberta|manitoba|saskatchewan|nova scotia)\b.{0,80}\b(law|laws|legal|legislation|statute|court|lawyer|rights|tenant|landlord|dismissal|employer)\b)
   - match((?i)\b(law|legal|legislation|court|rights)\b.{0,60}\b(in|under|of)\s+(canada|ontario|quebec|québec|british columbia|alberta)\b)

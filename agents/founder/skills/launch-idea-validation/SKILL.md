@@ -5,14 +5,15 @@ description: "Stress-test one startup idea to a GO, CONDITIONAL GO or NO-GO verd
 license: Apache-2.0
 compatibility: "Needs web search for problem, competitor and market research. Any OS."
 rules:
-  - match((?i)\b(validate|validation|stress[- ]test|sanity[- ]check)\b.{0,30}\b(idea|startup\s+idea|business\s+idea|concept)\b)
-  - match((?i)\bgo\s*/\s*no[- ]?go\b|\bgo\s+or\s+no[- ]go\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(validate|stress[- ]test|sanity[- ]check)\b.{0,30}\b(this|my|our|the|a)\s+(\w+\s+){0,3}(idea|startup\s+idea|business\s+idea|concept)\b|\bvalidat\w+\s+whether\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(give|need|want|deliver|write|produce|render|return)\b.{0,40}\bgo\s*(/|or)\s*no[- ]?go\b|\bgo/no-go\s+(memo|verdict|decision)\b)
   - match(\b(TAM|SOM)\b)
   - match((?i)\bis\s+(my|our|this|the)\s+(idea|startup)\b.{0,30}\b(worth|viable|any\s+good|a\s+good)\b)
   - match((?i)\b(risk\s+matrix|competitor\s+(teardown|analysis)|unit\s+economics|pressure[- ]test)\b)
   - match((?i)\b(real\s+(market|problem)|is\s+there\s+(actually\s+)?a\s+(real\s+)?(problem|market)|worth\s+building|viable)\b)
-  - match((?i)\b(give|need|want|deliver|and)\b.{0,30}\bverdict\b)
-  - semantic(is this business idea worth pursuing, give me a go or no-go verdict, 0.70)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(give|need|want|deliver|write|produce|render|return|and)\b.{0,30}\bverdict\b)
+  - match((?i)\b(competitor|competitors|differentiation)\b.{0,30}\bteardown\b|\banaly[sz]e\s+the\s+competitors\b|\bassess\s+the\s+gaps\b)
+  - semantic(is this business idea worth pursuing, give me a go or no-go verdict, 0.73)
   - semantic(pressure test my startup concept before I spend months building it, 0.69)
 ---
 

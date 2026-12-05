@@ -5,10 +5,14 @@ description: "Plan a beat-by-beat video storyboard and shot list: framing, motio
 license: Apache-2.0
 compatibility: "Stack-agnostic; reference frames need an image generation tool."
 rules:
-  - match((?i)\b(plan|planning|draft|create|build|produce|make|deliver|need|write)\b[^.]{0,30}\bstory-?boards?\b|\bstory-?boards?\s+(for|with|of)\b)
-  - match((?i)\b(shot[- ]by[- ]shot|shot\s+list|beat\s+sheet|beat[- ]by[- ]beat|asset checklist|reference frames?)\b)
-  - match((?i)\b(plan|break down|lay out)\b.{0,30}\b(the\s+)?shots?\b)
-  - semantic(plan every shot of this ad with framing, motion and transitions, 0.77)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(plan|planning|draft|create|build|produce|make|deliver|need|write|turn|storyboard)\b[^.]{0,30}\bstory-?boards?\b|\bstory-?boards?\s+(for|with|of)\b.{0,40}\b(reference|frames?|shots?|music|sound|transitions?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(plan|build|make|write|create|draft|produce|deliver|need)\b.{0,30}\b(shot[- ]by[- ]shot|shot\s+list|beat\s+sheet|asset checklist|reference frames?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(plan|break down|lay out)\b.{0,30}\b(the\s+|every\s+|each\s+)?shots?\b)
+  - match((?i)\b(on-screen text positions?|transitions?)\b.{0,60}\b(plan|vertical|video)\b|\bplan\b.{0,40}\b(on-screen text|transitions)\b)
+  - match((?im)(?:^|\b(?:please|can you|could you|need to|want to)\s+)storyboard\b)
+  - match((?i)\b(shot\s+list|reference\s+frames?|music\s+(and\s+sound-design\s+)?brief|beat\s+by\s+beat)\b.{0,60}\bstory-?boards?\b)
+  - match((?i)\b(i\s+want|need|give\s+me|with)\s+(a|an)\s+shot\s+list\b|\bplan\s+out\b.{0,30}\b(visuals?|shots?)\b)
+  - semantic(plan every shot of this ad with framing, motion and transitions, 0.80)
   - semantic(turn this script into a storyboard with reference frames)
   - semantic(build a shot list and music brief before we generate visuals, 0.71)
 ---

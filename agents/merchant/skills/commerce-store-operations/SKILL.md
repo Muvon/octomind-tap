@@ -6,14 +6,15 @@ license: Apache-2.0
 compatibility: "Needs a connected store (Shopify Admin) for live data; works from user-supplied figures without one. Web access for fees and competitor prices."
 capabilities: ecommerce payments filesystem-write scraping memory-read memory-write
 rules:
-  - match((?i)\b(shopify|connected\s+store|our\s+store|the\s+store)\b.{0,60}\b(orders?|catalog|inventory|variants?|discounts?|metafields?|collections?|customers?|reviews?|feed)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(check|update|pull|review|audit|fix|clean|clean up|sync|look at|list|export|edit|change|set|handle|investigate|triage)\b.{0,40}\b(shopify|connected\s+store|our\s+store|the\s+store|my\s+store)\b.{0,60}\b(orders?|catalog|inventory|variants?|discounts?|metafields?|collections?|customers?|reviews?|feed|products?)\b|\b(half|all|some)\s+(of\s+)?my\s+shopify\s+products\b)
   - match((?i)\b(look\s+up|pull|handle|check|investigate|find)\b.{0,30}\border\s*(#|number|\d)|\border\s*#\s*\d+)
-  - match((?i)\b(refund|reship)\b.{0,30}\b(or|versus|vs\.?)\b.{0,10}\b(reship|refund)\b)
+  - match((?i)\b(decide|should\s+i|whether\s+to)\b.{0,30}\b(refund|reship)\b.{0,30}\b(or|versus|vs\.?)\b.{0,10}\b(reship|refund)\b|\b(refund|reship)\s+(or|versus|vs\.?)\s+(reship|refund)\b)
   - match((?i)\breviews?\b.{0,40}\b(repl(y|ies)|respond|response)\b|\b(repl(y|ies)|respond)\b.{0,40}\breviews?\b)
   - match((?i)\b(competitors?)\b.{0,40}\b(charge|price\w*)\b|\b(stockouts?|out\s+of\s+stock|low\s+stock)\b)
   - match((?i)\b(missing|empty|mismatch\w*|disagree\w*)\b.{0,40}\b(gtins?|brand|feed|availability|attributes?)\b|\b(shopping\s+readiness|merchant\s+center|product\s+feeds?|ai\s+shopping)\b)
   - match((?i)\b(sales\s+tax|vat|one\s+stop\s+shop)\b.{0,40}\b(sellers?|my\s+store|threshold|register|ecommerce|e-commerce|online)\b)
   - match((?i)\bexisting\s+(shopify\s+|amazon\s+)?listing\b|\bbackend\s+attributes\b|\b(promotion|promo|discount)\b.{0,40}\bmargin\b)
+  - match((?i)\b(clean\s*up|fix)\b.{0,30}\b(catalog|product)\s+data\b|\b(missing|no)\s+(weight|barcode|gtins?)\b)
   - semantic(check this order and decide whether to refund or reship it, 0.76)
   - semantic(update product prices and stock levels in our shopify store)
   - semantic(reply to customer reviews on our store and flag low stock)

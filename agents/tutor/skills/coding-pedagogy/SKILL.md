@@ -5,14 +5,14 @@ description: "Teach programming through PRIMM, a hint ladder, worked-example fad
 license: Apache-2.0
 compatibility: "Any Octomind session; reading the learner's own code needs file access, and a memory tool keeps level and misconceptions between sessions."
 rules:
-  - match((?i)\b(teach|learn|practice|tutor)\b.{0,50}\b(coding|programming|debugging)\b)
-  - match((?i)\b(coding|programming|debugging)\b.{0,40}\b(exercise|practice|lesson|hint|tutor|session|path)\b)
-  - match((?i)\b(learn(ing)?|teach me|beginner|new to|zero to|self-taught)\b.{0,50}\b(to code|coding|programming|python|javascript|java|c\+\+|c#|rust|go|sql)\b)
+  - match((?i)\b(teach|learn|practice|tutor)\b[^.!?\n]{0,50}\b(coding|programming|debugging)\b)
+  - match((?i)\b(coding|programming|debugging)\b[^.!?\n]{0,40}\b(exercise|practice|lesson|hint|tutor|session|path)\b)
+  - match((?i)\b(learn(ing)?|teach me|beginner|new to|zero to|self-taught)\b[^.!?\n]{0,50}\b(to code|coding|programming|python|javascript|java|c\+\+|c#|rust|go|sql)\b)
   - match((?i)\b(tutorial hell|learning to code|learn to code|tutorials|video courses?|tutorial dependence|build anything)\b)
-  - match((?i)\b(i'?m|am)\s+(stuck|confused|lost)\b.{0,40}\b(code|loop|function|error|bug|program|assignment)\b)
+  - match((?i)\b(i'?m|am)\s+(stuck|confused|lost)\b[^.!?\n]{0,40}\b(code|loop|function|error|bug|program|assignment)\b)
   - match((?i)\b(primm|predict(ing)? (the |what |its )?output|trace[- ]by[- ]hand|code[- ]reading|read(ing)? (other people'?s )?code|graduated hints?|off-by-one|for loop|while loop)\b)
-  - match((?i)\b(hints?|leads? them|figure (it )?out)\b.{0,40}\b(bug|error|loop|function|code|stack trace)\b)
-  - match((?i)\b(bug|undefined|stack trace|python|javascript|java|c#|array|loop|pointers?|app|project|milestones?|roadmap)\b.{0,80}\b(learner|student|beginner|hints?|milestones?|misconception|socratic|self-directed)\b)
+  - match((?i)\b(hints?|leads? them|figure (it )?out)\b[^.!?\n]{0,40}\b(bug|error|loop|function|code|stack trace)\b)
+  - match((?i)\b(bug|undefined|stack trace|python|javascript|java|c#|array|loop|pointers?|app|project|milestones?|roadmap)\b[^.!?\n]{0,80}\b(learner|student|beginner|hints?|milestones?|misconception|socratic|self-directed)\b)
   - semantic(teach me to program as a complete beginner)
   - semantic(coach a beginner through debugging their own code step by step, 0.74)
   - semantic(explain a programming concept like loops or recursion to a novice, 0.74)

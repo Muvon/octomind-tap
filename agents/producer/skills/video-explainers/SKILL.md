@@ -6,9 +6,9 @@ license: Apache-2.0
 compatibility: "Requires: Node.js, ffmpeg; ElevenLabs account for voice and music; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
 capabilities: video-gen voice music composition screen-recording
 rules:
-  - match((?i)\bexplainer\s+(videos?|films?|animations?)\b|\bexplainers?\b.{0,40}\b(voiceover|captions?|diagrams?|animated)\b)
-  - match((?i)\b(make|create|produce|build|put together|turn|deliver)\b.{0,60}\b(explainer|walkthrough|recap video|hero (explainer|video)|pre-?roll)\b)
-  - match((?i)\b(saas|product|app|software)\s+(demo|walkthrough|hero)\s+videos?\b|\b(landing[- ]page\s+)?hero\s+videos?\b|\bremotion\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|put together|turn|deliver|need|want|write|design|record|render)\b.{0,40}\bexplainer\s+(videos?|films?|animations?)\b|\bexplainers?\b.{0,40}\b(voiceover|captions?|diagrams?|animated)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|put together|turn|deliver|need|want|write|design|record|render)\b.{0,40}\b(explainer|walkthrough|recap video|hero (explainer|video)|pre-?roll)\b|\b(i|we)\s+(need|want)\s+an?\s+(\w+\s+){0,3}(hero\s+video|pre-?roll|explainer)\b|\bhelp\s+me\s+(put together|make|create|build)\b.{0,40}\b(pre-?roll|explainer)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|put together|turn|deliver|need|want|write|design|record|render)\b.{0,40}\b(saas|product|app|software)\s+(demo|walkthrough|hero)\s+videos?\b|(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|put together|turn|deliver|need|want|write|design|record|render)\b.{0,40}\b(landing[- ]page\s+)?hero\s+videos?\b|\b(build|write|set up)\b.{0,30}\bremotion\b)
   - match((?i)\banimated\s+(callouts?|diagrams?|flow|architecture)|\bscreen recordings?\b.{0,40}\b(walkthrough|narrat\w+|video)\b|\brecap video\b)
   - semantic(make a 90 second explainer video for our product with voiceover and screen recordings, 0.78)
   - semantic(produce a youtube pre-roll that explains what our software does, 0.73)

@@ -6,16 +6,16 @@ license: Apache-2.0
 compatibility: "Needs web search and page fetch to research journalists and outlets. Produces drafts only. Any OS."
 capabilities: webfetch
 rules:
-  - match((?i)\bpress\s+(releases?|kits?|lists?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|prepare|pitch|build|create|need|want|review|polish|tighten|compile|produce|send|issue)\b.{0,40}\bpress\s+(releases?|kits?|lists?)\b|\bpress\s+(releases?|kits?)\s+(for|about|announcing)\b)
   - match((?i)\b(journalists?|reporters?|outlets?)\b.{0,60}\b(pitch\w*|cover\w*|beat|list|find|contact\w*|calling)\b|\b(pitch\w*|find|compile|list)\b.{0,60}\b(journalists?|reporters?|outlets?)\b)
   - match((?i)\b(public|holding|founder|first|crisis)\s+(statement|response)\b|\bcrisis\b.{0,30}\b(comms|communications|statement|plan)\b|\btalking points\b)
-  - match((?i)\b(media|press)\s+(outreach|coverage|pitch(es)?|relations)\b)
-  - match((?i)\bis\b.{0,60}\bnews\b|\bnewsworth\w*|\bembargo\b|\bop-?eds?\b|\bthought[- ]leadership\b|\bbylined\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|pitch|build|plan|run|get|land|secure|need|want|pursue|start)\b.{0,40}\b(media|press)\s+(outreach|coverage|pitch(es)?|relations)\b|\b(media|press)\s+(outreach|relations)\b)
+  - match((?i)\bis\b.{0,40}\bnewsworthy\b|\bactually\s+news\b|\bis\s+(this|it|my|our)\b.{0,40}\bnews\b|\bnewsworth\w*|\bembargo\b|\bop-?eds?\b|\bthought[- ]leadership\b|\bbylined\b)
   - match((?i)\bawards?\s+(submission|nomination|application)s?\b|\bspeaking\s+(submissions?|slots?)\b|\bfounder\s+(statement|positioning|quote|byline)s?\b)
   - semantic(write a press release for our product announcement, 0.69)
   - semantic(find journalists who cover our space and draft pitches to them)
   - semantic(draft a statement responding to a public crisis about our company)
-  - semantic(is this news interesting enough for reporters, and what angle works)
+  - semantic(is this news interesting enough for reporters, and what angle works, 0.71)
 ---
 
 ## Overview

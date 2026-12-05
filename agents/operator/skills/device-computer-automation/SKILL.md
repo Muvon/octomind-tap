@@ -7,7 +7,7 @@ compatibility: "The host OS must grant Accessibility and Screen Recording permis
 capabilities: device-computer
 rules:
   - match((?i)\b(desktop|macos|windows|linux)\s+(app|application|ui|window|gui)\b)
-  - match((?i)\b(control|drive|automate)\b.{0,30}\b(my|the)\s+(computer|desktop|mac|pc|screen)\b)
+  - match((?i)\b(control|drive|automate)\b[^.!?\n]{0,30}\b(my|the)\s+(computer|desktop|mac|pc|screen)\b)
   - match((?i)\b(type|send)\s+keystrokes\b)
   - match((?i)\b(on|in)\s+my\s+(mac|macbook|laptop|computer|pc|desktop)\b)
   - match((?i)\b(move|click|drag)\s+(the\s+)?(mouse|cursor|pointer)\b)

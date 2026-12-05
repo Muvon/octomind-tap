@@ -5,9 +5,9 @@ description: "Listen and offer one evidence-based self-help technique for stress
 license: Apache-2.0
 compatibility: "No external tools required. Web search helps find current local professional-help routes; memory carries what helps between sessions."
 rules:
-  - match((?i)\b(burn(ed|t)?[- ]?out|overthink\w*|ruminat\w+|panic attacks?|can'?t stop (worrying|thinking)|spiral\w*|racing thoughts|lie awake|replaying)\b)
+  - match((?i)\b(burn(ed|t)?[- ]?out|overthink\w*|ruminat\w+|panic attacks?|can'?t stop (worrying|thinking)|spiral(ing|led)?\b.{0,30}\b(night|bed|thoughts|about|over)|racing thoughts|lie awake|replaying)\b)
   - match((?i)\b(feel(ing)?|been)\s+(so\s+|really\s+)?(down|low|depressed|hopeless|empty|anxious|stressed|flat)\b)
-  - match((?i)\b(low[- ]mood|sadness|hopelessness|emotionally drained|stopped caring|feel like a failure|get out of bed)\b)
+  - match((?i)\b(low[- ]mood|sadness|hopelessness|emotionally drained|stopped caring|get out of bed)\b)
   - match((?i)\b(grounding|calm down|sleep[- ]hygiene|worry time|behavioral activation)\b)
   - match((?i)\b(therapist|therapy|counsel\w+|GP|doctor)\b.{0,60}\b(start|worth|need|seek|find|decide|raising)\b|\bprofessional help\b|\bcrisis lines?\b)
   - semantic(I feel stressed and low and I need someone to talk to, 0.74)

@@ -6,8 +6,8 @@ license: Apache-2.0
 compatibility: "Needs web search and page fetch for quick research. Saves Markdown to the working directory."
 capabilities: webfetch variety
 rules:
-  - match((?i)\b(write|draft|create|produce|give\s+me|turn\b.{0,60}?\binto)\s+(?:(?:me|a|an|the|our|short|brief|new|weekly|company|website|opinionated|reaction|punchy|\d{2,4}[- ]word)\s+){0,5}(blog\s*post|website\s+post|opinion\s+(column|essay))\b)
-  - match((?i)\b(opinionated|punchy|spicy|contrarian|snarky)\b.{0,40}\b(blog|column|essay)\b)
+  - match((?i)\b(write|draft|create|produce|give\s+me|turn\b[^.!?\n]{0,60}?\binto)\s+(?:(?:me|a|an|the|our|short|brief|new|weekly|company|website|opinionated|reaction|punchy|\d{2,4}[- ]word)\s+){0,5}(blog\s*post|website\s+post|opinion\s+(column|essay))\b)
+  - match((?i)\b(write|draft|produce|create|give\s+me|do)\b[^.!?\n]{0,40}\b(opinionated|punchy|spicy|contrarian|snarky|strong\s+opinion|hot\s+take|reaction)\b[^.!?\n]{0,30}\b(blog|column|essay|post|piece|take)\b|\b(hot\s+take|opinion\s+piece|reaction\s+(post|piece|blog))\b)
   - semantic(write a short opinionated blog post with a strong hook, 0.72)
   - semantic(turn this idea into a punchy blog post, 0.72)
   - semantic(draft a short blog post with a clear opinion about this, 0.72)

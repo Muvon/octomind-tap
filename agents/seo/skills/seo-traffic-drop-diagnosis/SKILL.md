@@ -9,8 +9,8 @@ rules:
   - match((?i)\b(traffic|clicks|impressions|rankings?)\s+(just\s+|suddenly\s+)?(drop\w*|fell|fall\w*|crash\w*|tank\w*|declin\w+|plummet\w*)\b)
   - match((?i)\b(traffic|clicks|impressions|rankings?|visibility)\s+(is|are|was|were|has|have|had)\s+(\w+\s+){0,2}(down|dropped|fallen|declined|halved|tanked)\b)
   - match((?i)\b(lost|losing|dropped|dropping)\s+(\w+\s+){0,2}(traffic|rankings?|visibility)\b)
-  - match((?i)\b(core|spam|algorithm)\s+update\b.{0,60}\b(hit|drop|lost|recover\w*)\b)
-  - match((?i)\b(recover|recovery)\b.{0,40}\b(core\s+update|penalty|manual\s+action|traffic)\b)
+  - match((?i)\b(core|spam|algorithm)\s+update\b[^.!?\n]{0,60}\b(hit|drop|lost|recover\w*)\b)
+  - match((?i)\b(recover|recovery)\b[^.!?\n]{0,40}\b(core\s+update|penalty|manual\s+action|traffic)\b)
   - content(deindexed)
   - content(de-indexed)
 ---

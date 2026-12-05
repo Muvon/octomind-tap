@@ -6,10 +6,10 @@ license: Apache-2.0
 compatibility: "Uses the connected payment processor for charges, payouts and refunds when available; otherwise works from files the user provides."
 capabilities: payments
 rules:
-  - match((?i)\b(bookkeep\w*|month[- ]end|monthly close|close (out )?(the |my )?(month|books)|reconcil\w+|chart of accounts)\b)
+  - match((?i)\b(bookkeep\w*|month[- ]end|monthly close|close (out )?(the |my )?(month|books)|reconcil\w+\b.{0,30}\b(bank|accounts?|books|payouts?|transactions?|statements?|invoices?)|chart of accounts)\b)
   - match((?i)\b(invoices?|invoicing)\b.{0,60}(client|customer|follow[- ]?up|late|overdue|draft|create|send|chase|reminder|deposit|net ?\d+))
   - match((?i)\b(payment )?reminders?\b.{0,40}(clients?|unpaid|overdue|late)|\b(clients?|customers?)\b.{0,40}(haven't paid|hasn't paid|not paid|unpaid|late)\b)
-  - match((?i)\b(13[- ]week|AP aging|AR aging|aging (report|summary)|accounts (receivable|payable)|overdue invoices?|unpaid invoices?)\b)
+  - match((?i)\b(13[- ]week|AP aging|AR aging|aging (report|summary)|accounts (receivable|payable)\b.{0,30}\b(aging|overdue|follow|collect\w*|late)|overdue invoices?|unpaid invoices?)\b)
   - match((?i)\b(p&l|profit and loss)\b.{0,40}(summary|books|month|quarter)|\b(payouts?|refunds?)\b.{0,50}(processor|stripe|paypal|books|bank|match))
   - match((?i)\bcategori[sz]e\b.{0,40}(transactions?|expenses?|month|spending)|uncategori[sz]ed)
   - semantic(help me chase unpaid invoices from my clients)

@@ -5,10 +5,11 @@ description: "Retirement planning in any country: decodes pensions into three pi
 license: Apache-2.0
 compatibility: "Needs web search for official pension rules and limits."
 rules:
-  - match((?i)\bretire(ment|d)?\b.{0,40}(plan|planning|math|enough|on track|savings|pot|income|age|account))
+  - match((?i)\bretire(ment|d)?\b.{0,40}\b(planning|math|enough|on track|savings|pot|income|age)\b)
   - match((?i)(am i|are we|will i|do i have) (saving|on track|have).{0,30}(enough|retire)|(saving|save) enough.{0,20}retire)
-  - match((?i)\b(pension|annuity|drawdown|decumulation|sipp|rrsp|superannuation|state pension|defined benefit|db transfer)\b)
+  - match((?i)\b(annuity|decumulation|sipp|rrsp|superannuation|state pension|defined benefit|db transfer|pension (plan|pot|transfer|age|income|scheme|system))\b|\b(income|pension) drawdown\b)
   - match((?i)(safe withdrawal|4% rule|four percent rule|fire number|roth conversion|required minimum distribution|\brmds?\b))
+  - match((?i)\b(on track|late[- ]start|catch-up contributions?|retirement system|pension (provider|fees?|charges?|fund))\b.{0,80}\b(retire\w*|pension|65|67)\b|\bsocial security\b.{0,40}\b(claim\w*|benefits?)\b|\b(claim\w*|benefits?)\b.{0,40}\bsocial security\b)
   - semantic(am I saving enough for retirement and what if I started late)
   - semantic(how much can I withdraw each year once I retire)
   - semantic(explain how the pension system works in my country)

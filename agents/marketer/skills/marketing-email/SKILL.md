@@ -6,12 +6,14 @@ license: Apache-2.0
 compatibility: "Needs web search to check current bulk-sender rules. Sending needs an email-capable tool and the user's approval. Any OS."
 capabilities: messaging-email variety
 rules:
-  - match((?i)\b(welcome|onboarding|win-?back|drip|nurture|abandon\w*|post-purchase|trial-ending|re-?engagement|lifecycle)\s+emails?\b|\bemail\s+(series|sequence|flow|campaign)s?\b)
-  - match((?i)\b(write|draft|produce|deliver|edition|issue)\b.{0,60}\bnewsletters?\b|\bpreheaders?\b|\bsubject\s+lines?\b)
-  - match((?i)\b(SPF|DKIM|DMARC)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|fix|audit|improve|deliver|automate)\b.{0,40}\b(welcome|onboarding|win-?back|drip|nurture|abandon\w*|post-purchase|trial-ending|re-?engagement|lifecycle|cart|renewal|sunset)\s+(emails?|series|sequences?|flows?|campaigns?|polic\w+)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|audit|deliver)\b.{0,40}\bemail\s+(series|sequence|flow|campaign)s?\b)
+  - match((?i)\b(write|draft|produce|deliver|edition|issue)\b.{0,60}\bnewsletters?\b|\bpreheaders?\b|\b(write|rewrite|test|draft|improve)\b.{0,30}\bsubject\s+lines?\b)
+  - match((?i)\b(SPF|DKIM|DMARC)\b.{0,60}\b(setup|set up|records?|alignment|fail\w*|authenticat\w+)\b|\b(set up|configure|fix|check)\b.{0,30}\b(SPF|DKIM|DMARC)\b)
   - match((?i)\b(deliverability|spam folder|inbox placement|sender score|complaint rate|warm(ing)?[- ]?up)\b)
   - match((?i)\bsegments?\b.{0,40}\bcampaigns?\b|\bcampaigns?\b.{0,40}\bsegments?\b|\bsegment\w*\b.{0,30}\b(email|subscribers?|mailing list)\b)
   - match((?i)\b(email|newsletter)\s+(open|click)\s+rates?\b|\bwhy\s+(are\s+)?(my\s+)?(opens|clicks)\b.{0,20}\bdown\b)
+  - match((?i)\b(subscribers?|mailing list)\b.{0,60}\b(haven'?t|have not|never)\s+(clicked|opened)\b|\bsunset\s+polic\w+\b)
   - semantic(design email flows and write newsletters for subscribers, 0.70)
   - semantic(write a welcome email series for new signups)
   - semantic(why are my newsletter opens down and how do I fix list health)

@@ -6,11 +6,11 @@ license: Apache-2.0
 compatibility: "Needs the knowledge capability and write access to the project directory."
 capabilities: knowledge
 rules:
-  - match((?i)\b(what does the (knowledge base|box|project) (say|know)|what our knowledge base says)\b|\bwhat do we know\b.{0,60}\b(knowledge base|box|\.box|project notes)\b)
-  - match((?i)\b(search|check|query|extract|read)\b.{0,40}\b(the |our )?(knowledge base|\.box|indexed notes)\b)
-  - match((?i)(\.box/?|knowledge base|box notes?|org box)\b.{0,60}\b(note|notes|decision|convention|readme|map|folders?|reorgani[sz]e|supersede|promote)\b|\b(note|notes|decision)\b.{0,60}(\.box|knowledge base|org box))
-  - match((?i)\b(write|add|save|capture|store|record|update|supersede|promote|reorgani[sz]e|consolidate|curate|draft)\b.{0,60}(\.box|knowledge base|box note|org box|durable (facts?|notes?|knowledge)))
-  - match((?i)\bpromote\b.{0,40}\b(memory|facts)\b.{0,30}\bnotes?\b)
+  - match((?i)\b(what does the (knowledge base|box|project) (say|know)|what our knowledge base says)\b|\bwhat do we know\b[^.!?\n]{0,60}\b(knowledge base|box|\.box|project notes)\b)
+  - match((?i)\b(search|check|query|extract|read)\b[^.!?\n]{0,40}\b(the |our )?(knowledge base|\.box|indexed notes)\b)
+  - match((?i)(\.box/?|knowledge base|box notes?|org box)\b[^.!?\n]{0,60}\b(note|notes|decision|convention|readme|map|folders?|reorgani[sz]e|supersede|promote)\b|\b(note|notes|decision)\b[^.!?\n]{0,60}(\.box|knowledge base|org box))
+  - match((?i)\b(write|add|save|capture|store|record|update|supersede|promote|reorgani[sz]e|consolidate|curate|draft)\b[^.!?\n]{0,60}(\.box|knowledge base|box note|org box|durable (facts?|notes?|knowledge)))
+  - match((?i)\bpromote\b[^.!?\n]{0,40}\b(memory|facts)\b[^.!?\n]{0,30}\bnotes?\b)
   - semantic(capture this decision as a durable project note, 0.72)
   - semantic(what does our knowledge base say about this topic, 0.72)
   - semantic(write a note recording this convention for the project box, 0.72)

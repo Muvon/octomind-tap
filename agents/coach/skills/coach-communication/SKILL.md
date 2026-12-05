@@ -8,7 +8,7 @@ rules:
   - match((?i)\b(public speaking|stage fright|speaking anxiety|glossophobia|SCQA|story spine|sparkline|throughline)\b)
   - match((?i)\b(graded exposure|exposure ladder|practice ladder|reappraisal|nerves|nervousness)\b)
   - match((?i)\b(prepare|structure|restructure|outline|rehearse|practice|improve|give|cut|rework)\s+(a|my|the)\b.{0,30}\b(talk|presentation|keynote|speech|pitch|toast|webinar)\b)
-  - match((?i)\b(keynote|toast|TEDx?|webinar|investor pitch|all-hands)\b)
+  - match((?i)\b(keynote|TEDx?|webinar|investor pitch|all-hands)\b)
   - match((?i)\b(vocal|pacing|filler|um+s?)\b.{0,30}\b(warm-?up|routine|exercises?|words?|variety|drills?)\b|\byou know'? and\b)
   - match((?i)\b(give|giving)\s+(critical\s+)?feedback\s+to\s+(my|a|the)\s+(boss|manager|coworker|colleague|peer)\b|\b(hard|difficult|tough)\s+(conversation|talk)\s+with\s+(my|a)\s+(boss|manager|coworker|colleague|team)\b)
   - semantic(help me say no to my boss or push back on a coworker)

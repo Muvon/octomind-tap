@@ -8,7 +8,7 @@ capabilities: shell documents
 rules:
   - semantic(export this proposal to word and pdf)
   - semantic(the rfp requires 12 point times new roman and one inch margins)
-  - match((?i)\b(export|convert|save|render|turn)\b.{0,40}\b(pdf|docx|word)\b)
+  - match((?i)\b(export|convert|save|render|turn)\b[^.!?\n]{0,40}\b(pdf|docx|word)\b)
   - match((?i)\b(page\s+limit|font\s+size|\d+\s*(pt|point)\s+font|(one|1)[\s-]inch\s+margins?)\b) match((?i)\b(submission|rfp|proposal|manuscript|document|word|docx|pdf)\b)
 ---
 

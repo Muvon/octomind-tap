@@ -8,7 +8,7 @@ capabilities: database-sqlite database-postgres
 rules:
   - match((?i)\b(write|fix|debug|optimi[sz]e|tune|rewrite|review|speed\s+up|convert|make)\s+(my\s+|this\s+|the\s+|a\s+|an\s+)?(\w+\s+){0,3}(queries|query)\b)
   - match((?i)\bquer(y|ies)\b.{0,60}\b(slow|wrong|doubled|duplicat\w+|errors?|no\s+rows|explain|timeout|timing\s+out|inflated|faster|nothing)\b)
-  - match((?i)\b(group\s+by|having|window[\s-]functions?|left\s+join|inner\s+join|self[\s-]join|explain\s+analyze|row_number|qualify|sargable|not\s+in|count\s*\(\s*distinct|lag\s*\(|lag[\s-]based|subquery|subqueries|ctes?)\b)
+  - match((?i)\b(group\s+by|window[\s-]functions?|left\s+join|inner\s+join|self[\s-]join|explain\s+analyze|row_number|qualify|sargable|count\s*\(\s*distinct|lag\s*\(|lag[\s-]based|subquery|subqueries|ctes?)\b)
   - match((?i)\b(joins?|joined)\b.{0,80}\b(more\s+rows|row\s+count|double[\s-]counting|inflated|fan[\s-]?out)\b|\b(more|extra)\s+rows\b.{0,60}\bjoin\b)
   - match((?i)\b(rolling|running|month[\s-]over[\s-]month|rank\w*)\b.{0,60}\b(spend|revenue|growth|query)\b|\byear\s*\(\s*\w+\s*\)\s*=)
   - match((?i)\bi\s+need\s+(a|an)\s+(sql|query)\b)

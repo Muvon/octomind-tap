@@ -6,10 +6,10 @@ license: Apache-2.0
 compatibility: "Needs the connected publishing tools for YouTube, Instagram, TikTok, and X, and the user's approval of the content and the publish plan."
 capabilities: publish-youtube publish-instagram publish-tiktok publish-x stock image-gen variety
 rules:
-  - match((?i)\b(publish|schedule|upload|package|packaging)\b.{0,80}\b(youtube|instagram|tiktok|reels?|shorts|twitter|x)\b)
-  - match((?i)\b(approved|finished|signed[- ]off|final)\b.{0,60}\b(video|clip|clips|content|reel|short|footage|cut)\b)
-  - match((?i)\b(thumbnail|content\s+calendar|platform[- ]fit|aspect\s+ratio)\b)
-  - match((?i)\b(readout|how\s+did)\b.{0,80}\b(posts?|videos?|release|reels?|published|uploads?)\b|\bcompared\s+(with|to)\s+(normal|baseline|usual)\b|\bversus\s+.{0,20}baseline\b)
+  - match((?i)\b(publish|schedule|upload)\b[^.!?\n]{0,80}\b(youtube|instagram|tiktok|reels?|shorts|twitter|x)\b|\bpackaging\s+(sheet|document|set)\b)
+  - match((?i)\b(approved|finished|signed[- ]off|final)\b[^.!?\n]{0,60}\b(video|clip|clips|content|reel|short|footage|cut)\b)
+  - match((?i)\b(thumbnail|content\s+calendar|aspect\s+ratio)\b)
+  - match((?i)\b(readout|how\s+did)\b[^.!?\n]{0,80}\b(posts?|videos?|release|reels?|published|uploads?)\b|\bcompared\s+(with|to)\s+(normal|baseline|usual)\b|\bversus\s+[^.!?\n]{0,20}baseline\b)
   - match((?i)\b(performance|results)\s+(readout|report)\b)
   - semantic(publish this approved video to YouTube and TikTok, 0.72)
   - semantic(how did last week's posts perform, 0.72)

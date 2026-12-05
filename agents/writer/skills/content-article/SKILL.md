@@ -6,12 +6,12 @@ license: Apache-2.0
 compatibility: "Needs web search and page fetch for research. Saves Markdown to the working directory; Word or PDF export needs the document tools."
 capabilities: shell documents webfetch variety
 rules:
-  - match((?i)\b(write|draft|create|produce|research)\s+(me\s+)?(an?\s+|one\s+|the\s+)?(finished\s+|proper\s+|full\s+)?(\d[\d,]*[- ]word[, ]+)?(\w+[, -]+){0,3}(article|guide|explainer)\b)
-  - match((?i)\b(well-sourced|citation-backed|source-backed|researched|authoritative|cited)\b.{0,30}\b(guide|article|explainer)\b)
-  - match((?i)\b(guide|article|explainer)\b.{0,80}\b(inline\s+(citations|links)|rank\s+for|grounding\s+report|SEO[- ]structure)\b)
+  - match((?i)\b(write|draft|create|produce|research)\s+(me\s+)?(an?|one|the)\s+(finished\s+|proper\s+|full\s+)?(\d[\d,]*[- ]word[, ]+)?(?:(?:long[- ]form|long|thorough|researched|detailed|comprehensive|in[- ]depth|complete|definitive|seo|pillar|how[- ]to|beginner'?s|ultimate|practical|step-by-step|well-sourced|cited|source-backed)[, -]+){0,3}(article|guide|explainer)\b)
+  - match((?i)\b(well-sourced|citation-backed|source-backed|researched|authoritative|cited)\b[^.!?\n]{0,30}\b(guide|article|explainer)\b)
+  - match((?i)\b(guide|article|explainer)\b[^.!?\n]{0,80}\b(inline\s+(citations|links)|rank\s+for|grounding\s+report|SEO[- ]structure)\b)
   - match((?i)\b(1500|2000|2500|3000)[-\s]?(word)?\s*(article|guide|piece|explainer)\b)
   - match((?i)\brefresh\s+(an?|the|my|this|our)\s+(old\s+|outdated\s+|existing\s+)?(article|guide)\b)
-  - match((?i)\b(write|draft|create|produce|research|turn\b.{0,60}?\binto)\s+(?:(?:me|a|an|the|our|my)\s+){0,2}(?:(?:long[- ]form|researched|reported|in[- ]depth)\s+blog\s+post|linkedin\s+(?:article|newsletter\s+issue))\b)
+  - match((?i)\b(write|draft|create|produce|research|turn\b[^.!?\n]{0,60}?\binto)\s+(?:(?:me|a|an|the|our|my)\s+){0,2}(?:(?:long[- ]form|researched|reported|in[- ]depth)\s+blog\s+post|linkedin\s+(?:article|newsletter\s+issue))\b)
   - semantic(write a researched article with citations on this topic, 0.76)
   - semantic(build a pillar page for this topic cluster, 0.76)
   - semantic(research and draft a long guide with sources and an outline, 0.76)

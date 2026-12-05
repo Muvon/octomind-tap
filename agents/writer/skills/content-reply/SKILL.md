@@ -6,11 +6,11 @@ license: Apache-2.0
 compatibility: "Needs file write for the saved draft, plus page fetch and web search to read threads and verify facts. Drafts only; posting is a separate step."
 capabilities: webfetch variety
 rules:
-  - match((?i)\b(reply|replies|respond|response|answer|comment)\b.{0,80}\b(reviews?|comments?|thread|discussions?|mentions?|quote[- ]repl\w+)\b)
-  - match((?i)\b(triage|go\s+through)\b.{0,40}\bcomments\b|\breply,?\s+heart,?\s+skip\b|\breply[- ]or[- ]skip\b)
-  - match((?i)\b(1-star|one-star)\s+(google|amazon|app\s+store|play)?\s*review\b|\b(g2|trustpilot|capterra|google\s+business\s+profile|google\s+play|app\s+store)\b.{0,40}\breviews?\b)
+  - match((?i)\b(reply|replies|respond|answer|comment)\b[^.!?\n]{0,30}\b(this|that|the|a|an|these|those|each|every|top|critical|negative|angry)\s+([\w-]+\s+){0,3}(reviews?|comments?|thread|discussions?|mentions?|quote[- ]repl\w+)\b|\b(reviews?|comments?)\b[^.!?\n]{0,30}\b(repl(y|ies)|respond|response)\b)
+  - match((?i)\b(triage|go\s+through)\b[^.!?\n]{0,40}\bcomments\b|\breply,?\s+heart,?\s+skip\b|\breply[- ]or[- ]skip\b)
+  - match((?i)\b(1-star|one-star)\s+(google|amazon|app\s+store|play)?\s*review\b|\b(g2|trustpilot|capterra|google\s+business\s+profile|google\s+play|app\s+store)\b[^.!?\n]{0,40}\breviews?\b)
   - match((?i)\bshould\s+(I|we)\s+(even\s+)?(answer|reply|respond)\b|\bdecide\s+whether\s+to\s+(reply|respond|answer)\b)
-  - match((?i)\b(github\s+discussions|stack\s+overflow|discourse|quora)\b.{0,40}\b(answer|question|thread)\b)
+  - match((?i)\b(github\s+discussions|stack\s+overflow|discourse|quora)\b[^.!?\n]{0,40}\b(answer|question|thread)\b)
   - semantic(how should I reply to this angry comment, 0.72)
   - semantic(should I answer this Reddit thread or ignore it, 0.72)
   - semantic(draft a response to this negative customer review, 0.72)

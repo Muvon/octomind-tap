@@ -5,13 +5,15 @@ description: "Write a go-to-market plan: beachhead ICP, sales motion, channel te
 license: Apache-2.0
 compatibility: "Needs web search for category and channel research. Any OS."
 rules:
-  - match((?i)\b(go[- ]to[- ]market|gtm)\b)
-  - match((?i)\b(beachhead|ICP|ideal\s+customer\s+profile)\b)
-  - match((?i)\b(plg|product[- ]led|sales[- ]led)\b)
-  - match((?i)\b(channel\s+mix|test\s+budgets?|acquisition\s+channels?|marketing\s+channels?)\b)
-  - match((?i)\blaunch\s+(gates?|phases?|sequence)\b|\b(entry|exit)\s+(and\s+(entry|exit)\s+)?gates?\b|\b(beta|early\s+access)\b.{0,40}\bGA\b)
-  - match((?i)\bkill\s+thresholds?\b|\bsales\s+motion\b|\bmotion\s+fits?\b)
-  - match((?i)\bsegment\w*\b.{0,60}\b(first|attack|prioriti\w+)\b|\b(self[- ]serve|sales\s+reps?)\b.{0,40}\b(or|versus)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|define|create|design|pick|choose|rank|plan|need|want|put together|produce|decide|narrow|set|map|prioriti[sz]e)\b.{0,50}\b(go[- ]to[- ]market(\s+(plan|strategy|motion))?|gtm(\s+plan)?|beachhead|icp|ideal\s+customer\s+profile|sales\s+motion|channel\s+mix|launch\s+(gates?|phases?|sequence|channels?)|exit\s+criteria|kill\s+thresholds?|test\s+budgets?|acquisition\s+channels?|marketing\s+channels?)\b)
+  - match((?i)\b(plg|product[- ]led|sales[- ]led|self[- ]serve)\s*(or|and|versus|vs\.?)\s*(plg|product[- ]led|sales[- ]led|self[- ]serve|sales[- ]assisted)\b|\bsales\s+motion\b)
+  - match((?i)\blaunch\s+(gates?|phases?)\b|\b(entry|exit)\s+(and\s+(entry|exit)\s+)?(gates?|criteria)\b|\b(beta|early\s+access)\b.{0,40}\bGA\b|\bclosed\s+beta\b.{0,40}\bearly\s+access\b)
+  - match((?i)\bkill\s+thresholds?\b|\bmotion\s+fits?\b)
+  - match((?i)\bsegment\w*\b.{0,60}\b(first|attack|prioriti\w+)\b|\bwho\s+should\s+(we|i)\s+sell\s+to\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|put together|plan|create|draft)\b.{0,40}\b(zero[- ]budget|no[- ]budget|organic)\b.{0,40}\b(launch|playbook|plan)\b)
+  - match((?i)\b(launching|launch)\b.{0,40}\b(on\s+product\s+hunt)\b.{0,60}\b(no\s+budget|step-by-step\s+plan)\b|\bstep-by-step\s+plan\b.{0,40}\b(prep|launch\s+day)\b)
+  - match((?i)\b(rank|pick|choose)\b.{0,20}\blaunch\s+channels\b)
+  - match((?i)\b(recommend|choose|pick|decide)\b.{0,30}\b(primary\s+)?(sales|go-to-market)\s+motion\b)
   - semantic(who should we sell to first and through which channels)
   - semantic(write a go-to-market plan with launch gates and success metrics, 0.76)
   - semantic(pick our ideal customer profile and the sales motion that fits, 0.69)

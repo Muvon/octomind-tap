@@ -9,6 +9,7 @@ rules:
   - match((?i)\b(uk|u\.k\.|united kingdom|british|england|welsh|wales|scottish|scotland|northern ireland|english law)\b.{0,80}\b(law|laws|legal|legislation|statute|court|tribunal|solicitor|barrister|rights|tenant|landlord|dismissal|employer)\b)
   - match((?i)\b(law|legal|legislation|court|tribunal|rights)\b.{0,60}\b(in|under|of)\s+(the\s+)?(uk|united kingdom|england|scotland|wales|northern ireland)\b)
   - match((?i)\b(legislation\.gov\.uk|employment rights act|renters'? rights act|equality act 2010|consumer rights act|assimilated law|retained eu law|acas early conciliation|section 21 eviction)\b)
+  - match((?i)\b(scots law|england and wales|scottish|english law)\b|\b(limitation act 1980|misrepresentation act 1967|unfair contract terms act 1977|late payment of commercial debts|trade union and labour relations|employment tribunal|companies act 2006|housing act 1988)\b)
   - semantic(what does UK law say about my employment rights)
   - semantic(can my landlord in England evict me and what notice is needed, 0.74)
   - semantic(has this UK statute been amended and what did it say earlier, 0.72)

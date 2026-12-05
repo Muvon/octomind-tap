@@ -6,12 +6,12 @@ license: Apache-2.0
 compatibility: "Needs a connected support channel (email or Slack), a knowledge base, and ideally error tracking and a task tracker. Replies and tickets are drafts until the user approves them."
 capabilities: filesystem-read filesystem-write messaging-slack error-tracking task-management variety
 rules:
-  - match((?i)\b(triage|sweep|rank|work|clear|flag)\b.{0,60}\b(queue|inbox|slack\s+(support\s+)?channel|open\s+(requests?|tickets?)|today'?s\s+\w+\s+tickets?)\b)
-  - match((?i)\b(file|create|open|update|link|merge)\b.{0,40}\b(engineering\s+|tracker\s+)?tickets?\b)
+  - match((?i)\b(triage|sweep|rank|work|clear|flag)\b[^.!?\n]{0,60}\b(queue|inbox|slack\s+(support\s+)?channel|open\s+(requests?|tickets?)|today'?s\s+\w+\s+tickets?)\b)
+  - match((?i)\b(file|create|open|update|link|merge)\b[^.!?\n]{0,40}\b(engineering\s+|tracker\s+)?tickets?\b)
   - match((?i)\bwrite\s+up\s+a\s+ticket\b)
   - match((?i)\b(sentry|error[- ]tracking|stack\s+trace|error\s+events?)\b)
   - match((?i)\bescalation\s+(case|note|acknowledg\w+|handoff)\b)
-  - match((?i)\b(status\s+update|reply)\b.{0,60}\b(waiting|friendly|approve|send|bug)\b)
+  - match((?i)\b(status\s+update|reply)\b[^.!?\n]{0,60}\b(waiting|friendly|approve|send|bug)\b)
   - match((?i)\b(help[- ]?(center\s+)?articles?|kb\s+articles?|knowledge[- ]?base\s+articles?|macros?|ticket\s+taxonomy|qa\s+scorecards?)\b)
   - semantic(go through the support inbox and triage the tickets by severity, 0.78)
   - semantic(write a reply to this customer ticket for my approval, 0.75)

@@ -6,11 +6,14 @@ license: Apache-2.0
 compatibility: "Requires: ffprobe; an Upload-Post profile for TikTok and YouTube, an Instagram Graph API token and a public HTTPS media bucket. macOS/Linux."
 capabilities: publish-tiktok publish-instagram publish-youtube
 rules:
-  - match((?i)\b(publish|upload|post|schedule|distribute|ship|put|go)\b.{0,80}\b(to|on)\s+(tiktok|instagram|youtube|reels|shorts|ig|meta)\b)
-  - match((?i)\b(publish|upload|post|schedule|distribute)\b.{0,30}\b(this|the|my|these|them|finished|final|approved|new)\b.{0,30}\b(video|cuts?|reels?|shorts?|clips?|ad|explainer)\b)
-  - match((?i)\b(pre-upload|publish(ing)? (report|plan)|go(es)? live|went live|are live|poll\w*\b.{0,30}\b(status|upload\w*)|upload\w*\b.{0,30}\b(flagged|rejected|removed))\b)
-  - match((?i)\b(per-platform|platform-compliant|each platform'?s?)\b.{0,50}\b(metadata|captions?|limits?|hashtags?|descriptions?|titles?)\b)
-  - match((?i)\b(check|validate|audit|meets?)\b.{0,70}\b(requirements?|limits?|specs?|rules|policy|disclosures?)\b.{0,50}\b(tiktok|reels?|shorts|youtube|instagram|platforms?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(publish|upload|post|schedule|distribute|put)\b.{0,50}\b(video|videos|clips?|reels?|shorts|cuts?|ads?|explainer|posts?|teaser|them|it)\b.{0,30}\b(to|on)\s+(tiktok|instagram|youtube|reels|shorts|ig|meta)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(publish|upload|post|schedule|distribute)\b.{0,30}\b(this|the|my|these|them|finished|final|approved|new)\b.{0,30}\b(video|cuts?|reels?|shorts|clips?|ad|explainer|teaser)\b.{0,60}\b(tiktok|instagram|youtube|reels|shorts|platforms?|channel|titles?|metadata|captions?)\b)
+  - match((?i)\b(pre-upload|publish report|batch publish|poll\w*\b.{0,30}\b(status|upload\w*|processing)|upload\w*\b.{0,30}\b(flagged|rejected|removed)|scheduled posts?\b.{0,40}\b(didn'?t|failed|rejected|status))\b)
+  - match((?i)\b(adapt|rewrite|write|draft|prepare|make|adjust)\b.{0,100}\b(per-platform|platform-compliant|each one'?s|each platform'?s?)\b.{0,40}\b(metadata|captions?|titles?|descriptions?|versions?|limits?)\b)
+  - match((?i)\b(check|validate|audit|scan|meets?)\b.{0,70}\b(requirements?|limits?|specs?|rules|policy|disclosures?)\b.{0,50}\b(tiktok|reels?|shorts|youtube|instagram|platforms?)\b)
+  - match((?i)\b(check|validate|audit|scan|meets?)\b.{0,60}\b(tiktok|reels?|shorts|youtube|instagram)\b.{0,40}\b(requirements?|limits?|specs?|rules|policy|disclosures?|duration|resolution)\b)
+  - match((?i)\b(hashtags?|audio|metadata)\b.{0,60}\bplatform\s+polic\w+|\bplatform\s+polic\w+\b.{0,60}\b(before we publish|hashtags?)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(ship|publish|upload)\b.{0,60}\b(to|on)\s+(tiktok|instagram|youtube)\b.{0,80}\b(metadata|captions?|titles?|thumbnail)\b)
   - semantic(upload this finished video to TikTok and YouTube with the right captions, 0.76)
   - semantic(check this video meets platform specs and write per-platform metadata, 0.73)
 ---

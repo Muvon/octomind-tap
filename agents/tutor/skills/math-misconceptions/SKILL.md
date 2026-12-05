@@ -4,8 +4,8 @@ title: "Math Misconceptions and Counterexamples"
 description: "Diagnose and repair a math misconception with short counterexamples for fractions, operations, algebra, functions, or statistics."
 license: Apache-2.0
 rules:
-  - match((?i)\b(keeps?|always)\b.{0,30}\b(mix(es)? up|gets? wrong|confus\w*)\b.{0,30}\b(fractions?|negatives?|signs?|variables?|exponents?|limits?)\b)
-  - match((?i)\b(math|algebra|fractions?|statistics|calculus)\b.{0,40}\b(misconception|confus\w*)\b)
+  - match((?i)\b(keeps?|always)\b[^.!?\n]{0,30}\b(mix(es)? up|gets? wrong|confus\w*)\b[^.!?\n]{0,30}\b(fractions?|negatives?|signs?|variables?|exponents?|limits?)\b)
+  - match((?i)\b(math|algebra|fractions?|statistics|calculus)\b[^.!?\n]{0,40}\b(misconception|confus\w*)\b)
 ---
 
 ## Overview

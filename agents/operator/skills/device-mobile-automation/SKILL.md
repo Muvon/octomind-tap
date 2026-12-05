@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "iOS work needs Xcode + Xcode CLT and a paired developer-mode device or simulator. Android work needs platform-tools (adb) on PATH and an emulator or USB-debug-enabled device."
 capabilities: device-mobile
 rules:
-  - match((?i)\b(run|drive|test|automate|reproduce)\b.{0,40}\b(on|in)\s+(an?\s+|the\s+|my\s+)?(iphone|ipad|android|ios|phone|simulator|emulator)\b)
+  - match((?i)\b(run|drive|test|automate|reproduce)\b[^.!?\n]{0,40}\b(on|in)\s+(an?\s+|the\s+|my\s+)?(iphone|ipad|android|ios|phone|simulator|emulator)\b)
   - match((?i)\b(on|to|in)\s+(my\s+)?(iphone|ipad|android|phone|tablet)\b)
   - match((?i)\b(ios|android)\s+(simulator|emulator|device)\b)
   - match((?i)\b(install|launch|open|terminate)\s+(the\s+)?app\s+on\b)

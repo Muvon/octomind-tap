@@ -6,11 +6,12 @@ license: Apache-2.0
 compatibility: "No external tools required. Memory keeps the person's current system and recurring blockers."
 rules:
   - match((?i)\b(procrastinat\w+|can'?t (get started|focus|concentrate|start)|to-?do list|time[- ]block\w*|pomodoro|eisenhower|deep[- ]work|GTD)\b)
-  - match((?i)\b(too much to do|so much to do|drowning in|overwhelmed (by|with)|overwhelming (project|task|to-?do)|on my plate|doomscroll\w*)\b)
+  - match((?i)\b(too much to do|so much to do|drowning in|overwhelmed (by|with)|overwhelming (project|task|to-?do)|on my plate)\b)
   - match((?i)\b(putting off|put off|been avoiding|dodged|help me start|starting a task)\b|\b(next action|5-minute action|first action)\b)
-  - match((?i)\b(task|capture|inbox)\s+(system|tracking|review)\b|\btracking (my )?tasks\b|\bthings (keep )?slipping\b|\bweekly review\b)
-  - match((?i)\b(focus (time|plan|blocks?)|interrupted|notifications?|pulled away)\b)
+  - match((?i)\b(task|capture|inbox)\s+(system|tracking|review)\b|\btracking (my )?tasks\b|\bthings (keep )?slipping\b)
+  - match((?i)\b(focus (time|plan|blocks?)|pulled away)\b)
   - match((?i)\b(prioriti[sz]e|plan)\s+(my|the)\s+(week|day|tasks|workload)\b)
+  - match((?i)\b(dreaded|dreading|avoided opening|distraction[- ]reduction)\b|\bavoid(ed|ing)\b.{0,40}\b(chapter|assignment|task|paperwork)\b)
   - semantic(I keep avoiding the one task I need to do)
   - semantic(I keep switching productivity apps and nothing sticks)
   - semantic(I am overwhelmed by my to-do list and cannot decide where to start)

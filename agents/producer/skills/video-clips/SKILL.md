@@ -6,9 +6,10 @@ license: Apache-2.0
 compatibility: "Requires: ffmpeg (libass build), auto-editor, python3, whisper-ctranslate2. macOS/Linux."
 capabilities: video-editing thumbnails
 rules:
-  - match((?i)\b(podcast|webinar|livestream|stream|interview|talk|episode|recording|keynote)\b.{0,60}\b(clips?|shorts|highlights?|moments)\b)
-  - match((?i)\b(clips?|shorts|highlights?|moments)\b.{0,40}\b(from|out of|of)\b.{0,40}\b(podcast|webinar|livestream|stream|interview|episode|recording|keynote)\b)
-  - match((?i)\b(find|pick|extract|select)\b.{0,30}\b(best|top|standalone|viral)\s+(moments|clips|highlights)\b)
+  - match((?i)\b(make|create|cut|turn|extract|find|pick|pull|mine|generate|produce|repurpose|chop|yield|get|take|re-?render|select|render|rank|review|go through|scan)\b.{0,60}\b(clips?|shorts|highlights?|moments|bits)\b.{0,60}\b(podcast|webinar|livestream|stream|interview|episode|recording|keynote|vod|talk)\b)
+  - match((?i)\b(make|create|cut|turn|extract|find|pick|pull|mine|generate|produce|repurpose|chop|yield|get|take|re-?render|select|render|rank|review|go through|scan)\b.{0,40}\b(podcast|webinar|livestream|stream|interview|episode|recording|keynote|vod|talk)\b.{0,60}\b(clips?|shorts|highlights?|moments|bits)\b)
+  - match((?i)\b(podcast|webinar|livestream|stream|interview|episode|recording|keynote|vod|talk)\b.{0,60}\b(into|should yield|yield)\b.{0,30}\b(clips?|shorts|highlights?|moments|bits)\b)
+  - match((?i)\b(find|pick|extract|select|rank)\b.{0,30}\b(best|top|standalone|viral|ranked)\s+(moments|clips|highlights)\b)
   - semantic(turn this podcast episode into short clips, 0.77)
   - semantic(find the best moments in this webinar recording and make vertical shorts, 0.77)
   - semantic(pick ranked standalone clips with captions and hooks from a long recording, 0.74)

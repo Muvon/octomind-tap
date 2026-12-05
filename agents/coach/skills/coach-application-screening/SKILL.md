@@ -7,7 +7,7 @@ compatibility: "Requires doc-export (poppler-utils) for PDF text-layer checks an
 capabilities: shell documents
 rules:
   - match((?i)\b(pass[/ -]?(or[ /-])?fail|verdict|severity[- ]ranked|match score|SCREEN-(PASS|FAIL))\b)
-  - match((?i)\b(made up|invented|exaggerat\w+|fabricat\w+|unsupported claims?|truthfulness|claim stuff)\b)
+  - match((?i)\b(check|verify|make sure|flag|catch|find)\b.{0,40}\b(made up|invented|exaggerat\w+|fabricat\w+|unsupported claims?)\b|\btruthfulness (check|audit)\b|\bclaim stuff\b|\bnothing (was )?made up\b)
   - match((?i)\b(check|verify|compare|review|audit|score)\w*\b.{0,80}\b(tailored|master|original)\s+(resume|cv|cover letter)\b)
   - match((?i)\b(re-?audit|audit (the|a|this|my)\b.{0,40}\b(resume|cv|application|package|cover letter))\b)
   - match((?i)\b(screen|grade)\s+(my|the|this)\s+(tailored\s+)?(resume|cv|application|cover letter)\b)

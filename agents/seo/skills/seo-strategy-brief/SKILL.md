@@ -6,9 +6,9 @@ license: Apache-2.0
 compatibility: "Requires web search and page fetching. Volume, difficulty and backlink data need a connected keyword-data provider; otherwise mark them as estimates."
 rules:
   - match((?i)\b(seo|geo|aeo)\s+(strategy|plan|roadmap|brief)\b)
-  - match((?i)(^|objective:\s*)\W*(plan|build|create|draft|write|develop|produce|propose|design)\b.{0,60}\b(keyword|topic\s+cluster|pillar|content\s+(strategy|calendar|plan)|link[- ]?building|outreach|digital\s+pr|guest[- ]post\w*|free[- ]tool|programmatic|refresh\s+plan|page\s+briefs?|source[- ]action|geo\s+(question|experiment)|question\s+set|outreach)\w*)
-  - match((?i)\b(research|find|rank)\b.{0,40}\b(long-?tail|question\s+keywords?|keywords?)\b)
-  - match((?i)\b(reddit\s+threads?|listicles?)\b.{0,80}\b(prioriti[sz]e|action|cited)\b)
+  - match((?i)(^|objective:\s*)\W*(plan|build|create|draft|write|develop|produce|propose|design)\b[^.!?\n]{0,60}\b(keyword|topic\s+cluster|pillar|content\s+(strategy|calendar|plan)|link[- ]?building|outreach|digital\s+pr|guest[- ]post\w*|free[- ]tool|programmatic|refresh\s+plan|page\s+briefs?|source[- ]action|geo\s+(question|experiment)|question\s+set|outreach)\w*)
+  - match((?i)\b(research|find|rank)\b[^.!?\n]{0,40}\b(long-?tail|question\s+keywords?|keywords?)\b)
+  - match((?i)\b(reddit\s+threads?|listicles?)\b[^.!?\n]{0,80}\b(prioriti[sz]e|action|cited)\b)
   - match((?i)\bwhich\s+(seo\s+)?(lever|tactic)\b)
   - semantic(build a prioritised SEO roadmap with a measurement plan, 0.75)
   - semantic(plan content clusters and link building for the next six months)

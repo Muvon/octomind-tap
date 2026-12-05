@@ -6,11 +6,11 @@ license: Apache-2.0
 compatibility: "Needs web search, page fetch and memory for watch state; scraping and saved highlights are optional."
 capabilities: webfetch scraping highlights knowledge
 rules:
-  - match((?i)\b(track|watch|monitor|keep an eye on|follow|sweep)\b.{0,50}\b(competitors?|pricing|prices|market|launches?|changelog|news|topic|mentions|rivals?|policies|pages?)\b)
-  - match((?i)\b(run|do|refresh|deliver|produce|update)\b.{0,40}\b(watches|watchlist|sweep|digest|baseline|watch)\b)
-  - match((?i)\banything new\b|\bwhat changed\b|\b(did|has) anything change\w*\b|\bchanged since\b|\bsince (the |your )?last (check|baseline|sweep|run)\b)
-  - match((?i)\b(delta|biweekly|weekly) digest\b|\btopic watch\b|\bstored (baseline|state)\b|\bseen[- ]items?\b|\bsource list\b.{0,30}\b(baseline|watch)\b)
-  - match((?i)\b(grade|confidence)\b.{0,40}\b(each|every)\b.{0,20}\b(item|claim)\b|\bonly (tell me|report)\b.{0,30}\b(new|changed|differences)\b)
+  - match((?i)\b(track|watch|monitor|keep an eye on|sweep)\b[^.!?\n]{0,50}\b(competitors?|pricing|prices|market|launches?|changelog|news|topic|mentions|rivals?|policies|pages?)\b)
+  - match((?i)\b(run|do|refresh|deliver|update)\b[^.!?\n]{0,40}\b(watches|watchlist|watch\s+sweep|delta\s+digest|weekly\s+watch)\b)
+  - match((?i)\banything new\b|\bwhat (has )?changed\b[^.!?\n]{0,40}\b(since|competitor|pricing|page)\b|\b(did|has) anything change\w*\b|\bchanged since\b|\bsince (the |your )?last (check|baseline|sweep|run)\b)
+  - match((?i)\b(delta|biweekly|weekly) digest\b|\btopic watch\b|\bstored (baseline|state)\b|\bseen[- ]items?\b|\bsource list\b[^.!?\n]{0,30}\b(baseline|watch)\b)
+  - match((?i)\b(grade|confidence)\b[^.!?\n]{0,40}\b(each|every)\b[^.!?\n]{0,20}\b(item|claim)\b|\bonly (tell me|report)\b[^.!?\n]{0,30}\b(new|changed|differences)\b)
   - semantic(set up a recurring watch on a competitor and tell me what changed, 0.72)
   - semantic(tell me what changed on competitor pricing pages since last time, 0.72)
   - semantic(send me a weekly digest of news on this topic, 0.72)

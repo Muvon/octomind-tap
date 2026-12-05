@@ -5,7 +5,7 @@ description: "Turn a spec or rough ask into a phased plan with disjoint file own
 license: Apache-2.0
 compatibility: "Requires read access to the repository; shell is used to find the project's real build and test commands."
 rules:
-  - match((?i)\b(write|draft|create|produce|make|build|revise|update)\b.{0,30}\b(implementation|execution|delivery|phased|rollout|migration)?\s*plan\b)
+  - match((?i)\b(write|draft|create|produce|make|build|revise|update)\b.{0,30}\b(implementation|execution|delivery|phased|rollout|migration|build)\s+plan\b)
   - match((?i)\b(break|split|decompose|turn|map)\b.{0,40}\b(into|out)\b.{0,30}\b(tasks|phases|parallel|streams|work streams)\b)
   - match((?i)\bparalleli[sz]\w*\b|\bparallel (streams|tasks|work|workers)\b|\bnon-overlapping\b)
   - match((?i)\b(file ownership|own(s|ership)? of files|coverage (matrix|table)|merge gates?|dependency-ordered)\b)

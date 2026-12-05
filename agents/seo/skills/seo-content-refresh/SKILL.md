@@ -7,7 +7,7 @@ compatibility: "Requires web search and page fetching. Decay diagnosis needs aut
 capabilities: websearch webfetch seo-data
 rules:
   - match(\b(refresh|update|rewrite|republish|revamp)\w*\s+(\w+\s+){0,3}?(old|stale|existing|outdated|out-of-date)\s+(\w+\s+)?(content|posts?|pages?|articles?)\b)
-  - match(\b(old|stale|existing|outdated|out-of-date)\s+(content|posts?|pages?|articles?)\b.{0,40}\b(refresh|update|rewrite|republish)\w*)
+  - match(\b(old|stale|existing|outdated|out-of-date)\s+(content|posts?|pages?|articles?)\b[^.!?\n]{0,40}\b(refresh|update|rewrite|republish)\w*)
   - match(\bcontent\s+(decay|pruning|refresh)\b)
   - match(\b(decaying|decayed)\s+(content|pages?|posts?|articles?)\b)
   - match(\b(losing|lost|declining|dropping|falling)\s+(\w+\s+)?(traffic|clicks|rankings?)\b)

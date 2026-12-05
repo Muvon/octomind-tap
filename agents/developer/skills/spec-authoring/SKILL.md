@@ -6,8 +6,10 @@ license: Apache-2.0
 compatibility: "Language-agnostic. Needs a codebase to ground the spec in and filesystem/search access to verify every cited path."
 rules:
   - match((?i)\b(turn|convert)\b.{0,30}\b(task|ask|request|idea)\b.{0,30}\binto\b.{0,15}\bspec\b)
-  - match((?i)\b(write|draft|create|update|revise|produce|review)\b.{0,40}\bspec(ification)?\b)
-  - match((?i)\bspec[- ]driven\b|\bacceptance criteria\b|\bEARS\b|\brequirements (doc|document|section)\b)
+  - match((?i)\b(write|draft|create|produce|revise|update|review)\s+(up\s+)?(an?\s+|the\s+|our\s+|this\s+|my\s+)?(existing\s+|new\s+|feature\s+|proper\s+|precise\s+|requirements\s+|behavio(u)?ral\s+|behavio(u)?r\s+|EARS\s+|[a-z]+-[\w-]+\s+)?spec(ification)?(\s|[.,;:]|$))
+  - match((?i)\binto\s+an?\s+(precise\s+|proper\s+)?spec\b|\bspec\s+(out\s+)?the\s+(expected\s+)?behavio(u)?r\b|\b(draft|write)\s+requirements\s+and\s+scenarios\b)
+  - match((?i)\bspecify\b.{0,40}\b(behavio(u)?r|feature)\b|\b(need|want)\s+an?\s+spec\b)
+  - match((?i)\bspec[- ]driven\b|\b(write|draft|define|add|specify|list)\b.{0,30}\bacceptance criteria\b|\bEARS\s+(statements?|format|syntax|notation)\b|\b(write|draft|produce)\s+(an?\s+|the\s+)?requirements\s+(doc|document)\b)
   - semantic(turn this request into testable requirements before coding, 0.72)
   - semantic(write a spec for this feature, 0.72)
   - semantic(write the requirements as testable EARS statements, 0.72)

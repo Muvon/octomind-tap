@@ -6,10 +6,10 @@ license: Apache-2.0
 compatibility: "Domain-agnostic. Reads project files and memory when available; works from the request alone otherwise."
 capabilities: knowledge
 rules:
-  - match((?i)\b(turn|make|rewrite|sharpen|clarify|refine|convert|tighten|split)\b.{0,70}\b(into|as)\b.{0,40}\b(briefs?)\b|\b(turn|make|rewrite|sharpen|convert)\b.{0,70}\b(for|to hand to|to give to)\b.{0,20}\b(an? )?agents?\b)
-  - match((?i)\b(write|draft|prepare|produce|give me|make|check scope)\b.{0,40}\b(an? |the |separate |one |per |and write )?(task )?briefs?\b)
+  - match((?i)\b(turn|make|rewrite|sharpen|clarify|refine|convert|tighten|split)\b[^.!?\n]{0,70}\b(into|as)\b[^.!?\n]{0,40}\b(briefs?)\b|\b(turn|make|rewrite|sharpen|convert)\b[^.!?\n]{0,70}\b(for|to hand to|to give to)\b[^.!?\n]{0,20}\b(an? )?agents?\b)
+  - match((?i)\b(write|draft|prepare|produce|give me|make|check scope)\b[^.!?\n]{0,40}\b(an? |the |separate |one |per |and write )?(task )?briefs?\b)
   - match((?i)\b(prompt optimi[sz]er|optimi[sz]e (this|my) prompt|before i (hand|give|send) (this|it) to (an? )?agent)\b)
-  - match((?i)\btask brief\b|\bbrief (this|it) for\b|\b(tighten|rewrite|split)\b.{0,30}\bbriefs?\b|\bbriefs?\b.{0,40}\b(autonomous|executor|done criteria|stop (rule|conditions?)|assumptions marked)\b)
+  - match((?i)\btask brief\b|\bbrief (this|it) for\b|\b(tighten|rewrite|split)\b[^.!?\n]{0,30}\bbriefs?\b|\bbriefs?\b[^.!?\n]{0,40}\b(autonomous|executor|done criteria|stop (rule|conditions?)|assumptions marked)\b)
   - match((?i)\b(autonomous (executor|mode)|without asking (questions|me)|run without asking)\b)
   - semantic(turn a vague request into a brief an agent can run alone, 0.75)
   - semantic(rewrite my rough prompt so an agent needs no follow-up questions, 0.75)

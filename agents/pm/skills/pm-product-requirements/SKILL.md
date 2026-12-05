@@ -5,14 +5,14 @@ description: "Turns fuzzy ideas into a product requirements document (PRD), user
 license: Apache-2.0
 compatibility: "Needs web access for competitor scans. Backlog sync needs a connected task tracker."
 rules:
-  - match((?i)\b(write|draft|create)\b.{0,30}\b(prd|product requirements? document|one-pager|product brief)\b.{0,40}\b(for|covering|with)\b)
-  - match((?i)\b(score|rank|prioriti[sz]e)\b.{0,40}\b(with|using|by)\s+(rice|moscow)\b|\brice[- ]scor(ed|e)\b)
-  - match((?i)\b(turn|reframe|rewrite)\b.{0,60}\bproblem statement\b|\bdiscovery (questions|plan)\b|\breframe\b)
-  - match((?i)\b(competitive|competitor)\s+(scan|analysis)\b|\bcompar\w+\b.{0,30}\bhow\b.{0,60}\b(handle|price|pricing)\b)
-  - match((?i)\b(slice|split)\b.{0,40}\b(roadmap|releases?)\b|\bexplicitly out of scope\b|\bnon-goals?\b)
-  - match((?i)\b(dedupe|deduplicate|merge duplicates|worth keeping)\b|\btag\b.{0,30}\btheme\b)
-  - match((?i)\bprioriti[sz]\w*\s+(list|backlog|roadmap)\b|\b(feature (requests|ideas))\b.{0,60}\b(rank\w*|score|prioriti\w+)\b)
-  - match((?i)\b(write|draft|set|define|create)\b.{0,30}\b(okrs?|key results|roadmap|success metrics?)\b|\b(break|split)\b.{0,20}\binto\s+(user\s+)?stories\b)
+  - match((?i)\b(write|draft|create)\b[^.!?\n]{0,30}\b(prd|product requirements? document|one-pager|product brief)\b[^.!?\n]{0,40}\b(for|covering|with)\b)
+  - match((?i)\b(score|rank|prioriti[sz]e)\b[^.!?\n]{0,40}\b(with|using|by)\s+(rice|moscow)\b|\brice[- ]scor(ed|e)\b)
+  - match((?i)\b(turn|reframe|rewrite)\b[^.!?\n]{0,60}\bproblem statement\b|\bdiscovery (questions|plan)\b|\breframe\b)
+  - match((?i)\b(competitive|competitor)\s+(scan|analysis)\b|\bcompar\w+\b[^.!?\n]{0,30}\bhow\b[^.!?\n]{0,60}\b(handle|price|pricing)\b)
+  - match((?i)\b(slice|split)\b[^.!?\n]{0,40}\b(roadmap|releases?)\b|\bexplicitly out of scope\b|\bnon-goals?\b)
+  - match((?i)\b(dedupe|deduplicate|merge duplicates|worth keeping)\b|\btag\b[^.!?\n]{0,30}\btheme\b)
+  - match((?i)\bprioriti[sz]\w*\s+(list|backlog|roadmap)\b|\b(feature (requests|ideas))\b[^.!?\n]{0,60}\b(rank\w*|score|prioriti\w+)\b)
+  - match((?i)\b(write|draft|set|define|create)\b[^.!?\n]{0,30}\b(okrs?|key results|roadmap|success metrics?)\b|\b(break|split)\b[^.!?\n]{0,20}\binto\s+(user\s+)?stories\b)
   - semantic(turn my rough product idea into a clear problem statement and PRD, 0.71)
   - semantic(write user stories and acceptance criteria for this feature)
   - semantic(prioritize my roadmap using RICE and set OKRs)

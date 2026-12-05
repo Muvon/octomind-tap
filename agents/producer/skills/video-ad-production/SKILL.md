@@ -6,11 +6,12 @@ license: Apache-2.0
 compatibility: "Requires: ffmpeg, auto-editor; provider keys for image and video generation, voice and music; Node.js for the optional Remotion path. macOS/Linux."
 capabilities: websearch video-gen voice music composition variety
 rules:
-  - match((?i)\b(make|produce|create|build|generate|ship|render|develop|need|want)\b.{0,50}\b(\d+[- ]?(second|sec)s?|stories|reels?|tiktok|shorts?|cinematic|product-led|product|video|short-form|promo|vertical)\s+ad\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|produce|create|build|generate|ship|render|develop)\b.{0,25}\b(\d+[- ]?(second|sec)s?|stories|reels?|tiktok|shorts?|cinematic|product-led|product|video|short-form|promo|vertical)\s+ad\b)
   - match((?i)\b(image[- ]to[- ]video|generated (video |image )?(clips?|shots?)|ai[- ]generated (video|clips?|ad)|slick generated|cheap (draft )?(variants?|drafts?))\b)
   - match((?i)\b(stitch\w*|re-?stitch\w*|upscal\w+)\b.{0,60}\b(shots?|clips?|ad|render|cut)\b)
   - match((?i)\b(fix|repair|regenerate)\b.{0,50}\b(shot|clip|logo|label|cap)\b.{0,80}\b(ad|render|upscal\w+|stitch\w*|final cut)\b)
   - match((?i)\bscript\b.{0,40}\b(final|stitched|platform-spec)\s+render\b|\bstoryboard through\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:i|we)\s+)(need|want)\s+an?\s+(\w+\s+){0,4}(shorts|reels?|tiktok|instagram|youtube|stories)?\s*ad\b)
   - semantic(produce a finished 30 second video ad from this brief, 0.76)
   - semantic(build a cinematic product ad from frames to final render, 0.76)
 ---

@@ -10,7 +10,7 @@ rules:
   - match((?i)\b(google\s+(business|my\s+business)\s+profile|gbp|gmb)\b)
   - match((?i)\b(nap\s+consistency|citations?\s+(audit|building|cleanup)|business\s+listings?)\b)
   - match((?i)\bnear\s+me\b)
-  - match((?i)\b(google\s+)?reviews?\b.{0,40}\b(ranking|local|profile|get\s+more)\b)
+  - match((?i)\b(google\s+)?reviews?\b[^.!?\n]{0,40}\b(ranking|local|profile|get\s+more)\b)
   - match((?i)\bget\s+more\s+(google\s+)?reviews\b)
 ---
 

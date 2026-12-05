@@ -11,7 +11,7 @@ rules:
   - content(link profile)
   - content(link gap)
   - content(toxic links)
-  - match(\b(audit|review|inspect)\s+.{0,40}(backlinks?|link\s+profile|referring\s+domains?)\b)
+  - match(\b(audit|review|inspect)\s+[^.!?\n]{0,40}(backlinks?|link\s+profile|referring\s+domains?)\b)
   - match(\b(anchor|anchor\s+text)\s+(distribution|profile|audit|review)\b)
   - match(\b(toxic|spammy|low[\s-]quality)\s+(links?|domains?|backlinks?)\b)
   - match(\b(link\s+gap|backlink\s+gap)\b)

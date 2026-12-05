@@ -5,7 +5,7 @@ description: "Classify verified changes and write structured Keep a Changelog en
 license: Apache-2.0
 compatibility: "Requires git and read access to the repository; comparison links need real tags."
 rules:
-  - match((?i)\b(write|draft|generate|create|update|rewrite|refresh|maintain|prepare|cut|classify)\b.{0,60}\bchangelog\b)
+  - match((?i)\b(write|draft|generate|create|update|rewrite|refresh|maintain|prepare|cut|classify)\b.{0,25}\bchangelog\b)
   - match((?i)\bkeep a changelog\b|\bCHANGELOG\.md\b.{0,30}\b(entries|entry|unreleased)\b)
   - semantic(add entries for the changes since the last tag to the changelog, 0.72)
   - semantic(update the changelog file with a new section and compare links, 0.72)

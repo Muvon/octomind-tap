@@ -11,7 +11,7 @@ rules:
   - match((?i)\b(law|legal|legislation|court|rights)\b.{0,60}\b(in|under|of)\s+(australia|nsw|queensland|new south wales)\b)
   - match((?i)\b(fair work act|fair work commission|australian consumer law|legislation\.gov\.au|austlii|accc|afca|migration act 1958|privacy act 1988)\b)
   - semantic(what does Australian law say about unfair dismissal at work, 0.74)
-  - semantic(my landlord in Australia will not return my bond, what are my rights, 0.74)
+  - semantic(my landlord in Australia will not return my bond, what are my rights, 0.77)
   - semantic(is this a privacy or consumer law breach under Australian legislation, 0.74)
 ---
 

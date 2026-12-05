@@ -6,12 +6,12 @@ license: Apache-2.0
 compatibility: "Needs email, Slack and calendar connectors for live data; works on pasted messages otherwise."
 capabilities: messaging-email messaging-slack calendar
 rules:
-  - match((?i)\b(triage|sort|clear|go through|process|catch up on|review|audit|summari[sz]e)\b.{0,50}\b(inbox|emails?|slack|unread|messages|threads|calendar)\b)
-  - match((?i)\b(draft|write|prepare|produce)\b.{0,30}\brepl(y|ies)\b|\breplies\b.{0,30}\b(voice|needs reply)\b)
-  - match((?i)\b(find|propose|suggest|pick|schedule|set up|book)\b.{0,40}\b(times?|slots?|calls?|meetings?|invitations?)\b.{0,60}\b(with|for|across|between|attendees|timezones?|time zones?)\b)
-  - match((?i)\b(waiting (on|for)|awaiting|owed|nobody('s| has)? answered|chase|follow[- ]?up)\b.{0,50}\b(repl(y|ies)|response|emails?|threads?|answer)\b)
-  - match((?i)\b(double[- ]?booked|double-bookings?|back-to-back|calendar conflicts?)\b|\bunsubscribe\b.{0,40}\b(senders?|newsletters?|promo)\b)
-  - match((?i)\b(unread|unanswered)\b.{0,30}\b(emails?|messages?)\b|\bwhat'?s urgent\b.{0,30}\b(junk|wait)\b)
+  - match((?i)\b(triage|sort|clear|go through|process|catch up on|review|audit|summari[sz]e)\b[^.!?\n]{0,50}\b(inbox|emails?|slack|unread|messages|threads|calendar)\b)
+  - match((?i)\b(draft|write|prepare|produce)\s+(\w+\s+){0,2}repl(y|ies)\b[^.!?\n]{0,40}\b(emails?|inbox|threads?|messages?|approval|top\s+items?)\b|\breplies\b[^.!?\n]{0,30}\b(voice|needs reply)\b)
+  - match((?i)\b(find|propose|suggest|pick|schedule|set up|book)\b[^.!?\n]{0,40}\b(times?|slots?|calls?|meetings?|invitations?)\b[^.!?\n]{0,60}\b(with|for|across|between|attendees|timezones?|time zones?)\b)
+  - match((?i)\b(waiting (on|for)|awaiting|owed|nobody('s| has)? answered|chase|follow[- ]?up)\b[^.!?\n]{0,50}\b(repl(y|ies)|response|emails?|threads?|answer)\b)
+  - match((?i)\b(double[- ]?booked|double-bookings?|back-to-back|calendar conflicts?)\b|\bunsubscribe\b[^.!?\n]{0,40}\b(senders?|newsletters?|promo)\b)
+  - match((?i)\b(unread|unanswered)\b[^.!?\n]{0,30}\b(emails?|messages?)\b|\bwhat'?s urgent\b[^.!?\n]{0,30}\b(junk|wait)\b)
   - semantic(sort my unread email and tell me what needs a reply, 0.72)
   - semantic(draft replies to my emails in my own voice, 0.72)
   - semantic(find a time that works for everyone across different time zones, 0.72)

@@ -7,11 +7,11 @@ compatibility: "Requires file write access and shell for classroom materials, an
 capabilities: shell
 rules:
   - match((?i)\b(unit plan|lesson plans?|lesson planning|answer key|exit ticket|scheme of work|quiz blueprint)\b)
-  - match((?i)\b(my|our)\s+(class|students|classroom)\b.{0,60}\b(quiz|unit|lesson|worksheet|rubric|plan)\b)
+  - match((?i)\b(my|our)\s+(class|students|classroom)\b[^.!?\n]{0,60}\b(quiz|unit|lesson|worksheet|rubric|plan)\b)
   - match((?i)\b(parent|guardian)\s+(message|email|letter|note)\b)
-  - match((?i)\b(differentiat\w+|leveled|levelled)\b.{0,30}\b(worksheet|reading|version|task|materials?)\b)
-  - match((?i)\b(teacher|teachers|educator)\b.{0,60}\b(rubric|worksheet|quiz|unit|lesson|handout|assessment|plan)\b)
-  - match((?i)\b(rubric|worksheet)s?\b.{0,40}\b(for (a |an |my |our )?(teacher|class|grade \d+|\d+(st|nd|rd|th) grade))\b)
+  - match((?i)\b(differentiat\w+|leveled|levelled)\b[^.!?\n]{0,30}\b(worksheet|reading|version|task|materials?)\b)
+  - match((?i)\b(teacher|teachers|educator)\b[^.!?\n]{0,60}\b(rubric|worksheet|quiz|unit|lesson|handout|assessment|plan)\b)
+  - match((?i)\b(rubric|worksheet)s?\b[^.!?\n]{0,40}\b(for (a |an |my |our )?(teacher|class|grade \d+|\d+(st|nd|rd|th) grade))\b)
   - semantic(write a unit and lesson plan for my classroom students, 0.74)
   - semantic(make a quiz with answer key and rubric for my class, 0.74)
   - semantic(draft a note to parents about their child's progress in my class)

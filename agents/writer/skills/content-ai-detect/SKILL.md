@@ -7,10 +7,11 @@ compatibility: "Read-only on the text under review. Web search and page fetch ch
 capabilities: webfetch
 rules:
   - match((?i)\b(was|is)\s+(this|it|that)\s+(text\s+|essay\s+|article\s+|post\s+)?(written|generated|made)\s+by\s+(AI|ChatGPT|an?\s+(LLM|model|bot))\b)
-  - match((?i)\b(detect|check|spot|tell|assess|scan)\b.{0,40}\b(AI[- ]generated|AI[- ]written|written\s+by\s+AI|machine[- ]generated|machine[- ]written)\b)
+  - match((?i)\b(detect|check|spot|tell|assess|scan)\b[^.!?\n]{0,40}\b(AI[- ]generated|AI[- ]written|written\s+by\s+AI|machine[- ]generated|machine[- ]written)\b)
   - match((?i)\bAI\s+(detector|detection)\b)
-  - match((?i)\b(did|does|has)\s+(my\s+|the\s+)?(student|candidate|applicant|writer|author)\b.{0,40}\b(use|used)\s+(AI|ChatGPT)\b)
-  - match((?i)\b(AI|machine|LLM)[- ](authorship|generated|generation|written|authored|patterns?|typical)\b|\bauthorship\s+(check|triage|read)\b|\bAs\s+an\s+AI\b|\bmachine\s+generation\b)
+  - match((?i)\b(did|does|has)\s+(my\s+|the\s+)?(student|candidate|applicant|writer|author)\b[^.!?\n]{0,40}\b(use|used)\s+(AI|ChatGPT)\b)
+  - match((?i)\b(AI|machine|LLM)[- ](authorship|written|authored|patterns?|typical)|\b(is|was|read|reads|detect\w*)\b[^.!?\n]{0,20}\b(AI|machine|LLM)[- ]generated\b|\bauthorship\s+(check|triage|read)\b|\bAs\s+an\s+AI\b|\bmachine\s+generation\b)
+  - match((?i)\b(signs?|traces?|evidence)\s+of\s+(AI|ChatGPT)\b|\breads?\s+like\s+(ChatGPT|a\s+chatbot)\b|\bstyle\s+shift\b[^.!?\n]{0,60}\bmachine\b)
   - match((?i)\b(leftover|stray)\s+(prompt|chatbot)\b|\bchatbot\s+boilerplate\b|\bgeneration\s+artifacts?\b|\b(calibrated|banded)\s+(read|band)\b)
   - semantic(is this essay AI generated, 0.72)
   - semantic(does this text read like a chatbot wrote it, 0.72)

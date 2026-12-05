@@ -10,6 +10,7 @@ rules:
   - match((?i)\b(fafsa|student aid index|css profile|financial aid)\b)
   - match((?i)\b(servicer|PSLF|public service loan forgiveness|loan forgiveness|loan simulator|income[- ]driven repayment|SAVE plan|repayment assistance plan)\b)
   - match((?i)credit (score|report).{0,40}(dispute|improve|raise|factor|drop|mechanic|affect)|(dispute|fix).{0,20}credit report)
+  - match((?i)\b(closed[- ]school|teacher forgiveness|defaulted (federal |student )?loans?|direct loans?|rehabilitation|loan discharge)\b|\b(aid (forms?|appeal|application)|federal (aid|forms?))\b.{0,60}\b(deadline|verification|calendar|checklist|appeal)\b)
   - semantic(which student loan repayment plan fits my income, 0.74)
   - semantic(am I eligible for loan forgiveness and how do I apply)
   - semantic(when is the FAFSA deadline and what do I need to file it, 0.74)

@@ -5,12 +5,12 @@ description: "Plans SAT, ACT, GRE, GMAT, LSAT, MCAT, IELTS and AP prep: baseline
 license: Apache-2.0
 compatibility: "Requires: web search to confirm current official test specs; file write for the plan and error log; memory tools for the score trajectory."
 rules:
-  - match(\b(SAT|ACT|GRE|GMAT|LSAT|MCAT|IELTS|TOEFL|AP)\b)
+  - match(\b(SAT|ACT|GRE|GMAT|LSAT|MCAT|IELTS|TOEFL|AP\s+([Ee]xams?|[Tt]est))\b)
   - match((?i)\b(sat|act) (prep|practice test|score|reading|math|science|section)\b)
   - match((?i)\b(standardi[sz]ed test|entrance exam|admissions? test|error log|bluebook|official practice)\b)
-  - match((?i)\b(timed|full[- ]length)\b.{0,20}\b(practice|test|section)\b)
+  - match((?i)\b(timed|full[- ]length)\b[^.!?\n]{0,20}\b(practice|test|section)\b)
   - match((?i)\b(test prep|exam prep|score goal|target score|test anxiety|pacing (plan|strategy|problems?))\b)
-  - match((?i)\b(skip|guess)\b.{0,30}\b(question|data sufficiency|strategically)\b)
+  - match((?i)\b(skip|guess)\b[^.!?\n]{0,30}\b(question|data sufficiency|strategically)\b)
   - semantic(build a study schedule for my SAT or GRE exam, 0.74)
   - semantic(how do I analyze my mistakes on practice tests, 0.74)
   - semantic(plan my IELTS preparation with timed practice)

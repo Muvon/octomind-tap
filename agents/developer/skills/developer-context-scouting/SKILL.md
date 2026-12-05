@@ -6,10 +6,11 @@ license: Apache-2.0
 compatibility: "Requires read access to the repository; memory lookups use the configured store."
 rules:
   - match((?i)\bexplore the codebase and return\b)
-  - match((?i)\b(entry points?|file references?|verified references?|<context>|context block|file:line)\b)
+  - match((?i)\b(verified references?|<context>|context block)\b|\b(file:line|file references?|file locations?)\b.{0,40}\b(task|ticket)\b|\b(task|ticket)\b.{0,60}\b(file:line|file references?|file locations?|entry points?)\b|\b(return|list|identify|find|locate|map|narrow)\w*\b.{0,30}\b(entry points?|file references?)\b)
   - match((?i)\b(ground|refine|curate|enrich|narrow)\b.{0,40}\b(task|ticket|request)\b)
   - match((?i)\b(trace|locate|find|map)\b.{0,40}\b(code paths?|entry points?)\b)
   - match((?i)\b(return|restate|hand)\w*\b.{0,40}\b(task|ticket)\b.{0,50}\b(references?|locations?|pointers)\b)
+  - match((?i)\b(task|ticket)\b.{0,60}\b(refined|enriched|grounded)\b|\b(context-(enriched|grounded)|refined)\s+(version|task)\b|\brewrite\b.{0,30}\btask\b.{0,40}\bfiles?\b|\bfiles\s+and\s+lines\b)
   - semantic(find the entry points in the codebase for this task and return file references, 0.72)
   - semantic(return this task with verified file references, 0.72)
   - semantic(map the code for this task and list where to start, 0.72)

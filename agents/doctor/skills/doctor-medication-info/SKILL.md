@@ -5,13 +5,14 @@ description: "Explains how a drug works: mechanism, uses, side effects, contrain
 license: Apache-2.0
 compatibility: "Requires: the medical-reference tools (FDA label data, RxNorm) or web search for current drug information and FDA alerts."
 rules:
-  - match((?i)\b(side effects?|adverse effects?|contraindications?|mechanism of action|black box|boxed warning|withdrawal|discontinuation)\b)
+  - match((?i)\b(side effects?|adverse effects?|contraindications?|mechanism of action|black box|boxed warning|(drug|medication|medicine) withdrawal|discontinuation)\b)
+  - match((?i)\bwithdrawal (symptoms|effects)\b)
   - match((?i)\b(what is|what does|tell me about|how does|how do|explain)\b.{0,30}\b(ibuprofen|acetaminophen|tylenol|metformin|statins?|sertraline|semaglutide|ozempic|wegovy|tirzepatide|zepbound|lisinopril|warfarin|amoxicillin|antibiotics?|ssris?|nsaids?|beta[- ]blockers?|benzodiazepines?|opioids?|tramadol|omeprazole|ppis?|maois?|levothyroxine|metoprolol)\b)
   - match((?i)\b(drug|medication|medicine)s?\s+(class|classes|information|info|label|faq)\b)
   - match((?i)\b(should i|can i)\s+(stop|quit|start|skip)\b.{0,30}\b(medication|medicine|pills?|taking|antibiotics?|statin|meds)\b)
   - match((?i)\b(interacts?|interactions?|clash|combining|combined with)\b.{0,60}\b(drugs?|medications?|warfarin|antidepressants?|nsaids?|anticoagulants?|grapefruit|tramadol|lisinopril|st\.? john)\b)
   - match((?i)\b(generic|brand[- ]name)\b.{0,40}\b(bioequivalen\w*|switch\w*|differences?|approved|levothyroxine|sertraline|synthroid)\b)
-  - match((?i)\b(questions? (to|for|someone could) ask|ask (their|my|the) (pharmacist|prescriber))\b)
+  - match((?i)\bask (their|my|the) (pharmacist|prescriber)\b|\bquestions? (to|for) (ask )?(my |the )?(pharmacist|prescriber)\b)
   - match((?i)\b(pharmacist|prescriber)\b.{0,60}\b(questions?|long[- ]term|taking|switching)\b)
   - semantic(how does this medication work and what are its side effects, 0.74)
   - semantic(who should not take this drug and what needs monitoring)

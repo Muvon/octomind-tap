@@ -6,11 +6,12 @@ license: Apache-2.0
 compatibility: "Requires: ffmpeg (libass build for captions and text), auto-editor, python3, whisper-ctranslate2; Node.js for Remotion motion graphics. macOS/Linux."
 capabilities: video-editing thumbnails voice music stock
 rules:
-  - match((?i)\b(edit|cut|trim|re-?cut|re-?frame|reframe)\b.{0,50}\b(footage|recording|talking[- ]head|vlog|raw (video|clip)|founder video|ugc delivery|podcast|webinar|keynote|interview|livestream|stream|vod)\b)
-  - match((?i)\b(jump cuts?|punch[- ]ins?|silence (removal|cut)|dead air|b-?roll (inserts?|footage))\b)
-  - match((?i)\bhook swaps?\b|\b(re-?cut|variants?|versions?)\b.{0,40}\b(winning|best[- ]performing|top[- ]performing)\s+(ad|video|creative)\b)
-  - match((?i)\b(vertical|9:16)\s+clips?\b|\bclips?\.md\b|\b(standalone|quotable|self-contained)\s+(moments?|segments?|answers?)\b|\b(render|reframe|batch-render|pull|mine)\b.{0,40}\b(clips?|shorts|moments)\b)
-  - match((?i)\b(trim|join|concat\w*|re-?encode|append)\b.{0,40}\b(video|clip|mp4|mov|file)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(edit|cut|trim|re-?cut|re-?frame|reframe|clean up|tighten)\b.{0,50}\b(footage|recording|talking[- ]head|vlog|raw (video|clip)|founder video|ugc delivery|podcast|webinar|keynote|interview|livestream|stream|vod)\b)
+  - match((?i)\b(jump cuts?|punch[- ]ins?|silence (removal|cut)|dead air|b-?roll (inserts?|footage)|(silences?|filler words?)\b.{0,30}\b(out|cut|remove)\w*)\b)
+  - match((?i)\bhook swaps?\b|\b(re-?cut|variants?|versions?|cut-?down)\b.{0,40}\b(winning|best[- ]performing|top[- ]performing|best)\s+(ad|video|creative)\b|\b(our|my)\s+best\s+(ad|performing\s+ad)\b.{0,80}\b(versions?|hooks?|cut)\b)
+  - match((?i)\b(vertical|9:16)\s+clips?\b|\bclips?\.md\b|\b(standalone|quotable|self-contained)\s+(moments?|segments?|answers?|bits?)\b|\b(render|reframe|batch-render|pull|mine|pick out)\b.{0,55}\b(clips?|shorts|moments|bits)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(trim|join|concat\w*|re-?encode|append|cut|extract|burn)\b.{0,40}\b(video|clip|mp4|mov|file|still\s+frame|text|ending|silences?)\b)
+  - match((?i)\bburn\s+(in\s+)?(the\s+|a\s+)?(on-screen\s+|price\s+)?(text|disclaimer)\b.{0,60}\b(into|onto|on)\s+(the\s+)?(lower third|finished|final|/)|\badd\s+the\s+text\s+['"‘]|\bre-?encode\b.{0,40}\b(specs?|upload)\b|\bapply\s+(a\s+|one\s+|single\s+)?(precise\s+)?edit\b)
   - semantic(edit my raw footage into a captioned short, 0.76)
   - semantic(cut the silences and add zooms and b-roll)
   - semantic(trim and join these video files and reframe them to vertical, 0.71)

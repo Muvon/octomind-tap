@@ -6,9 +6,9 @@ license: Apache-2.0
 compatibility: "Needs file write to save the draft package. Web search verifies facts. Drafts only; posting and scheduling are separate steps."
 capabilities: variety
 rules:
-  - match((?i)\b(write|draft|create|prepare|produce|rewrite|deliver|turn\b.{0,60}?\binto)\s+(?:(?:me|a|an|the|our|my|short|long|punchy|new|original|\d{1,4}[- ]word)\s+){0,5}(tweets?|(?:x|twitter|threads|bluesky|mastodon|facebook|reddit)\s+(post|thread|bio)|threads?|linkedin\s+(post|dm|headline|about)|instagram\s+(caption|bio|reel)|tiktok\s+(script|caption|post)|youtube\s+(metadata|title|description|community)|show\s+hn)\b)
+  - match((?i)\b(write|draft|create|prepare|produce|rewrite|deliver|turn\b[^.!?\n]{0,60}?\binto)\s+([\w-]+\s+){0,5}(tweets?|(?:x|twitter|threads|bluesky|mastodon|facebook|reddit)\s+(posts?|threads?|bios?)|threads?|linkedin\s+(posts?|dm|headline|about)|instagram\s+(captions?|bios?|reels?)|tiktok\s+(scripts?|captions?|posts?)|youtube\s+(metadata|titles?|descriptions?|community)|show\s+hn)\b)
   - match((?i)\b(post|thread|caption|bio|carousel)\s+for\s+(x|twitter|linkedin|reddit|bluesky|mastodon|instagram|tiktok|hacker\s+news)\b)
-  - match((?i)\b(bios?|dms?|direct\s+messages?)\b.{0,60}\b(x|linkedin|instagram|bluesky|mastodon|tiktok|podcast|twitter)\b|\b(x|linkedin|instagram|bluesky|twitter)\s+(bios?|dms?)\b)
+  - match((?i)\b(bios?|dms?|direct\s+messages?)\b[^.!?\n]{0,60}\b(x|linkedin|instagram|bluesky|mastodon|tiktok|podcast|twitter)\b|\b(x|linkedin|instagram|bluesky|twitter)\s+(bios?|dms?)\b)
   - match((?i)\b(quote[- ]post|quote\s+tweet|show\s+hn|community\s+post|on-screen\s+text|launch\s+package|short-video)\b)
   - semantic(write a LinkedIn post about our launch, 0.72)
   - semantic(turn this into an X thread, 0.72)

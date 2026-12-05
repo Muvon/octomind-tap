@@ -9,7 +9,7 @@ rules:
   - match((?i)\b(create|build|design|write|tune|debug|chain|fix|add|convert)\b.{0,40}\b(octomind\s+)?workflows?\b)
   - match((?i)\b(pipeline|workflow)\b.{0,50}\b(steps?|classif\w+|fan-?out|loop|sequential|parallel)\b|\b(steps?)\b.{0,50}\bpipeline\b|\bparallel\b.{0,30}\bsteps?\b)
   - match((?i)\boctomind\s+workflow\b|\b[\w-]+\.workflow\.toml\b|\b(workflows|pipelines)/[\w-]+\.toml\b|\b[\w-]+\.toml\b.{0,80}\b(steps?|dry-?run)\b)
-  - match((?i)\bdry-?run\b|\bstep\s+(references?|wiring|failure)\b|\bexit\s+(condition|when)\b|\bexit_when\b|\bfan-?out\b|\bmax_iterations\b)
+  - match((?i)\bdry-?run\b|\bstep\s+(references?|wiring|failure)\b|\bexit\s+condition\b|\bexit_when\b|\bfan-?out\b|\bmax_iterations\b)
   - match((?i)\bper-step\b|\b(max_cost|timeout|retries)\b.{0,50}\b(step|pipeline|workflow)\b|\b(step|pipeline|workflow)\b.{0,50}\b(max_cost|timeout|retries)\b)
   - match((?i)\bjsonl\b.{0,60}\bsteps?\b|\bloop\b.{0,40}\b(never\s+stops?|re-?runn\w+|exit)\b)
   - semantic(chain several octomind runs into a pipeline and run it, 0.72)

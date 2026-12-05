@@ -5,13 +5,13 @@ description: "Pick a review type, frame the question (PICO, PEO), write per-data
 license: Apache-2.0
 compatibility: "Any Octomind session with web search. Database access varies by user; state which databases were actually searched."
 rules:
-  - match((?i)\b(screen|chase|collect|find|search\s+for|compare|build\s+a\s+table\s+of)\b.{0,40}\b(abstracts?|papers|pdfs?|studies|citations?|literature|articles)\b)
+  - match((?i)\b(screen|chase|collect|search\s+for|compare|build\s+a\s+table\s+of)\b[^.!?\n]{0,40}\b(abstracts?|papers|pdfs?|studies|literature|articles)\b)
   - match((?i)\b(citation[- ]chas\w*|chase\s+citations?|trace\s+(forward|backward)|forward\s+and\s+backward)\b)
-  - match((?i)\b(identify|find|check|build|produce|add|test)\b.{0,50}\b(research\s+gaps?|synthesis\s+matri\w+|matrix|comparison\s+table|gap\s+analysis)\b)
-  - match((?i)\b(search\s+(terms|strings?|plan|strategy)|boolean|which\s+databases|document\w*\s+my\s+searches)\b)
-  - match((?i)\b(inclusion|exclusion)\s+criteria\b|\binclude/exclude\b)
+  - match((?i)\b(identify|find|check|build|construct|create|make|test)\b[^.!?\n]{0,50}\b(research\s+gaps?|synthesis\s+matri\w+|matrix|comparison\s+table|gap\s+analysis)\b)
+  - match((?i)\b(build|draft|write|design|produce|document\w*|run)\b[^.!?\n]{0,40}\b(search\s+(terms|strings?|plan|strategy)|boolean|which\s+databases|my\s+searches)\b)
+  - match((?i)\b(apply|define|set|write|draft|use)\b[^.!?\n]{0,30}\b(inclusion|exclusion)\s+criteria\b|\binclude/exclude\b)
   - match((?i)\b(prisma|pico|pubmed|scopus|mesh\s+terms?|risk\s+of\s+bias)\b)
-  - match((?i)\bgap\b.{0,40}\b(research|literature|studies|papers)\b.{0,40}\b(real|check|actually|under-?studied)\b)
+  - match((?i)\bgap\b[^.!?\n]{0,40}\b(research|literature|studies|papers)\b[^.!?\n]{0,40}\b(real|check|actually|under-?studied)\b)
   - semantic(help me plan a systematic review and report the screening counts, 0.72)
   - semantic(find and screen studies on my question and log what I excluded, 0.72)
   - semantic(check whether a research gap in the literature is real, 0.72)

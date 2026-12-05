@@ -6,6 +6,10 @@ license: Apache-2.0
 rules:
   - match((?i)\b(build|start|break|change|stick (to|with))\b.{0,45}\b(habits?|daily routine)\b)
   - match((?i)\b(habit stack(ing)?|habit loop|habit recipe|habit formation)\b)
+  - match((?i)\b(tiny habits?|B=MAP|stage[- ]of[- ]change|if-then plans?|implementation intentions?|never miss twice|habit (stack(ing)?|loop|recipe|formation)|WOOP)\b)
+  - match((?i)\b(cue|craving|response|reward)\b.{0,40}\b(cue|craving|response|reward)\b)
+  - match((?i)\b(lapse|relapse|restart|streak)\b.{0,30}\b(recovery|plan|protocol|broke|collapsed)\b|\b(bad habit|bites? (her|his|my) nails|stress-?eat\w*)\b)
+  - match((?i)\bhabits?\b.{0,80}\b(design|plan|protocol|cue|tiny|restart|recover\w*|replace\w*|streak|lapse|relapse|stick\w*|redesign)\b|\b(design|build|create|write|produce)\b.{0,30}\bhabits?\b)
 ---
 
 ## Overview

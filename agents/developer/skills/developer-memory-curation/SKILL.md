@@ -6,8 +6,8 @@ license: Apache-2.0
 compatibility: "Requires the memory store and read access to the repository."
 rules:
   - match((?i)\blearn (this|the|our) (project|codebase|repo|repository)\b)
-  - match((?i)\b(project|long-term|codebase|stored|saved)\s+(memory|memories|notes)\b)
-  - match((?i)\b(memory|memories)\b.{0,40}\b(entries|entry|graph|store|gaps?|build|duplicates?|corrections?)\b)
+  - match((?i)\b(build|curate|store|clean|audit|fix|prune|write|record|learn|update|fill)\b.{0,40}\b(project|long-term|codebase|stored|saved)\s+(memory|memories|notes)\b)
+  - match((?i)\b(audit|dedupe|deduplicate|remove|prune|fill|relate|link|build|curate|correct|fix|repair)\b.{0,40}\b(memory|memories)\b.{0,30}\b(entries|entry|graph|store|gaps?|duplicates?)\b)
   - match((?i)\b(store|record|save|memorize|correct|fix|update)\b.{0,40}\b(in|to|the|our)\s+(memory|memories)\b)
   - match((?i)\b(remember this|first-time memory|memory build)\b)
   - match((?i)\b(stored|saved|memory)\b.{0,40}\b(entry|entries|note|notes)\b.{0,60}\b(wrong|out of date|stale|verify|code)\b)

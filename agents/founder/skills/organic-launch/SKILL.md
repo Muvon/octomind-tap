@@ -8,6 +8,10 @@ rules:
   - match((?i)\b(launch|first users)\b.{0,50}\b(zero[ -]budget|no[ -]budget)\b)
   - match((?i)\b(check|assess|review)\b.{0,35}\bshow\s+hn\s+readiness\b|\bready\s+for\s+show\s+hn\b)
   - content(organic) match((?i)\b(plan|prepare|playbook)\b.{0,35}\b(product hunt|show hn)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(build|draft|write|plan|prepare|produce|create|help me write)\b.{0,50}\b(product\s+hunt|show\s+hn|hacker\s+news|reddit)\b.{0,30}\b(launch|plan|post|title|body|checklist|kit|playbook|reply|replies)\b|\bshow\s+hn\s+(post|title)\b)
+  - match((?im)\b(write|draft|build|plan|produce|design|create|suggest|put together)\b.{0,50}\b(cold\s+(email|outreach)|dms?|dm\s+templates|outreach\s+(kit|messages?)|testimonials?|social\s+proof|referral\s+loop|launch\s+(calendar|checklist))\b) match((?i)\b(no|zero)\s+(marketing\s+)?(customers|users|budget|testimonials|case\s+studies|audience|followers)\b|\bzero-user\b|\bwithout\s+paying\b|\bfree\s+channels\b|\bno-budget\b|\$0\b|\bbeta\b.{0,40}\b(users|testers)\b|\bpre-launch\b|\bpilot\s+users\b|\btry\s+my\s+beta\b)
+  - match((?i)\b(first)\s+(\d+\s+)?(signups|users|testimonials|pilot users|customers)\b.{0,60}\b(without\s+paying|for\s+free)\b)
+  - match((?i)\b(content-led|waitlist)\b.{0,60}\b(plan|signups|growth)\b.{0,60}\b(tutorials|threads|waitlist)\b|\bpre-launch\s+calendar\b)
 ---
 
 ## Overview

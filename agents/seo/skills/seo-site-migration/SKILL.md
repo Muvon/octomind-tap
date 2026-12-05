@@ -9,7 +9,7 @@ rules:
   - match((?i)\b(site|domain|website)\s+(migration|move|relaunch|redesign)\b)
   - match((?i)\b(migrat\w+|mov\w+|switch\w*|replatform\w*)\s+(\w+\s+){0,3}(domain|platform|cms|shopify|wordpress|url\s+structure|to\s+https)\b)
   - match((?i)\b(redirect\s+map|301\s+map|url\s+mapping|change\s+of\s+address)\b)
-  - match((?i)\b(rebrand\w*)\b.{0,40}\b(domain|url|seo)\b)
+  - match((?i)\b(rebrand\w*)\b[^.!?\n]{0,40}\b(domain|url|seo)\b)
 ---
 
 ## Overview

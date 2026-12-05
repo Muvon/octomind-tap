@@ -8,7 +8,7 @@ capabilities: webfetch
 rules:
   - match((?i)\b(apply|applying|enroll\w*|qualif\w+|eligib\w+|renew\w*|recertif\w+|appeal\w*)\b.{0,60}\b(medicaid|chip|snap|food stamps|wic|unemployment|ssdi|ssi|liheap|tanf|medicare (savings|part [a-d])|part [bd])\b)
   - match((?i)\b(medicaid|snap|food stamps|wic|ssdi|tanf|liheap|unemployment|medicare part [a-d])\b.{0,80}\b(claim|checklist|application|status|script|log|pending|adjudication|denied|denial|terminat\w+|notice|documentation|work[- ]requirements?|deadlines?|renewal|recertif\w+|appeal\w*|eligib\w+)\b)
-  - match((?i)\b(job[- ]loss|laid[- ]off|lost (my|his|her|their) job|got fired|hours (were |got )?cut|first[- ]30[- ]days)\b)
+  - match((?i)\b(job[- ]loss|laid[- ]off|lost (my|his|her|their) job|got fired|hours (were |got )?cut)\b)
   - match((?i)\b(work[- ]requirements?|community engagement)\b.{0,60}\b(snap|medicaid|hours|log|verification)\b)
   - match((?i)\b(renewals?|recertif\w+|benefit notices?)\b.{0,60}\b(programs?|tracking|calendar|snap|medicaid)\b)
   - semantic(I lost my job and need to know which benefits I can apply for)

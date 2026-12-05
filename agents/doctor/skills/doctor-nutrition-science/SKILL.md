@@ -5,9 +5,9 @@ description: "Explains nutrients, dietary patterns and supplement evidence from 
 license: Apache-2.0
 compatibility: "Requires: the medical-reference tools or web search for current guidelines. US guidelines shown; use national guidance elsewhere."
 rules:
-  - match((?i)\b(supplements?|supplementation|vitamins?|minerals?|omega-3|probiotics?|collagen|magnesium|creatine|fib(er|re))\b.{0,80}\b(evidence|studies|research|trials?|worth|work|works|prevent|absorption|safe|differences?|effects?|claims?|marketing|interactions?)\b)
+  - match((?i)\b(supplements?|supplementation|vitamins?|minerals?|omega-3|probiotics?|collagen|magnesium|creatine|fib(er|re))\b.{0,80}\b(evidence|studies|research|trials?|worth|work|works|prevent|absorption|safe|claims?|marketing)\b)
   - match((?i)\b(mediterranean|dash|low[- ]carb|ketogenic|keto|plant[- ]based|vegan|intermittent fasting|calorie restriction|seed oils?)\b)
-  - match((?i)\b(nutrition\w*|dietary|food[- ]drug|added sugars?|daily value|nutrition label|label[- ]reading|red meat|linoleic)\b)
+  - match((?i)\b(nutrition\w*|dietary (fiber|fibre|intake|pattern|guidelines?|supplements?)|food[- ]drug|added sugars?|daily value|nutrition label|label[- ]reading|red meat|linoleic)\b)
   - match((?i)\b(nutrients?|macros?|protein intake|calorie|calories|sodium intake|healthy eating|what to eat)\b)
   - match((?i)\b(how much|how many grams of)\s+(protein|fiber|fibre|sodium|sugar|fat|carbs?|calcium|iron)\b)
   - semantic(does this supplement actually work according to the research, 0.74)

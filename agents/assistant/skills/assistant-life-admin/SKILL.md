@@ -7,10 +7,10 @@ compatibility: "Writes a life-admin.md ledger in the working directory; web sear
 capabilities: calendar
 rules:
   - match((?i)\b(life admin|life-admin|admin backlog|paperwork|adulting|admin review|obligations? ledger)\b)
-  - match((?i)\b(track|keep track of|remind me|reminders?|organi[sz]e|list|build|create|set up|prepare|run)\b.{0,50}\b(renewals?|deadlines|subscriptions?|expir\w+|warranty|warranties|appointments|ledger|checklist|receipt log)\b)
+  - match((?i)\b(track|keep track of|remind me|reminders?|organi[sz]e|build|create|set up|prepare)\b[^.!?\n]{0,50}\b(renewals?|deadlines|subscriptions?|expir\w+|warranty|warranties|appointments|checklist|receipt log)\b)
   - match((?i)\bwhat am i forgetting\b|\bi keep (avoiding|putting off)\b|\b(stack|pile) of (mail|letters|paperwork)\b)
-  - match((?i)\b(audit|review|cancel|compare|comparison)\b.{0,40}\b(subscriptions?|recurring charges?|insurance|plans?|renewal|contract)\b|\bshould i (switch|renew)\b)
-  - match((?i)\b(moving|move|pre-trip|trip|travel)\b.{0,30}\b(checklist|admin)\b|\b(passports?|driver'?s licen[cs]es?|permits?)\b.{0,40}\b(expir\w+|renew\w*|reminders?)\b)
+  - match((?i)\b(audit|review|cancel|compare|comparison)\b[^.!?\n]{0,40}\b(subscriptions?|recurring charges?|insurance|renewal|contract)\b|\bshould i (switch|renew)\b)
+  - match((?i)\b(moving|move|pre-trip|trip|travel)\b[^.!?\n]{0,30}\b(checklist|admin)\b|\b(passports?|driver'?s licen[cs]es?|permits?)\b[^.!?\n]{0,40}\b(expir\w+|renew\w*|reminders?)\b)
   - semantic(turn my pile of renewals and deadlines into a ledger with next actions, 0.72)
   - semantic(remind me before my subscriptions and documents expire, 0.72)
   - semantic(which of my recurring charges should I cancel or compare, 0.72)

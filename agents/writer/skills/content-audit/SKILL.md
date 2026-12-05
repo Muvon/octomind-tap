@@ -5,9 +5,9 @@ description: "Read-only content audit: detects content type, scores each axis 0-
 license: Apache-2.0
 compatibility: "Read-only. Requires filesystem read access for file inputs; live SERP or source checks need network access."
 rules:
-  - match((?i)\b(audit|scored?\s+audit|score|grade)\s+(this|my|the|our|an?|attached|these|each)\b.{0,60}\b(post|thread|tweet|article|blog|bios?|caption|comments?|replies|reply|title|draft|copy|submission)\b)
+  - match((?i)\b(audit|scored?\s+audit|score|grade)\s+(this|my|the|our|an?|attached|these|each)\b[^.!?\n]{0,60}\b(post|thread|tweet|article|blog|bios?|caption|comments?|replies|reply|title|draft|copy|submission)\b)
   - match((?i)\b(rubric|per-axis|axis\s+scores?|prioritized\s+findings|critical/moderate/minor|overall\s+score|platform\s+fit)\b)
-  - match((?i)\b(how\s+(good|strong|viral)\s+is\s+this|will\s+this\s+(work|rank|perform|land)|honest\s+audit|audit\s+with\s+scores|score\s+it|flag\s+any\s+problems)\b|\b(check|inspect)\s+.{0,40}before\s+(posting|publishing|shipping)\b)
+  - match((?i)\b(how\s+(good|strong|viral)\s+is\s+this|will\s+this\s+(work|rank|perform|land)|honest\s+audit|audit\s+with\s+scores|score\s+it|flag\s+any\s+problems)\b|\b(check|inspect)\s+(this|my|the|our)\b[^.!?\n]{0,30}before\s+(posting|publishing|shipping)\b)
   - semantic(audit this post before I publish, 0.72)
   - semantic(score this draft against the algorithm, 0.72)
   - semantic(tell me what will fail in this content, 0.72)

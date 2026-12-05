@@ -5,7 +5,7 @@ description: "Explains blood test results (CBC, metabolic, lipid, thyroid): flag
 license: Apache-2.0
 compatibility: "Requires: the medical-reference tools or web search for current reference ranges. US units shown; conversions to SI included."
 rules:
-  - match((?i)\b(blood (tests?|work|panel|results?|count)|lab (results?|reports?|values?|panel)|reference ranges?|out[- ]of[- ]range)\b)
+  - match((?i)\b(blood (tests?|work|panel|results?|count)|lab (results?|values?|panel)|reference ranges?|out[- ]of[- ]range)\b)
   - match((?i)\b(cbc|complete blood count|hemoglobin|hgb|hematocrit|ferritin|tibc|transferrin|hba1c|a1c|ldl|hdl|triglycerides?|creatinine|egfr|tsh|free t[34]|platelets?|wbc|alt|alp|bilirubin|b12|folate|glucose|rdw|mcv)\b.{0,80}\b(high|low|normal|mean|means|range|result|results|elevated|measure\w*|markers?|flag\w*|interact\w*|disagree|calculated|reliable)\b)
   - match((?i)\b(high|low|elevated)\b.{0,30}\b(cholesterol|ldl|tsh|ferritin|hemoglobin|creatinine|platelets?|wbc)\b)
   - match((?i)\b(cholesterol|thyroid|lipid|metabolic|kidney|liver|iron|vitamin|electrolyte)\s+(panel|tests?|results?|function|markers?|studies|enzymes?)\b)

@@ -6,18 +6,18 @@ license: Apache-2.0
 compatibility: "Requires web fetch and web search; shell with curl for headers, redirect chains, robots.txt and sitemaps. Search Console data is optional and must be supplied or authorized."
 capabilities: shell
 rules:
-  - match((?i)\b(audit|diagnos\w+|triage|analy[sz]e|inspect|perform|check|review)\b.{0,90}\b(json-?ld|markup|schema|robots\.txt|sitemap|hreflang|redirect|title\s+tags?|meta\s+descriptions?|anchor|backlinks?|link[- ]profile|referring|crawl|indexation|rendering|raw\s+html|seo|content\s+decline|visibility\s+gap|cited|citations?)\b)
-  - match((?i)\b(diagnos\w+|audit|analy[sz]e)\b.{0,60}\b(ai[- ]search|ai\s+answers?|captured\s+(ai\s+)?answers?|perplexity|chatgpt)\b)
-  - match((?i)\b(audit|review|check)\b.{0,30}\b(my|our|this|the)\b.{0,15}\b(site|website|domain|url)\b)
-  - match((?i)\b(audit|review|check)\b.{0,40}\bhttps?://\S+)
+  - match((?i)\b(audit|diagnos\w+|triage|analy[sz]e|inspect|perform|check|review)\b[^.!?\n]{0,90}\b(json-?ld|markup|schema|robots\.txt|sitemap|hreflang|redirect|title\s+tags?|meta\s+descriptions?|anchor|backlinks?|link[- ]profile|referring|crawl|indexation|rendering|raw\s+html|seo|content\s+decline|visibility\s+gap|cited|citations?)\b)
+  - match((?i)\b(diagnos\w+|audit|analy[sz]e)\b[^.!?\n]{0,60}\b(ai[- ]search|ai\s+answers?|captured\s+(ai\s+)?answers?|perplexity|chatgpt)\b)
+  - match((?i)\b(audit|review|check)\s+(my|our|this|the)\s+([\w-]+\s+){0,2}(site|website|domain)\b)
+  - match((?i)\b(audit|review|check)\b[^.!?\n]{0,40}\bhttps?://\S+)
   - match((?i)\b(run|perform|do)\s+an?\s+(full\s+)?(seo|site|website)\s+audit\b)
-  - match((?i)\b(redirect\s+chains?|crawl\s+budget|core\s+web\s+vitals|orphaned|js-render|referring-domain|backlink\s+profile|technical\s+seo\s+audit|on-page\s+content\s+audit)\b)
-  - match((?i)\b(pasted|captured)\b.{0,30}\b(chatgpt|perplexity|gemini|ai)\s+(generated\s+)?answers?\b|\b(brand|we|our)\b.{0,60}\b(missing|misrepresented|described\s+incorrectly)\b.{0,60}\b(ai|answers?|cited)\b|\bmisrepresented\b.{0,60}\bai\b)
+  - match((?i)\b(redirect\s+chains?|crawl\s+budget|core\s+web\s+vitals|js-render|backlink\s+profile|technical\s+seo\s+audit|on-page\s+content\s+audit)\b)
+  - match((?i)\b(pasted|captured)\b[^.!?\n]{0,30}\b(chatgpt|perplexity|gemini|ai)\s+(generated\s+)?answers?\b|\b(brand|we|our)\b[^.!?\n]{0,60}\b(missing|misrepresented|described\s+incorrectly)\b[^.!?\n]{0,60}\b(ai|answers?|cited)\b|\bmisrepresented\b[^.!?\n]{0,60}\bai\b)
   - match((?i)\bwhat('?s|\s+is)\s+wrong\s+with\s+(my|our|the)\s+(seo|site|website|page)\b)
-  - match((?i)\b(dropped|lost|fell|declin\w+)\b.{0,50}\b(google|page\s+one|traffic|rankings?)\b.{0,80}\b(technical\w*|on-page|why|cause)\b)
-  - semantic(check redirects, sitemap, robots and structured data on this domain, 0.71)
+  - match((?i)\b(dropped|lost|fell|declin\w+)\b[^.!?\n]{0,50}\b(google|page\s+one|traffic|rankings?)\b[^.!?\n]{0,80}\b(technical\w*|on-page|why|cause)\b)
+  - semantic(check redirects, sitemap, robots and structured data on this domain, 0.74)
   - semantic(audit our backlink profile and on-page titles and descriptions, 0.69)
-  - semantic(check page speed, crawlability and mobile rendering for my website, 0.69)
+  - semantic(check page speed, crawlability and mobile rendering for my website, 0.72)
 ---
 
 ## Overview

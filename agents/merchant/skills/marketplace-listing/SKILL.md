@@ -5,8 +5,8 @@ description: "Draft fact-grounded product listing titles, descriptions, bullets,
 license: Apache-2.0
 compatibility: "Needs web access to read each channel's current listing rules. Drafts only; nothing is published."
 rules:
-  - match((?i)\b(draft|write|rewrite|edit|create|generate|produce|fix)\b.{0,50}\b(titles?|descriptions?|bullets?|bullet\s+points|alt[- ]text|tags|listing\s+(copy|drafts?)|variant\s+wording|page\s+copy)\b)
-  - match((?i)\b(alt[- ]text|bullet\s+points|variant\s+wording|keyword[- ]stuff\w*|listing\s+copy|product\s+copy)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(draft|write|rewrite|edit|create|generate|produce|fix|turn|improve|redo|give me)\b.{0,50}\b(titles?|descriptions?|bullets?|bullet\s+points|alt[- ]text|tags|listing\s+(copy|drafts?)|variant\s+wording|page\s+copy)\b)
+  - match((?im)\b(variant\s+wording|keyword[- ]stuff\w*)\b|(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|rewrite|create)\s+an?\s+(etsy|ebay|amazon|shopify)\s+listing\b)
   - match((?i)\b(product\s+(title|description)|listing\s+(title|copy|bullets))\b.{0,45}\b(shopify|etsy|ebay|amazon)\b)
   - match((?i)\b(etsy|ebay|amazon|shopify)\b.{0,40}\b(titles?|tags|bullets?|descriptions?|listing\s+drafts?)\b)
   - match((?i)\b(title|listing)\b.{0,40}\b(fits?\s+within|\d+\s*characters?|character\s+limit)\b)

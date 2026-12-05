@@ -6,12 +6,14 @@ license: Apache-2.0
 compatibility: "Needs web search for competitor ad research. Any OS."
 capabilities: variety
 rules:
-  - match((?i)\bad\s+(copy|creatives?|angles?|variants?|headlines?|briefs?)\b)
-  - match((?i)\b(write|draft|produce|create|brainstorm)\b.{0,40}\b(ads|ad\s+copy|ad\s+creative|ad\s+variants)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|produce|create|brainstorm|give me|need|want|rewrite|improve|plan|generate|build)\b.{0,40}\b(ad\s+(copy|creatives?|angles?|variants?|headlines?|briefs?)|ads|(paid[- ])?ad\s+copy|ad\s+variants|sponsored\s+(content|posts?)\s+(set|ads?|copy))\b)
+  - match((?im)\b(our|my|the)\s+(\w+\s+)?ads\b.{0,60}\b(generic|not (converting|working)|underperform\w*|flat|weak)\b)
   - match((?i)\bvisual\s+(scenarios?|briefs?)\b.{0,30}\bads?\b)
   - match((?i)\b(rsa|sponsored\s+(content|post)|reels|tiktok|meta|linkedin|google|youtube)\b.{0,60}\b(headlines?|hooks?|angles?|scenarios?|variants?|creative|ad\s+copy|primary\s+text)\b)
   - match((?i)\b(a/?b|variant)\b.{0,30}\b(headlines?|primary\s+text|variants?)\b|\bvideo\s+(ad\s+)?scenarios?\b|\bshot[- ]by[- ]shot\b|\bhook\s+(lines?|ideas?)\b)
   - match((?i)\b(problem|curiosity|contrarian|identity|benefit|social\s+proof)\b.{0,40}\bangles?\b)
+  - match((?i)\b(linkedin|meta|google|tiktok)\s+ads?\b.{0,60}\b(copy|versions?|angles?|slots?)\b)
+  - match((?i)\b(responsive\s+search\s+ads?|rsa)\b)
   - semantic(write ad copy and creative angles for our product)
   - semantic(give me several different angles for ads with headlines and primary text)
   - semantic(write video ad scenarios shot by shot for tiktok and reels)

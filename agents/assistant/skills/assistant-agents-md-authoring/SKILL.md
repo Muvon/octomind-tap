@@ -6,10 +6,10 @@ license: Apache-2.0
 compatibility: "Reads the project directory. Code search tools help on software projects; memory is optional."
 capabilities: codesearch-semantic codesearch-structural codesearch-graph
 rules:
-  - match((?i)\b(create|write|generate|make|update|refresh|fix|improve|rewrite|add|produce|trim|slim|shrink|move|consolidate|merge|fold|migrate|convert)\b.{0,60}\b(agents\.md|agents md|agent instructions|project instructions|standing (instruction )?file)\b)
-  - match((?i)\b(merge|consolidate|migrate|convert|fold)\b.{0,50}\b(claude\.md|\.cursorrules|copilot-instructions|gemini\.md|legacy instruction)\b)
-  - match((?i)\bagents\.md\b.{0,60}\b(too long|bloated|thin|nested|root|pointers?|\.agents/)\b|\b(thin|nested|root)\b.{0,20}\bagents\.md\b)
-  - match((?i)\b(relocate|move|put)\b.{0,50}\b(into|under|to)\b.{0,15}\.agents/)
+  - match((?i)\b(create|write|generate|make|update|refresh|fix|improve|rewrite|add|produce|trim|slim|shrink|move|consolidate|merge|fold|migrate|convert)\b[^.!?\n]{0,60}\b(agents\.md|agents md|agent instructions|project instructions|standing (instruction )?file)\b)
+  - match((?i)\b(merge|consolidate|migrate|convert|fold)\b[^.!?\n]{0,50}\b(claude\.md|\.cursorrules|copilot-instructions|gemini\.md|legacy instruction)\b)
+  - match((?i)\bagents\.md\b[^.!?\n]{0,60}\b(too long|bloated|thin|nested|root|pointers?|\.agents/)\b|\b(thin|nested|root)\b[^.!?\n]{0,20}\bagents\.md\b)
+  - match((?i)\b(relocate|move|put)\b[^.!?\n]{0,50}\b(into|under|to)\b[^.!?\n]{0,15}\.agents/)
   - semantic(write the instructions file coding agents read for my project, 0.72)
   - semantic(merge my cursor rules and claude file into one instructions file, 0.72)
   - semantic(slim down my bloated agent instructions file, 0.72)

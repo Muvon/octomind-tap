@@ -5,16 +5,17 @@ description: "B2B closing: handling sales objections, negotiation, stalled deals
 license: Apache-2.0
 compatibility: "Environment-independent. Memory helps track a deal and what was tried."
 rules:
-  - match((?i)\b(close|closing|advance|save|rescue|unstick)\b.{0,30}\b(deal|opportunity|contract)\b)
-  - match((?i)\b(handle|overcome|respond to|deal with)\b.{0,20}\bobjections?\b)
-  - match((?i)\bnegotiat(e|ing|ion)\b.{0,30}\b(price|pricing|terms|contract|deal|discount)\b)
-  - match((?i)\b(wants?|asks? for|asking for|demands?)\b.{0,20}\b(a )?(discount|\d+% off)\b)
-  - match((?i)\b(stalled|stuck|ghosted)\b.{0,30}\b(deal|buyer|prospect|opportunity)\b|\b(went quiet|gone dark|needs? to think about it)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(close|advance|save|rescue|unstick|revive|push)\b.{0,30}\b(deal|opportunity|contract)s?\b)
+  - match((?i)\bclosing\s+(playbook|plan|talk\s*track|script|email)\b|\bend-of-quarter\s+push\w*\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(handle|overcome|respond to|deal with|counter|push back on|answer|prepare for)\b.{0,30}\b(objections?|discount\w*|pricing|procurement|price\s+pushback)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(negotiate|negotiating|plan|prepare|prep|draft|write|produce|coach me on)\b.{0,40}\bnegotiat\w+|\bnegotiation\s+(plan|talk\s*track|strategy)\b|\bnegotiat(e|ing)\b.{0,30}\b(price|pricing|terms|contract|deal|discount)\b.{0,40}\b(with|for|on)\b)
+  - match((?i)\b(wants?|asks? for|asking for|demands?)\b.{0,20}\b(a )?(discount|\d+% off)\b|\b(counter\w*|cut)\b.{0,30}\b(discount|payment terms)\b)
+  - match((?i)\b(stalled|stuck|ghosted)\b.{0,30}\b(deal|buyer|prospect|opportunity)\b|\b(went quiet|gone dark|goes silent|needs? to think about it)\b)
   - match((?i)\bwin[/ -]?loss\b.{0,15}\b(review|interview|analysis)\b)
-  - semantic(the buyer wants a discount, how should I negotiate the terms, 0.77)
+  - match((?i)\b(prospect|buyer|customer|procurement|cfo|vp|champion)\b.{0,60}\b(circle back|maybe next quarter|think (it )?over|too high|\d+% off|just send (me )?a (quote|proposal)|goes silent|after receiving the contract)\b)
+  - match((?i)\b(respond|reply|answer|counter|push back)\b.{0,40}\b(discount|price objection|too high|too expensive|brush-?off|circle back|think (it )?over|payment terms)\b|\b(jolt|indecision|brush-?off|mutual action plan|concession)s?\b)
+  - semantic(the buyer wants a discount, how should I negotiate the terms, 0.80)
   - semantic(handle this objection from the buyer about price and timing, 0.69)
-  - match((?i)\b(prospect|buyer|customer|procurement|cfo|vp)\b.{0,60}\b(circle back|maybe next quarter|think (it )?over|too high|\d+% off|just send (me )?a (quote|proposal))\b)
-  - match((?i)\b(respond|reply|answer|counter|push back)\b.{0,40}\b(discount|price objection|too high|too expensive|brush-?off|circle back|think (it )?over)\b|\b(jolt|indecision|brush-?off|mutual action plan|concession)\b)
 ---
 
 ## Overview

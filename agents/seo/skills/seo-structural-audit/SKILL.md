@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Stack-agnostic. Requires webfetch (for HTML/JSON-LD/page response) and shell (for curl, sitemap parsing, optional Lighthouse/PSI). Optional: GSC and crawler-tool MCPs for richer signal."
 rules:
   - match((?i)\b(technical|structural)\s+seo\b)
-  - match((?i)\b(audit|check|review|inspect|diagnose|find|validate|analy[sz]e)\b.{0,60}\b(robots\.txt|sitemap\.xml|hreflang|redirect\s+chains?|canonical\s+tags?|json-?ld|structured\s+data|schema\s+markup|indexation|raw\s+html)\b)
+  - match((?i)\b(audit|check|review|inspect|diagnose|find|validate|analy[sz]e)\b[^.!?\n]{0,60}\b(robots\.txt|sitemap\.xml|hreflang|redirect\s+chains?|canonical\s+tags?|json-?ld|structured\s+data|schema\s+markup|indexation|raw\s+html)\b)
   - match((?i)\b(core\s+web\s+vitals|cwv)\b)
   - match((?i)\b(crawl|index|render)\w*\s+(issues?|problems?|errors?|gaps?|parity)\b)
   - semantic(diagnose technical SEO problems on this site)

@@ -6,13 +6,13 @@ license: Apache-2.0
 compatibility: "Needs a customer record (CRM or supplied account data). Outbound email and calendar holds are drafts until the user approves them."
 capabilities: customer-management calendar filesystem-read filesystem-write
 rules:
-  - match((?i)\b(churn\w*|at[- ]risk|save\s+plan)\b.{0,60}\b(save|plan|risk|accounts?|play|renew\w*)\b)
-  - match((?i)\b(renewals?\s+(brief|forecast|readiness|prep\w*|checklist|plan)|forecast\w*.{0,30}renewals?|t-90|renew\w*\s+(in|due|ends?))\b)
+  - match((?i)\b(churn\w*|at[- ]risk|save\s+plan)\b[^.!?\n]{0,60}\b(save|plan|risk|accounts?|play|renew\w*)\b)
+  - match((?i)\b(renewals?\s+(brief|forecast|readiness|prep\w*|checklist|plan)|forecast\w*[^.!?\n]{0,30}renewals?|t-90|renew\w*\s+(in|due|ends?))\b)
   - match((?i)\b(qbr|ebr|business\s+review|health\s+scor\w+|score\s+the\s+health|account\s+health|voice[- ]of[- ]customer)\b)
   - match((?i)\b(onboarding\s+plan|first\s+value|30-60-90)\b)
   - match((?i)\bexpansion\s+(conversation|timing|ready\w*)\b|\bready\s+for\s+(an\s+)?expansion\b)
-  - match((?i)\b(usage|logins?|adoption)\b.{0,40}\b(dropp\w+|declin\w+|fell|tanking|lagging|down)\b)
-  - match((?i)\b(champion|sponsor|admin)\b.{0,40}\b(left|quit|moved)\b)
+  - match((?i)\b(usage|logins?|adoption)\b[^.!?\n]{0,40}\b(dropp\w+|declin\w+|fell|tanking|lagging|down)\b)
+  - match((?i)\b(champion|sponsor|admin)\b[^.!?\n]{0,40}\b(left|quit|moved)\b)
   - semantic(score the health of my customer accounts and find who might churn, 0.77)
   - semantic(prepare a quarterly business review and renewal brief for this client)
   - semantic(build an onboarding plan so new customers reach first value fast, 0.74)

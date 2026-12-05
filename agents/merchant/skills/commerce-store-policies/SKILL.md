@@ -11,6 +11,7 @@ rules:
   - match((?i)\b(cooling.off|right\s+of\s+withdrawal|withdrawal\s+(button|function)|distance\s+sell\w*)\b)
   - match((?i)\b(final[- ]sale|exchange[- ]only|no\s+refunds?)\b)
   - match((?i)\b(returns?|refund|exchange)\b.{0,30}\b(pages?|terms|window)\b.{0,60}\b(lawyer|legal|consumer|law)\b)
+  - match((?i)\b(returns?|refund|exchange|shipping)\b.{0,50}\bpages?\b.{0,60}\b(contradict\w*|conflicts?|say\s+different\s+things|differently)\b)
   - semantic(draft a refund and return policy for my online store, 0.75)
   - semantic(check whether my returns page and shipping page contradict each other)
   - semantic(what are the legal minimum consumer rights for returns in the EU)

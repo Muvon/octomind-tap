@@ -7,7 +7,7 @@ compatibility: "Requires: python3 and an ffmpeg built with libass (macOS: Homebr
 capabilities: thumbnails
 rules:
   - match((?i)\b(thumbnails?|covers?)\b.{0,30}\b(for|of|about)\b.{0,40}\b(video|reel|short|tiktok|youtube|episode|channel|webinar|podcast)\b)
-  - match((?i)\b(make|design|create|audit|improve|redo|pick|produce|need|define)\b.{0,40}\b(thumbnails?|cover (image|frame|art))\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|design|create|audit|improve|redo|pick|produce|need|define|generate)\b.{0,40}\b(thumbnails?|cover (image|frame|art))\b)
   - match((?i)\b(thumbnails?)\s+(style|options?|variants?|concepts?|click|text|headline|guide)\b|\b(youtube|linkedin|x|video|channel)\s+thumbnails?\b|\bmy thumbnails\b)
   - match((?i)\btest\s*(&|and)\s*compare\b|\b(cut-?out|cut out)\b.{0,40}\b(face|host|subject|photo)\b)
   - semantic(make a youtube thumbnail for this video, 0.79)

@@ -8,15 +8,15 @@ capabilities: websearch webfetch seo-data
 rules:
   - match(\bsource[ -]actions?\b)
   - match(\bcited\s+(sources?|pages?|urls?|threads?|domains?)\b)
-  - match(\b(get|getting|be|featured|included|listed|placed)\b.{0,40}\b(listicles?|best[ -]of\s+(lists?|roundups?|pages?))\b)
-  - match(\b(listicles?|best[ -]of\s+(lists?|roundups?|pages?))\b.{0,60}\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b)
-  - match(\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b.{0,60}\b(listicles?|best[ -]of\s+(lists?|roundups?|pages?))\b)
+  - match(\b(get|getting|be|featured|included|listed|placed)\b[^.!?\n]{0,40}\b(listicles?|best[ -]of\s+(lists?|roundups?|pages?))\b)
+  - match(\b(listicles?|best[ -]of\s+(lists?|roundups?|pages?))\b[^.!?\n]{0,60}\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b)
+  - match(\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b[^.!?\n]{0,60}\b(listicles?|best[ -]of\s+(lists?|roundups?|pages?))\b)
   - match(\breddit\s+(threads?|repl(y|ies)|comments?)\b)
-  - match(\b(get|getting|be)\b.{0,40}\b(mentioned|listed|recommended|cited)\b.{0,40}\b(ai|chatgpt|perplexity|gemini|claude|copilot|llms?|answers?)\b)
-  - match(\b(brand|product)\s+mentions?\b.{0,60}\b(ai|chatgpt|perplexity|gemini|claude|llms?|answers?)\b)
-  - match(\b(ai|chatgpt|perplexity|gemini|claude|llms?)\b.{0,60}\b(brand|product)\s+mentions?\b)
-  - match(\b(review\s+sites?|youtube\s+videos?)\b.{0,60}\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b)
-  - match(\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b.{0,60}\b(review\s+sites?|youtube\s+videos?)\b)
+  - match(\b(get|getting|be)\b[^.!?\n]{0,40}\b(mentioned|listed|recommended|cited)\b[^.!?\n]{0,40}\b(ai|chatgpt|perplexity|gemini|claude|copilot|llms?|answers?)\b)
+  - match(\b(brand|product)\s+mentions?\b[^.!?\n]{0,60}\b(ai|chatgpt|perplexity|gemini|claude|llms?|answers?)\b)
+  - match(\b(ai|chatgpt|perplexity|gemini|claude|llms?)\b[^.!?\n]{0,60}\b(brand|product)\s+mentions?\b)
+  - match(\b(review\s+sites?|youtube\s+videos?)\b[^.!?\n]{0,60}\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b)
+  - match(\b(cit(ed|ing|es?|ations?)|ai\s+answers?|chatgpt|perplexity|gemini|claude)\b[^.!?\n]{0,60}\b(review\s+sites?|youtube\s+videos?)\b)
 ---
 
 ## Overview

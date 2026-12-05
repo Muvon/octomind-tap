@@ -6,15 +6,15 @@ license: Apache-2.0
 compatibility: "Requires: shell for checking arithmetic and algebra (sympy for algebra and calculus if installed); memory tools to track gaps between sessions."
 capabilities: shell
 rules:
-  - match((?i)\b(help|stuck|struggl\w+|explain|understand|confused|tutor|coach|walk|teach|learn|practice)\b.{0,60}\b(algebra|geometry|trig\w*|precalculus|calculus|derivatives?|integrals?|fractions?|equations?|math\w*|quadratics?|statistics|standard deviation|related[- ]rates|sine|cosine|tangent)\b)
+  - match((?i)\b(help|stuck|struggl\w+|explain|understand|confused|tutor|coach|walk|teach|learn|practice)\b[^.!?\n]{0,60}\b(algebra|geometry|trig\w*|precalculus|calculus|derivatives?|integrals?|fractions?|equations?|math\w*|quadratics?|statistics|standard deviation|related[- ]rates|sine|cosine|tangent)\b)
   - match((?i)\b(math|maths)\s+(homework|problems?|tutor|tutoring|help)\b)
-  - match((?i)\b(i'?m|am)\s+(not|bad at|terrible at)\b.{0,10}\b(a )?(math|maths)\b)
-  - match((?i)\b(solve|how do i)\b.{0,20}\b(equation|quadratic|integral|derivative|system of equations)\b)
+  - match((?i)\b(i'?m|am)\s+(not|bad at|terrible at)\b[^.!?\n]{0,10}\b(a )?(math|maths)\b)
+  - match((?i)\b(solve|how do i)\b[^.!?\n]{0,20}\b(equation|quadratic|integral|derivative|system of equations)\b)
   - match((?i)\b(polya|keep,? change,? flip|chain[- ]rule|factoring|two-step|linear equations?|systems? of equations|elimination|congruence|mean, median|right-triangle)\b)
-  - match((?i)\b(student|learner|grader|schooler)\b.{0,80}\b(fractions?|algebra|equations?|derivative|calculus|geometry|a\+b|quadratics?)\b)
-  - match((?i)\b(fractions?|equations?|quadratics?|algebra|calculus)\b.{0,80}\b(hints?|socratic|questions|misconception|worked example)\b)
+  - match((?i)\b(student|learner|grader|schooler)\b[^.!?\n]{0,80}\b(fractions?|algebra|equations?|derivative|calculus|geometry|a\+b|quadratics?)\b)
+  - match((?i)\b(fractions?|equations?|quadratics?|algebra|calculus)\b[^.!?\n]{0,80}\b(hints?|socratic|questions|misconception|worked example)\b)
   - semantic(help me solve this algebra problem step by step without giving the answer)
-  - semantic(I am stuck on a calculus problem, give me a hint)
+  - semantic(I am stuck on a calculus problem, give me a hint, 0.69)
   - semantic(check my work and explain why this geometry proof holds)
 ---
 

@@ -6,8 +6,8 @@ license: Apache-2.0
 compatibility: "Works with any LLM. Anthropic-specific notes flagged inline (Claude 4.6+ and Claude 5 family behavior, XML tags, effort levels, structured outputs)."
 rules:
   - match((?i)\bprompt\s+engineer(?:ing|ed|er)?\b)
-  - match((?i)\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b.{0,80}\b(a\s+|the\s+|my\s+|this\s+|an\s+)?(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b)
-  - match((?i)\b(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b.{0,80}\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b)
+  - match((?i)\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b[^.!?\n]{0,80}\b(a\s+|the\s+|my\s+|this\s+|an\s+)?(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b)
+  - match((?i)\b(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b[^.!?\n]{0,80}\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b)
   - match((?i)\b(few|one|zero|multi|N)[-\s]?shot\b)
   - match((?i)\bchain[-\s]of[-\s]thought\b|\bcot\b)
   - match((?i)\btree[-\s]of[-\s]thought\b|\btot\b)

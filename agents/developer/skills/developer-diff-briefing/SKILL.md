@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Requires git and a checked-out repository; permalinks need an origin remote."
 capabilities: versioning
 rules:
-  - match((?i)\b(brief|summari[sz]e|explain)\b.{0,40}\b(this|the|my|current|latest|last|a)\s+(diff|commit|branch|PR|pull request|uncommitted changes|staged changes)\b)
+  - match((?i)\b(summari[sz]e|explain|brief\s+me\s+on)\b.{0,40}\b(this|the|my|current|latest|last|a)\s+(diff|commit|branch|PR|pull request|uncommitted changes|staged changes)\b|\bbrief\b.{0,10}\b(this|the|my|current|latest|last)\s+(diff|commit|branch|PR|pull request|uncommitted changes|staged changes)\b)
   - match((?i)\breview cards?\b|\bchange cards?\b|\bbrief (me )?on\b.{0,30}\b(changes|diff|commit|branch)\b)
   - match((?i)\bplain[- ](language|english)\b.{0,60}\b(change|changes|commit|PR|branch|refactor|merge)\b)
   - match((?i)\b(what|how)\b.{0,30}\b(PR|commit|branch|merge|refactor)\b.{0,40}\b(changes?|could break|might break)\b)

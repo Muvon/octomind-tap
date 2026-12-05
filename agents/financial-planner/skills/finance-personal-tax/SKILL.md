@@ -6,16 +6,16 @@ license: Apache-2.0
 compatibility: "Needs web search for the country's tax authority pages and the current tax year. Reads payslips and notices when shared."
 rules:
   - match((?i)\b(how (does|do)|explain|understand|walk me through).{0,40}\b(income tax|taxes|tax system|withholding|tax bracket)\b)
-  - match((?i)\b(tax brackets?|marginal (tax )?rate|effective (tax )?rate|tax residen(cy|t)|double taxation|capital gains|tax return)\b)
+  - match((?i)\b(how|what|explain|calculate|compute|work out)\b.{0,50}\b(tax brackets?|marginal (tax )?rate|effective (tax )?rate|capital gains|tax return)\b|\b(tax residen(cy|t)|double taxation)\b)
   - match((?i)(do i (even )?need to file|need to file (a )?(tax )?return|tax notice|audit letter|missed (a )?tax (deadline|filing)))
-  - match((?i)\b(payslips?|pay stub|tax code|PAYE|national insurance|CPP|self[- ]assessment|provisional tax|preliminary tax)\b)
+  - match((?i)\b(payslips?|pay stub|tax code|PAYE|self[- ]assessment|provisional tax|preliminary tax)\b|\bnational insurance\b.{0,40}\b(deduct\w*|contributions?|rate)\b)
   - match((?i)(moving|move|relocat\w+|expat|nomad).{0,60}\btax|\btax.{0,60}(moving abroad|expat|new country|nomad|relocat\w+))
   - match((?i)\b(crypto|bitcoin|stocks?|shares?)\b.{0,40}\btax(es|able)?\b|\btax(es)?\b.{0,40}\b(crypto|selling stock)\b)
   - match((?i)\b(GST|VAT|ABN|trade tax|sole trader|freelanc\w*|self-employment tax)\b.{0,80}\b(registration|register|obligations?|tax|income tax)\b)
   - match((?i)\b(question list|questions?)\b.{0,60}(accountant|tax (professional|adviser|advisor)|steuerberater)|\btax obligations?\b)
   - semantic(how are my salary and capital gains taxed this year, 0.74)
   - semantic(explain tax brackets and why my withholding looks wrong, 0.74)
-  - semantic(I moved abroad, where do I owe income tax)
+  - semantic(I moved abroad, where do I owe income tax, 0.76)
   - semantic(what are the filing deadlines and which documents do I need to file taxes)
 ---
 

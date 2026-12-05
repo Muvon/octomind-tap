@@ -7,9 +7,10 @@ compatibility: "No external tools required. Web search confirms current hotlines
 rules:
   - match((?i)\b(dating|first date|third date|dating (app|profile)|hinge|tinder|bumble)\b)
   - match((?i)\b(break ?up|broke up|breaking up|mixed signals|situationship|ghost(ed|ing)|ready for labels)\b)
-  - match((?i)\b(boyfriend|girlfriend|my partner|my ex|my husband|my wife|this guy|this girl|my match|a match|my date|date of|seeing someone|been seeing)\b)
+  - match((?i)\b(boyfriend|girlfriend|my partner|my ex|my husband|my wife|this guy|this girl|my date|seeing someone|been seeing)\b)
   - match((?i)\b(set|setting)\s+(a\s+)?boundar(y|ies)\b|\bboundary-setting\b)
   - match((?i)\b(approach(ing)? people|attracted to|flirt\w*|stay or leave)\b)
+  - match((?i)\b(has dated|romantic interest|cohabiting|mental load|conflict repair|partner of \w+ (months?|years?))\b|\bdate of (a|one|two|three|four|five|six|\d+) (week|month)s?\b)
   - semantic(how do I reply to this text from the person I'm dating, 0.74)
   - semantic(should I stay in this relationship or leave, 0.74)
   - semantic(we had a fight and I want to repair things with my partner)

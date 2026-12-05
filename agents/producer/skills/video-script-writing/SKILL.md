@@ -7,8 +7,14 @@ compatibility: "Stack-agnostic; web search for stats and competitor ads is optio
 capabilities: websearch variety
 rules:
   - match((?i)\b(write|draft|rewrite|punch up|tighten)\b.{0,40}\b(video|reel|tiktok|shorts?|youtube|ad|ugc|explainer|promo)\s+scripts?\b)
-  - match((?i)\bscripts?\s+(for|of)\s+(a|an|my|our|the)?\s*\d*[- ]?(second|sec|minute|min)?\s*(video|reel|tiktok|short|ad|youtube|explainer|promo)\b)
-  - match((?i)\b(voice-?over|vo)\s+(lines?|copy|script)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|rewrite|give me|need|want|turn)\b.{0,30}\b(a|the|my|an)\s+(\d+[- ]second\s+)?scripts?\s+(for|of)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)script\s+(a|an|the|my)\s+\d+[- ](second|sec|minute|min)\b)
+  - match((?i)\b(write|draft|give me)\b.{0,30}\b(voice-?over|vo)\s+(lines?|copy|script)\b|\b(draft|write)\s+timestamped\s+(voice-?over|vo|script)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|give me|need|want)\b.{0,20}\b(some|ten|five|three|a few|\d+)?\s*(punchy\s+)?hook\s+(variants?|options?|lines?)\b)
+  - match((?im)\b(i|we)\s+need\s+(a|the)\s+(\w+\s+)?scripts?\s+for\b|(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|give me)\b.{0,30}\bscripts?\s+for\b)
+  - match((?i)\b(beat-by-beat|timestamped|chaptered)\s+scripts?\b)
+  - match((?i)\b\d+[- ]second\s+(instagram\s+)?(reels?|shorts|tiktok|youtube)\s+scripts?\b)
+  - match((?i)\b(adapt|turn|convert)\b.{0,60}\binto\s+a\s+\d+[- ]second\s+(video\s+)?scripts?\b)
   - semantic(write the script for a 30 second ad with three hook options, 0.77)
   - semantic(draft a timestamped script with on-screen text and b-roll cues for my reel, 0.74)
   - semantic(write a voiceover script with one call to action for a youtube video, 0.72)

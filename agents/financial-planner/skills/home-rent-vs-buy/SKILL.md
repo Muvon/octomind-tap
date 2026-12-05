@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Needs web access for current local mortgage rates, transaction costs, scheme rules and tenant law."
 rules:
   - match((?i)\b(rent\w*|buy\w*)\b.{0,40}\b(vs\.?|versus|or)\b.{0,30}\b(rent\w*|buy\w*)\b|\brent-vs-buy\b|\bkeep renting\b.{0,60}\bbuy\b)
-  - match((?i)\b(model|compare|comparison|stress-?test|break-?even|worst-case|decision framework)\b.{0,80}\b(mortgages?|payments?|ownership|afford\w*)\b)
+  - match((?i)\b(model|compare|comparison|stress-?test|break-?even|worst-case|decision framework)\b.{0,80}\b(mortgages?|ownership|afford\w*)\b)
   - match((?i)\b(stress-?test|afford)\w*\b.{0,60}\b(rates?|income|house|home|mortgage|job)\b)
   - match((?i)\b(offer|bid|bidding)\b.{0,40}\b(house|home|flat|listed|market|price|contingenc\w+|earnest)\b|\bopening offer\b|\binspection report\b.{0,80}\bnegotiat\w+)
   - match((?i)\b(bond|deposit)\b.{0,40}\b(landlord|keeping|return\w*|dispute)\b|\blandlord\b.{0,40}\b(bond|deposit)\b|\b(student|new tenant)\b.{0,60}\b(lease|deposit|rental)\b|\bdeposit\s+(protections?|rules)\b)

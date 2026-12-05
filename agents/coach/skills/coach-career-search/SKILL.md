@@ -7,7 +7,7 @@ compatibility: "No external tools required. Web search gives live market salary 
 rules:
   - match((?i)\b(job[- ]search|job hunt\w*|hidden[- ]job[- ]market|networking plan|informational interviews?|career (change|switch|pivot|direction\w*|path\w*|transition))\b)
   - match((?i)\b(designing your life|odyssey plans?|value proposition|pivot(ing)?\s+(from|to))\b)
-  - match((?i)\blinkedin\b.{0,60}\b(profile|headline|about|strategy)\b|\b(headline|about section)\b)
+  - match((?i)\blinkedin\b.{0,60}\b(profile|headline|about|strategy)\b)
   - match((?i)\b(hear(ing)? nothing|no (interviews|callbacks|replies|responses)|gone nowhere|ghosted)\b)
   - match((?i)\bposition(ing)?\s+(my|your|his|her)\s+experience\b|\b(promotion case|case for (a )?promotion|performance improvement plan)\b)
   - match((?i)\b(sent \d+ applications|new direction|aren'?t posted|reach out to people)\b)

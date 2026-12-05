@@ -5,7 +5,7 @@ description: "Prepares website copy for AI search with sourced answers, clear au
 license: Apache-2.0
 compatibility: "Network access for current engine documentation and public-page checks."
 rules:
-  - match((?i)\b(write|draft|rewrite|edit)\b.{0,60}\b(seo|geo|aeo)\b)
+  - match((?i)\b(write|draft|rewrite|edit)\b[^.!?\n]{0,60}\b(seo|geo|aeo)\b)
   - match((?i)\b(rank|ranking)\s+(in|on)\s+(google|search|serps?)\b)
   - match((?i)\bschema\.org\b)
   - match((?i)\bmeta\s+(description|title|tags?)\b)

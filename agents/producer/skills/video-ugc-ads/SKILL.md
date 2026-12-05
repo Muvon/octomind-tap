@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Requires: ffmpeg, auto-editor; HeyGen and optional Sync.so keys, an ElevenLabs account; Node.js for the optional Remotion path. macOS/Linux."
 capabilities: video-gen voice avatar lipsync music stock composition variety
 rules:
-  - match((?i)\bugc\s+(ads?|videos?|creatives?|style|content)\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|write|need|want|generate|render|script|design|shoot|do)\b.{0,40}\bugc(\s|-)?(style\s+|looking\s+)?(ads?|videos?|creatives?|content)\b|\bugc\s+(style|ads?\s+(script|campaign))\b)
   - match((?i)\b(ai\s+)?avatars?\b.{0,40}\b(ads?|videos?|talking[- ]head|spokesperson|presenter)\b)
   - match((?i)\b(heygen|lip-?sync|sync\.so)\b)
   - match((?i)\bcreator[- ]style\b.{0,30}\b(ads?|videos?)\b)

@@ -5,12 +5,12 @@ description: "Coach fiction craft without ghostwriting: structure diagnosis, cha
 license: Apache-2.0
 compatibility: "Needs file read for manuscripts and memory for the story bible. Web search supports period and technical research."
 rules:
-  - match((?i)\b(novel|manuscript|chapters?|short\s+story|screenplay|pages)\b.{0,100}\b(critique|feedback|structure|pacing|stakes|honest|midpoint|second\s+act|revision|diagnos\w+|plot\s+holes?)\b)
-  - match((?i)\b(critique|feedback|diagnos\w+|restructure|revision\s+strategy|brutally\s+honest)\b.{0,80}\b(novel|manuscript|chapters?|story|villain|protagonist|pages|scene|second\s+act|first\s+draft)\b)
+  - match((?i)\b(novel|manuscript|chapters?|short\s+story|screenplay|pages)\b[^.!?\n]{0,100}\b(critique|feedback|structure|pacing|stakes|honest|midpoint|second\s+act|revision|diagnos\w+|plot\s+holes?)\b)
+  - match((?i)\b(critique|feedback|diagnos\w+|restructure|revision\s+strategy|brutally\s+honest)\b[^.!?\n]{0,80}\b(novel|manuscript|chapters?|story|villain|protagonist|pages|scene|second\s+act|first\s+draft)\b)
   - match((?i)\b(plot\s+holes?|sagging\s+middle|character\s+arc|story\s+bible|writer'?s\s+block|inciting\s+incident|midpoint|pantser|discovery\s+writer|blocked\s+writer|developmental\s+(critique|feedback|edit))\b)
-  - match((?i)\b(villain|antagonist|protagonist|character)'?s?\b.{0,40}\b(motivation|arc|thin|flat|agency)\b|\bscene\b.{0,40}\b(flat|mechanics|goal|conflict)\b)
-  - match((?i)\b(novel|story|fiction|manuscript)\b.{0,60}\b(period|historical)\s+(details?|research)\b|\bresearch\s+period\s+details?\b)
-  - match((?i)\bkeep\s+track\b.{0,60}\b(novel|story|characters|names)\b)
+  - match((?i)\b(villain|antagonist|protagonist|character)'?s?\b[^.!?\n]{0,40}\b(motivation|arc|thin|flat|agency)\b|\bscene\b[^.!?\n]{0,40}\b(flat|mechanics|goal|conflict)\b)
+  - match((?i)\b(novel|story|fiction|manuscript)\b[^.!?\n]{0,60}\b(period|historical)\s+(details?|research)\b|\bresearch\s+period\s+details?\b)
+  - match((?i)\bkeep\s+track\b[^.!?\n]{0,60}\b(novel|story|characters|names)\b)
   - semantic(help me fix the middle of my novel, 0.72)
   - semantic(my character won't behave in my story, 0.72)
   - semantic(give me honest feedback on my short story draft, 0.72)
