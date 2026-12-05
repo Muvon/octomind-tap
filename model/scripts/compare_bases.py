@@ -188,7 +188,7 @@ def eval_model(spec: dict, eval_rows: list[dict], triggers_by_cap: dict,
         # The runtime's skill rule engine on the eval briefs, `full` mode: how often the
         # right skill loads for its brief (right_rate) and a wrong one for another (wrong_rate).
         skills, brief_rows = skill_eval
-        hits, primary, _, _ = evaluate_skills(model, skills, brief_rows, "eval")
+        hits, primary, _, _ = evaluate_skills(lambda: model, skills, brief_rows, "eval")
         totals = summarize_skills(hits, primary)["full"]
         result["skills"] = {
             "right_rate": totals["own_hit"] / totals["own_n"],

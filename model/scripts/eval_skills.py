@@ -35,6 +35,8 @@ agent's other work that load it):
   kw    keyword lines only
   full  keyword + semantic with threshold and margin
   reach full without the margin rule (top candidate always loads)
+  strict full, but the runner-up is the best cosine of any other skill in the
+         pool, whether or not it cleared its own threshold (a proposed rule)
 Targets, judged on full: own >= 70%, other <= 8%.
 
 The skills measured are those that appear on any brief. The per-skill table and
@@ -62,7 +64,7 @@ MAX_SEQ_LEN = 512  # octolib onnx.rs
 MISSES_SHOWN = 12
 BATCH = 32
 OWN_TARGET, OTHER_TARGET = 0.70, 0.08
-MODES = ("kw", "full", "reach")
+MODES = ("kw", "full", "reach", "strict")
 REAL_SPLIT = "real"  # the split name of the rows built from eval_real.jsonl
 SNAPSHOT_FILES = ["onnx/model_quantized.onnx", "tokenizer.json", "1_Pooling/config.json"]
 
@@ -90,10 +92,21 @@ def load_embedder(model: str):
     return OnnxEncoder(Path(snapshot), "onnx/model_quantized.onnx")
 
 
-def embed(embedder, texts: list[str]) -> dict[str, np.ndarray]:
-    ordered = sorted(set(texts), key=len)  # length-sorted batches carry little padding
-    vectors = embedder.encode(ordered, normalize_embeddings=True, convert_to_numpy=True, batch_size=BATCH)
-    return dict(zip(ordered, vectors))
+def embed(embedder, texts: list[str], cache: Path | None = None) -> dict[str, np.ndarray]:
+    """Vectors by text. With `cache`, texts embedded by an earlier run are read
+    back, so iterating on rule edits re-embeds only new phrases."""
+    known: dict[str, np.ndarray] = {}
+    if cache and cache.exists():
+        with np.load(cache, allow_pickle=False) as z:
+            known = dict(zip(z["texts"].tolist(), z["vectors"]))
+    todo = sorted(set(texts) - known.keys(), key=len)  # length-sorted batches carry little padding
+    if todo:
+        vectors = embedder().encode(todo, normalize_embeddings=True, convert_to_numpy=True, batch_size=BATCH)
+        known.update(zip(todo, vectors))
+        if cache:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(cache, texts=np.array(list(known)), vectors=np.stack(list(known.values())))
+    return {t: known[t] for t in set(texts)}
 
 
 # ------------------------------------------------------------ message handling
@@ -165,7 +178,7 @@ class Outcome:
         self.det = set()
         self.candidates = {}  # skill -> best group score
         self.best_cosine = {}  # skill -> (best cosine over its semantic checks, phrase)
-        self.full_winner = self.reach_winner = None
+        self.full_winner = self.reach_winner = self.strict_winner = None
         self.abstained = None
         for name, groups in pool.items():
             if any(not any(k == "semantic" for k, _ in g) and message_checks_pass(g, raw, None) for g in groups):
@@ -198,13 +211,17 @@ class Outcome:
                 self.full_winner = ranked[0][0]
             else:
                 self.abstained = (ranked[0], ranked[1] if len(ranked) > 1 else None)
+            top, score = ranked[0]
+            rival = max((c for name, (c, _) in self.best_cosine.items() if name != top), default=0.0)
+            if score - rival >= SEMANTIC_MARGIN:
+                self.strict_winner = top
 
     def loads(self, skill: str, mode: str) -> bool:
         if mode == "kw":
             return skill in self.keyword
         if skill in self.det:
             return True
-        return skill == (self.full_winner if mode == "full" else self.reach_winner)
+        return skill == {"full": self.full_winner, "reach": self.reach_winner, "strict": self.strict_winner}[mode]
 
     def describe_loaded(self) -> str:
         parts = sorted(self.det)
@@ -270,7 +287,7 @@ def load_real_prompts(path: Path, skills: dict[str, skill_rules.Skill]) -> tuple
 
 
 def evaluate(embedder, skills: dict[str, skill_rules.Skill], all_rows: list[dict], split: str,
-             agents: list[str] = (), misses_skill: str | None = None):
+             agents: list[str] = (), misses_skill: str | None = None, cache: Path | None = None):
     """Hit counts per mode and skill, the per-skill table order, and the misses of `misses_skill`.
 
     Returns (hits, primary, missed, noise). `hits[mode][side][skill]` is
@@ -286,7 +303,7 @@ def evaluate(embedder, skills: dict[str, skill_rules.Skill], all_rows: list[dict
 
     phrases = sorted({arg[0] for s in skills.values() for g in s.groups for kind, arg in g if kind == "semantic"})
     runtime = {r["brief"]: runtime_text(r["brief"]) for r in rows}
-    vectors = embed(embedder, phrases + [t for t in runtime.values() if t])
+    vectors = embed(embedder, phrases + [t for t in runtime.values() if t], cache)
     phrase_matrix = np.stack([vectors[p] for p in phrases]) if phrases else None
 
     hits = {m: {"own": defaultdict(lambda: [0, 0]), "other": defaultdict(lambda: [0, 0])} for m in MODES}
@@ -345,7 +362,7 @@ def summarize(hits, primary: dict[str, str], agents: list[str] = (), print_table
             t["skills"] += 1
         if print_table:
             print(f"{'ok  ' if flags['full'] else 'FIX '} {agent:18} {skill:38} "
-                  f"kw: {cells['kw']} | full: {cells['full']} | reach: {cells['reach']}")
+                  f"kw: {cells['kw']} | full: {cells['full']} | reach: {cells['reach']} | strict: {cells['strict']}")
     return totals
 
 
@@ -384,6 +401,10 @@ def main() -> int:
     ap.add_argument("--misses", help="list the briefs a skill missed and the ones that loaded it by mistake")
     ap.add_argument("--limit", type=int, default=MISSES_SHOWN)
     ap.add_argument("--json", type=Path, default=None, help="write the three summary lines as numbers")
+    ap.add_argument("--all-skills", action="store_true",
+                    help="score every skill a brief carries, not only the ones that head a brief's list")
+    ap.add_argument("--cache", type=Path, default=None,
+                    help="npz of text vectors for this model, reused across runs (rule edits re-embed only new phrases)")
     args = ap.parse_args()
 
     skills = skill_rules.load_skills(args.repo)
@@ -392,8 +413,14 @@ def main() -> int:
         split = REAL_SPLIT
     else:
         all_rows, split = load_briefs(args.briefs, skills), args.split
-    embedder = load_embedder(args.model)
-    hits, primary, missed, noise = evaluate(embedder, skills, all_rows, split, args.agent, args.misses)
+    loaded = []
+
+    def embedder():
+        if not loaded:
+            loaded.append(load_embedder(args.model))
+        return loaded[0]
+
+    hits, primary, missed, noise = evaluate(embedder, skills, all_rows, split, args.agent, args.misses, args.cache)
 
     for problem in unsupported_rules(skills):
         print("BAD RULE", problem)
@@ -407,6 +434,8 @@ def main() -> int:
             print("-", item)
         return 0
 
+    if args.all_skills:
+        primary = {s: skills[s].owner for r in all_rows for s in r["skills"]}
     totals = summarize(hits, primary, args.agent, print_table=True)
     print()
     for mode in MODES:
