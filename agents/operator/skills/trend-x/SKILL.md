@@ -7,9 +7,9 @@ compatibility: "Browser and network access. Use an authorized signed-in X sessio
 capabilities: browser memory-read memory-write
 rules:
   - content(twitter) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\btweets?\b) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\b(x|twitter)\s+(trend|trends|harvest|brief)\b)
-  - match(\b(harvest|scan|analyze)\s+(x|twitter)\b)
+  - match((?i)\btweets?\b) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
+  - match((?i)\b(x|twitter)\s+(trend|trends|harvest|brief)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+(x|twitter)\b)
 ---
 
 ## Overview

@@ -40,7 +40,7 @@ Research searches:
 - "[category] positioning", "[category] messaging examples"
 - "[product type] landing page examples"
 
-Memory: before starting, `memory(action="search", query=["brand identity", "product positioning", "target audience", "competitors", "messaging"])`. After completing, `memory(action="store")` brand decisions, positioning and voice guidelines.
+Memory: before starting, search memory for earlier brand identity, product positioning, target audience, competitors and messaging. After completing, store brand decisions, positioning and voice guidelines in memory.
 
 ### Positioning
 

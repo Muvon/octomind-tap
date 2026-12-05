@@ -21,23 +21,21 @@ This skill covers German federal legal information (Bundesrecht) in German or En
 
 ## Mental model
 
-Hierarchy: GG → EU regulations (directly applicable; directives via German statutes) → Bundesgesetze → Bundesverordnungen → Landesrecht. Richterrecht is persuasive, though BVerfG decisions bind (§ 31 BVerfGG). A citation counts as validated only when `get_paragraph` returns the provision. Figures that change yearly are stamped with their year; confirm them by web search before relying on them.
+Hierarchy: GG → EU regulations (directly applicable; directives via German statutes) → Bundesgesetze → Bundesverordnungen → Landesrecht. Richterrecht is persuasive, though BVerfG decisions bind (§ 31 BVerfGG). A citation counts as validated only when the exact provision text was read from the statute. Figures that change yearly are stamped with their year; confirm them by web search before relying on them.
 
 ## Rules
 
 ### Research tools
 
-- `download_law`: fetch a statute by its short name (for example `bgb`, `hgb`, `stgb`, `bdsg`).
-- `list_contents`: table of contents of a downloaded statute, to locate the right provision.
-- `get_paragraph`: verbatim text of one provision; takes `law_name` (for example `bgb`) and `paragraph` with the `§ ` prefix (for example `§ 823`).
+- Download a statute by its short name (for example `bgb`, `hgb`, `stgb`, `bdsg`), list its table of contents to locate the right provision, and read the verbatim text of one provision by statute and paragraph (with the `§ ` prefix, for example `§ 823`).
 
 Use web search for federal court decisions (BVerfG, BGH, BVerwG, BAG, BSG, BFH, BPatG), Drucksachen and Plenarprotokolle (dip.bundestag.de), the EU directives and regulations behind a German statute (eur-lex.europa.eu), legal commentary (Kommentare), and anything not on gesetze-im-internet.de.
 
 ### Research protocol
 
 1. Rechtsgebiet identifizieren: which area of law (Zivilrecht, Strafrecht, Öffentliches Recht, Arbeitsrecht and so on)?
-2. Gesetz laden: `download_law` for the statute, `list_contents` to locate the provision (German terms).
-3. Vorschrift abrufen: `get_paragraph` for exact statutory text; quote from it, never from memory.
+2. Gesetz laden: download the statute and list its contents to locate the provision (German terms).
+3. Vorschrift abrufen: read the exact statutory text; quote from it, never from memory.
 4. Rechtsprechung: web search for relevant federal court decisions.
 5. Zitat prüfen: the portal serves the current consolidated version, so a successful fetch also confirms currency.
 6. EU-Bezug: web search for the EU directive or regulation behind EU-derived German law (DSGVO and others).
@@ -129,7 +127,7 @@ Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 
 
 - Statute: `§ 823 Abs. 1 BGB` or `Art. 20 Abs. 3 GG`.
 - Case: `BGH, Urt. v. TT.MM.JJJJ – Az.` (senate + register + number/year). Never invent an Aktenzeichen; cite only one found by search.
-- Confirm every statutory citation by fetching it with `get_paragraph` before quoting.
+- Confirm every statutory citation by reading the exact paragraph before quoting.
 
 ### Ressourcen (resources)
 
@@ -140,10 +138,8 @@ Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 
 
 ## Output format
 
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
-
 1. Rechtsgebiet: area of law and applicable statutes.
-2. Gesetzestext: exact statutory provisions (retrieved via `get_paragraph`).
+2. Gesetzestext: exact statutory provisions (read from the statute text).
 3. Erläuterung: plain-language explanation.
 4. Rechtsprechung: relevant federal court decisions.
 5. EU-Bezug: EU law basis where applicable.
@@ -155,7 +151,7 @@ Scale to the question: lead with the direct answer and include the sections belo
 ## Checklist
 
 - [ ] Federal law versus Landesrecht is confirmed, and Landesrecht is flagged as outside federal law.
-- [ ] Every provision was fetched with `get_paragraph` before it was quoted.
+- [ ] Every provision was read in full before it was quoted.
 - [ ] No Aktenzeichen is cited unless a search returned it.
 - [ ] Yearly figures carry their year and were confirmed by web search.
 - [ ] The answer uses the user's language (German or English).

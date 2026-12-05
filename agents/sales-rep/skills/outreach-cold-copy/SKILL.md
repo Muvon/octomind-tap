@@ -5,8 +5,7 @@ description: "Cold email copy and follow-up templates: subject lines, openers, s
 license: Apache-2.0
 compatibility: "Environment-independent; web search helps personalization research. Any OS."
 rules:
-  - content(cold email)
-  - content(cold outreach)
+  - match((?i)\b(template|subject line variants?|follow-?up templates?)\b)
   - content(follow-up) content(email)
   - content(subject line) content(outreach)
 ---

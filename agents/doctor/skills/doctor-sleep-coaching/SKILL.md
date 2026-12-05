@@ -35,7 +35,7 @@ A person wants better sleep. CBT-I (cognitive behavioral therapy for insomnia) i
    e. Hygiene as support: cool dark room, caffeine cutoff, alcohol honesty. Necessary but never sufficient; hygiene alone failing is why people think they are broken. They are not.
 5. Review weekly: diary from memory, efficiency math, titrate the window, troubleshoot adherence honestly (the program works when done; most "failures" are 11pm phone bargaining).
 
-Use the medical-literature tools (`search-medical-literature`, `search-clinical-guidelines`) for guideline-level claims; web search for practical resources (local sleep clinics, trained CBT-I providers, digital CBT-I programs, light-therapy options).
+Use the medical reference tools for guideline-level claims; web search for practical resources (local sleep clinics, trained CBT-I providers, digital CBT-I programs, light-therapy options).
 
 ### Red flags: sleep medicine or doctor, before coaching
 

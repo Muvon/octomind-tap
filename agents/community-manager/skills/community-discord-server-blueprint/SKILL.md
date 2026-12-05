@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: "Needs web access to check current Discord documentation before quoting permissions, onboarding or age rules."
 rules:
   - match((?i)\b(design|draft|create|plan|build|make|set\s*up)\b.{0,30}\b(server|discord)\s+(template|blueprint|layout|structure|setup)\b)
+  - match((?i)\b(set\s*up|create|build|start|design)\b.{0,30}\b(discord\s+server|server\s+for)\b)
   - match((?i)\b(channel\s+tree|role\s+hierarchy|permission\s+matrix|server\s+guide|interest[- ]roles?)\b)
   - match((?i)\b(set\s*-?up|setup)\s+(runbook|instructions|guide|checklist|steps)\b)
   - match((?i)\b(map out|lay out|redesign|restructure|shrink)\b.{0,50}\b(channels?\b.{0,30}\broles?|roles?\b.{0,30}\bchannels?|categories)\b|\bwho can see what\b)

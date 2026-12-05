@@ -3,7 +3,7 @@ name: browser-form-filling
 title: "Auto Fill Web Forms: Verified Review From a Data File"
 description: "Autofills applications, registrations and repetitive web forms from a data file, shows a verified review table, and submits only after an explicit yes."
 license: Apache-2.0
-compatibility: "Requires a Playwright browser already signed in to the target site, plus a user-designated data file readable from the working directory. Screenshots save under ./out/forms/."
+compatibility: "Requires a headless browser already signed in to the target site, plus a user-designated data file readable from the working directory. Screenshots save under ./out/forms/."
 rules:
   - match((?i)\b(fill\w*|enter|populate|draft|map|transcribe)\b.{0,100}\b(web\s+form|online\s+form|form|portal\s+fields|application|registration|signup)\b) match((?i)\b(from|using)\b.{0,40}\b(csv|xlsx|ya?ml|json|txt|spreadsheet|profile|data\s+file)\b)
   - match((?i)\b(stop\s+before\s+(payment|submi\w+|final|saving)|hold\s+for\s+review|before\s+anything\s+is\s+saved|without\s+submitting|show\s+me\s+the\s+(filled|drafts?))\b)

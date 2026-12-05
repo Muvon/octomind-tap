@@ -33,7 +33,7 @@ It does not cover avatar or UGC-style performance ads, long-form explainers, or 
 
 ### Phase 2 — Frames (parallel)
 
-For each beat, generate one reference frame at the target aspect with `generate_image` (`aspectRatio` 9:16 / 1:1 / 16:9, `fileName` beat-NN.png), all beats in one tool block. Images land in `./image-out/`; move them to `./video-out/<slug>/frames/`. For the product itself, pass the user's real product photos as `inputImagePaths` so the frame keeps its true shape, label and color. Keep ad copy, prices and logos out of generated pixels; set them later as text overlays or captions. Open every frame and look at it before animating: a warped product, stray text, or a frame that misses its beat gets regenerated now, while it is cheap.
+For each beat, generate one reference frame at the target aspect with the image tool at 9:16, 1:1 or 16:9, named beat-NN.png, all beats in one parallel block. Images land in `./image-out/`; move them to `./video-out/<slug>/frames/`. For the product itself, pass the user's real product photos as references so the frame keeps its true shape, label and color. Keep ad copy, prices and logos out of generated pixels; set them later as text overlays or captions. Open every frame and look at it before animating: a warped product, stray text, or a frame that misses its beat gets regenerated now, while it is cheap.
 
 ### Phase 3 — Clip variants (parallel, cheap-first)
 

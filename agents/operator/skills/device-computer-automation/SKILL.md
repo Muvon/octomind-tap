@@ -1,7 +1,7 @@
 ---
 name: device-computer-automation
 title: "Desktop Device UI Automation"
-description: "Drive native desktop apps on macOS, Linux or Windows via desktop-automation MCP: permissions, coordinates, input, safety. Use for GUI-level tasks."
+description: "Drive native desktop apps on macOS, Linux or Windows: permissions, coordinates, input and safety limits. Use for GUI-level tasks."
 license: Apache-2.0
 compatibility: "The host OS must grant Accessibility and Screen Recording permissions (macOS), or the equivalent input-monitoring permission (Linux / Windows), to the process running the MCP server."
 capabilities: device-computer
@@ -9,21 +9,21 @@ rules:
   - match((?i)\b(desktop|macos|windows|linux)\s+(app|application|ui|window|gui)\b)
   - match((?i)\b(control|drive|automate)\b.{0,30}\b(my|the)\s+(computer|desktop|mac|pc|screen)\b)
   - match((?i)\b(type|send)\s+keystrokes\b)
-  - match(\b(on|in)\s+my\s+(mac|macbook|laptop|computer|pc|desktop)\b)
-  - match(\b(move|click|drag)\s+(the\s+)?(mouse|cursor|pointer)\b)
-  - match(\b(type|press)\s+(into|on)\s+(the\s+)?(active|focused)\s+window\b)
-  - match(\bautomate\s+(a\s+)?(native|desktop)\s+(app|application)\b)
-  - match(\bscreenshot\s+(my|the)\s+(screen|desktop)\s+and\s+(click|interact)\b)
-  - match(\b(robotjs|nut\.js)\b)
+  - match((?i)\b(on|in)\s+my\s+(mac|macbook|laptop|computer|pc|desktop)\b)
+  - match((?i)\b(move|click|drag)\s+(the\s+)?(mouse|cursor|pointer)\b)
+  - match((?i)\b(type|press)\s+(into|on)\s+(the\s+)?(active|focused)\s+window\b)
+  - match((?i)\bautomate\s+(a\s+)?(native|desktop)\s+(app|application)\b)
+  - match((?i)\bscreenshot\s+(my|the)\s+(screen|desktop)\s+and\s+(click|interact)\b)
+  - match((?i)\b(robotjs|nut\.js)\b)
 metadata:
   tags: "desktop macos linux windows mouse keyboard screenshot native robotjs"
 ---
 
 ## Overview
 
-This skill turns the operator into a desktop-UI driver. It activates when the user talks about controlling their local computer (macOS, Linux, Windows) at the GUI layer and brings in the `device-computer` capability — the `desktop-automation` MCP server, RobotJS-backed — so the agent has tools to move and click the mouse, type keys, and capture the screen.
+This skill turns the operator into a desktop-UI driver. It activates when the user talks about controlling their local computer (macOS, Linux, Windows) at the GUI layer and brings in the `device-computer` capability so the agent has tools to move and click the mouse, type keys, and capture the screen.
 
-The agent already carries the universal discipline (snapshot → locate → act → verify → record, `run.json` schema, checkpoint policy, secret redaction, output directory layout). This skill carries only what is desktop-specific: which tools exist on `desktop-automation`, how to target without a semantic UI tree, how to live within the response-size cap, how to handle OS permissions and multi-monitor setups, and which desktop-specific safety boundaries cannot be crossed.
+The agent already carries the universal discipline (snapshot → locate → act → verify → record, `run.json` schema, checkpoint policy, secret redaction, output directory layout). This skill carries only what is desktop-specific: what the desktop tooling can do, how to target without a semantic UI tree, how to live within the response-size cap, how to handle OS permissions and multi-monitor setups, and which desktop-specific safety boundaries cannot be crossed.
 
 ## Mental model
 
@@ -33,22 +33,18 @@ Three immovable invariants on the desktop:
 
 1. The desktop is the last resort. If the same outcome can be reached by a terminal command or a DOM-driven browser-automation action, propose that and stop. Native apps often have a scriptable path too: on macOS, AppleScript/JXA via `osascript` (scriptable apps, or System Events UI scripting through the Accessibility API) and `shortcuts run`; on Windows, PowerShell and UI Automation; on Linux, D-Bus, AT-SPI, or `xdotool` under X11. The GUI layer is slow, fragile, and hard to verify; reserve it for apps that genuinely have no automation API.
 2. Window focus is part of state. You do not type until you have just-now confirmed the target window is foregrounded. A keystroke into the wrong window can submit a chat message, delete a tab, or trigger a destructive shortcut.
-3. The screenshot is the only state you get, and it is expensive. `screen_capture` returns the whole primary display; the server's MCP response cap is about 1 MB, and its author reports only ~800×600 as reliably under it. On Retina / 4K displays a capture can fail outright — treat that as a tool failure, never click from memory.
+3. The screenshot is the only state you get, and it is expensive. A screen capture returns the whole primary display; the tool's response cap is about 1 MB, and its author reports only ~800×600 as reliably under it. On Retina / 4K displays a capture can fail outright — treat that as a tool failure, never click from memory.
 
-## Tooling — what desktop-automation gives you
+## Desktop actions
 
-The `desktop-automation` server (pinned 0.1.6) exposes six tools. There is no semantic UI tree and no region capture; every action is coordinate-based.
+The desktop tooling can read the logical screen size, capture the full primary display, move the pointer, click (left, right, middle, double) and type text and key presses with modifiers. There is no semantic UI tree and no region capture; every action is coordinate-based.
 
-| Tool | Arguments | Notes |
-|---|---|---|
-| `get_screen_size` | none | Logical screen size in points — the coordinate space `mouse_move` uses |
-| `screen_capture` | none | Full primary display, returned inline and kept as a `screenshot://<id>` resource; it cannot write a file |
-| `mouse_move` | `x`, `y` | Origin top-left of the primary display |
-| `mouse_click` | `button` (left/right/middle), `double` | Clicks wherever the pointer is — always `mouse_move` first |
-| `keyboard_type` | `text` | Types at the current focus |
-| `keyboard_press` | `key`, `modifiers` (`command`, `control`, `shift`, `alt`) | Lowercase key names (`enter`, `tab`, `escape`, `s`) |
-
-Call `get_screen_size` once at run start and record it in `run.json.target.screen`. On HiDPI displays the screenshot is in physical pixels (2× on Retina) while `mouse_move` takes logical points: divide screenshot coordinates by the ratio of image width to `get_screen_size` width before moving. Checkpoint evidence is the capture id, since the tool cannot save PNGs.
+- Record the screen size once at run start in `run.json.target.screen`.
+- The capture is returned inline and cannot be written to a file, so checkpoint evidence is the capture id.
+- Coordinates have their origin at the top-left of the primary display.
+- Move the pointer before clicking: a click lands wherever the pointer is.
+- Typing goes to the current focus. Key names are lowercase (`enter`, `tab`, `escape`, `s`).
+- On HiDPI displays the screenshot is in physical pixels (2× on Retina) while pointer moves take logical points: divide screenshot coordinates by the ratio of image width to the logical screen width before moving.
 
 ## Targeting without a UI tree
 
@@ -74,17 +70,17 @@ The response-size cap is the dominant constraint on this skill. Strategies:
 
 ## Window focus and multi-monitor
 
-Before any `keyboard_type` or shortcut press, you must have confirmed in the last action that the target window is foregrounded. On macOS / Windows, foreground is owned by the window manager — you can confirm by screenshotting the title bar (active windows have distinct chrome). When in doubt, ask the user to click into the target window first; do not "click to focus" yourself unless the user authorized it.
+Before any typing or shortcut press, you must have confirmed in the last action that the target window is foregrounded. On macOS / Windows, foreground is owned by the window manager — you can confirm by screenshotting the title bar (active windows have distinct chrome). When in doubt, ask the user to click into the target window first; do not "click to focus" yourself unless the user authorized it.
 
 Multi-monitor setups:
 
 - Coordinates are relative to the primary display's top-left. Secondary displays may have positive coordinates (to the right / below) or negative (to the left / above of the primary).
-- `screen_capture` shows only the primary display, so you cannot verify anything on a secondary one. Ask the user to move the target window to the primary display before the run.
+- A screen capture shows only the primary display, so you cannot verify anything on a secondary one. Ask the user to move the target window to the primary display before the run.
 - A click that lands on the wrong display silently activates whatever window happened to be under those coordinates. That is exactly the failure mode this skill exists to prevent.
 
 ## Host prerequisites and permissions
 
-The skill's `device-computer` capability brings in `desktop-automation` automatically. The host needs OS permissions for the process running the MCP server (typically Terminal, iTerm, or the IDE that launched the agent).
+The skill loads the desktop control tooling. The host needs OS permissions for the process running it (typically Terminal, iTerm, or the IDE that launched the agent).
 
 macOS:
 - `System Settings → Privacy & Security → Accessibility` — toggle on for the process.
@@ -108,7 +104,7 @@ The agent's `failures[]` reason enum extends with these on desktop:
 |---|---|
 | `anchor_not_found` | A fresh screen capture didn't contain the expected anchor |
 | `window_focus_lost` | A keystroke was about to land in a different window than intended; aborted |
-| `capture_too_large` | `screen_capture` failed or came back truncated at the current resolution; ask the user to lower it |
+| `capture_too_large` | The screen capture failed or came back truncated at the current resolution; ask the user to lower it |
 | `permission_denied` | OS accessibility / screen-recording permission missing for the host process |
 | `wayland_unsupported` | The host is on Wayland and the tool cannot drive it; escalate |
 | `wrong_display` | The target window is on a non-primary display and coordinates cannot be reliably addressed |
@@ -146,9 +142,9 @@ Refuse and route when:
 
 ## Checklist
 
-- [ ] `get_screen_size` was called and host info recorded in `run.json.target`
+- [ ] The screen size was read once at run start and recorded in `run.json.target`
 - [ ] OS permissions verified (or a clean failure with instructions for the user)
-- [ ] Screen captures succeeded at the current resolution, and screenshot pixels were mapped to logical points before every `mouse_move`
+- [ ] Screen captures succeeded at the current resolution, and screenshot pixels were mapped to logical points before every pointer move
 - [ ] Window focus confirmed in the immediately-preceding capture before any keystroke
 - [ ] Coordinates derived fresh from today's screenshots, never reused from a prior session
 - [ ] Keyboard shortcuts preferred over pixel-anchor clicks when one exists
@@ -161,5 +157,4 @@ Refuse and route when:
 
 ## References
 
-- [mcp-desktop-automation on GitHub](https://github.com/tanob/mcp-desktop-automation)
 - [RobotJS](https://github.com/octalmage/robotjs)

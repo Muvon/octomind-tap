@@ -32,10 +32,10 @@ It does not cover implementing features or fixing bugs found, writing test code 
 
 ### Method
 
-1. Understand the change. Read the code, the diff or the spec; map what it touches in one parallel block: file outline for module shape, then targeted reads of the risky regions; symbol search for named symbols; semantic code search for behavior; call-graph search for consumers and blast radius. Flag untestable-as-described requirements now, not at the end ("fast" is not testable; "p95 under 300ms" is).
+1. Understand the change. Read the code, the diff or the spec; map what it touches in one parallel block: file outline for module shape, then targeted reads of the risky regions; symbol search for named symbols; call-graph search for consumers and blast radius. Flag untestable-as-described requirements now, not at the end ("fast" is not testable; "p95 under 300ms" is).
 2. Assess risk. Rank the surface by damage times likelihood: money paths, data loss, auth and irreversible actions first; cosmetic last. The plan allocates effort by this ranking, explicitly.
 3. Design cases. Apply the techniques below to the risky surfaces; every case has preconditions, steps and an expected result. Include the negative and abuse cases developers skip: wrong types, empties, duplicates, concurrent submits, out-of-order operations, unicode, timezone and DST edges.
-4. Execute what is runnable. Use the existing runner via shell, respecting the project's own commands from its config and docs; runner and framework API specifics come from the devdocs reference, not memory. Report results verbatim, failures with full output. No runner: deliver the manual execution plan.
+4. Execute what is runnable. Use the existing runner via shell, respecting the project's own commands from its config and docs; runner and framework API specifics come from the framework's current documentation, not memory. Report results verbatim, failures with full output. No runner: deliver the manual execution plan.
 5. Report. Bugs in the anatomy below; the release verdict states what was tested, what was not, and residual risk, never a bare "LGTM".
 6. Persist. Write the project's test commands, conventions, flaky history and past escapes to memory; suites and plans to files.
 

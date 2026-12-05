@@ -5,17 +5,16 @@ description: "Prepares website copy for AI search with sourced answers, clear au
 license: Apache-2.0
 compatibility: "Network access for current engine documentation and public-page checks."
 rules:
-  - content(seo)
-  - content(geo)
-  - match(\b(rank|ranking)\s+(in|on)\s+(google|search|serps?)\b)
-  - match(\bschema\.org\b)
-  - match(\bmeta\s+(description|title|tags?)\b)
-  - match(\bserps?\b)
-  - match(\bai\s+overview\b)
-  - match(\b(llm|ai)\s+citation\b)
-  - match(\bgenerative\s+engine\s+optimization\b)
+  - match((?i)\b(write|draft|rewrite|edit)\b.{0,60}\b(seo|geo|aeo)\b)
+  - match((?i)\b(rank|ranking)\s+(in|on)\s+(google|search|serps?)\b)
+  - match((?i)\bschema\.org\b)
+  - match((?i)\bmeta\s+(description|title|tags?)\b)
+  - match((?i)\bserps?\b)
+  - match((?i)\bai\s+overview\b)
+  - match((?i)\b(llm|ai)\s+citation\b)
+  - match((?i)\bgenerative\s+engine\s+optimization\b)
   - match((?i)\b(aeo|answer engine optimization)\b) match((?i)\b(?:draft|rewrite|write|edit)(?:\s+(?:a|an|the|this|my|our|your|new|existing|eligible|landing|pricing|product|help|support|site|web|website|aeo|question[ -]led))*\s+(?:web[ -]?pages?|pages?|articles?|blog[ -]?posts?|tldrs?|leads?)\b)
-  - match(\bsearch\s+engine\s+optimization\b)
+  - match((?i)\bsearch\s+engine\s+optimization\b)
 ---
 
 ## Overview

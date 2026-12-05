@@ -33,7 +33,7 @@ A policy should resolve the next customer question, not hide the answer. It has 
 
 1. Situate: identify the business location, buyer destinations, B2C or B2B sales, product categories, platform and fulfilment model before making jurisdiction-specific statements.
 2. Read the facts: inspect user-supplied policies and operational terms. Separate confirmed practices from proposed choices such as windows, fees and return addresses.
-3. Research live: use web search and read the pages with `fetch(source="<url>")` for current legislation, regulator guidance and applicable platform rules. Record jurisdiction, applicability, URL and access date.
+3. Research live: use web search and read the pages for current legislation, regulator guidance and applicable platform rules. Record jurisdiction, applicability, URL and access date.
 4. Map rights and choices: flag each potentially applicable consumer-law minimum as "check with a lawyer" and separate it from optional goodwill terms.
 5. Draft the process: explain eligibility, initiation, evidence, costs, deadlines and outcomes without promising a service level the store has not confirmed.
 6. Cross-check and deliver: reconcile contradictions between policies, list unresolved legal or operational decisions, and return drafts awaiting owner approval and qualified review.

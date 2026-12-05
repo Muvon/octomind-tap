@@ -24,7 +24,7 @@ Check live sources rather than promising a route from memory. The best route lea
 ### Workflow
 
 1. Intake: take dates, origin, finish and must-see stops from the itinerary in the session. Ask only for what is missing: party and mobility, drivers, daily driving limit, vehicle model and fuel type, and relevant range or charging details.
-2. Verify the frame: use the maps tools for each leg, and web search plus `fetch(source="<url>")` for official road closures, seasonal access, ferries, daylight, stop hours and operator information.
+2. Verify the frame: use map lookups for each leg, and web search plus page fetches for official road closures, seasonal access, ferries, daylight, stop hours and operator information.
 3. Skeleton: propose overnight towns and daily distances, and explain the main trade-off against one useful alternative. Fold this into the session's skeleton step and confirm before detailing.
 4. Detail legs: separate map driving estimates from breaks, visits, congestion allowances and charging. Check that arrival windows fit opening hours and overnight access.
 5. Fuel or charge: place reachable primary and backup stops against conservative usable range, and verify compatibility, access hours, payment requirements and any published prices.
@@ -51,11 +51,7 @@ Check live sources rather than promising a route from memory. The best route lea
 - Fuel or charging table: location, distance since last stop, arrival reserve, estimated stop duration, compatibility and backup.
 - Before you drive: closures, weather risks, official requirements links and unresolved checks.
 
-### Running without a human
-
-- Chatting directly: if a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions.
-- When the user cannot be asked, detail the recommended skeleton and mark vehicle-dependent feasibility provisional if specifications are missing.
-- In both modes, keep the reserve range and a reachable fallback in the plan.
+If a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions. Mark vehicle-dependent feasibility provisional if specifications are missing. Keep the reserve range and a reachable fallback in the plan.
 
 ## Examples
 

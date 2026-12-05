@@ -17,7 +17,7 @@ rules:
 
 ## Overview
 
-The thumbnail and the title are the whole pitch before anyone presses play. This skill is the video domain's thumbnail pipeline: decide the promise, get the best possible picture of it from the footage or a generated scene, put a real cut-out face or product on it, set two to five words of type with a renderer that measures and fits them, and check the result at the size people actually see it. It replaces drawing text onto frames with PIL or asking an image model to spell the headline, which give soft, misspelled, badly placed text.
+The thumbnail and the title are the whole pitch before anyone presses play. This skill is the thumbnail pipeline: decide the promise, get the best possible picture of it from the footage or a generated scene, put a real cut-out face or product on it, set two to five words of type with a renderer that measures and fits them, and check the result at the size people actually see it. It replaces drawing text onto frames with PIL or asking an image model to spell the headline, which give soft, misspelled, badly placed text.
 
 ## Mental model
 
@@ -65,7 +65,7 @@ The renderer is the `video-thumbnail` command, installed on PATH with the `thumb
 2. Background, in order of preference:
    - A real frame. `video-thumbnail frames master.mp4 -o thumbs/frames --count 12` writes 12 lossless candidates with timestamps and `sheet.jpg`. Open `sheet.jpg` and look at it, then open the shortlisted frames at full size and pick the sharpest, most expressive one; ask the user to choose when an image can't be read.
    - A dedicated thumbnail photo from the shoot.
-   - A generated scene: `generate_image` with `aspectRatio` 16:9 or 9:16, `imageSize` 2K or 4K, and "no text, no letters" in the prompt. Pass real product photos or the person's photo as `inputImagePaths` to keep identity and packaging true. Never generate a real person's face from scratch.
+   - A generated scene: ask the image tool for 16:9 or 9:16 at 2K or 4K, with "no text, no letters" in the prompt. Pass real product photos or the person's photo as references to keep identity and packaging true. Never generate a real person's face from scratch.
 3. Subject cut-out (optional, strong for faces and products): `uvx --python 3.12 --from "rembg[cpu,cli]==2.0.86" rembg i -m birefnet-portrait frame.png thumbs/subject.png` for people, `-m isnet-general-use` for products. The first run downloads the model, up to about 1 GB for BiRefNet. Check the edge on hair and fingers in the preview.
 4. Render:
 
@@ -113,7 +113,7 @@ Scale it to feed size (`ffmpeg -i thumb.jpg -vf scale=168:-2 thumb-168.png`, and
 
 ### Example 1: text by the image model
 
-❌ `generate_image` with the prompt "YouTube thumbnail, man shocked, big yellow text I QUIT MY JOB". The letters come out soft at feed size, the line split is arbitrary, and a variant with different text means a new image.
+❌ The image tool with the prompt "YouTube thumbnail, man shocked, big yellow text I QUIT MY JOB". The letters come out soft at feed size, the line split is arbitrary, and a variant with different text means a new image.
 
 ✅ Generate or pick the scene without text, cut out the face, and set "I quit" with `video-thumbnail render ... --highlight quit`. A text variant is one more command.
 

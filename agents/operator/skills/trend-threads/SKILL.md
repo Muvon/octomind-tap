@@ -7,8 +7,8 @@ compatibility: "Browser access and network. Authorized signed-in access where a 
 capabilities: browser memory-read memory-write
 rules:
   - content(threads) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\bthreads\s+(trend|trends|harvest|brief|research)\b)
-  - match(\b(harvest|scan|analyze)\s+threads\b)
+  - match((?i)\bthreads\s+(trend|trends|harvest|brief|research)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+threads\b)
 ---
 
 ## Overview

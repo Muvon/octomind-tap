@@ -33,7 +33,7 @@ Use this skill BEFORE any tool-build work. Skip it if the user has already valid
 - Niche fit is non-negotiable. A "useful" tool that doesn't serve the site's existing audience earns off-topic links that Google discounts. Cosmetics site → skin-tone matcher YES, SEO checker NO.
 - 80/20 the planning. 80% of the value of this skill is in idea selection (niche fit + data moat). Building is downstream. Do not let users skip the gate to "just start building."
 - Five candidates, not one. Single-idea brainstorms anchor to whatever came first. Always generate five and rank — even if four are obvious dead ends, the comparison clarifies why the survivor wins.
-- Output a strategy brief, not a verdict. The skill's deliverable is a written brief covering niche fit, data moat, SEO signals, feasibility, monetization, and alignment. Build, on-page wrapping, and launch content are downstream concerns owned by the orchestrating agent.
+- Output a strategy brief, not a verdict. The skill's deliverable is a written brief covering niche fit, data moat, SEO signals, feasibility, monetization, and alignment. Build, on-page wrapping, and launch content are downstream concerns for separate work.
 - Compound over spike. Prefer tools that keep earning links for years (calculators on durable data, embed widgets) over tools tied to a news cycle.
 
 ### The Funnel
@@ -131,7 +131,7 @@ Output a single brief in the format below. This is the deliverable.
 - Competitive moat: [✅/⚠️ + note]
 - Longevity: [✅/⚠️ + note]
 
-## Build Notes (for the orchestrating agent)
+## Build Notes
 - **Stack hint:** [Svelte / Next / static HTML / Astro — based on feasibility]
 - **Data source:** [exact source the build needs access to]
 - **On-page wrapper:** page copy + meta + schema needs

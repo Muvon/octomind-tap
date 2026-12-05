@@ -5,11 +5,11 @@ description: "Write and revise Meta Threads posts, replies and launch copy in th
 license: Apache-2.0
 compatibility: "Network access for source checks; a Threads account for composer and publishing checks."
 rules:
-  - match(\bmeta\s+threads\b)
-  - match(\bthreads\s+(app|post|meta|campaign)\b)
-  - match(\b(posts?|posting|publish|reply)\s+(on|to|for)\s+threads\b)
-  - match(\bthreads\.(com|net)\b)
-  - match(@threads\b)
+  - match((?i)\bmeta\s+threads\b)
+  - match((?i)\bthreads\s+(app|post|meta|campaign)\b)
+  - match((?i)\b(posts?|posting|publish|reply)\s+(on|to|for)\s+threads\b)
+  - match((?i)\bthreads\.(com|net)\b)
+  - match((?i)@threads\b)
 ---
 
 ## Overview

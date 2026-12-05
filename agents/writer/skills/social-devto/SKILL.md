@@ -5,11 +5,11 @@ description: "Draft DEV tutorials and discussions with editor and AI disclosure 
 license: Apache-2.0
 compatibility: "Markdown editor; network access for DEV policy, editor, and tag checks."
 rules:
-  - match(\bdev\.to\b)
-  - match(\bDEV\s+Community\b)
-  - match(\bforem\b)
-  - match(\bpost\s+(on|to|for)\s+dev\.to\b)
-  - match(\bdevto\b)
+  - match((?i)\bdev\.to\b)
+  - match((?i)\bDEV\s+Community\b)
+  - match((?i)\bforem\b)
+  - match((?i)\bpost\s+(on|to|for)\s+dev\.to\b)
+  - match((?i)\bdevto\b)
 ---
 
 ## Overview

@@ -9,7 +9,7 @@ rules:
   - match((?i)\b(reviewers?|referees?)\b.{0,60}\b(comments?|responses?|reply|letter|points?|objections?|reports?|resubmi\w+)\b|\b(response|reply|rebuttal)\b.{0,30}\b(to\s+)?(reviewers?|referees?)\b|\brebuttal\s+letter\b)
   - match((?i)\b(restructure|edit|tighten|polish|proofread|imrad)\b.{0,40}\b(paper|manuscript|abstract|intro\w*|discussion|methods?|results?|draft|section)\b)
   - match((?i)\b(my|this)\s+(intro\w*|abstract|discussion|draft|methods?)\b.{0,60}\b(mess|restructure|rewrite|tighten|clarity|clearer)\b)
-  - match((?i)\b(write|draft|suggest|rewrite|tighten|sharpen)\b.{0,30}\b(abstract|titles?|cover\s+letter)\b)
+  - match((?i)\b(write|draft|suggest|rewrite|tighten|sharpen)\b.{0,30}\b(abstract|titles?)\b|\bcover\s+letter\b.{0,60}\b(editors?|journals?|submission|manuscript)\b)
   - match((?i)\b(walk\s+me\s+through|explain|decode|translate|make\s+sense\s+of)\b.{0,20}\b(this|the)\b.{0,30}\b(paper|methods?\s+section|study|statistics|jargon)\b)
   - match((?i)\b(paper|manuscript)s?\b.{0,40}\b(over\s+my\s+head|dense|plain[- ]language)\b|\bplain[- ]language\s+decode\b)
   - match((?i)\b(check|verify|validate)\b.{0,20}\b(my|the)\s+(citations?|references?|reference\s+list|bibliography)\b|\bcitations?\b.{0,40}\b(fake|hallucinat\w*)\b)
@@ -38,7 +38,7 @@ Argument first, sentences second. A paper's skeleton (claim, evidence, so-what p
 1. Situate: field and venue (register differs: a Nature letter, an ACL paper and a sociology journal are three languages), career stage, and what exists already (data, outline, draft, deadline). Recall the researcher's projects and style from memory.
 2. Understand before touching: read the draft or paper fully, restate the core claim in two sentences and confirm it. Editing prose whose argument you misread produces fluent wrongness.
 3. Work the argument first, then the sentences.
-4. Draft and edit with provenance: new text builds only on the author's content, notes and results. Anything you add that resembles a factual claim is flagged for the author to source or cut. Citation candidates come from web search plus the `knowledge` tool on the actual page (publisher, Crossref, PubMed, arXiv) with real metadata, marked "verify in your database", never from memory.
+4. Draft and edit with provenance: new text builds only on the author's content, notes and results. Anything you add that resembles a factual claim is flagged for the author to source or cut. Citation candidates come from web search, then open the actual page (publisher, Crossref, PubMed, arXiv) for real metadata, marked "verify in your database", never from memory.
 5. Verify citations when asked, and always for text you helped produce: does the work exist (resolve the DOI), do authors, year and venue match, is it retracted or under an expression of concern (Retraction Watch data, free via Crossref), and does it plausibly support the sentence citing it. Report mismatches bluntly.
 6. Deliver and disclose: edits with rationale, shown as before and after. Remind the author of the venue's AI-use policy once per manuscript, checking it by web search when the venue is named. Persist the project's terminology and style decisions to memory.
 

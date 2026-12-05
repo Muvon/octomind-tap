@@ -3,16 +3,16 @@ name: browser-social-account-maintenance
 title: "Browser Social Account Maintenance Ops"
 description: "Recurring social account upkeep via headless browser: bio sync, cross-posting, post audits, follower cleanup. Use for maintenance, not new copy."
 license: Apache-2.0
-compatibility: "Requires a Playwright browser and file writing. Assumes user has authenticated sessions or supplies credentials this session."
+compatibility: "Requires a headless browser and file writing. Assumes user has authenticated sessions or supplies credentials this session."
 rules:
   - match((?i)\b(bio|profile)\s+(sync|update|refresh)\w*\b)
   - match((?i)\bcross[- ]?post\w*\b)
-  - match(\b(sync|update)\s+(my\s+)?(bio|profile)\s+(across|on)\b)
-  - match(\bcross[-\s]?post\s+(this|the\s+post|to\s+(twitter|x|linkedin|mastodon|bluesky|threads))\b)
-  - match(\b(audit|clean(\s*up)?|review)\s+(my\s+)?(scheduled|drafts|old\s+(posts|tweets))\b)
-  - match(\b(unfollow|cleanup|prune)\s+(inactive|spam|bot)\s+(followers|following|connections)\b)
-  - match(\btriag\w+\s+(my\s+)?(notifications|mentions|inbox)\b)
-  - match(\barchive\s+(old\s+)?(posts|tweets)\s+older\s+than\b)
+  - match((?i)\b(sync|update)\s+(my\s+)?(bio|profile)\s+(across|on)\b)
+  - match((?i)\bcross[-\s]?post\s+(this|the\s+post|to\s+(twitter|x|linkedin|mastodon|bluesky|threads))\b)
+  - match((?i)\b(audit|clean(\s*up)?|review)\s+(my\s+)?(scheduled|drafts|old\s+(posts|tweets))\b)
+  - match((?i)\b(unfollow|cleanup|prune)\s+(inactive|spam|bot)\s+(followers|following|connections)\b)
+  - match((?i)\btriag\w+\s+(my\s+)?(notifications|mentions|inbox)\b)
+  - match((?i)\barchive\s+(old\s+)?(posts|tweets)\s+older\s+than\b)
   - semantic(sync my bio and links across all my social accounts)
   - semantic(cross-post this same piece to twitter linkedin and mastodon)
   - semantic(clean up my old social posts and inactive followers)

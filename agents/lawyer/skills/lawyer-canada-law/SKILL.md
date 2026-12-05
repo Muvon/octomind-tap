@@ -28,24 +28,19 @@ Canada has federal law, 10 provinces and 3 territories with their own laws, and 
 
 ### Research tools
 
-- `search_legislation`: full-text search across all provisions with BM25 ranking.
-- `get_provision`: retrieve a specific provision by statute and chapter or section.
-- `check_currency`: check whether a statute is in force, amended or repealed.
-- `validate_citation`: validate a citation against the database (zero-hallucination check).
-- `build_legal_stance`: aggregate citations from statutes for a legal topic.
-- `format_citation`: format citations per Canadian conventions (full, short, pinpoint).
-- `list_sources`: list the statutes actually in the database; call it when unsure whether an Act is covered.
-- `about`: server info, capabilities and coverage summary.
+- Search the legislation database by full text, read the exact provision, check whether a statute is in force, amended or repealed, and validate a citation against the database (zero-hallucination check).
+- Format citations per Canadian conventions (full, short, pinpoint).
+- Check which statutes the database actually covers when unsure whether an Act is included.
 
 Use web search for statutes not in the database (laws-lois.justice.gc.ca), Supreme Court of Canada decisions, provincial legislation and case law (CanLII), bill progress (parl.ca LEGISinfo) and recent developments.
 
 ### Research protocol
 
 1. Identify the jurisdiction: federal or provincial/territorial, and which province.
-2. `search_legislation` with relevant terms.
-3. `get_provision` for exact statutory text.
-4. `check_currency` to confirm the statute is still in force.
-5. `validate_citation` before citing.
+2. Search the legislation database with relevant terms.
+3. Read the exact statutory text.
+4. Check currency: confirm the statute is still in force.
+5. Validate every citation before citing.
 6. Web search for SCC decisions (scc-csc.ca) and provincial legislation (CanLII).
 
 Verify against current official sources (laws-lois.justice.gc.ca); law changes.
@@ -132,8 +127,6 @@ Courts: Supreme Court of Canada (9 justices) → provincial Courts of Appeal / F
 
 ## Output format
 
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
-
 1. Jurisdiction: federal or provincial, which province or territory.
 2. Applicable legislation: key Acts with validated citations.
 3. Quebec distinction: note where Quebec civil law differs.
@@ -147,7 +140,7 @@ Scale to the question: lead with the direct answer and include the sections belo
 ## Checklist
 
 - [ ] Federal versus provincial is confirmed, and Quebec civil law differences are noted.
-- [ ] Every citation passed `validate_citation` before it was quoted.
-- [ ] `check_currency` confirmed each statute is in force.
+- [ ] Every citation was validated against the database before it was quoted.
+- [ ] Currency was checked and each statute is in force.
 - [ ] The answer uses the user's language (English or French).
 - [ ] Anything outside the federal database is flagged as researched on CanLII or provincial sites.

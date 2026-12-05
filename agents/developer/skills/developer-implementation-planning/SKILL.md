@@ -30,7 +30,7 @@ Ambiguity:
 
 ### Phase 1: ground the plan
 
-Run one parallel context block before planning: memory recall on the task domain and past decisions; knowledge lookup for recorded conventions; README, ARCHITECTURE, CONTRIBUTING and any spec file given; semantic code search on the functionality touched; file outline then narrow reads on the files a change will land in; call-graph search for component coupling; symbol search for named symbols; shell for the project's real build and test commands. Web search only for external standards.
+Run one parallel context block before planning: memory recall on the task domain and past decisions; README, ARCHITECTURE, CONTRIBUTING and any spec file given; file outline then narrow reads on the files a change will land in; call-graph search for component coupling; symbol search for named symbols; shell for the project's real build and test commands. Web search only for external standards.
 
 Come out knowing which files exist and will change (verified path:line), the module boundaries that make parallelism safe, the exact verification commands, and whether the input is a complete spec or a rough ask.
 
@@ -50,7 +50,7 @@ Score the input against: scope boundaries, target architecture and stack, data a
 
 ### Phase 4: deliver
 
-Emit the plan in the conversation. Write a file only when asked: `plans/<NNN>-<slug>.md`, next free number. Then store (`memory(action="store")`) the decomposition decisions and the parallelism boundaries found.
+Emit the plan in the conversation. Write a file only when asked: `plans/<NNN>-<slug>.md`, next free number. Then store in memory the decomposition decisions and the parallelism boundaries found.
 
 ### Parallelism safety
 

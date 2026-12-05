@@ -3,7 +3,7 @@ name: video-screen-recording
 title: "Record a Product Demo Video of a Web App"
 description: "Record a product demo video of a live web app from a script: visible cursor, chapter cards, zooms, MP4 plus a timeline. Also VHS terminal demos."
 license: Apache-2.0
-compatibility: "Requires: Node.js 18+ (the Playwright MCP server runs through npx), a Chrome or Chromium it can start, ffmpeg. Optional: vhs and ttyd for terminal demos. macOS/Linux."
+compatibility: "Requires: Node.js 18+, a Chrome or Chromium it can start, ffmpeg. Optional: vhs and ttyd for terminal demos. macOS/Linux."
 capabilities: screen-recording shell
 rules:
   - match((?i)\b(record|capture)\b.{0,50}\b(product|app|saas|software|dashboard|web ?site|signup|onboarding|checkout|ui)\b.{0,40}\b(demo|walk-?through|flow|tour)\b)
@@ -23,9 +23,9 @@ It replaces a hand recording of the screen, which cannot be repeated when the in
 
 ## Mental model
 
-The recorder is the browser the agent already drives. Its browser tools include one that runs a file of Playwright code against the open page, and Playwright's screencast API (`page.screencast`) writes the video. No second browser and no extra recorder program is involved.
+The recorder is the browser the agent already drives. The browser can run a file of Playwright code against the open page, and Playwright's screencast API (`page.screencast`) writes the video. No second browser and no extra recorder program is involved.
 
-Why the whole flow goes into one file and one call: between two tool calls the agent thinks for seconds, and a recording made call by call would show those seconds as a frozen screen. A scenario file runs at the app's own pace, and it runs again unchanged after the UI changes.
+Why the whole flow goes into one file and one call: between two steps the agent thinks for seconds, and a recording made step by step would show those seconds as a frozen screen. A scenario file runs at the app's own pace, and it runs again unchanged after the UI changes.
 
 ```
 confirm app, demo account, seed data
@@ -128,7 +128,7 @@ An app behind a login needs a session file, and only the person makes it. The ag
 
 ### Measured
 
-With Playwright MCP 0.0.83 and headless Chromium, on a local page: the video is VP8 WebM at the size and frame rate asked for (1280x720 and 1920x1080 at 30 fps), and its length matches the script's own clock to within 0.2 seconds. Capture runs in real time, so a loaded machine gives choppy motion: close heavy apps and re-record instead of repairing a take.
+With headless Chromium, on a local page: the video is VP8 WebM at the size and frame rate asked for (1280x720 and 1920x1080 at 30 fps), and its length matches the script's own clock to within 0.2 seconds. Capture runs in real time, so a loaded machine gives choppy motion: close heavy apps and re-record instead of repairing a take.
 
 ### Terminal demos
 

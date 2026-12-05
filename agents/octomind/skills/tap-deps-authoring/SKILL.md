@@ -5,12 +5,12 @@ description: "Write dep scripts for the octomind-tap registry: header comments, 
 license: Apache-2.0
 compatibility: "Requires: octomind-tap repo. Run scripts/lint-deps.sh for validation."
 rules:
-  - match(\bdep\s+script\b)
-  - match(\bdeps/[\w./-]+)
-  - match(\bplatform\.sh\b)
-  - match(\binstall\s+script\b)
-  - match(\bpkg_check\b|\bpkg_install\b|\binstall_dep\b)
-  - match(\b(mcp|dep)\s+manifest\b)
+  - match((?i)\bdep\s+script\b)
+  - match((?i)\bdeps/[\w./-]+)
+  - match((?i)\bplatform\.sh\b)
+  - match((?i)\binstall\s+script\b)
+  - match((?i)\bpkg_check\b|\bpkg_install\b|\binstall_dep\b)
+  - match((?i)\b(mcp|dep)\s+manifest\b)
 ---
 
 ## Overview

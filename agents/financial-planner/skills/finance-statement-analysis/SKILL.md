@@ -57,7 +57,7 @@ Analyze from evidence, not speculation. Base conclusions on the data, weigh mult
 3. Precedent transactions (M&A multiples): these include a control premium, so they read higher than trading multiples; use deals from a comparable point in the cycle.
 4. Sum of parts (segment valuation): value each segment on its own multiple, subtract unallocated corporate cost and net debt, and flag any holding-company discount.
 
-Use the market-data tools (`yahoo_quote`, `yahoo_quote_summary`, `yahoo_stock_history`, `yahoo_chart`, `yahoo_search`) for quotes, fundamentals, historical prices and company info. Treat their fundamentals as a convenience feed and check material figures against the filing itself (SEC EDGAR 10-K/10-Q/8-K, or the issuer's annual report outside the US). Use web search for company news, industry analysis, economic data and regulatory filings.
+Use the market-data tools for quotes, fundamentals, historical prices and company info. Treat their fundamentals as a convenience feed and check material figures against the filing itself (SEC EDGAR 10-K/10-Q/8-K, or the issuer's annual report outside the US). Use web search for company news, industry analysis, economic data and regulatory filings.
 
 ### Balance sheet (financial position)
 

@@ -8,9 +8,9 @@ capabilities: browser memory-read memory-write
 rules:
   - content(reddit) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
   - content(subreddit) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\breddit\s+(trend|trends|harvest|brief|post)\b)
-  - match(\b(harvest|scan|analyze)\s+reddit\b)
-  - match(\br/[a-zA-Z0-9_]+\b)
+  - match((?i)\breddit\s+(trend|trends|harvest|brief|post)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+reddit\b)
+  - match((?i)\br/\w+\b) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
 ---
 
 ## Overview

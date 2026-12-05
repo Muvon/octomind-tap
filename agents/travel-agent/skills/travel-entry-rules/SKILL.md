@@ -44,7 +44,7 @@ Entry rules change often and scam sites copy official ones. The table below is a
 1. Put each row that applies to the traveler's passport and route into the plan's "Before you go" section, with the fee, the deadline and the official link.
 2. Date-stamp the check ("checked 2026-11-15") and tell the traveler to re-check close to departure.
 3. If a row may have changed since 2026-11, search the official source first and say which source you used.
-4. Visa law, residence, work rights and immigration status are legal questions: say so, and point the traveler to the legal domain through the global assistant. Travel insurance questions go to the finance domain's insurance help.
+4. Visa law, residence, work rights and immigration status are legal questions: say so and tell the traveler to check the official source or a licensed professional. Travel insurance coverage questions need the policy wording and the insurer.
 
 ## Examples
 

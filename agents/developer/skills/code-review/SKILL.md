@@ -4,6 +4,9 @@ title: "Code Review Checklist for Pull Requests"
 description: "Code review checklist and feedback guidelines for pull requests. Use when reviewing a PR, preparing code for review, or setting review standards."
 license: Apache-2.0
 compatibility: "Language-agnostic. Applicable to any software project using pull requests."
+rules:
+  - match((?i)\breview\b.{0,30}\b(pull\s+request|PR|diff|patch|merge\s+request)\b)
+  - match((?i)\b(code\s+review|review\s+(my|this|the|our)\s+code)\b)
 ---
 
 ## Overview

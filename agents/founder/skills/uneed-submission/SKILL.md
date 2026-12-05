@@ -12,7 +12,7 @@ rules:
 
 ## Overview
 
-Turn the selected Uneed channel into a submission. The directory MCP reads public listings; the maker’s official web form handles submission. A request for copy produces a local draft, not an account change.
+Turn the selected Uneed channel into a submission. Read public listings with the directory research tools; the maker’s official web form handles submission. A request for copy produces a local draft, not an account change.
 
 ## Procedure
 

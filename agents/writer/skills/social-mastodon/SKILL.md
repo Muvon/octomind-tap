@@ -9,8 +9,8 @@ rules:
   - content(fediverse)
   - content(activitypub)
   - content(toot)
-  - match(\bpost\s+(on|to|for)\s+mastodon\b)
-  - match(\bthe\s+fediverse\b)
+  - match((?i)\bpost\s+(on|to|for)\s+mastodon\b)
+  - match((?i)\bthe\s+fediverse\b)
 ---
 
 ## Overview

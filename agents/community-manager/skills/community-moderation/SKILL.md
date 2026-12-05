@@ -6,6 +6,8 @@ license: Apache-2.0
 compatibility: "Needs web access to re-check Discord limits before quoting them."
 rules:
   - match((?i)\b(draft|write|design|revise)\b.{0,40}\b(automod\s+config\w*|moderation\s+(policy|rules)|escalation\s+ladder|server\s+rules|code of conduct)\b)
+  - match((?i)\b(rules|moderation|automod|code of conduct|ban|timeout|appeals?)\b.{0,40}\b(discord|server|community|forum)\b)
+  - content(automod)
   - match((?i)\b(verification level|automod\b.{0,30}\blimits?)\b)
 ---
 

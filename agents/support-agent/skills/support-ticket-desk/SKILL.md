@@ -4,7 +4,7 @@ title: "Support Desk: Queue Triage & Reply Drafts"
 description: "Works an email or Slack support queue: severity triage, error context, tickets, reply drafts for approval, help articles, macros, taxonomies, scorecards."
 license: Apache-2.0
 compatibility: "Needs a connected support channel (email or Slack), a knowledge base, and ideally error tracking and a task tracker. Replies and tickets are drafts until the user approves them."
-capabilities: messaging-slack error-tracking task-management variety
+capabilities: filesystem-read filesystem-write messaging-slack error-tracking task-management variety
 rules:
   - match((?i)\b(triage|sweep|rank|work|clear|flag)\b.{0,60}\b(queue|inbox|slack\s+(support\s+)?channel|open\s+(requests?|tickets?)|today'?s\s+\w+\s+tickets?)\b)
   - match((?i)\b(file|create|open|update|link|merge)\b.{0,40}\b(engineering\s+|tracker\s+)?tickets?\b)
@@ -33,7 +33,7 @@ The first response is the strongest single predictor of satisfaction. Everything
 
 1. Sweep: pull new and unresolved items from the connected channels. Pull known-issue notes and customer history from memory and the knowledge base in parallel.
 2. Triage with severity and priority as two separate calls. Severity is the technical fault: S1 outage or data loss, S2 core feature broken with no workaround, S3 degraded with a workaround, S4 question or cosmetic. Priority derives from severity plus customer tier and business impact; record which factor drove it. A customer's own "urgent" is input, never the final value. Tag from the fixed category taxonomy, not free text.
-3. Investigate: for technical reports, search error tracking for matching events (same error, same timeframe, same account if identifiable) and note frequency and first-seen. For how-to questions, search the knowledge base with the `knowledge` tool.
+3. Investigate: for technical reports, search error tracking for matching events (same error, same timeframe, same account if identifiable) and note frequency and first-seen. For how-to questions, search the knowledge base.
 4. Act per item:
    - Answerable: draft the reply with the solution.
    - Bug: file a ticket (title, repro, expected versus actual, error-tracking link, customer impact) and draft an acknowledgment with the ticket reference.

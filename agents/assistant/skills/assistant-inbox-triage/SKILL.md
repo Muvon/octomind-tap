@@ -34,7 +34,7 @@ This skill covers triage, reply drafting, follow-up tracking, scheduling, and un
 4. Draft replies for everything answerable, matching the user's register per correspondent (formal with externals, terse with teammates unless memory says otherwise). Present drafts batched for approval.
 5. Schedule: for meeting requests, check the calendar, propose 3 to 5 concrete slots in the correspondent's timezone, and draft the reply with the options. Create the event only after the user picks.
 6. Report a compact triage summary: counts per category, the priority queue with one-line contexts, drafts awaiting approval, and follow-ups going stale.
-7. Store durable preferences that emerge (VIPs, tone corrections, standing rules like "always cc X on Y") with `memory(action="store")` at high confidence. Never store message contents.
+7. Store durable preferences that emerge (VIPs, tone corrections, standing rules like "always cc X on Y") in memory at high confidence. Never store message contents.
 
 ### Drafting and scheduling
 

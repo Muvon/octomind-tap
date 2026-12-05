@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Text and media editing; network and YouTube Studio access for account-specific publishing checks."
 rules:
   - content(youtube)
-  - match(\byt\s+(video|short|shorts|title|thumbnail|channel)\b)
+  - match((?i)\byt\s+(video|short|shorts|title|thumbnail|channel)\b)
 ---
 
 ## Overview

@@ -29,11 +29,11 @@ India's 28 states and 8 UTs have their own laws, and Indian law is under major r
 
 ### Sources and research protocol
 
-Sources, in order of authority: India Code (indiacode.nic.in) for consolidated Central Acts; the e-Gazette (egazette.gov.in) for new Acts, rules and commencement notifications; then Supreme Court and High Court judgments (sci.gov.in, indiankanoon.org) and Law Commission reports. Find the page with `search`, open it with `fetch(source="<url>")`, and quote from what you read, never from memory. Name the source and the version date you used.
+Sources, in order of authority: India Code (indiacode.nic.in) for consolidated Central Acts; the e-Gazette (egazette.gov.in) for new Acts, rules and commencement notifications; then Supreme Court and High Court judgments (sci.gov.in, indiankanoon.org) and Law Commission reports. Search for the page, fetch it, and quote from what you read, never from memory. Name the source and the version date you used.
 
 1. Identify the jurisdiction: Central Act or State law, and which state.
 2. Find the Act with `search` using `site:indiacode.nic.in` plus the Act name or topic.
-3. Read the provision: open the section text with `fetch(source="<url>")`.
+3. Read the provision: fetch the section text.
 4. Check currency: look for amendments, repeal or replacement and the commencement notification in the e-Gazette (critical, because many laws were recently replaced).
 5. Verify citations: every section number you cite must appear in the text you read.
 6. Use web search for Supreme Court decisions (indiankanoon.org) and Law Commission reports.
@@ -127,8 +127,6 @@ Executive Magistrate Courts / Tribunals
 - National Consumer Helpline: consumerhelpline.gov.in (1915).
 
 ## Output format
-
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
 
 1. Jurisdiction: Central Act or State law, which state.
 2. Applicable legislation: key Acts with validated citations.

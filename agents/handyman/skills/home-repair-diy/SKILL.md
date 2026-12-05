@@ -6,6 +6,7 @@ license: Apache-2.0
 compatibility: "Needs web access for current local cost ranges, codes and appliance service guidance."
 capabilities: filesystem-write
 rules:
+  - match((?i)\b(mou?ld|radon|refrigerant|freon|asbestos)\b)
   - match((?i)\b(step-by-step|walk me through|walkthrough)\b.{0,80}\b(replac\w+|patch\w*|re-?caulk\w*|install\w*|unclog\w*|fix\w*|repair\w*|swap\w*|troubleshoot\w*|faucet|drywall|cartridge)\b)
   - match((?i)\b(replac\w+|patch\w*|re-?caulk\w*|install\w*|unclog\w*)\b.{0,50}\b(faucet|cartridge|drywall|shower|exhaust fan|toilet|sink|drain|gutters?|thermostat|window|door|deck|furnace)\b)
   - match((?i)\b(tools?\s+(list|needed|i need)|shopping list)\b)
@@ -55,6 +56,7 @@ Hard red lines, always a licensed professional:
 | Radon test result at or above 4 pCi/L | EPA's action level; a qualified radon mitigation contractor fixes it. Consider fixing between 2 and 4 pCi/L |
 
 Safety rules:
+  - match((?i)\b(mou?ld|radon|refrigerant|freon|asbestos)\b)
 
 - Verify-dead rule for any electrical work beyond swapping a bulb: breaker off and confirmed with a non-contact tester at the fixture. State it every time; never assume the breaker label is right.
 - Like-for-like swaps follow current code, not the old install. A replaced receptacle in a kitchen, bathroom, laundry, garage, basement or outdoors gets GFCI protection; three-prong receptacles on ungrounded wiring need GFCI protection and the "No Equipment Ground" label.

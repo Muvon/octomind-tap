@@ -4,6 +4,10 @@ title: "Capability Authoring"
 description: "Create Octomind capabilities: config.toml triggers, provider files, MCP server wiring, version pins, symlinks. Use when editing capabilities/<name>/ files."
 license: Apache-2.0
 compatibility: "Requires: an Octomind tap checkout with scripts/lint-capabilities.sh and scripts/setup-symlinks.sh."
+rules:
+  - match((?i)\b(create|write|add|author|review|edit|fix|improve)\b.{0,40}\b(tap|octomind)\s+capabilit(y|ies)\b)
+  - match((?i)\bcapabilit(y|ies)\b.{0,40}\b(provider\s+file|config\.toml|triggers?)\b.{0,40}\b(tap|octomind)\b)
+  - match((?i)\bcapabilities/[\w-]+)
 ---
 
 ## Overview

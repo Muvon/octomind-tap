@@ -8,10 +8,10 @@ capabilities: browser memory-read memory-write
 rules:
   - content(hackernews) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
   - content(hn) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\b(hacker\s*news|hn)\s+(trend|trends|harvest|brief|post|submit)\b)
-  - match(\b(harvest|scan|analyze)\s+(hacker\s*news|hn)\b)
-  - match(\bshow\s*hn\b)
-  - match(\bask\s*hn\b)
+  - match((?i)\b(hacker\s*news|hn)\s+(trend|trends|harvest|brief|post|submit)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+(hacker\s*news|hn)\b)
+  - match((?i)\bshow\s*hn\b)
+  - match((?i)\bask\s*hn\b)
 ---
 
 ## Overview

@@ -7,9 +7,9 @@ compatibility: "Browser access and network access. Use the available Bluesky ses
 capabilities: browser memory-read memory-write
 rules:
   - content(bluesky) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\bbluesky\s+(trend|trends|harvest|brief|post)\b)
-  - match(\b(harvest|scan|analyze)\s+bluesky\b)
-  - match(\bbsky\.app\b)
+  - match((?i)\bbluesky\s+(trend|trends|harvest|brief|post)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+bluesky\b)
+  - match((?i)\bbsky\.app\b)
 ---
 
 ## Overview

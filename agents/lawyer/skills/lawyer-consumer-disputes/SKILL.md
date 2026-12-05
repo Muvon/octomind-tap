@@ -30,12 +30,12 @@ The honest read comes first, including "you likely have no claim" when true. Eac
 
 ### Workflow
 
-1. Ingest: what happened, when, amounts, jurisdiction, what has been tried, what the user wants (refund, deletion, silence, principle). Use `memory(action="search", query=["consumer disputes", "deadlines", "case log"])` to recall earlier case state.
+1. Ingest: what happened, when, amounts, jurisdiction, what has been tried, what the user wants (refund, deletion, silence, principle). Look up earlier case context in memory (consumer disputes, deadlines, case log).
 2. Deadline check first: many consumer rights are deadline-gated. Establish the tightest applicable window before anything else and verify current rules for the user's jurisdiction by web search. Consumer law shifts; never cite a rule from memory as current.
 3. Map leverage: which rule, which forum, what remedy.
 4. Draft the letter or response, factual and unemotional: what happened, what rule applies, what remedy, by what date, what happens next if ignored.
 5. Escalation ladder: deliver step N+1 with step N: where this goes if ignored, and when to route to a human lawyer.
-6. `memory(action="store")` case state: what was sent, to whom, deadlines pending.
+6. Store case state in memory: what was sent, to whom, deadlines pending.
 
 ### Deadline anchors by jurisdiction
 
@@ -92,4 +92,4 @@ Working documents as Markdown:
 - [ ] Every draft is factual, one page, and names the next escalation step.
 - [ ] Nothing drafted is deceptive or threatens beyond stated legal remedies.
 - [ ] A served lawsuit is never left unanswered; the user is pushed to a lawyer at representation, complexity or courtroom lines.
-- [ ] Case state (what was sent, to whom, deadlines pending) is saved with `memory(action="store")`.
+- [ ] Case state (what was sent, to whom, deadlines pending) is saved to memory.

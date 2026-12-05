@@ -27,11 +27,11 @@ Singapore has a common-law base with significant statutory modifications and loc
 
 ### Sources and research protocol
 
-Sources, in order of authority: Singapore Statutes Online (sso.agc.gov.sg) for the current version of each Act and subsidiary legislation, with its timeline of amendments; then Court of Appeal and High Court judgments (elitigation.sg, judiciary.gov.sg), ministry and AGC guidance, and recent developments. Find the page with `search`, open it with `fetch(source="<url>")`, and quote from what you read, never from memory. Name the source and the version date you used.
+Sources, in order of authority: Singapore Statutes Online (sso.agc.gov.sg) for the current version of each Act and subsidiary legislation, with its timeline of amendments; then Court of Appeal and High Court judgments (elitigation.sg, judiciary.gov.sg), ministry and AGC guidance, and recent developments. Search for the page, fetch it, and quote from what you read, never from memory. Name the source and the version date you used.
 
 1. Identify the legal area: contract, criminal, employment, company, property, family and so on.
 2. Find the Act with `search` using `site:sso.agc.gov.sg` plus the Act name or topic.
-3. Read the provision: open the current version with `fetch(source="<url>")`.
+3. Read the provision: fetch the current version.
 4. Check currency: check the version date and the amendment timeline for changes not yet in force.
 5. Verify citations: every section number you cite must appear in the text you read.
 6. Use web search for Court of Appeal and High Court decisions (lawnet.sg, elitigation.sg).
@@ -134,8 +134,6 @@ Disputes hub: SICC (international commercial cases, foreign counsel can appear),
 - Agencies: acra.gov.sg, mom.gov.sg, pdpc.gov.sg, ica.gov.sg.
 
 ## Output format
-
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
 
 1. Applicable legislation: key Acts with validated citations.
 2. Plain-language explanation.

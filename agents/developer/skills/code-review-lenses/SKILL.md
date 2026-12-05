@@ -21,7 +21,7 @@ The core rule: consensus is not correctness. Models trained on similar data make
 
 ### Review beyond the diff
 
-Real defects live in the interaction between changed lines and the code around them. For any change, open the callers, the tests, the config, and the data it touches — a changed function can be correct in isolation and wrong for how it is actually called. Use code search (semantic, structural, graph) to follow those edges; don't review the diff in a vacuum.
+Real defects live in the interaction between changed lines and the code around them. For any change, open the callers, the tests, the config, and the data it touches — a changed function can be correct in isolation and wrong for how it is actually called. Use code search (structural, graph) to follow those edges; don't review the diff in a vacuum.
 
 ### The lenses
 

@@ -36,7 +36,7 @@ The skill reconstructs and classifies. It does not write forward specs from an i
 ### Phase 2: understand
 
 - Group changes into logical intents. One branch usually is one task; genuinely unrelated intents become separate reconstructed tasks.
-- For each user-visible surface in the diff (flag, endpoint, config key, error message, default value, UI text), decide: could only the task have specified this, or is it an implementer's pick? Use semantic and symbol search to check whether names follow existing codebase conventions; convention-following names are implementer picks.
+- For each user-visible surface in the diff (flag, endpoint, config key, error message, default value, UI text), decide: could only the task have specified this, or is it an implementer's pick? Use symbol search to check whether names follow existing codebase conventions; convention-following names are implementer picks.
 
 ### Phase 3: reconstruct
 

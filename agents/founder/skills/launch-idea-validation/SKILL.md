@@ -46,7 +46,7 @@ Search strategy, 3-5 parallel searches per research phase:
 - "site:reddit.com [problem]", "site:news.ycombinator.com [problem]"
 - "[idea category] startup funding", "[idea category] failed startups"
 
-Memory: before starting, `memory(action="search", query=["idea validation", "market research", "competitors", "business model", "target audience"])`. After completing, `memory(action="store")` the validation findings, competitor intel and market data.
+Memory: before starting, search memory for earlier idea validation, market research, competitors, business model and target audience. After completing, store the validation findings, competitor intel and market data in memory.
 
 ### Problem severity
 

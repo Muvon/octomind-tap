@@ -7,8 +7,8 @@ compatibility: "Browser access and network. Signed-in LinkedIn session for perso
 capabilities: browser memory-read memory-write
 rules:
   - content(linkedin) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\blinkedin\s+(trend|trends|harvest|brief|research)\b)
-  - match(\b(harvest|scan|analyze)\s+linkedin\b)
+  - match((?i)\blinkedin\s+(trend|trends|harvest|brief|research)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+linkedin\b)
 ---
 
 ## Overview

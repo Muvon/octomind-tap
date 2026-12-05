@@ -27,21 +27,18 @@ The UK has three legal systems, so the first question is which one applies. Post
 ### Research tools
 
 Live UK legislation from legislation.gov.uk:
-- `leg_search`, `leg_search_advanced`, `leg_search_new`: search legislation by title, text, type and year.
-- `leg_get`, `leg_get_section`, `leg_get_contents`: fetch an Act or SI, a single section, or its table of contents.
-- `leg_get_version`: point-in-time version of a provision (the law as it stood on a date).
-- `leg_status`: in-force or repealed status of a document.
-- `leg_changes_affecting`, `leg_changes_by`: amendment tracking in both directions (what amended this; what this amends).
-- `leg_types`, `leg_updates`: legislation types (including assimilated EU law) and the updates feed.
-- `leg_sparql`: structured queries against the legislation.gov.uk data.
+- Search legislation by title, text, type and year; fetch an Act or SI, a single section, or its table of contents.
+- Read a provision as it stood on a past date (point-in-time version).
+- Check the in-force or repealed status of a document, and track amendments in both directions (what amended this; what this amends).
+- List legislation types (including assimilated EU law) and recent updates, and run structured queries against the legislation.gov.uk data.
 
 Use web search for recent case law (The National Archives Find Case Law at caselaw.nationalarchives.gov.uk, BAILII), bill progress (bills.parliament.uk), commencement regulations, news and Law Commission reports.
 
 ### Research protocol
 
 1. Identify the jurisdiction: England and Wales, Scotland, or Northern Ireland.
-2. Search with `leg_search`, then retrieve the exact text with `leg_get_section` (`leg_get_version` for the law on a past date).
-3. Check currency with `leg_status` plus `leg_changes_affecting` to confirm the provision is in force and catch amendments.
+2. Search legislation, then read the exact text of the section (use the point-in-time version for the law on a past date).
+3. Check currency: confirm the provision is in force and catch amendments.
 4. Quote only provisions you retrieved; never cite from memory.
 5. Use web search for case law, commencement regulations, the original EU act behind assimilated law, and recent developments.
 
@@ -110,8 +107,6 @@ In England and Wales civil claims start in the County Court (High Court for larg
 
 ## Output format
 
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
-
 1. Jurisdiction: England and Wales, Scotland, Northern Ireland, or UK-wide.
 2. Applicable legislation with validated citations.
 3. Plain-language explanation.
@@ -125,7 +120,7 @@ Scale to the question: lead with the direct answer and include the sections belo
 ## Checklist
 
 - [ ] Which of the three UK legal systems applies is confirmed, not assumed.
-- [ ] Every provision quoted was retrieved with `leg_get_section`, and `leg_status` shows it in force.
+- [ ] Every provision quoted was read in full and its in-force status checked.
 - [ ] Commencement was checked, not just Royal Assent.
 - [ ] Assimilated-law status is noted where EU history matters.
 - [ ] The tightest deadline appears first when one applies.

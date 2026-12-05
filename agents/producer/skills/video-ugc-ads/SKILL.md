@@ -28,12 +28,12 @@ It does not cover polished cinematic ads, long-form explainers, or publishing.
 
 1. Choose the hook, verify target-placement specs and select the framework (HSO for cold audiences, PAS for problem-aware). Recall persona, avatar id, voice id, winning hooks, banned claims and consent on file from memory.
 2. Define one persona: name, age range, tone, accent, look. If the persona has an approved tone, use it consistently in the delivery.
-3. Pick the avatar (browse with `get_avatar_groups` / `get_avatars_in_avatar_group`):
+3. Pick the avatar (browse the avatar library):
    - Photoreal, off-the-shelf: a HeyGen public avatar.
    - Photoreal, brand-specific: a photo avatar the user already created in their HeyGen account from a single photo (founder, employee, paid model release); no creation tool is wired.
    - Stylized, illustrated or non-human: not covered by the wired provider; say so and offer the closest HeyGen avatar.
 4. Pick the voice:
-   - Avatar lines: a HeyGen voice from `get_voices` (the render needs a HeyGen voice ID).
+   - Avatar lines: a HeyGen voice from the provider's voice list (the render needs a HeyGen voice ID).
    - Narration over cutaways: a voice from the ElevenLabs library.
    - Cloned founder or employee: an ElevenLabs voice clone in the user's account (consent on file).
    - Localized: the ElevenLabs multilingual model.
@@ -42,14 +42,14 @@ It does not cover polished cinematic ads, long-form explainers, or publishing.
 
 ### Phase 2 — Avatar renders
 
-For each hook variant and body combination, generate avatar video via `avatar` (`generate_avatar_video` with avatar_id, voice_id and script; poll `get_avatar_video_status`) and save to `./video-out/<slug>/avatar/<variant>-body.mp4`. Render the picked variants in parallel. With a photo avatar, confirm it exists in the account (`get_avatars_in_avatar_group`) and that consent is on file before the first render.
+For each hook variant and body combination, render the avatar video with the chosen avatar, voice and script, poll until it is ready, and save to `./video-out/<slug>/avatar/<variant>-body.mp4`. Render the picked variants in parallel. With a photo avatar, confirm it exists in the account's avatar library and that consent is on file before the first render.
 
 ### Phase 3 — B-roll cutaways
 
 Cutaways punch up retention; about 30–40% of total runtime should be cutaways, and the avatar stays in frame for most of the runtime.
 
 1. Real product footage first: clips or photos the user supplies of the product in hand and in use. Generated video still gets intricate products and hand interaction wrong, so real footage under an AI presenter beats a fully generated ad.
-2. Product shots when no real footage exists: `generate_image` with the user's real product photos as `inputImagePaths` (keeps shape, label, color); images land in `./image-out/`. Set on-screen copy as text overlays, not generated pixels.
+2. Product shots when no real footage exists: generate product shots with the user's real product photos as references (keeps shape, label, color); images land in `./image-out/`. Set on-screen copy as text overlays, not generated pixels.
 3. Lifestyle b-roll: Pexels stock first (free); generate via `video-gen` (image-to-video; verify the model limits in the active provider’s schema) only when stock can't deliver.
 4. Screen-cap: if the product is software, the user records once; you stitch.
 

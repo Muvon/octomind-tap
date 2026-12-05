@@ -5,17 +5,17 @@ description: "Write, rewrite, optimize and debug LLM prompts and system prompts:
 license: Apache-2.0
 compatibility: "Works with any LLM. Anthropic-specific notes flagged inline (Claude 4.6+ and Claude 5 family behavior, XML tags, effort levels, structured outputs)."
 rules:
-  - match(\bprompt\s+engineer(?:ing|ed|er)?\b)
-  - match(\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b.{0,80}\b(a\s+|the\s+|my\s+|this\s+|an\s+)?(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b)
-  - match(\b(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b.{0,80}\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b)
-  - match(\b(few|one|zero|multi|N)[-\s]?shot\b)
-  - match(\bchain[-\s]of[-\s]thought\b|\bcot\b)
-  - match(\btree[-\s]of[-\s]thought\b|\btot\b)
-  - match(\breact\s+(prompt|agent|pattern)\b)
-  - match(\bself[-\s]consistency\b)
-  - match(\bstep[-\s]back\s+prompt\w*)
-  - match(\bdspy\b)
-  - match(\bprompt\s+(template|framework|pattern)\b)
+  - match((?i)\bprompt\s+engineer(?:ing|ed|er)?\b)
+  - match((?i)\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b.{0,80}\b(a\s+|the\s+|my\s+|this\s+|an\s+)?(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b)
+  - match((?i)\b(system\s+prompt|agent\s+prompt|prompt|prompts|prompting)\b.{0,80}\b(write|rewrite|design|build|craft|improve|fix|debug|analy[sz]e|optimi[sz]e|structure)\b)
+  - match((?i)\b(few|one|zero|multi|N)[-\s]?shot\b)
+  - match((?i)\bchain[-\s]of[-\s]thought\b|\bcot\b)
+  - match((?i)\btree[-\s]of[-\s]thought\b|\btot\b)
+  - match((?i)\breact\s+(prompt|agent|pattern)\b)
+  - match((?i)\bself[-\s]consistency\b)
+  - match((?i)\bstep[-\s]back\s+prompt\w*)
+  - match((?i)\bdspy\b)
+  - match((?i)\bprompt\s+(template|framework|pattern)\b)
 ---
 
 ## Overview

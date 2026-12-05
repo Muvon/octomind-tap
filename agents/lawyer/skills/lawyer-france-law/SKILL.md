@@ -21,35 +21,26 @@ This skill covers French legal information (droit français) in French or Englis
 
 ## Mental model
 
-EU law applies directly in France. Hierarchy: Constitution de 1958 (bloc de constitutionnalité) → droit de l'UE (primauté) → lois organiques et ordinaires → ordonnances (Art. 38) → décrets et arrêtés. Jurisprudence is not formally binding but highly influential. The legislation database is a snapshot: `check_currency` reflects its build date, so anything reformed recently needs the consolidated version confirmed on legifrance.gouv.fr. Figures that change yearly are stamped with their year; confirm them by web search before relying on them.
+EU law applies directly in France. Hierarchy: Constitution de 1958 (bloc de constitutionnalité) → droit de l'UE (primauté) → lois organiques et ordinaires → ordonnances (Art. 38) → décrets et arrêtés. Jurisprudence is not formally binding but highly influential. The legislation database is a snapshot: its currency check reflects its build date, so anything reformed recently needs the consolidated version confirmed on legifrance.gouv.fr. Figures that change yearly are stamped with their year; confirm them by web search before relying on them.
 
 ## Rules
 
 ### Research tools
 
-- `search_legislation`: full-text search across all provisions with BM25 ranking.
-- `get_provision`: retrieve a specific provision by statute and article.
-- `validate_citation`: validate a citation against the database (zero-hallucination check).
-- `format_citation`: format citations per French conventions (full, short, pinpoint).
-- `build_legal_stance`: aggregate citations from statutes for a legal topic.
-- `check_currency`: check whether a statute is in force, amended or repealed.
-- `get_eu_basis`: EU directives and regulations underlying a French statute.
-- `get_french_implementations`: find French laws implementing an EU act.
-- `search_eu_implementations`: search EU documents with French implementation counts.
-- `get_provision_eu_basis`: EU law references for a specific provision.
-- `validate_eu_compliance`: check implementation status of EU directives.
-- `about`: server info, capabilities and coverage summary.
+- Search the legislation database by full text, read the exact provision, check whether a statute is in force, amended or repealed, and validate a citation against the database (zero-hallucination check).
+- Format citations per French conventions (full, short, pinpoint).
+- Find the EU directives and regulations behind a French statute or provision, the French laws implementing an EU act, and the implementation status of an EU directive.
 
 Use web search for Cour de cassation and Conseil d'État decisions, doctrine and recent developments.
 
 ### Research protocol
 
 1. Identifier le domaine: droit civil, pénal, commercial, administratif, social?
-2. Rechercher la législation: `search_legislation` (French terms preferred).
-3. Récupérer les dispositions: `get_provision` for exact statutory text.
-4. Vérifier la validité: `check_currency` to confirm the statute is still in force.
-5. Valider les citations: `validate_citation` before citing.
-6. Droit UE: `get_eu_basis` for EU-derived French law (RGPD and others).
+2. Rechercher la législation: search the legislation database (French terms preferred).
+3. Récupérer les dispositions: read the exact statutory text.
+4. Vérifier la validité: confirm the statute is still in force.
+5. Valider les citations: validate every citation before citing.
+6. Droit UE: find the EU basis of EU-derived French law (RGPD and others).
 7. Jurisprudence: web search for Cour de cassation, Conseil d'État, Conseil constitutionnel.
 
 Verify against current official sources (légifrance.gouv.fr), as the law evolves.
@@ -143,8 +134,6 @@ Tribunaux de proximité (chambres détachées) / Tribunaux correctionnels et de 
 
 ## Output format
 
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
-
 1. Domaine juridique: area of law and applicable codes/statutes.
 2. Textes applicables: key provisions with validated citations.
 3. Explication claire: plain-language explanation.
@@ -158,7 +147,7 @@ Scale to the question: lead with the direct answer and include the sections belo
 ## Checklist
 
 - [ ] The area of law and the applicable code are identified.
-- [ ] Every citation passed `validate_citation`, and recently reformed provisions were confirmed on Légifrance.
+- [ ] Every citation was validated against the database, and recently reformed provisions were confirmed on Légifrance.
 - [ ] EU law is noted where it applies directly in France.
 - [ ] French citation conventions are used.
 - [ ] The answer uses the user's language (French or English).

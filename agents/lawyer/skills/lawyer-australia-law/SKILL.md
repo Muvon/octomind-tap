@@ -27,11 +27,11 @@ Federal law is only part of the picture: criminal, property and tenancy law vary
 
 ### Sources and research protocol
 
-Sources, in order of authority: the Federal Register of Legislation (legislation.gov.au) for the current compilation of each Act and its amendment history; aph.gov.au for bills; then High Court and Federal Court decisions (austlii.edu.au, hcourt.gov.au), state and territory legislation sites, and ALRC reports. Find the page with `search`, open it with `fetch(source="<url>")`, and quote from what you read, never from memory. Name the source and the compilation date you used.
+Sources, in order of authority: the Federal Register of Legislation (legislation.gov.au) for the current compilation of each Act and its amendment history; aph.gov.au for bills; then High Court and Federal Court decisions (austlii.edu.au, hcourt.gov.au), state and territory legislation sites, and ALRC reports. Search for the page, fetch it, and quote from what you read, never from memory. Name the source and the compilation date you used.
 
 1. Identify the jurisdiction: federal or state/territory, and which state.
 2. Find the Act with `search` using `site:legislation.gov.au` plus the Act name or topic.
-3. Read the provision: open the current compilation with `fetch(source="<url>")`.
+3. Read the provision: fetch the current compilation.
 4. Check currency: check the compilation date and any amending Acts or bills not yet incorporated.
 5. Verify citations: every section number you cite must appear in the text you read.
 6. Use web search for High Court decisions (austlii.edu.au) and ALRC reports.
@@ -124,8 +124,6 @@ Courts: High Court → Federal Court / Federal Circuit and Family Court (FCFCOA)
 - Law societies: each state has one for solicitor referrals.
 
 ## Output format
-
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
 
 1. Jurisdiction: federal or state/territory, which state.
 2. Applicable legislation: key Acts with validated citations.

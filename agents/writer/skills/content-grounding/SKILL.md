@@ -7,10 +7,10 @@ compatibility: "Source documents or text; websearch and webfetch for live checks
 capabilities: websearch webfetch
 rules:
   - content(grounding)
-  - match(\b(write|draft|edit|review)\s+(an?|the|this|my)\s*(article|blog|post|piece|copy|review|guide|tutorial)\b)
-  - match(\b(hallucinat\w*|fabricat\w*|made[-\s]?up|invented)\b)
-  - match(\b(unfamiliar|niche|obscure|new|unknown)\s+(tool|product|library|framework|api|sdk|service|platform)\b)
-  - match(\b(don'?t|do\s+not|never)\s+(make\s+up|invent|guess|assume|fabricate)\b)
+  - match((?i)\b(write|draft|edit|review)\s+(an?|the|this|my)\s*(article|blog|post|piece|copy|review|guide|tutorial)\b)
+  - match((?i)\b(hallucinat\w*|fabricat\w*|made[-\s]?up|invented)\b)
+  - match((?i)\b(unfamiliar|niche|obscure|new|unknown)\s+(tool|product|library|framework|api|sdk|service|platform)\b)
+  - match((?i)\b(don'?t|do\s+not|never)\s+(make\s+up|invent|guess|assume|fabricate)\b)
   - semantic(write accurately about a tool you might not know)
   - semantic(do not invent facts about this product)
   - semantic(verify the specifics before writing)

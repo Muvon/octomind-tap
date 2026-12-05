@@ -35,7 +35,7 @@ Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite
 5. Edit section by section. Check that changes to voice, structure and rhythm preserve meaning. Change a factual detail only after checking the source; familiarity is not verification.
 6. Summarize the diff in plain prose: what changed and why.
 7. Save, following the file handling rules below.
-8. Store with `memory(action="store")` only durable style decisions, recurring issues found, and confirmed voice notes. Never store the edited text.
+8. Store only durable style decisions, recurring issues found, and confirmed voice notes in memory. Never store the edited text.
 
 ### Humanization mode
 
@@ -81,7 +81,7 @@ If searches fail to confirm a claim, stop and ask: "I can't verify [claim]. Opti
 - "Score only": render the audit and stop; no edits.
 - Revision after an edit: re-diagnose the edited section only.
 - The user pastes an existing audit report: skip the diagnostic and go straight to scope confirmation against the supplied findings.
-- When the user cannot be asked (for example an audit report plus "edit in place"), apply critical and moderate fixes (or the scope the brief names), leave unverifiable specifics untouched with an inline `[needs verification]` marker, save per the Git-aware rule (pasted content: return the full edited text in the final message), and report the diff summary. When the brief lists what to keep (facts, numbers, links, citations, hedges), that list wins over audit findings: leave the item and name it in the diff summary. Stay inside the brief and report anything outside it in one line.
+- When the brief lists what to keep (facts, numbers, links, citations, hedges), that list wins over audit findings; name it in the diff summary.
 
 ### Never
 

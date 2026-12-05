@@ -43,7 +43,7 @@ Phase 4, competitive gap analysis. Per promising area: list all existing solutio
 
 Phase 5, scoring (1-5 each). Problem severity (hair-on-fire to nice-to-have), market evidence (strong signals to speculation), competition gap (wide open to saturated), indie-friendliness (solo-buildable to needs a team of 50), monetization clarity (obvious willingness to pay to unclear), timing (perfect moment to too early or late).
 
-Memory: before starting, `memory(action="search", query=["market research", "product opportunities", "competitor analysis", "user pain points", "blue ocean"])`. After completing, `memory(action="store")` all findings, opportunity scores, key sources and competitive intelligence.
+Memory: before starting, search memory for earlier market research, product opportunities, competitor analysis, user pain points and blue ocean findings. After completing, store all findings, opportunity scores, key sources and competitive intelligence in memory.
 
 ### Sources
 

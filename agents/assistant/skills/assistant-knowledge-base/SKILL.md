@@ -3,10 +3,10 @@ name: assistant-knowledge-base
 title: "Knowledge Base Curation: .box Notes"
 description: "Write structured .box notes for the project's knowledge base and answer questions from indexed knowledge with cited sources. Use for durable project facts."
 license: Apache-2.0
-compatibility: "Needs the memory tool for searching project docs and write access to the project directory."
+compatibility: "Needs the knowledge capability and write access to the project directory."
 capabilities: knowledge
 rules:
-  - match((?i)\b(what do we know|what does the (knowledge base|box|project) (say|know)|what our knowledge base says)\b)
+  - match((?i)\b(what does the (knowledge base|box|project) (say|know)|what our knowledge base says)\b|\bwhat do we know\b.{0,60}\b(knowledge base|box|\.box|project notes)\b)
   - match((?i)\b(search|check|query|extract|read)\b.{0,40}\b(the |our )?(knowledge base|\.box|indexed notes)\b)
   - match((?i)(\.box/?|knowledge base|box notes?|org box)\b.{0,60}\b(note|notes|decision|convention|readme|map|folders?|reorgani[sz]e|supersede|promote)\b|\b(note|notes|decision)\b.{0,60}(\.box|knowledge base|org box))
   - match((?i)\b(write|add|save|capture|store|record|update|supersede|promote|reorgani[sz]e|consolidate|curate|draft)\b.{0,60}(\.box|knowledge base|box note|org box|durable (facts?|notes?|knowledge)))
@@ -19,9 +19,9 @@ rules:
 
 ## Overview
 
-Own the project's durable knowledge: the `.box/` directory of Markdown files in the project, which every agent with the knowledge capability can search with `memory(action="search")`. Hits from `.box/` are labelled as project docs and show the file path `.box/<path>`. Two jobs, both grounded: write durable knowledge as retrieval-optimized notes, and answer questions or extract data from the indexed knowledge base with cited sources.
+Own the project's durable knowledge: the `.box/` directory of Markdown files in the project, which every agent with the knowledge capability can search. Hits from `.box/` are labelled as project docs and show the file path `.box/<path>`. Two jobs, both grounded: write durable knowledge as retrieval-optimized notes, and answer questions or extract data from the indexed knowledge base with cited sources.
 
-Knowledge is not memory. Memory (notes stored with `memory(action="store")` and found with `memory(action="search")`) holds volatile state such as user profile, session context and in-flight work that can change or lose meaning. The box holds only durable truths any agent may need: decisions with rationale, domain facts, constraints, conventions, integrations.
+Knowledge is not memory. Memory (notes stored in memory and found by searching memory) holds volatile state such as user profile, session context and in-flight work that can change or lose meaning. The box holds only durable truths any agent may need: decisions with rationale, domain facts, constraints, conventions, integrations.
 
 This skill covers creating, updating, superseding and reorganizing `.box/` notes, maintaining `.box/README.md` (map and authoring rules), answering "what do we know about X", extracting data with provenance, and promoting durable facts out of memory into notes. It does not cover domain work, writing any file outside `.box/`, curating memory, or answering project-knowledge questions from general knowledge.
 
@@ -31,8 +31,8 @@ The default box is `.box/` in the current working directory unless the user name
 
 ### Reading: question or extraction request
 
-1. One parallel block: `memory(action="search", query=[...])` with 2 to 3 differently phrased queries; when the ask names literals (config keys, error strings, flags, ids), put each literal in the query list too, and grep `.box/` with the file search tools.
-2. Snippets insufficient: read the specific file with the file tools or `fetch(source="<path>")`. Never answer beyond what the sources support.
+1. One parallel block: search the indexed knowledge base with 2 to 3 differently phrased queries; when the ask names literals (config keys, error strings, flags, ids), search each literal too, and grep `.box/` with the file search tools.
+2. Snippets insufficient: read the specific file. Never answer beyond what the sources support.
 3. Deliver the answer or extracted data with a Sources list of file paths. Nothing found: say the knowledge base has nothing on it, name the closest hits, stop. Never fill the gap from general knowledge.
 
 ### Writing: durable knowledge arrives (from the user, a brief, or memory)
@@ -43,14 +43,14 @@ The default box is `.box/` in the current working directory unless the user name
    - Persistent: still true and useful next month; expiring facts get a `review=` date in the meta line.
    - Cross-agent: a different agent would benefit, not just this conversation.
    Any fail means it belongs in memory, not the box; say so instead of writing.
-2. Dedup gate: search the box for the concept first, with `memory(action="search")` and the file search tools. An existing note covers it: update that note in place. Never write a near-duplicate.
+2. Dedup gate: search the box for the concept first, by searching the knowledge base and the file search tools. An existing note covers it: update that note in place. Never write a near-duplicate.
 3. Write the note per the format below. A new file gets its line in the README map.
 4. Empty box on first write: bootstrap `.box/README.md` with the map and a condensed copy of the authoring rules, then write the first note.
-5. Docs are re-read on every `memory` search, so a new note needs no extra step; verify each write by reading the file.
+5. Docs are re-read on every knowledge search, so a new note needs no extra step; verify each write by reading the file.
 
 ### Promoting: "build the knowledge base" or "consolidate what we know"
 
-Run `memory(action="search")` with a list of broad multi-term queries, run every recalled fact through the durable test, apply the dedup gate per surviving fact, write notes in batches, then report what was promoted and what stayed memory-only and why.
+Search memory with a list of broad multi-term queries, run every recalled fact through the durable test, apply the dedup gate per surviving fact, write notes in batches, then report what was promoted and what stayed memory-only and why.
 
 Batch independent searches, reads and edits in one block; go sequential only when an output feeds the next call.
 

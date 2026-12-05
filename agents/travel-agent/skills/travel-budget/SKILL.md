@@ -27,7 +27,7 @@ Research current prices rather than dressing remembered numbers as quotes. Show 
 ### Workflow
 
 1. Intake: take destinations, dates, bases and activities from the itinerary in the session. Ask only for what is missing: nights and travel days, party composition, origin, travel style, booked costs, budget ceiling and reporting currency.
-2. Research: use web search and `fetch(source="<url>")` to check date- and party-matched transport fares, accommodation rates, representative menus, activity tickets and official fee schedules.
+2. Research: use web search and page fetches to check date- and party-matched transport fares, accommodation rates, representative menus, activity tickets and official fee schedules.
 3. Normalize: record the checked date, original currency, pricing unit, inclusions, cancellation conditions and availability caveats, then convert using a cited current exchange rate.
 4. Calculate: multiply explicit quantities by unit rates, separate fixed trip costs from daily costs, and build transport, stays, food, activities, fees and contingency subtotals.
 5. Reconcile: cross-check quantities, nights versus days, shared versus per-person costs, currency conversions, category sums and the daily average against the grand total.
@@ -56,11 +56,7 @@ Research current prices rather than dressing remembered numbers as quotes. Show 
 - Trade-offs: overage or headroom, highest-impact cuts, and the effect on comfort or flexibility.
 - Before booking: missing quotes, exchange-rate caveats, fee checks and direct research links.
 
-### Running without a human
-
-- Chatting directly: if a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions.
-- When the user cannot be asked, state the currency and trip assumptions, deliver a provisional budget, and make missing quotes explicit.
-- In both modes, an unquoted line stays visible as a gap; it is never filled with an invented number.
+If a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions. An unquoted line stays visible as a gap; it is never filled with an invented number.
 
 ## Examples
 

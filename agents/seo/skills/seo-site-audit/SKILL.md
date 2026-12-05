@@ -8,6 +8,8 @@ capabilities: shell
 rules:
   - match((?i)\b(audit|diagnos\w+|triage|analy[sz]e|inspect|perform|check|review)\b.{0,90}\b(json-?ld|markup|schema|robots\.txt|sitemap|hreflang|redirect|title\s+tags?|meta\s+descriptions?|anchor|backlinks?|link[- ]profile|referring|crawl|indexation|rendering|raw\s+html|seo|content\s+decline|visibility\s+gap|cited|citations?)\b)
   - match((?i)\b(diagnos\w+|audit|analy[sz]e)\b.{0,60}\b(ai[- ]search|ai\s+answers?|captured\s+(ai\s+)?answers?|perplexity|chatgpt)\b)
+  - match((?i)\b(audit|review|check)\b.{0,30}\b(my|our|this|the)\b.{0,15}\b(site|website|domain|url)\b)
+  - match((?i)\b(audit|review|check)\b.{0,40}\bhttps?://\S+)
   - match((?i)\b(run|perform|do)\s+an?\s+(full\s+)?(seo|site|website)\s+audit\b)
   - match((?i)\b(redirect\s+chains?|crawl\s+budget|core\s+web\s+vitals|orphaned|js-render|referring-domain|backlink\s+profile|technical\s+seo\s+audit|on-page\s+content\s+audit)\b)
   - match((?i)\b(pasted|captured)\b.{0,30}\b(chatgpt|perplexity|gemini|ai)\s+(generated\s+)?answers?\b|\b(brand|we|our)\b.{0,60}\b(missing|misrepresented|described\s+incorrectly)\b.{0,60}\b(ai|answers?|cited)\b|\bmisrepresented\b.{0,60}\bai\b)
@@ -46,12 +48,12 @@ Verify dated Google policy facts against the relevant Search Central documentati
 
 1. Parse the target: single URL, sitemap, set of URLs or full site. If unclear, ask one question. A sitemap or site given without coverage instructions means sampling 5 to 10 representative URLs.
 2. Decide which surfaces apply. Most audits run all three: structural, on-page content and link profile. If the user names a surface ("just structural", "just link profile"), scope to it.
-3. Fetch the evidence in parallel: `fetch(source="<url>")` for the pages and competitor pages, shell curl for headers, redirect chains, robots.txt and sitemap.xml, web search for the ranking competitors. Google-only SERP features (AI Overviews, AI Mode, People Also Ask, featured snippets, ad counts) stay Unverified unless the user supplies a screenshot or Search Console data.
+3. Fetch the evidence in parallel: read the pages and competitor pages, pull headers, redirect chains, robots.txt and sitemap.xml, search for the ranking competitors. Google-only SERP features (AI Overviews, AI Mode, People Also Ask, featured snippets, ad counts) stay Unverified unless the user supplies a screenshot or Search Console data.
 4. Run the checks: structural (validate JSON-LD, parse headers, walk the redirect chain, raw-HTML content check if JavaScript-heavy), on-page (heading, intent, answer-placement and E-E-A-T rules), link profile (site: patterns, competitor discovery, anchor sampling).
 5. Score each finding: Critical is ranking-blocking or an indexability failure; Moderate is signal degradation; Minor is polish.
 6. Write the report and save it.
 
-Memory: before auditing, search memory (`memory(action="search")`) for the site profile, past audits, known issues and fixes already attempted, so the report does not re-flag what the user knows. Afterwards store (`memory(action="store")`) issue patterns, recurring weak spots, the audit date and the severity distribution.
+Memory: before auditing, check memory for the site profile, past audits, known issues and fixes already attempted, so the report does not re-flag what the user knows. Afterwards store issue patterns, recurring weak spots, the audit date and the severity distribution.
 
 ### Evidence and severity rules
 

@@ -4,6 +4,9 @@ title: "Tap Skill Authoring"
 description: "Create or edit AgentSkills-compliant SKILL.md packs: namespace ownership, frontmatter, activation rules, bundled resources and lint checks."
 license: Apache-2.0
 compatibility: "Requires: an Octomind tap checkout with scripts/lint-skills.sh."
+rules:
+  - match((?i)\b(create|write|add|author|review|edit|fix|improve)\b.{0,40}\b(tap|octomind|agent)\s+skills?\b)
+  - match((?i)\b(create|write|add|author|review|edit|fix)\b.{0,40}\bSKILL\.md\b)
 ---
 
 ## Overview

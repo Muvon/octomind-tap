@@ -12,7 +12,7 @@ rules:
   - match(\b(g2|capterra|trustpilot)\b.*\breviews?\b)
   - match(\breview\s+(program|campaign|incentive|request|site)s?\b)
   - content(testimonials)
-  - match(\b(ugc|user[- ]generated\s+content)\b)
+  - match((?i)\b(ugc|user[- ]generated\s+content)\b.{0,40}\b(reviews?|testimonials?)\b)
   - match(\bcustomer\s+advocacy\b)
 ---
 

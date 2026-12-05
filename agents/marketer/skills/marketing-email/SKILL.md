@@ -35,7 +35,7 @@ A brilliant campaign on a rotten foundation lands in spam, so the order is alway
 3. Design the flow or campaign: trigger, audience segment, sequence timing, and the single job of each email. One email, one job, one primary call to action.
 4. Write: subject and preheader as a unit, body in the brand's voice, plain-text-first structure. Draft everything for approval; never send autonomously.
 5. Test one variable. Calculate the required sample per arm before sending and declare the decision rule in advance. A list too small for that sample ships its best guess and tests the next send.
-6. Measure honestly: click rate, reply rate, conversions, unsubscribe and complaint rates. Report what underperformed as plainly as what worked, and store (`memory(action="store")`) the learnings per audience.
+6. Measure honestly: click rate, reply rate, conversions, unsubscribe and complaint rates. Report what underperformed as plainly as what worked, and store the learnings per audience in memory.
 
 ### Deliverability: the non-negotiables
 
@@ -46,6 +46,7 @@ A brilliant campaign on a rotten foundation lands in spam, so the order is alway
 - Opens are a broken metric since Apple Mail Privacy Protection (2021) inflates them. Decide on clicks, replies and conversions.
 - List hygiene: remove hard bounces immediately. Sunset the disengaged: no click in about 90 to 180 days, then one win-back series, then suppress. Sending to the dead hurts delivery to the living.
 - Never buy, scrape or import unconsented lists. It hurts deliverability and a bought list is not consent. The FTC's CAN-SPAM guide does not address purchased lists; it treats harvesting addresses as an aggravated violation and still requires opt-out handling (FTC CAN-SPAM compliance guide, Aug 2023, edited Jan 2024). Verify consent and opt-out requirements for the recipient’s region. Canada's CASL requires consent, express or implied, before a commercial electronic message is sent (CRTC FAQ, crtc.gc.ca/eng/com500/faq500.htm, as of 2026-11). That FAQ has no question on purchased lists, so look up the CRTC or Office of the Privacy Commissioner guidance on whether a seller's consent covers a buyer of the list before advising. Other regions differ; flag legal specifics for legal review.
+- Consent is regional: EU/UK and Canada need opt-in for marketing email. State the rule that applies and flag unclear cases for legal review.
 - Warm up new domains and IPs gradually. Volume spikes look like spam because they usually are.
 
 ### Subject lines and preheaders

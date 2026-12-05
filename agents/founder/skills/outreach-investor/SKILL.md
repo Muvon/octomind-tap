@@ -39,7 +39,7 @@ An investor reads for three things in about thirty seconds: is this in my lane, 
 5. Plan the cadence: touches and timing from the follow-up table, three unanswered touches at most.
 6. Track: maintain the tracking sheet and the update list.
 
-Memory: before starting, `memory(action="search", query=["fundraising", "investor list", "traction", "round details"])`. After completing, `memory(action="store")` list decisions, outcomes and the traction numbers used, plus what worked.
+Memory: before starting, search memory for earlier fundraising, investor list, traction and round details. After completing, store list decisions, outcomes and the traction numbers used, plus what worked, in memory.
 
 ### Evidence
 

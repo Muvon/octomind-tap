@@ -6,8 +6,6 @@ license: Apache-2.0
 compatibility: "Stack-agnostic."
 rules:
   - content(advertisement)
-  - content(copywriting)
-  - match(\bads?\b)
   - match(\bad\s+(copy|creative|script|frame|funnel|account)\b)
   - match(\b(facebook|meta|tiktok|google|youtube|reddit|x|twitter|linkedin)\s+ads?\b)
   - match(\bpaid\s+(social|search|media)\b)

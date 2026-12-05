@@ -10,8 +10,6 @@ rules:
   - match((?i)\bsample\s+size\b)
   - match((?i)\b(statistical(ly)?\s+)?significan(t|ce)\b)
   - match((?i)\b(kill|scale)\b.*\b(ad|variant|creative|campaign)s?\b)
-  - content(experiment)
-  - content(experiments)
 ---
 
 ## Overview

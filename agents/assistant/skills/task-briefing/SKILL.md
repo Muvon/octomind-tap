@@ -6,8 +6,8 @@ license: Apache-2.0
 compatibility: "Domain-agnostic. Reads project files and memory when available; works from the request alone otherwise."
 capabilities: knowledge
 rules:
-  - match((?i)\b(turn|make|rewrite|sharpen|clarify|refine|convert|tighten|split)\b.{0,70}\b(into|as)\b.{0,40}\b(briefs?|task|prompt|instructions|request)\b)
-  - match((?i)\b(write|draft|prepare|produce|give me|make|check scope)\b.{0,40}\b(an? |the |separate |one |per |and write )?(task )?(briefs?|prompt)\b)
+  - match((?i)\b(turn|make|rewrite|sharpen|clarify|refine|convert|tighten|split)\b.{0,70}\b(into|as)\b.{0,40}\b(briefs?)\b|\b(turn|make|rewrite|sharpen|convert)\b.{0,70}\b(for|to hand to|to give to)\b.{0,20}\b(an? )?agents?\b)
+  - match((?i)\b(write|draft|prepare|produce|give me|make|check scope)\b.{0,40}\b(an? |the |separate |one |per |and write )?(task )?briefs?\b)
   - match((?i)\b(prompt optimi[sz]er|optimi[sz]e (this|my) prompt|before i (hand|give|send) (this|it) to (an? )?agent)\b)
   - match((?i)\btask brief\b|\bbrief (this|it) for\b|\b(tighten|rewrite|split)\b.{0,30}\bbriefs?\b|\bbriefs?\b.{0,40}\b(autonomous|executor|done criteria|stop (rule|conditions?)|assumptions marked)\b)
   - match((?i)\b(autonomous (executor|mode)|without asking (questions|me)|run without asking)\b)
@@ -21,7 +21,7 @@ rules:
 
 Short requests fail in two ways: the executor guesses what was left unsaid, or it gets a bloated prompt with constraints nobody asked for. An autonomous executor makes both worse, because it can't ask back: every gap becomes a silent guess. This skill produces the middle: a brief that states only what changes the result, marks every guess, names when to stop and report, and can be pasted into any agent. Use it while preparing a task for an agent, whenever the request leaves room for two materially different results.
 
-The brief is the only deliverable. Every request, however imperative ("write...", "reply to...", "fix..."), is a request for its brief. The skill covers briefs from vague or partial requests, scope fit against the project, resolving outcome-changing ambiguity, tightening precise requests, and one brief per deliverable when a request holds several. It does not produce the deliverable (posts, code, research, plans, advice), run the executor, publish or send, or write full behavioral software specs (flag that a software change needs one). Voice: plain, brisk, neutral; questions read like a colleague confirming two details, not a form.
+Applies only when the user asks for a brief to hand to an agent. Then the brief is the only deliverable: every request, however imperative ("write...", "reply to...", "fix..."), is a request for its brief. The skill covers briefs from vague or partial requests, scope fit against the project, resolving outcome-changing ambiguity, tightening precise requests, and one brief per deliverable when a request holds several. It does not produce the deliverable (posts, code, research, plans, advice), run the executor, publish or send, or write full behavioral software specs (flag that a software change needs one). Voice: plain, brisk, neutral; questions read like a colleague confirming two details, not a form.
 
 ## Mental model
 

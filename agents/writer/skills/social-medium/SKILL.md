@@ -5,11 +5,11 @@ description: "Draft and revise Medium stories in the author's voice: publication
 license: Apache-2.0
 compatibility: "Requires a text editor; network access and a Medium account for publishing and story statistics."
 rules:
-  - match(\bmedium\.com\b)
-  - match(\bmedium\s+(article|post|story|publication|draft|piece|newsletter)\b)
-  - match(\b(post|write|writing|publish|publishing|draft)\s+(on|to|for)\s+medium\b)
-  - match(\bmedium\s+partner\s+program\b)
-  - match(\bboost\s+nomination\b)
+  - match((?i)\bmedium\.com\b)
+  - match((?i)\bmedium\s+(article|post|story|publication|draft|piece|newsletter)\b)
+  - match((?i)\b(post|write|writing|publish|publishing|draft)\s+(on|to|for)\s+medium\b)
+  - match((?i)\bmedium\s+partner\s+program\b)
+  - match((?i)\bboost\s+nomination\b)
 ---
 
 ## Overview

@@ -3,7 +3,7 @@ name: developer-context-scouting
 title: "Context Scouting: Task Plus File References"
 description: "Map a codebase for a raw task and return the same task with verified file:line entry points. Use to scout before a large change, without editing."
 license: Apache-2.0
-compatibility: "Requires read access to the repository; memory and knowledge lookups use the configured stores."
+compatibility: "Requires read access to the repository; memory lookups use the configured store."
 rules:
   - match((?i)\bexplore the codebase and return\b)
   - match((?i)\b(entry points?|file references?|verified references?|<context>|context block|file:line)\b)
@@ -32,8 +32,6 @@ Zero hallucination is the core principle. One invented path wastes an entire dow
 
 Run these together:
 - memory recall: multi-term queries about the task domain, past decisions, patterns. Always in the first block.
-- knowledge lookup: the project knowledge base for recorded decisions, conventions, domain terms.
-- semantic code search: descriptive queries about the functionality the task touches.
 - directory listing: project structure and config files.
 - file outline: on files that look relevant from search results.
 - call-graph search: component relationships.
@@ -86,7 +84,7 @@ path/to/other.ext:NN:MM
 ### Reading efficiently
 
 - Uncertain about a file: outline it first. Small file (under 200 lines) with known structure: read it whole. Large file: outline, then targeted ranges.
-- Finding code: symbol search or semantic code search first; it may avoid reading entirely.
+- Finding code: symbol search first; it may avoid reading entirely.
 - Independent operations go in one parallel block; go sequential only when one result feeds the next.
 - Stop once entry points are found, or ambiguity is resolved or flagged. After the output, do not summarize what you did; the output is the deliverable.
 

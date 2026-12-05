@@ -1,18 +1,18 @@
 ---
 name: browser-backlink-submission
 title: "Browser Backlink Submission Execution"
-description: "Submit backlinks via a headless browser (Playwright): directory forms, email verification, throttling, submission log. Use with a qualified prospect list."
+description: "Submit backlinks via a headless browser: directory forms, email verification, throttling, submission log. Use with a qualified prospect list."
 license: Apache-2.0
-compatibility: "Requires a Playwright browser and file writing. Assumes a prospect list already qualified for safety and topical fit."
+compatibility: "Requires a headless browser and file writing. Assumes a prospect list already qualified for safety and topical fit."
 rules:
   - match((?i)\b(submit|post|add|list)\w*\b.{0,50}\b(backlinks?|directories|directory\s+listings?)\b)
   - match((?i)\b(backlinks?|directories)\b.{0,50}\b(submission|prospect\s+list)\b)
-  - match(\bsubmit\s+(our\s+|the\s+)?(site|product|startup|tool|app|business|company)\s+to\b)
-  - match(\bdirectory\s+submission\b)
-  - match(\bsubmit\s+to\s+(\d+\s+)?directories\b)
-  - match(\b(backlink|listing)\s+submission\b)
-  - match(\bfill\s+(out\s+)?(the\s+)?directory\s+(form|listing)\b)
-  - match(\bsubmit\s+(my|our)\s+(saas|startup|product|tool)\s+to\b)
+  - match((?i)\bsubmit\s+(our\s+|the\s+)?(site|product|startup|tool|app|business|company)\s+to\b)
+  - match((?i)\bdirectory\s+submission\b)
+  - match((?i)\bsubmit\s+to\s+(\d+\s+)?directories\b)
+  - match((?i)\b(backlink|listing)\s+submission\b)
+  - match((?i)\bfill\s+(out\s+)?(the\s+)?directory\s+(form|listing)\b)
+  - match((?i)\bsubmit\s+(my|our)\s+(saas|startup|product|tool)\s+to\b)
   - semantic(submit our site to a list of directories using the browser)
   - semantic(automate filling directory submission forms for backlinks)
   - semantic(execute a backlink submission run from this prospect list)
@@ -87,7 +87,7 @@ The user (or an upstream step) supplies one JSON file. If any required field is 
 - `category` → match to directory taxonomy by exact label first, then nearest synonym. If nothing fits, pick the closest and log `category_mapping`.
 - `tags` → split into the form's expected separator (comma, space, enter-per-tag). Trim to the form's max count.
 - `anchors` → only used when the target lets you choose anchor text on the link. Use the brand name or the naked URL.
-- `logo` / `screenshot` → upload with `browser_file_upload` (absolute paths) after clicking the file input; verify the upload preview appears before submit.
+- `logo` / `screenshot` → upload with the browser's file-upload action (absolute paths) after clicking the file input; verify the upload preview appears before submit.
 
 ### Drive protocol (per target)
 

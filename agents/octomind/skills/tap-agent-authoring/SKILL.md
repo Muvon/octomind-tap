@@ -4,6 +4,9 @@ title: "Agent Manifest Authoring"
 description: "Build an AI agent in Octomind: manifest TOML fields, capability tiers, system prompt structure, model settings, lint rules. Use when editing a manifest."
 license: Apache-2.0
 compatibility: "Requires: an Octomind tap checkout with scripts/lint-manifests.sh and bin/load."
+rules:
+  - match((?i)\b(create|write|add|author|review|edit|fix|improve|rewrite)\b.{0,40}\b(agent manifests?|tap agents?|agent for (this|my|the) tap)\b)
+  - match((?i)\bagents/[\w-]+/default\.toml\b)
 ---
 
 ## Overview

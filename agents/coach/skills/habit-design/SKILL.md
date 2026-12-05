@@ -23,7 +23,7 @@ Design a repeatable everyday behavior and rehearse a restart after a lapse. Clin
 7. Relapse-proof it — pre-identify high-risk situations, write coping if-then plans, and install "never miss twice" plus the abstinence-violation reframe.
 8. Set expectations — realistic timeline (about two months median, often much longer, not 21 days), define the next check-in and what one daily "vote" looks like.
 
-`memory(action="search")` the person's active habits and past attempts; `memory(action="store")` the recipe, high-risk situations, and progress.
+Look up the person's active habits and past attempts from memory; store the recipe, high-risk situations, and progress.
 
 ## Methods
 

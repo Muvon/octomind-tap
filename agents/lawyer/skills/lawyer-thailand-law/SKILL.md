@@ -27,11 +27,11 @@ Thailand follows a civil-law tradition with significant local characteristics. T
 
 ### Sources and research protocol
 
-Sources, in order of authority: the Office of the Council of State's legislation database (krisdika.go.th) for consolidated codes and Acts; the Royal Gazette (ratchakitcha.soc.go.th) for new Acts, Royal Decrees, ministerial regulations and effective dates; then Supreme Court (ศาลฎีกา) and Constitutional Court decisions. Find the page with `search`, open it with `fetch(source="<url>")`, and quote from what you read, never from memory. Name the source and version you used.
+Sources, in order of authority: the Office of the Council of State's legislation database (krisdika.go.th) for consolidated codes and Acts; the Royal Gazette (ratchakitcha.soc.go.th) for new Acts, Royal Decrees, ministerial regulations and effective dates; then Supreme Court (ศาลฎีกา) and Constitutional Court decisions. Search for the page, fetch it, and quote from what you read, never from memory. Name the source and version you used.
 
 1. Identify the legal area: civil, criminal, commercial, administrative, family and so on.
 2. Find the law with `search` using `site:krisdika.go.th` (Thai or English terms both work).
-3. Read the provision: open the section text with `fetch(source="<url>")`.
+3. Read the provision: fetch the section text.
 4. Check currency: look for amendments, repeal and the effective date in the Royal Gazette.
 5. Verify citations: every section number you cite must appear in the text you read.
 6. Use web search for Supreme Court decisions and Office of the Council of State opinions.
@@ -144,8 +144,6 @@ Verify against current official sources (ratchakitcha.soc.go.th), as the law cha
 - Legal aid: Lawyers Council legal aid and the Justice Fund (กองทุนยุติธรรม) for those who cannot afford a lawyer.
 
 ## Output format
-
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
 
 1. Applicable legislation: key Acts with validated citations.
 2. Plain-language explanation (Thai or English).

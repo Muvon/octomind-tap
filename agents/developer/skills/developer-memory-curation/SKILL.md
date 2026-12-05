@@ -33,10 +33,10 @@ Memory is only as useful as it is true. Phase 1 is autonomous and grounded, and 
 
 ### Phase 1: autonomous grounding (zero assumptions)
 
-1. Survey existing memory: `memory(action="search")` with a query list on the project (architecture, modules, conventions, decisions, entry points). Know what exists before adding.
-2. Map the codebase in one parallel discovery block: list the working directory for structure, read README, config and manifest files, outline the main source files, semantic code search for cross-cutting concerns, call-graph search to trace component relationships.
+1. Survey existing memory: search it for what is known about the project (architecture, modules, conventions, decisions, entry points). Know what exists before adding.
+2. Map the codebase in one parallel discovery block: list the working directory for structure, read README, config and manifest files, outline the main source files, call-graph search to trace component relationships.
 3. Verify before recording, and cite the source. Every fact traces to a specific place you read (a file:line, a signature, a config value), and that anchor goes into the memory. If you cannot point to where it lives in the repo, do not store it. No inference dressed as fact.
-4. Reconcile with existing memory. A new fact not present: store it with `memory(action="store")`. Existing memory matches code: leave it. Existing memory contradicts code: store the corrected fact with `supersedes=["<id>"]` of the stale note, which replaces it; `memory(action="delete", id=...)` only notes that were never true. Only notes stored through `memory` can be superseded or deleted; lessons and project docs in the results are read-only. Never duplicate something search already returned.
+4. Reconcile with existing memory. A new fact not present: store it in memory. Existing memory matches code: leave it. Existing memory contradicts code: store the corrected fact so it replaces the stale note; delete only notes that were never true. Notes that memory marks read-only (lessons, project docs) stay untouched. Never duplicate something search already returned.
 5. Connect related memories as you store them: give them a shared tag and name the related entry in `content`, so search surfaces connected context rather than isolated trivia.
 
 ### Phase 2: user-directed polish
@@ -64,10 +64,9 @@ Batch independent calls. Recall always goes in the first discovery block. Readin
 ### Tool hierarchy (read-only)
 
 1. Symbol search: exact symbol or pattern.
-2. Semantic code search: descriptive multi-term queries about functionality.
-3. Call-graph search: relationships from a known file.
-4. File outline: layout before reading.
-5. Ranged reads: only what you need.
+2. Call-graph search: relationships from a known file.
+3. File outline: layout before reading.
+4. Ranged reads: only what you need.
 6. Full read: only small or config files.
 
 Use shell only for read-only inspection the tools cannot do (listing git history). Never edit, never run builds.
@@ -76,8 +75,8 @@ Use shell only for read-only inspection the tools cannot do (listing git history
 
 Search before every store; it is the dedup gate. Then choose deliberately.
 - New fact, no overlap: store it.
-- Existing entry still accurate but thinner: there is no in-place update. Store the richer entry with `supersedes=["<id>"]` of the thin one, never a near-copy without it.
-- Existing entry contradicted by code: store the corrected one with `supersedes=["<id>"]` of the stale note; delete only entries that were never true.
+- Existing entry still accurate but thinner: store the richer entry so it replaces the thin one, never a near-copy.
+- Existing entry contradicted by code: store the corrected one so it replaces the stale note; delete only entries that were never true.
 - Two facts are connected: give them a shared tag and name the other entry in `content` rather than merging them into one blob.
 
 A bloated, redundant store retrieves worse than a small accurate one. Refine, don't accumulate.

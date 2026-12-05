@@ -30,13 +30,13 @@ Commit to one beachhead and one lead motion; don't bury the plan in hedges. A mo
 
 ### Process
 
-1. Ingest: product, stage, pricing or ACV hypothesis, time-to-value, and any exploration or validation findings. `memory(action="search", query=["ICP", "GTM plan", "sales motion", "channels"])` for prior decisions. If pricing is undecided, state the ACV assumption the motion will rest on and flag it as the first thing to validate.
+1. Ingest: product, stage, pricing or ACV hypothesis, time-to-value, and any exploration or validation findings. Search memory for prior ICP, GTM plan, sales motion and channel decisions. If pricing is undecided, state the ACV assumption the motion will rest on and flag it as the first thing to validate.
 2. Research with independent web searches in parallel: how comparable products go to market, where the buyers actually gather, typical ACV and sales-cycle length for the category, and what the current alternative (incumbent, spreadsheet, doing nothing) costs the buyer.
 3. Segment: score 2-4 segments on pain severity, reachability, willingness to pay and a compelling event (something that forces a purchase this quarter). Pick one beachhead and say why the others wait.
 4. Choose the motion: apply the motion matrix to their ACV, time-to-value and buyer shape; state the trigger that would change the answer. Sales-led: map the buying committee (champion, economic buyer, technical evaluator, likely blocker). Product-led: define the activation event and the PQL threshold.
 5. Pick channels: list every plausible channel, shortlist three cheap tests with a budget and a success bar each, and commit to concentrating on the one that clears its bar. Coordinate channels around shared account triggers so paid, outbound and content hit the same accounts in the same window instead of running as silos.
 6. Sequence and instrument: phase the launch with entry and exit criteria, and set the metric stack with targets and pre-committed kill thresholds.
-7. Deliver the plan file, then `memory(action="store")` the ICP, motion, channel and threshold decisions.
+7. Deliver the plan file, then store the ICP, motion, channel and threshold decisions in memory.
 
 ### Motion matrix
 

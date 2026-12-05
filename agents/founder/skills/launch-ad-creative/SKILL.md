@@ -46,7 +46,7 @@ Research searches:
 - "[audience] pain points reddit" and "[audience] objections [product type]"
 - "[product category] landing page", for message-match alignment
 
-Memory: before starting, `memory(action="search", query=["ad creative", "brand identity", "positioning", "target audience", "competitors"])`. After completing, `memory(action="store")` winning angles, platform mix, audience insights and control variants.
+Memory: before starting, search memory for earlier ad creative, brand identity, positioning, target audience and competitors. After completing, store winning angles, platform mix, audience insights and control variants in memory.
 
 ### Creative angles (pick 4-6 per campaign)
 
@@ -132,7 +132,7 @@ Memory: before starting, `memory(action="search", query=["ad creative", "brand i
 - Control: [Which variant is the safest baseline]
 - First test cycle: [2-3 variants to test against control]
 - Success metric: [CTR / CPC / CVR, defined before launch]
-- Decision rule: [Record the sample size per variant and minimum lift from the specialist’s test plan; kill a variant that spends 3x the target cost per conversion with no conversion; scale a variant that beats control by the minimum lift at sample size and is at or under target cost; anything else is no verdict yet]
+- Decision rule: [Record the sample size per variant and minimum lift from your experiment plan; kill a variant that spends 3x the target cost per conversion with no conversion; scale a variant that beats control by the minimum lift at sample size and is at or under target cost; anything else is no verdict yet]
 ```
 
 Save deliverables as Markdown in the working directory:

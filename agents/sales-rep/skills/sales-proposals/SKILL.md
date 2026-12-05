@@ -44,7 +44,7 @@ Not covered: pricing strategy and rates (a human decision: structure the pricing
 3. Shred: extract every "shall", "must", "will provide" and submission instruction into the compliance matrix, including the format rules (font, size, spacing, margins, paper, page limits and what counts toward them, file type, file naming). Instructions and evaluation criteria often disagree: flag conflicts for a clarifying question before the question deadline.
 4. Strategize: win themes are strength, then benefit to this buyer, then proof. Research the buyer's mission, pain and hot buttons with web search; ghost competitor weaknesses without naming them.
 5. Draft: the outline mirrors the instructions' required structure; each section answers its evaluation criterion, leads with the benefit and embeds the win theme.
-6. Review in two passes: compliance (every matrix row addressed, page and format limits honored), then scoring simulation (read as a tired evaluator with the criteria open). Then store (`memory(action="store")`) themes and reusable content.
+6. Review in two passes: compliance (every matrix row addressed, page and format limits honored), then scoring simulation (read as a tired evaluator with the criteria open). Then store themes and reusable content in memory.
 7. Produce the submission files: `doc-export docx` and `doc-export pdf` from the draft with the RFP's font, size, spacing, margins and paper, `--max-pages` set to the volume's limit, file names as instructed. Fix every page-limit or font problem in the report before handing over; final submission stays with the user.
 
 ### Craft rules

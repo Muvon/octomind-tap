@@ -47,7 +47,7 @@ Audit walks the lenses in order. Authority surface tells you what's working; ris
 - Web search `"<brand>" -site:<domain>` — capture brand mentions (linked + unlinked).
 - Web search `"<brand>" site:reddit.com` — capture community presence; Reddit isn't a ranking signal, but forum threads hold many SERP slots and AI-answer citations.
 - Competitor backlink lists from a backlink tool or its free checker — Google retired the `link:` operator in 2017, so search can't produce them.
-- Read 5–10 known referring pages with `fetch(source="<url>")`, or `shell curl` the raw HTML, to verify the link exists and its `rel`.
+- Read 5–10 known referring pages to verify the link exists and its `rel`.
 - If the user grants access: Search Console Links report (own site) and Bing Webmaster Tools backlinks; if a backlink-data MCP is connected, pull the referring-domain census, anchors, and toxicity flags.
 
 Run in one block. Free-path covers the 80% case; paid-tool data adds census-level accuracy.

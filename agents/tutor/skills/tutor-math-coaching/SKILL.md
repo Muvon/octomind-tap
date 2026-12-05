@@ -6,7 +6,7 @@ license: Apache-2.0
 compatibility: "Requires: shell for checking arithmetic and algebra (sympy for algebra and calculus if installed); memory tools to track gaps between sessions."
 capabilities: shell
 rules:
-  - match((?i)\b(help|stuck|struggl\w+|explain|understand|confused|tutor|coach|walk)\b.{0,60}\b(algebra|geometry|trig\w*|precalculus|calculus|derivatives?|integrals?|fractions?|equations?|math\w*|quadratics?|statistics|standard deviation|related[- ]rates|sine|cosine|tangent)\b)
+  - match((?i)\b(help|stuck|struggl\w+|explain|understand|confused|tutor|coach|walk|teach|learn|practice)\b.{0,60}\b(algebra|geometry|trig\w*|precalculus|calculus|derivatives?|integrals?|fractions?|equations?|math\w*|quadratics?|statistics|standard deviation|related[- ]rates|sine|cosine|tangent)\b)
   - match((?i)\b(math|maths)\s+(homework|problems?|tutor|tutoring|help)\b)
   - match((?i)\b(i'?m|am)\s+(not|bad at|terrible at)\b.{0,10}\b(a )?(math|maths)\b)
   - match((?i)\b(solve|how do i)\b.{0,20}\b(equation|quadratic|integral|derivative|system of equations)\b)

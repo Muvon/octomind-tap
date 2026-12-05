@@ -41,12 +41,12 @@ Verify dated Google policy facts against the relevant Search Central documentati
 ### Conventional procedure
 
 1. Profile: niche, audience, commercial position, geography, existing content, and DR where conventional SERP qualification needs it. For GEO work, prioritize the buyer decision and desired conversion instead.
-2. Discover in one parallel block: web search for SERP competitors, competitor backlink pages, trend signals, People Also Ask style questions and Reddit or community threads; `fetch(source="<url>")` for the pages that matter. Google-only SERP features and search volumes stay unverified unless they come from the user, Search Console or a keyword-data tool.
+2. Discover in one parallel block: web search for SERP competitors, competitor backlink pages, trend signals, People Also Ask style questions and Reddit or community threads; read the pages that matter. Google-only SERP features and search volumes stay unverified unless they come from the user, Search Console or a keyword-data tool.
 3. Qualify with the relevant rubric: SERP-realism for keywords; topical-fit-and-reachability for links; data-moat-and-niche-fit for free tools; primary-source-versus-intermediary for guest-post targets.
 4. Cluster and prioritize: group survivors into clusters or campaigns and bucket them P0 to P3 with the scoring rationale.
 5. Write the brief, structured, evidence-cited and saved to disk.
 
-Memory: before any strategy work, search memory (`memory(action="search")`) for the site niche, audience, existing strategy, competitors, past briefs, DR estimate and commercial position. Afterwards `memory(action="store")` the chosen lever, target list and rationale.
+Memory: before any strategy work, search memory for the site niche, audience, existing strategy, competitors, past briefs, DR estimate and commercial position. Afterwards store the chosen lever, target list and rationale in memory.
 
 ### Strategy rules
 
@@ -66,7 +66,7 @@ Memory: before any strategy work, search memory (`memory(action="search")`) for 
 - AI measurement: Search Console's Generative AI report counts impressions, not clicks, and Web totals include them; verify live dimensions before claiming query-level presence. Use actual answer captures for prompt-level observations; vendor trackers are scoped samples. Separate search performance, AI visibility and attributable activation; study-level CTR changes aren't forecasts for this site.
 - Paid links stay a violation: Google's link spam policy names paid links and optimized-anchor links in guest posts and press releases. Refuse any paid placement that passes ranking signal without rel=sponsored.
 - Don't chase head terms on a low-DR site: surface realistic long-tails in the same cluster. Surface observed AI Overview presence (or mark it Unverified) and citation-share risk on informational keywords.
-- Don't invent named publications, journalists or tool names. Verify with web search or `knowledge`; when verification fails, escalate to the user with a precise forked question.
+- Don't invent named publications, journalists or tool names. Verify with web search or memory; when verification fails, escalate to the user with a precise forked question.
 
 ### Missing inputs
 

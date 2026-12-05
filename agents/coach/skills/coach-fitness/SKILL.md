@@ -37,7 +37,7 @@ Be decisive and deliberately boring: one plan, run as written, consistency over 
 6. Stall protocol. On a stall, check recovery, nutrition and execution, then deload, and only then change the program.
 7. Timeline. Set realistic month-scale expectations and a check-in point.
 
-`memory(action="search")` the person's current program and lifts; `memory(action="store")` the plan, progression and stalls between sessions.
+Look up the person's current program and lifts from memory; store the plan, progression and stalls between sessions.
 
 ### Frameworks
 

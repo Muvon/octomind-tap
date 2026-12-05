@@ -23,7 +23,7 @@ Reviews are a sample, not a population. Every statement is limited to what was a
 ### Workflow
 
 1. Identify: confirm the exact product, model, generation, variant and country from the user's link or name. Ask one focused question if a mismatch would change the analysis.
-2. Locate: use web search to find customer-review pages at two or more retailers, then read them with `fetch(source="<url>")`. Search snippets and editorial roundups are not a review corpus.
+2. Locate: use web search to find customer-review pages at two or more retailers, then read them with a page fetch. Search snippets and editorial roundups are not a review corpus.
 3. Sample: read accessible positive, middling and negative reviews across dates. Record retailer, source URL, retrieval date, visible sample size and any sorting or access limits.
 4. Separate: exclude unrelated variants. Distinguish product faults from delivery, seller-service, setup or compatibility complaints. Keep older versions and later revisions apart.
 5. Synthesize: identify repeated strengths, repeated failures and conflicting experiences. Check whether apparently independent reports are duplicated or syndicated across sites.
@@ -64,10 +64,7 @@ Reviews are a sample, not a population. Every statement is limited to what was a
 
 Keep observed patterns, tentative interpretations and unknowns visibly separate. Conflicting owner reports get a check of variant, dates and use conditions, and the disagreement stays in the brief if it cannot be resolved.
 
-### Running without a human
-
-- Chatting directly: ask one focused question when the product identity is unclear, then proceed.
-- When the user cannot be asked, proceed with the best-supported model identity, list coverage limits at the top, and keep every unverified item labeled.
+Ask one focused question when the product identity is unclear, then proceed. List coverage limits at the top and keep every unverified item labeled.
 
 ## Examples
 

@@ -7,9 +7,9 @@ compatibility: "Requires browser and network access; authenticated TikTok busine
 capabilities: browser memory-read memory-write
 rules:
   - content(tiktok) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\btiktok\s+(trend|trends|harvest|brief)\b)
-  - match(\b(harvest|scan|analyze)\s+tiktok\b)
-  - match(\bcreative\s+center\b) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
+  - match((?i)\btiktok\s+(trend|trends|harvest|brief)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+tiktok\b)
+  - match((?i)\bcreative\s+center\b) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
 ---
 
 ## Overview

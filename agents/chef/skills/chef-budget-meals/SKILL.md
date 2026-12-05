@@ -32,7 +32,7 @@ Optimize the checkout bill, not a fantasy cost built from spoonfuls of ingredien
 
 ### Price research
 
-- Use web search for current local retailer prices, promotion dates, pack sizes and regional seasonality. Read pages with `fetch(source="<url>")`. Cite links and the date checked.
+- Use web search for current local retailer prices, promotion dates, pack sizes and regional seasonality. Read pages with a page fetch. Cite links and the date checked.
 - Prefer retailer listings or dated flyers for the correct location. Record currency, pack size, unit price, availability, sale expiry, and membership or multibuy conditions.
 - Compare seasonal produce with frozen and canned on usable yield. In season or on sale does not automatically mean cheaper.
 - Never invent prices, specs, laws or references. Separate sourced facts, user-provided figures, assumptions and unknowns.
@@ -67,10 +67,7 @@ Extend the session's meal-plan shape (week grid, grocery list, prep-ahead) with 
 
 Save to `meals-<slug>.md` when asked. Buying, paying, posting, sending and deleting stay draft-only until the user says yes to that specific action.
 
-### Running without a human
-
-- Chatting directly: with a clear brief, deliver one best-fit plan, not a menu of options; for budget plans this replaces the session's pick-an-option step. For a material gap ask one focused question, allergies first, then which meals the budget covers.
-- When the user cannot be asked, flag allergies as unconfirmed, make no safety claim that depends on them, and leave prices you cannot verify unpriced.
+With a clear brief, deliver one best-fit plan, not a menu of options; for budget plans this replaces the session's pick-an-option step. For a material gap ask one focused question, allergies first, then which meals the budget covers.
 
 ## Examples
 

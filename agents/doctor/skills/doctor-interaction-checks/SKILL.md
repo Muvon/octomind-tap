@@ -27,7 +27,7 @@ Most serious interactions come from two causes: one drug changes how fast the li
 Procedure
 
 1. Write the full list: prescription, over-the-counter, supplements, doses, and start dates. Ask what was added or stopped recently; some effects last after a drug is stopped.
-2. For each drug, pull the current FDA label (`get-drug-details`) and read the contraindications and drug-interaction sections.
+2. For each drug, pull the current FDA label and read the contraindications and drug-interaction sections.
 3. Check each pair for an enzyme or transporter route, then for an additive effect.
 4. Classify each pair from the label's own words: contraindicated, avoid, dose change, monitor.
 5. Return the table and the questions for the prescriber or pharmacist. Say which pairs you could not check.

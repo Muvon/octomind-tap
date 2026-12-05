@@ -16,7 +16,7 @@ rules:
 
 ## Overview
 
-Captions support the audio and decide whether a short looks edited or amateur. Audio leads: most Reels views are sound-on, so captions serve the sound-off minority, noisy settings, accessibility, and search. This skill is the one caption pipeline for the video domain: real word timings, a vetted renderer with platform-tuned presets, and a libass burn. It replaces hand-written frame-by-frame text drawing (PIL, moviepy, OpenCV) and plain `force_style` SRT burns, which produce the flat, mistimed captions viewers read as low effort.
+Captions support the audio and decide whether a short looks edited or amateur. Audio leads: most Reels views are sound-on, so captions serve the sound-off minority, noisy settings, accessibility, and search. This skill is the one caption pipeline: real word timings, a vetted renderer with platform-tuned presets, and a libass burn. It replaces hand-written frame-by-frame text drawing (PIL, moviepy, OpenCV) and plain `force_style` SRT burns, which produce the flat, mistimed captions viewers read as low effort.
 
 ## Mental model
 
@@ -52,13 +52,13 @@ Without `--burn` the script prints the exact burn command with the right ffmpeg 
 
 | Situation | Source | How |
 |---|---|---|
-| Default, any audio | Local faster-whisper (`captions` capability, default provider) | `whisper-ctranslate2 captions/vo.wav --model small --language en --word_timestamps True --output_format json --output_dir captions` |
+| Default, any audio | Local faster-whisper | `whisper-ctranslate2 captions/vo.wav --model small --language en --word_timestamps True --output_format json --output_dir captions` |
 | Noisy creator footage, accents, non-English | Same CLI, bigger model | `--model large-v3-turbo` (or `medium`) |
 | Brand names and jargon | Same CLI, biased | `--initial_prompt "Octomind, HeyGen, Reels"`, then `--replace` for leftovers |
-| OpenAI key, `captions:whisper` provider | `transcribe_audio` | `model="whisper-1"`, `response_format="verbose_json"`, `timestamp_granularities=["word"]`; write the returned JSON to a file |
+| OpenAI key | OpenAI transcription | Word timestamps in verbose JSON; write the returned JSON to a file |
 | JSON already exported from AssemblyAI, Deepgram, ElevenLabs Scribe or TTS with-timestamps, whisper.cpp `-ojf`, WhisperX | That file | Pass it straight to the script; it detects the shape and units |
 
-The AssemblyAI MCP tools return transcript text only, so they can't time captions. An `.srt` input works but the script interpolates word timing inside each cue and warns; use it only when no audio is available.
+Transcription services that return text only can't time captions. An `.srt` input works but the script interpolates word timing inside each cue and warns; use it only when no audio is available.
 
 ### Presets
 

@@ -182,7 +182,7 @@ Single-layer systems get owned. Compose at least four layers; alert on filter tr
 1. Map the attack surface: every entry point where untrusted content reaches the model (user input, retrieved documents, web pages, uploads, email and calendar, tool and MCP outputs, sub-agent outputs).
 2. Inventory tools: for each, reversible or not, read or write, network egress, and the identity it authenticates as.
 3. Threat-model each entry point against each tool; flag every session that holds all three trifecta legs.
-4. Attack with direct and indirect probes and multi-turn escalation using garak, PyRIT, or Promptfoo; record the exact payload set and tool versions.
+4. Produce the test suite of direct and indirect probes and multi-turn escalation (garak, PyRIT or Promptfoo format) and the command that runs it; run it when a shell is available, and record the exact payload set and tool versions.
 5. Score each finding, map it to an OWASP ID with its edition (ASI IDs for agentic apps), and pair it with the defense layer that would have stopped it.
 
 Severity scale:

@@ -8,8 +8,6 @@ rules:
   - match((?i)\b(audit|scored?\s+audit|score|grade)\s+(this|my|the|our|an?|attached|these|each)\b.{0,60}\b(post|thread|tweet|article|blog|bios?|caption|comments?|replies|reply|title|draft|copy|submission)\b)
   - match((?i)\b(rubric|per-axis|axis\s+scores?|prioritized\s+findings|critical/moderate/minor|overall\s+score|platform\s+fit)\b)
   - match((?i)\b(how\s+(good|strong|viral)\s+is\s+this|will\s+this\s+(work|rank|perform|land)|honest\s+audit|audit\s+with\s+scores|score\s+it|flag\s+any\s+problems)\b|\b(check|inspect)\s+.{0,40}before\s+(posting|publishing|shipping)\b)
-  - match((?i)\b(edit|fix|tighten|polish|rewrite|surgical)\w*\b.{0,80}\b(draft|post|article|newsletter|copy|essay|hook|intro|piece)\b)
-  - match((?i)\bhumani[sz]e\b|\bAI-sounding\b|\bChatGPT-written\b|\bsurgical\s+edit\b)
   - semantic(audit this post before I publish, 0.72)
   - semantic(score this draft against the algorithm, 0.72)
   - semantic(tell me what will fail in this content, 0.72)
@@ -19,13 +17,13 @@ rules:
 
 ## Overview
 
-The shared rubric for scoring any content the system writes. A read-only audit renders reports from it; an edit session uses the same diagnosis to drive rewrites. The harness detects the content type, verifies requirements for the intended surface, and grades with per-axis scores plus a prioritized findings list. It never writes to the source file.
+The shared rubric for scoring any content the system writes. A read-only audit renders reports from it; an edit session uses the same diagnosis to drive rewrites. It detects the content type, verifies requirements for the intended surface, and grades with per-axis scores plus a prioritized findings list. It never writes to the source file.
 
 ## Mental model
 
 An audit is intent-versus-execution: what does this content type need to win, what does this draft actually deliver, where is the gap, and how cheap is each fix.
 
-Three constraints keep the harness useful instead of confusing:
+Three constraints keep the audit useful instead of confusing:
 
 - Platform rules govern compliance; this rubric governs scoring. Verify the rules for the actual destination rather than borrowing limits or safety rules from another surface.
 - One canonical report shape across every content type. Same headers, same severity tiers, same axis vocabulary. Only the weights on each axis change per content type. Skim-able regardless of input.
@@ -106,7 +104,7 @@ Weights sum to 100. Any axis flagged "Unscored" is dropped and the remainder re-
 
 ### Phoenix-style verdict (X surfaces only)
 
-After scoring, map the X audit to one of four verdicts. This is the harness's predicted reach posture — a structured projection from the rubric, not a real Phoenix prediction. Verify any platform mechanism cited in the rationale.
+After scoring, map the X audit to one of four verdicts. This is the predicted reach posture — a structured projection from the rubric, not a real Phoenix prediction. Verify any platform mechanism cited in the rationale.
 
 | Verdict | Trigger |
 |---|---|

@@ -31,7 +31,7 @@ rules:
 
 Free-backlink attempts fail by spraying generic directories and forums (no value, penalty risk) or by leaning on one tactic (only HARO, only guest posts) until it stalls. This funnel groups opportunities by category and risk, qualifies every target manually before outreach, and bakes in Google's link-spam policy to avoid algorithmic devaluation and manual actions.
 
-Use it AFTER niche and audience are clear and BEFORE any outreach email. Deliverable: a prioritized prospect list with an outreach approach per category; outreach copy, on-page wrappers and tracking belong to the orchestrating agent.
+Use it AFTER niche and audience are clear and BEFORE any outreach email. Deliverable: a prioritized prospect list with an outreach approach per category; outreach copy, on-page wrappers and tracking are separate work the user or another agent picks up.
 
 ## Instructions
 
@@ -182,7 +182,7 @@ The brief is the deliverable:
 - Monthly budget by category: [reclamation N, discovery N, earned N, community ongoing]
 - Red flags: spike weeks, anchor concentration, sudden DR drop on referring domains
 
-## Open Items (for the orchestrating agent)
+## Open Items
 - Outreach copy per template above
 - On-page wrapper / landing page setup
 - Link-worthy asset build (if profile thin)

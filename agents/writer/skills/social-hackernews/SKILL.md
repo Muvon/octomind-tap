@@ -6,14 +6,14 @@ license: Apache-2.0
 compatibility: "Requires web access to Hacker News and linked source material."
 rules:
   - content(hackernews)
-  - match(\bhacker\s+news\b)
-  - match(\bshow\s+HN\b)
-  - match(\bask\s+HN\b)
-  - match(\blaunch\s+HN\b)
-  - match(\btell\s+HN\b)
-  - match(\bpost\s+(on|to|for)\s+HN\b)
-  - match(\by\s*combinator\b)
-  - match(\bycombinator\b)
+  - match((?i)\bhacker\s+news\b)
+  - match((?i)\bshow\s+HN\b)
+  - match((?i)\bask\s+HN\b)
+  - match((?i)\blaunch\s+HN\b)
+  - match((?i)\btell\s+HN\b)
+  - match((?i)\bpost\s+(on|to|for)\s+HN\b)
+  - match((?i)\by\s*combinator\b)
+  - match((?i)\bycombinator\b)
 ---
 
 ## Overview

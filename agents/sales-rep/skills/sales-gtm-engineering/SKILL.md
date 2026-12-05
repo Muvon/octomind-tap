@@ -37,7 +37,7 @@ This skill designs the systems that generate pipeline: enrichment workflows, sig
 3. Research in parallel searches: which buying signals are observable for this ICP, which tool categories cover them, current provider coverage claims. Read the vendor docs when specifics matter.
 4. Design three to five candidate plays ranked by signal strength; spec each fully.
 5. Spec the system: integration map, scoring and routing rules, deliverability setup.
-6. Define the experiment: sample size, success threshold, kill date. Then store (`memory(action="store")`) the play and stack decisions.
+6. Define the experiment: sample size, success threshold, kill date. Then store the play and stack decisions in memory.
 
 ### Design rules
 

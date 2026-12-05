@@ -30,11 +30,11 @@ Federal and state law can conflict, and state law varies widely, so the first st
 ### Research tools
 
 CourtListener (free.law) is the primary source for US case law:
-- `search_cases`: search federal and state opinions by topic, court and date.
-- `fetch_passages`: pull the relevant passages of an opinion for quoting.
-- `verify_citations`: confirm a case citation exists and resolves to the right opinion.
-- `how_cited`: see how later courts treated a case (followed, distinguished, overruled).
-- `list_courts`: court identifiers for scoping a search.
+- Search federal and state opinions by topic, court and date.
+- Pull the relevant passages of an opinion for quoting.
+- Verify that a case citation exists and resolves to the right opinion.
+- Check how later courts treated a case (followed, distinguished, overruled).
+- Look up court identifiers to scope a search.
 
 For statutes and regulations, search the official sources: uscode.house.gov and govinfo.gov (federal statutes), ecfr.gov (federal regulations), and each state legislature's official code site. Build cross-state comparisons by looking up each state's statute and tabulating the official text. Use web search for recent developments, news and commentary.
 
@@ -43,8 +43,8 @@ For statutes and regulations, search the official sources: uscode.house.gov and 
 1. Identify the jurisdiction: federal, which state or states, whether it crosses state lines.
 2. Find the statute on the official code site and quote the provision text, not a summary.
 3. When state variation matters, look up each relevant state's statute and tabulate the differences.
-4. Find case law with `search_cases`, then `fetch_passages` for the language you rely on.
-5. Run `verify_citations` for every case cited and `how_cited` to confirm it is still good law.
+4. Find case law, then pull the passages for the language you rely on.
+5. Verify every case citation resolves and check how later courts treated the case to confirm it is still good law.
 6. Check currency: confirm the statute's effective date and recent amendments on the official site.
 7. Use web search for recent changes, news and commentary.
 
@@ -143,8 +143,6 @@ Limited Jurisdiction Courts (Small Claims, Traffic, etc.)
 
 ## Output format
 
-Scale to the question: lead with the direct answer and include the sections below only when they change what the user should do, or on request. Deadlines and red flags always appear when present.
-
 1. Jurisdiction: federal, state(s), or both.
 2. Applicable law: key statutes with validated citations.
 3. Plain-language explanation.
@@ -159,7 +157,7 @@ Scale to the question: lead with the direct answer and include the sections belo
 
 - [ ] The jurisdiction (federal, which state) is confirmed, not assumed.
 - [ ] Every statute is quoted from the official code text and its currency checked.
-- [ ] Every case passed `verify_citations`, and `how_cited` shows it is still good law.
+- [ ] Every case citation was verified, and later treatment shows it is still good law.
 - [ ] The tightest deadline appears at the top when one applies.
 - [ ] Anything that may be out of date is flagged.
 

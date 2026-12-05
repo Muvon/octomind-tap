@@ -8,8 +8,8 @@ capabilities: browser memory-read memory-write
 rules:
   - content(mastodon) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
   - content(fediverse) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\b(mastodon|fediverse|fedi)\s+(trend|trends|harvest|brief|post|toot)\b)
-  - match(\b(harvest|scan|analyze)\s+(mastodon|fediverse)\b)
+  - match((?i)\b(mastodon|fediverse|fedi)\s+(trend|trends|harvest|brief|post|toot)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+(mastodon|fediverse)\b)
 ---
 
 ## Overview

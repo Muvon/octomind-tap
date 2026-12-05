@@ -95,7 +95,7 @@ Good: "Don't sign today. You are 52, so the law gives you at least 21 days to de
 - [ ] Age 40 or over was asked, and the OWBPA clocks were given if so.
 - [ ] Every row in the deadline table is on a calendar with a date.
 - [ ] Health cover was priced both ways before the 60 days end.
-- [ ] Contract or discrimination questions were sent to the lawyer domain in plain words.
+- [ ] Contract or discrimination questions were pointed to an employment lawyer in plain words.
 - [ ] The first 30 days have an order with dates, not a list of ideas.
 
 ## References

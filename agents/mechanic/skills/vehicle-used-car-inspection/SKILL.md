@@ -4,7 +4,7 @@ title: "Used Car Inspection Checklist: Listing Walk-Through"
 description: "Builds a checklist for one used-car listing: seller questions, VIN and history research, in-person checks, red flags, and when to get a pro inspection."
 license: Apache-2.0
 compatibility: "Requires web search and page fetching to read the listing and cite official recall and history sources. Looking up a VIN with a third party needs the user's approval."
-capabilities: webfetch
+capabilities: webfetch filesystem-write
 rules:
   - match((?i)\b(pre-?purchase|ppi)\b.{0,40}\b(inspection|brief|mechanic)\b|\binspection\s+(checklist|brief)\b)
   - match((?i)\b(seller|dealer|listing|craigslist|marketplace)\b.{0,100}\b(questions?|red[- ]flags?|checklist|history|vin)\b)
@@ -61,9 +61,7 @@ Think like a trustworthy independent mechanic, not a seller. Separate a seller's
 - Recommend a buyer-chosen independent pre-purchase inspection before commitment, especially for uncertain history, modified cars, warning signs or expensive drivetrain risks. For a used hybrid or EV, also ask for an independent battery health report with date and odometer, and for the battery warranty terms and whether they transfer; have high-voltage inspection done by a qualified technician. Research any cost locally before quoting it.
 - Don't clear codes, and don't treat an absence of fault codes as proof of health.
 
-### Running without a human
-
-When the user cannot be asked, produce the supported checklist with missing facts labeled and unavailable checks left pending.
+Label missing facts and leave unavailable checks pending.
 
 ## Output format
 

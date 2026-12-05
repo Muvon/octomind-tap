@@ -32,8 +32,8 @@ This skill turns a brief or a finished script into a frame-accurate storyboard: 
 
 ### Reference frames
 
-1. Match the storyboard's aspect ratio in every call via the tool's `aspect_ratio` parameter (`9:16`, `1:1`, `16:9`, `4:5`). Frames that will become generated clips use the clip's ratio, since image-to-video animates the frame as given.
-2. One image per beat, `output_format: png` (the tool defaults to webp). Filename `frames/beat-NN.png`. Files land in `./image-out/`; list those paths in the storyboard. Pass earlier frames as `inputImagePaths` with `maintainCharacterConsistency` when a character recurs.
+1. Match the storyboard's aspect ratio in every image request (9:16, 1:1, 16:9, 4:5). Frames that will become generated clips use the clip's ratio, since image-to-video animates the frame as given.
+2. One image per beat, requested as png (the tool defaults to webp). Filename `frames/beat-NN.png`. Files land in `./image-out/`; list those paths in the storyboard. Pass earlier frames as references with character consistency on when a character recurs.
 3. Prompt template (plain language; no Midjourney-style `--flags`):
    ```
    <subject>, <framing>, <motion suggestion as static composition>,

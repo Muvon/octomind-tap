@@ -1,26 +1,26 @@
 ---
 name: device-mobile-automation
 title: "Mobile Device UI Automation"
-description: "Drive iOS and Android devices, simulators and emulators via mobile-mcp: app install, taps, swipes, typing, safety limits. Use for phone UI flows."
+description: "Drive iOS and Android devices, simulators and emulators: app install, taps, swipes, typing, safety limits. Use for phone UI flows."
 license: Apache-2.0
 compatibility: "iOS work needs Xcode + Xcode CLT and a paired developer-mode device or simulator. Android work needs platform-tools (adb) on PATH and an emulator or USB-debug-enabled device."
 capabilities: device-mobile
 rules:
   - match((?i)\b(run|drive|test|automate|reproduce)\b.{0,40}\b(on|in)\s+(an?\s+|the\s+|my\s+)?(iphone|ipad|android|ios|phone|simulator|emulator)\b)
-  - match(\b(on|to|in)\s+(my\s+)?(iphone|ipad|android|phone|tablet)\b)
-  - match(\b(ios|android)\s+(simulator|emulator|device)\b)
-  - match(\b(install|launch|open|terminate)\s+(the\s+)?app\s+on\b)
-  - match(\b(tap|swipe|scroll)\s+(through\s+)?(the\s+)?(app|screen|view)\b)
-  - match(\bautomate\s+(my|the)\s+(phone|iphone|ipad|android|tablet)\b)
+  - match((?i)\b(on|to|in)\s+(my\s+)?(iphone|ipad|android|phone|tablet)\b)
+  - match((?i)\b(ios|android)\s+(simulator|emulator|device)\b)
+  - match((?i)\b(install|launch|open|terminate)\s+(the\s+)?app\s+on\b)
+  - match((?i)\b(tap|swipe|scroll)\s+(through\s+)?(the\s+)?(app|screen|view)\b)
+  - match((?i)\bautomate\s+(my|the)\s+(phone|iphone|ipad|android|tablet)\b)
 metadata:
-  tags: "mobile ios android iphone simulator emulator app automation mobile-mcp"
+  tags: "mobile ios android iphone simulator emulator app automation"
 ---
 
 ## Overview
 
-This skill turns the operator into a mobile-device driver. It activates when the user talks about a phone or tablet (real or simulated) and brings in the `device-mobile` capability — the `mobile-mcp` MCP server — so the agent has tools to list devices, manage apps, list on-screen elements with their coordinates, tap, type, swipe, press device buttons, rotate the screen, save screenshots, record the screen, and read crash reports.
+This skill turns the operator into a mobile-device driver. It activates when the user talks about a phone or tablet (real or simulated) and brings in the `device-mobile` capability, so the agent has tools to list devices, manage apps, list on-screen elements with their coordinates, tap, type, swipe, press device buttons, rotate the screen, save screenshots, record the screen, and read crash reports.
 
-The agent already carries the universal discipline (snapshot → locate → act → verify → record, `run.json` schema, checkpoint policy, secret redaction, output directory layout). This skill carries only what is mobile-specific: which tools exist on `mobile-mcp`, how to target elements on a mobile UI tree, how to handle iOS/Android prerequisites and dialogs, and which mobile-specific safety boundaries cannot be crossed.
+The agent already carries the universal discipline (snapshot → locate → act → verify → record, `run.json` schema, checkpoint policy, secret redaction, output directory layout). This skill carries only what is mobile-specific: what the mobile tooling can do, how to target elements on a mobile UI tree, how to handle iOS/Android prerequisites and dialogs, and which mobile-specific safety boundaries cannot be crossed.
 
 ## Mental model
 
@@ -28,30 +28,26 @@ A phone is not a desktop. The UI is touch-first, layouts shift on orientation, e
 
 Three immovable invariants on mobile:
 
-1. The active device is part of state. `mobile_list_available_devices` runs first if the user did not pick one; every other tool takes that `device` id. If multiple are connected, you do not guess — you stop and ask. After a rotation you re-list elements before any tap; the old coordinates are gone.
+1. The active device is part of state. List the connected devices first if the user did not pick one; every other action targets that device. If multiple are connected, you do not guess — you stop and ask. After a rotation you re-list elements before any tap; the old coordinates are gone.
 2. OS overlays are not your screens. Permission prompts, biometric sheets, app-store dialogs, and the share sheet are owned by iOS / Android — not by the app you are testing. They appear unexpectedly. You stop, screenshot, and ask the user how to answer. You never auto-tap "Allow" or "Don't Allow".
 3. App-store, jailbreak, root, DRM, and biometric protections are off-limits. The agent's `critical` block already says so; this skill restates it because mobile is where these protections live.
 
-## Tooling — what mobile-mcp gives you
+## Mobile actions
 
-The `mobile-mcp` server (pinned 1.0.10) exposes these tools. Every action is coordinate-based; the element list is how you get coordinates semantically.
+The mobile tooling this skill loads can list devices, read and set orientation and location, manage the clipboard, install, launch and terminate apps, list the elements on screen with coordinates, take screenshots, tap, double-tap, long-press, swipe, type into the focused field, press device buttons, open URLs and deep links, record the screen, and read crash reports and device logs. Every action is coordinate-based; the element list is how you get coordinates semantically.
 
-| Family | Tools |
-|---|---|
-| Device | `mobile_list_available_devices`, `mobile_get_screen_size`, `mobile_get_orientation`, `mobile_set_orientation`, `mobile_fold_device` (foldables), `mobile_set_location` (GPS override; omit coordinates to clear), `mobile_clipboard` (read, or set with `text`) |
-| Apps | `mobile_list_apps`, `mobile_install_app`, `mobile_uninstall_app`, `mobile_launch_app` (bundle id / package, optional `locale`), `mobile_terminate_app`, `mobile_get_foreground_app` (confirm which app is in front before acting) |
-| Read the screen | `mobile_list_elements_on_screen` (elements with label / text / accessibility label and coordinates), `mobile_take_screenshot` (inline image) |
-| Act | `mobile_click_on_screen_at_coordinates`, `mobile_double_tap_on_screen`, `mobile_long_press_on_screen_at_coordinates`, `mobile_swipe_on_screen` (direction, optional start and distance), `mobile_type_keys` (into the focused field, optional submit), `mobile_press_button`, `mobile_open_url` (deep links), `mobile_batch_commands` (several steps in one call — only for a known-stable sequence such as a form; re-read the screen afterwards) |
-| Remote fleet | `mobile_login_to_cloud_provider` (once), `mobile_list_remote_devices`, `mobile_allocate_remote_device` / `mobile_release_remote_device` — billed, shared devices; allocate only on request and always release; release wipes the device's state |
-| Evidence | `mobile_save_screenshot` (writes `.png` / `.jpg` to a path — use it for checkpoints), `mobile_start_screen_recording` / `mobile_stop_screen_recording`, `mobile_list_crashes` / `mobile_get_crash`, `mobile_get_device_logs` (logcat / unified log; captures only from the call onward, so start it before triggering the behaviour) |
+- Check which app is in front before acting.
+- Run several steps in one batch only for a known-stable sequence such as a form, and re-read the screen afterwards.
+- Remote fleet devices are billed and shared: allocate one only on request, always release it, and know that release wipes its state.
+- Save checkpoints as image files in the run directory. Start device logs before triggering the behaviour, because they capture only from that point on.
+- Device buttons cover home, back (Android only), volume, enter and D-pad keys. There is no power or lock button.
+- Neither the element list nor a screenshot may be cached across actions; re-read after every change.
 
-`mobile_press_button` supports HOME, BACK (Android only), VOLUME_UP, VOLUME_DOWN, ENTER and D-pad keys (Android TV) — there is no power or lock button. Neither the element list nor a screenshot may be cached across actions; re-read after every change.
-
-Start a run with `mobile_list_available_devices` if the user did not name a device. Record the chosen device id, platform (`ios` / `android`), OS version, and screen size into `run.json` under `target`. For a crash reproduction, start a screen recording before the flow and attach the matching crash report.
+Start a run by listing the connected devices if the user did not name one. Record the chosen device id, platform (`ios` / `android`), OS version, and screen size into `run.json` under `target`. For a crash reproduction, start a screen recording before the flow and attach the matching crash report.
 
 ## Element targeting
 
-Read `mobile_list_elements_on_screen`, pick the target, then tap the center of its reported rectangle. Choose the target by this preference order:
+List the elements on screen, pick the target, then tap the center of its reported rectangle. Choose the target by this preference order:
 
 1. Accessibility identifier or accessibility label — the most stable thing iOS and Android expose.
 2. Visible label / name the OS reports for the element.
@@ -65,12 +61,12 @@ After any orientation change, every previous coordinate is invalid. Re-list elem
 
 ## Device prerequisites
 
-The skill's `device-mobile` capability brings in `mobile-mcp` automatically. The host still needs the platform tooling.
+The mobile tooling this skill loads brings in the device server automatically. The host still needs the platform tooling.
 
 iOS:
 - Xcode and its command-line tools (`xcode-select --install`); Node.js 20+ for the server.
 - Simulators: a booted simulator (`xcrun simctl list devices booted`) with a runtime matching the target OS.
-- Real devices: Developer Mode enabled on the device, plus go-ios, WebDriverAgent installed on the device, and a running device tunnel — mobile-mcp drives real iPhones through WebDriverAgent.
+- Real devices: Developer Mode enabled on the device, plus go-ios, WebDriverAgent installed on the device, and a running device tunnel — real iPhones are driven through WebDriverAgent.
 
 Android:
 - Android platform-tools on PATH (`adb` resolvable in the shell).
@@ -135,11 +131,11 @@ Soft "stop and confirm" — these need explicit user confirmation in this turn:
 
 ## Checklist
 
-- [ ] `mobile_list_available_devices` was called and the chosen device is recorded in `run.json.target`
+- [ ] The connected devices were listed and the chosen device is recorded in `run.json.target`
 - [ ] Platform tooling prerequisites verified (or a clean failure with instructions for the user)
 - [ ] Every tap came from a fresh element list, chosen in order (accessibility id/label → visible label → type → text → screenshot coordinates)
 - [ ] Elements re-listed after each rotation before any tap
-- [ ] Checkpoints saved with `mobile_save_screenshot` into the run directory
+- [ ] Checkpoints saved as screenshots into the run directory
 - [ ] OS / app-store / biometric / share-sheet dialogs stopped the run — none were auto-dismissed
 - [ ] Failure rows use mobile-specific reasons from the enum, not generic strings
 - [ ] No hard-no actions attempted (jailbreak, DRM bypass, biometric bypass, store-protection bypass)
@@ -149,7 +145,6 @@ Soft "stop and confirm" — these need explicit user confirmation in this turn:
 
 ## References
 
-- [mobile-mcp on GitHub](https://github.com/mobile-next/mobile-mcp)
 - [Apple — Accessibility on iOS](https://developer.apple.com/documentation/accessibility)
 - [Android — UI Automator](https://developer.android.com/training/testing/other-components/ui-automator)
 - [WebDriverAgent (Appium)](https://github.com/appium/WebDriverAgent)

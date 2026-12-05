@@ -67,7 +67,7 @@ Batch HIGH and MEDIUM by directory or topic (`docs/api/*`, `docs/guides/*`, root
 - Path or internal link: read it. Symbol: symbol search, signature matches. CLI flag: symbol search in the argparse, clap or cobra definitions. Env var or config key: symbol search the literal.
 - Command or install step: manifest plus scripts. Version: manifest plus git tags. Snippet: the referenced APIs exist with the shown signature.
 - External link: shell `curl -sIL -o /dev/null -w '%{http_code}' <url>`, only if requested.
-- Architecture: spot-check 2 or 3 load-bearing assertions with call-graph and semantic code search. Behavior: semantic code search, then read the implementation.
+- Architecture: spot-check 2 or 3 load-bearing assertions with call-graph search. Behavior: read the implementation.
 
 Tags: VERIFIED, STALE (record the correct value and `file:line`), ORPHANED (deleted or renamed; find the rename with `git log -S<oldname>`), UNVERIFIABLE. No evidence means UNVERIFIABLE, never VERIFIED.
 
@@ -112,7 +112,7 @@ New prose reads on first pass for someone who has not seen the code. Define each
 - Usual drift: old install commands, stale import paths, renamed config keys, deprecated flags, moved paths, lagging versions, "coming soon" on shipped features, diagrams of removed components, dead links, deprecated-API examples.
 - Keep the existing voice, contraction habit, terminology, humor and opinion. You are the custodian, not the author.
 - Never: rewrite accurate docs (style is not staleness); add unrequested sections (a surprise table of contents, an invented FAQ); move content between docs; merge or split docs unasked; fix typos or formatting in paragraphs you are not editing; add disclaimers, "last updated" footers, meta-commentary or boilerplate ("Welcome to the docs!"); touch docs outside scope; create docs in sync unless a missing target was referenced; edit historical records.
-- After sync, store (`memory(action="store")`) the directories needing most work, the commonest drift and the conventions learned; after write, the template chosen and why.
+- After sync, store in memory the directories needing most work, the commonest drift and the conventions learned; after write, the template chosen and why.
 
 ### Mode choice
 

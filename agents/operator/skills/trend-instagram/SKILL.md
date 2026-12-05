@@ -8,8 +8,8 @@ capabilities: browser memory-read memory-write
 rules:
   - content(instagram) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
   - content(reels) match((?i)\b(trend\w*|harvest\w*|viral|what\W?s\s+(moving|hot|popular))\b)
-  - match(\binstagram\s+(trend|trends|trending|harvest|brief)\b)
-  - match(\b(harvest|scan|analyze)\s+instagram\b)
+  - match((?i)\binstagram\s+(trend|trends|trending|harvest|brief)\b)
+  - match((?i)\b(harvest|scan|analyze)\s+instagram\b)
 ---
 
 ## Overview

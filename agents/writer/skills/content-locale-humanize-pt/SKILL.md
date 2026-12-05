@@ -6,9 +6,9 @@ license: Apache-2.0
 compatibility: "Calibration data only; no tools required. Network access helps for usage checks."
 rules:
   - match((?i)\b(translat\w*|locali[sz]\w*|native|fluen\w*|proofread\w*|transcreat\w*)\b) content(portuguese)
-  - match(\bpt-(BR|PT)\b)
-  - match((?i)\b(translat\w*|locali[sz]\w*|native|fluen\w*|proofread\w*|transcreat\w*)\b) match(\bPortuguese\b)
-  - match(português)
+  - match((?i)\bpt-(BR|PT)\b)
+  - match((?i)\b(translat\w*|locali[sz]\w*|native|fluen\w*|proofread\w*|transcreat\w*)\b) match((?i)\bPortuguese\b)
+  - match((?i)português)
   - semantic(check if this Portuguese translation sounds native)
   - semantic(eliminate translationese from this Portuguese text)
 ---

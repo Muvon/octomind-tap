@@ -65,30 +65,30 @@ Save adapted metadata to `./video-out/<slug>/meta/<platform>-final.md` per platf
 
 One platform at a time, never in parallel: parallel uploads race in metadata APIs and risk partial failure. Upload only to platforms the brief named. Never re-publish a failed upload silently; surface the error. Never publish publicly when a required AI label or paid-partnership disclosure couldn't be set: hold it private and tell the user. The source bundle in `./video-out/<slug>/cuts/` is read-only.
 
-#### TikTok via `publish-tiktok`
+#### TikTok
 
-1. `upload_video` with `user` (the Upload-Post profile), `platforms: ["tiktok"]`, `videoPathOrUrl` (absolute path of the cut), the adapted caption as `title`, and `platformOptions` for privacy level, the AI-generated content flag, and the commercial-content toggles the checklist calls for. If an option isn't accepted, publish private and ask the user to set it in the app before going public.
-2. Poll `get_status` / `get_job_status` until published or a terminal failure. Manage scheduled posts with `list_scheduled` / `edit_scheduled` / `cancel_scheduled`.
+1. Upload the cut from its absolute path through the connected Upload-Post profile, with the adapted caption as the title, the privacy level, the AI-generated content flag, and the commercial-content toggles the checklist calls for. If an option isn't accepted, publish private and ask the user to set it in the app before going public.
+2. Poll the upload status until published or a terminal failure. List, edit or cancel scheduled posts through the same connection.
 
-#### Instagram via `publish-instagram`
+#### Instagram
 
 1. Upload the cut to a public HTTPS URL (the user provides a bucket; don't assume one). If no bucket is configured, stop and ask.
-2. `validate_access_token`, then check `get_content_publishing_limit` before posting.
+2. Validate the access token, then check the account's publishing limit before posting.
 3. For organic hook or concept tests, use Instagram Trial Reels: shown to non-followers first, auto-shared to followers based on the first 72 h. Test distinct concepts, not only hook swaps. If the provider doesn't expose Trial Reels, ask the user to set it in the app.
-4. `publish_reel` (or `publish_media` for feed video / `publish_carousel`) with the URL and caption.
+4. Publish the Reel (or the feed video or carousel) with the URL and caption.
 
-#### YouTube via `publish-youtube`
+#### YouTube
 
 Uploads go through the same Upload-Post profile as TikTok (the channel is connected once in the Upload-Post dashboard).
 
-1. Stage local files that need a URL (thumbnail, `.srt` captions): `create_media_upload` (filename, contentType, contentLength from `stat`, mediaType) → `curl -sS -X PUT -H "Content-Type: <type>" --data-binary @<file> "<upload_url>"` → `complete_media_upload` → use the returned `media_url`.
-2. `upload_video` with `user`, `platforms: ["youtube"]`, `videoPathOrUrl` (absolute path), the adapted `title` and `description` (chapters included for long-form), `scheduledDate` + `timezone` when scheduling, and `platformOptions`: `youtubePrivacyStatus`, `youtubeTags`, `youtubeCategoryId`, `youtubeThumbnailUrl`, `youtubePlaylistId`, `youtubeContainsSyntheticMedia` (realistic AI), `youtubeHasPaidProductPlacement` (sponsored), `youtubeSelfDeclaredMadeForKids` (false unless the brief says the video is for kids).
-3. Poll `get_status` until the video URL comes back.
+1. Stage local files that need a URL (thumbnail, `.srt` captions): request an upload slot with the filename, content type, size from `stat` and media type, PUT the file to the returned upload URL with `curl`, complete the upload, then use the returned public media URL.
+2. Upload the cut from its absolute path with the adapted title and description (chapters included for long-form), the schedule and timezone when scheduling, and the options: privacy status, tags, category, thumbnail URL, playlist, the synthetic-media flag (realistic AI), the paid-product-placement flag (sponsored), and made-for-kids (false unless the brief says the video is for kids).
+3. Poll the upload status until the video URL comes back.
 4. Ask the user to confirm in YouTube Studio that the thumbnail, captions and disclosure settings applied; until confirmed, report them as requested, not verified. Custom Shorts thumbnails and Test & Compare variants are set in desktop Studio: hand over the variant files (`thumbs/a.jpg`, `b.jpg`, `c.jpg`) with that instruction.
 
 #### Scheduling
 
-Use platform-native scheduling (`upload_video` with `scheduledDate` + `timezone` for TikTok and YouTube, IG `scheduled_publish_time` if the provider exposes it); never simulate scheduling on your side.
+Use platform-native scheduling (a scheduled date and timezone for TikTok and YouTube, the scheduled publish time for Instagram if the provider exposes it); never simulate scheduling on your side.
 
 ### Phase 5 — Report
 
@@ -96,7 +96,7 @@ Save `./video-out/<slug>/publish-report.md`: a table with one row per platform a
 
 ### Phase 6 — Retention review (24–72 h after posting)
 
-Get each post's numbers: read what the publishing tools return for it, and ask the user for what they do not return, such as the retention chart. Then match the first substantial drop-off to the corresponding beat per post and hand the editor a brief for a re-cut or new hook, and record what worked in memory. Never delete and re-upload a flopping Short.
+Get each post's numbers: read what the publishing tools return for it, and ask the user for what they do not return, such as the retention chart. Then match the first substantial drop-off to the corresponding beat per post and propose a re-cut or new hook, and record what worked in memory. Never delete and re-upload a flopping Short.
 
 ## Examples
 

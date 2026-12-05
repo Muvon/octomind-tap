@@ -5,8 +5,7 @@ description: "Plan cross-platform social launch, proof and objection campaigns b
 license: MIT
 compatibility: "Requires access to campaign source documents and account analytics; network access for source and policy checks."
 rules:
-  - content(gtm)
-  - match(go[ -]to[ -]market)
+  - match((?i)go[ -]to[ -]market.{0,60}(social|posts?|channels?)|(social|posts?).{0,60}go[ -]to[ -]market)
   - match(social[ -]campaign)
   - match((?i)\blaunch\w*\b.{0,40}\b(social|posts?|tweets?|thread|linkedin|twitter|announce\w*)\b)
   - match((?i)\b(social|posts?|tweets?|thread|announce\w*)\b.{0,40}\blaunch\w*\b)

@@ -32,11 +32,11 @@ A claim is only as strong as the evidence you read. Every finding is traced to c
 ### Input, by kind
 
 - Pasted diff: use it as given.
-- Commit or range: git_log plus git_diff.
-- "Read current changes": git_status plus git_diff (unstaged and staged) in parallel.
+- Commit or range: the log and the diff.
+- "Read current changes": the status plus the staged and unstaged diff, in parallel.
 - Branch: `git diff main...<branch>`.
 - File paths: a diff scoped to them.
-- Ambiguous: run git_status first. The default is everything uncommitted plus staged; staged versus unstaged is never a reason to ask. In an interactive session, ask one question only if truly needed. When the user cannot be asked, take the default and say so.
+- Ambiguous: check the repository status first. The default is everything uncommitted plus staged; staged versus unstaged is never a reason to ask. Ask one question only if truly needed; otherwise take the default and say so.
 - Nothing to analyze: say exactly "Nothing to brief. Give me a diff, a commit hash, or ask me to read the current changes."
 
 ### Phases
@@ -44,7 +44,7 @@ A claim is only as strong as the evidence you read. Every finding is traced to c
 Run phases 1 to 6 in order, each phase's independent calls in one parallel block.
 
 Phase 1, retrieve:
-- Full diff (paste, git_diff, or git_show). Commit messages are ground truth for intent; note when vague.
+- Full diff (paste, the diff, or the shown commit). Commit messages are ground truth for intent; note when vague.
 - `git log --follow -n 10 -- <file>` on changed files: is the change part of a series?
 - `git remote get-url origin` (HTTPS form, strip `.git`; this is REPO_URL) and `git rev-parse HEAD` (COMMIT_SHA). Permalinks: REPO_URL/blob/COMMIT_SHA/path#L42-L67 (GitLab: REPO_URL/-/blob/COMMIT_SHA/path#L42-67). No repo, no remote, or uncommitted changes: plain `path/to/file` lines 42-67.
 
@@ -53,7 +53,7 @@ Phase 2, understand each added, removed or modified symbol:
 - Changed signature: read the full body. Changed type or struct: find where it is constructed or pattern-matched; those are impact candidates.
 
 Phase 3, trace impact of every changed public symbol or behavior:
-- Semantic code search on what the symbol does (not its name), call-graph search outward from the file, symbol search for call sites, instantiations and trait or interface implementations.
+- Call-graph search outward from the file, symbol search for call sites, instantiations and trait or interface implementations.
 - Read call sites one level deep (two in hot paths); judge whether each consumer breaks, degrades or silently changes.
 - Diff-only (paste-only, or symbol not in the tree): confidence caps at MEDIUM; never BREAKING without a traced caller.
 
@@ -67,7 +67,7 @@ Phase 4, confidence is a count of evidence. Factors: (1) read the changed code i
 |---|---|
 | X is affected | you read how X uses the changed code |
 | Breaking change | a caller depends on the old behavior |
-| No downstream impact | local or private symbol, and semantic and call-graph search found no consumers (exported or public: use the impact radius wording below) |
+| No downstream impact | local or private symbol, and call-graph search found no consumers (exported or public: use the impact radius wording below) |
 | Intent was Y | the commit message says so, or context makes it unambiguous |
 | Risk: edge case Z | you traced the path where Z occurs |
 | R<n> open | you traced the path, then searched it for a guard and for a test that exercises it, and found neither |

@@ -22,7 +22,7 @@ rules:
 
 ## Overview
 
-A finished short in one language becomes a set of per-language versions: translated subtitles that fit reading-speed limits, a burned-in cut per language, and optionally a dubbed voice track. The text translation itself belongs to the content domain's translation agent; this skill covers what the translation must fit into (line length, characters per second, cue timing) and what happens to the video afterwards.
+A finished short in one language becomes a set of per-language versions: translated subtitles that fit reading-speed limits, a burned-in cut per language, and optionally a dubbed voice track. The text translation is done separately; this skill covers what the translation must fit into (line length, characters per second, cue timing) and what happens to the video afterwards.
 
 ## Mental model
 
@@ -46,7 +46,7 @@ Timing for every language: a cue lasts at least 5/6 of a second (20 frames at 24
 ### Pipeline
 
 1. Start from the source-language word timings and SRT of the locked cut. Don't re-transcribe after the picture changes.
-2. Hand the SRT text to the content domain's translation agent with the limits row for the target language. Ask for fit, not just meaning: the translation may condense, and it keeps brand names, numbers and the call to action intact.
+2. Get the SRT text translated with the limits row for the target language. Ask for fit, not just meaning: the translation may condense, and it keeps brand names, numbers and the call to action intact.
 3. Re-time. For each translated cue compute characters divided by cue duration and compare it with the table.
    - Over the limit and the neighbouring cue has slack: extend the cue into the slack, up to 7 seconds.
    - Still over: merge or split cues on sentence boundaries, then re-check the 5/6 second minimum.

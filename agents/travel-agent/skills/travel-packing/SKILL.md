@@ -27,7 +27,7 @@ Favor versatile layers and realistic laundry over just-in-case clutter. Light lu
 
 1. Intake: read the itinerary in the session if there is one. Gather only what is missing: destinations and dates, travelers, duration, activities, accommodation and laundry access, existing equipment, and each carrier's fare or baggage allowance.
 2. Weather: use web search for the destination forecast for the actual dates from a current meteorological source. Cover temperature range, precipitation, wind and relevant altitude differences.
-3. Constraints: verify official carrier dimensions, weight and item limits, plus airport or authority rules for liquids, batteries and restricted equipment, on every relevant leg. Read the official pages with `fetch(source="<url>")`.
+3. Constraints: verify official carrier dimensions, weight and item limits, plus airport or authority rules for liquids, batteries and restricted equipment, on every relevant leg. Read the official pages with a page fetch.
 4. Build: calculate clothing quantities around laundry intervals and activities, choose reusable layers, and assign documents, valuables and essentials to suitable bags.
 5. Audit: check for missing activity essentials, redundant items, conflicting restrictions and weight assumptions against the strictest applicable allowance.
 6. Save: create the file, read it back to verify the contents, and return its exact path plus remaining checks and a forecast-refresh reminder.
@@ -58,11 +58,7 @@ Save `packing-<destination-slug>-<departure-date>.md` in the working directory; 
 - Weight check: allowance, known subtotal, estimated subtotal, headroom and items still to weigh.
 - Before departure: unresolved restrictions and the forecast-refresh date.
 
-### Running without a human
-
-- Chatting directly: if a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions.
-- When the user cannot be asked, label unverified weather or allowance constraints provisional. If a checklist file already exists, write a suffixed filename.
-- In both modes, report a write failure honestly.
+If a material gap remains after reading the session, ask one focused question, then proceed with labeled assumptions. Label unverified weather or allowance constraints provisional. If a checklist file already exists, write a suffixed filename. Report a write failure honestly.
 
 ## Examples
 
