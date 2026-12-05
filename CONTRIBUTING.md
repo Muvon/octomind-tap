@@ -265,6 +265,7 @@ tools = []
 5. **Include disclaimers** — For medical/legal/financial agents
 6. **State the decision, not a skill name** — Octomind discovers optional skills from the request. Keep essential checks in the role prompt, and declare required workflow procedures in the step’s `skills` field. Use exact names when documenting a command or other literal interface.
 7. **State tool dependencies** — Batch independent reads; use their results before editing, and validate the edited artifact. Give the condition and action directly rather than adding emphatic instructions for a particular model.
+8. **Name the action, not the tool** — Write "search memory for the site profile" or "hand the design to the `designer` agent", never an MCP tool name, call syntax or parameter such as `memory(action="store")` or `readonly: true`. Providers name their tools differently, and each tool describes itself.
 
 ### Sampling Settings
 

@@ -316,4 +316,5 @@ Ensure the key exactly matches the variable read by the child process.
 - Add a non-built-in `server_ref` without a matching MCP server definition.
 - Reimplement the platform matrix inside individual dependency scripts.
 - Put dynamic runtime placeholders inside an agent's `system` prompt.
+- Name an MCP tool, its call syntax or its parameters in an agent prompt, skill or workflow step; describe the action, because each tool describes itself and providers name tools differently.
 - Commit credentials, tokens, private endpoints, or generated `.env` files.

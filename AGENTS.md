@@ -183,6 +183,8 @@ Reserve all-caps for one or two genuine safety hard-stops (e.g. `Never force-pus
 
 **Runs nobody can answer are octomind's job.** Octomind adds one section to the system prompt of every such run: `<delegated_run>` for an agent started by `tap`, `<autonomy>` for piped, JSONL and workflow runs. It tells the agent not to ask, to take the most reasonable reading, to state its assumptions, to leave a step reserved for the user's explicit yes undone unless the request names that step, and to report in its final message. Agent prompts, skills, briefs and workflow step prompts never restate this: no "brief marked AUTONOMOUS or non-interactive" lines, no "when another agent delegated this task" lines, no "return the complete result in your final message", no "AUTONOMOUS run" markers. A prompt states only its field: which actions need the user's explicit yes (in `<critical>`) and, where the field has one, the default for that case, as one bullet starting "When the user cannot be asked, ". The shared wording lives in octomind (`src/session/prompt.rs`) and is changed and tested there.
 
+**Actions, not tool names.** Name the action, not the tool. Agent prompts, skills and workflow step prompts say what to do ("search memory for the site profile", "fetch the page", "hand the design to the `designer` agent", "start a read-only copy of yourself to review the result"). They never name an MCP tool, its call syntax or its parameters (`memory(action="store")`, `role: "x"`, `readonly: true`): one capability can be served by providers whose tools have different names, and each tool's own description already tells the model how to call it. Commands and library code that are the subject of the work (`git diff`, `npx playwright test`) are content, not tool names. The `octomind` agent's skills, which document Octomind itself, are exempt. For delegation, say when to start a copy or hand work over and what the brief carries; the tool's description covers how.
+
 **Hard rules enforced by `lint-manifests.sh`:**
 - No `**bold**` outside code — XML tags provide structure
 - No `##`/`#` markdown headers — XML tags replace them (only `### Subsection` allowed inside a block with 2+ subsections)
@@ -414,6 +416,7 @@ octomind workflow <name> --dry-run    # touched workflow
 - Give a skill a `domains:` line, put a skill at root-level `skills/`, or reuse a skill name in a second place
 - Reference tap-relative paths in `system`/`welcome`/skill bodies — agents run in the user's project, not the tap checkout
 - Give an agent a `# Uses:` header without the `orchestration` capability
+- Name an MCP tool, its call syntax or its parameters in an agent prompt, skill or workflow step — describe the action; the tool describes itself
 - Restate run-mode rules (autonomous, non-interactive or delegated behaviour, "return the complete result") in an agent prompt, skill, brief or workflow step — octomind adds them to every run nobody can answer
 
 ## References

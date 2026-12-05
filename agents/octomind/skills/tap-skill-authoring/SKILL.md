@@ -124,6 +124,10 @@ Reserve all-caps for one or two genuine safety hard-stops.
 
 Octomind tells the model how to behave when nobody can answer: an `<autonomy>` section in piped, JSONL and workflow runs, a `<delegated_run>` section in `tap` children. A skill does not restate it, so it has no "brief marked autonomous or non-interactive: ask nothing, state assumptions" lines. When the procedure has its own default for that case, write it as one sentence starting "When the user cannot be asked, ", for example "When the user cannot be asked, assume PostgreSQL and say so."
 
+### Actions, not tool names
+
+Name the action, not the tool. Agent prompts, skills and workflow step prompts say what to do ("search memory for the site profile", "fetch the page", "hand the design to the `designer` agent", "start a read-only copy of yourself to review the result"). They never name an MCP tool, its call syntax or its parameters (`memory(action="store")`, `role: "x"`, `readonly: true`): one capability can be served by providers whose tools have different names, and each tool's own description already tells the model how to call it. Commands and library code that are the subject of the work (`git diff`, `npx playwright test`) are content, not tool names. The `octomind` agent's skills, which document Octomind itself, are exempt.
+
 ### Skills that carry a specialty
 
 A specialty is a procedure for one kind of task in a field, bound to the field's agent.
