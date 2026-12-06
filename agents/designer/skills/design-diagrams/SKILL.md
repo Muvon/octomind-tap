@@ -3,8 +3,8 @@ name: design-diagrams
 title: "Mermaid and Graphviz Diagrams: Flowchart, Sequence, ER"
 description: "Draw flowcharts, sequence, state, ER, C4 and Gantt diagrams as Mermaid, Graphviz or D2 text, render SVG or PNG and check it. Use for diagram requests."
 license: Apache-2.0
-compatibility: "Mermaid needs Node.js 18+ (npx) and a Chromium browser; Graphviz needs the dot binary; D2 and PlantUML need their own installs, PlantUML also Java. macOS/Linux."
-capabilities: shell
+compatibility: "Requires: Node.js 18+ with npx and a Chromium browser (the installer adds both). Graphviz and D2 use their own binaries when installed, otherwise npx builds that write SVG only. PlantUML needs Java and its jar. macOS/Linux."
+capabilities: shell html-render
 rules:
   - match((?i)\b(draw|create|make|generate|render|build|produce|sketch|write|update|add)\b.{0,40}\b(flow\s?charts?|sequence\s+diagrams?|state\s+(machine\s+)?diagrams?|(er|erd)\s+diagrams?|entity[\s-]relationship\s+diagrams?|(c4|architecture|system\s+context|container|component|swim\s?lane|network|deployment|dependency|class|flow|process|uml|activity|use[\s-]case|data[\s-]flow)\s+diagrams?|mind\s?maps?|org(ani[sz]ation(al)?)?\s+charts?|gantt(\s+charts?)?)\b)
   - match((?i)\b(mermaid|graphviz|plantuml|d2lang)\b.{0,40}\b(diagrams?|flow\s?charts?|svg|png|syntax|code|file|source)\b|\b(diagrams?|flow\s?charts?)\b.{0,40}\b(in|with|using|as)\s+(mermaid|graphviz|plantuml|d2)\b)
@@ -52,9 +52,9 @@ Do not use a diagram for values to compare or trend over time: that is a chart.
 | Format | Choose it when | Render with | Watch for |
 |---|---|---|---|
 | Mermaid | The diagram sits in a document on GitHub or GitLab; sequence, state, ER, Gantt, timeline | The Mermaid CLI (needs a Chromium browser) | A misspelled keyword breaks the diagram; a lowercase `end` in a label breaks flowcharts and sequence diagrams, so quote or capitalize it. C4 has no automatic layout and no legends; the architecture type is beta |
-| Graphviz DOT | A graph or hierarchy where the layout engine matters: `dot` layered, `sfdp` large graphs, `circo` circular, `twopi` radial | The `dot` program; no browser | No sequence, ER or Gantt types: you write only nodes and edges |
-| D2 | Architecture diagrams with nested containers; sequence diagrams through a shape setting | The `d2` program | Layout engines: dagre (default), ELK, TALA. Needs its own install |
-| PlantUML | UML kinds the others lack (use case, object, component, deployment, timing), or Gantt, WBS, mind map | `java -jar plantuml.jar` | Needs Java; some diagrams also need Graphviz |
+| Graphviz DOT | A graph or hierarchy where the layout engine matters: `dot` layered, `sfdp` large graphs, `circo` circular, `twopi` radial | The `dot` program, or its WebAssembly build through npx; no browser | No sequence, ER or Gantt types: you write only nodes and edges |
+| D2 | Architecture diagrams with nested containers; sequence diagrams through a shape setting | The `d2` program, or its WebAssembly build through npx | Layout engines: dagre (default), ELK, TALA |
+| PlantUML | UML kinds the others lack (use case, object, component, deployment, timing), or Gantt, WBS, mind map | `java -jar plantuml.jar` | Needs Java and the jar, so use it only where both are installed; some diagrams also need Graphviz |
 
 Default to Mermaid when the host renders it, Graphviz for graphs, and the format the team already uses when one exists.
 
@@ -92,15 +92,19 @@ Hosts: GitHub renders a fenced `mermaid` block in Markdown. GitLab renders Merma
 ### Render and check
 
 ```
-npx -y -p @mermaid-js/mermaid-cli mmdc -i login.mmd -o login.svg
-npx -y -p @mermaid-js/mermaid-cli mmdc -t neutral -i login.mmd -o login.png -s 2
+html-render browser
+npx -y -p @mermaid-js/mermaid-cli mmdc -p browser.json -i login.mmd -o login.svg
+npx -y -p @mermaid-js/mermaid-cli mmdc -p browser.json -t neutral -i login.mmd -o login.png -s 2
 dot -Tsvg login.dot -o login.svg
 dot -Tpng -Gdpi=144 login.dot -o login.png
+npx -y @hpcc-js/wasm-graphviz-cli -T svg login.dot > login.svg
 d2 login.d2
+npx -y @d2lang/d2 login.d2 login.svg
 java -jar plantuml.jar login.txt
 ```
 
-- The Mermaid CLI starts a headless Chromium. If it cannot find one, pass `-p browser.json` holding `{"executablePath": "<path to a Chromium binary>"}`.
+- The Mermaid CLI needs a Chromium and does not fetch one when run through npx. `html-render browser` prints the path of an installed one: put it in `browser.json` as `{"executablePath": "<path>"}`.
+- Without the `dot` or `d2` binary, the two npx lines render the same source; they write SVG only. PlantUML has no such route: without Java, pick another format.
 - `-s 2` doubles the PNG size; the default is small for a slide.
 - `d2 login.d2` writes `login.svg`. `java -jar plantuml.jar login.txt` writes a PNG.
 - SVG for documents and anything people zoom; PNG for chat and slides.
@@ -137,6 +141,7 @@ Scope limits: charts of data values, social graphics and carousels, dashboards, 
 - C4 model, diagrams and notation: https://c4model.com/diagrams , https://c4model.com/diagrams/system-context , https://c4model.com/diagrams/container , https://c4model.com/diagrams/component , https://c4model.com/diagrams/notation
 - Mermaid: https://mermaid.js.org/intro/syntax-reference.html , https://mermaid.js.org/config/accessibility.html , https://mermaid.js.org/syntax/flowchart.html , https://mermaid.js.org/syntax/sequenceDiagram.html , https://mermaid.js.org/syntax/stateDiagram.html , https://mermaid.js.org/syntax/entityRelationshipDiagram.html , https://mermaid.js.org/syntax/gantt.html , https://mermaid.js.org/syntax/timeline.html , https://mermaid.js.org/syntax/c4.html , https://mermaid.js.org/syntax/architecture.html
 - Mermaid CLI: https://github.com/mermaid-js/mermaid-cli
+- Graphviz and D2 through npx: https://www.npmjs.com/package/@hpcc-js/wasm-graphviz-cli , https://www.npmjs.com/package/@d2lang/d2
 - Graphviz: https://graphviz.org/doc/info/command.html , https://graphviz.org/docs/layouts/ , https://graphviz.org/docs/outputs/svg/
 - D2: https://d2lang.com/tour/install , https://d2lang.com/tour/layouts/ , https://d2lang.com/tour/exports/ , https://d2lang.com/tour/shapes/ , https://d2lang.com/tour/sequence-diagrams/
 - PlantUML: https://plantuml.com/starting , https://plantuml.com/

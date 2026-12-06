@@ -174,25 +174,17 @@ case "$OS" in
     fi
     ;;
   linux)
-    case "$PKG_MANAGER" in
-      apt)
-        as_root apt-get install -y <package>
-        ;;
-      dnf)
-        as_root dnf install -y <package>
-        ;;
-      pacman)
-        as_root pacman -S --noconfirm <package>
-        ;;
-      *)
-        # Universal fallback
-        if pkg_check curl; then
-          curl -fsSL https://example.com/install.sh | sh
-        else
-          die "No supported package manager found."
-        fi
-        ;;
-    esac
+    if ! is_root; then
+      # Not root: no sudo, install for this user
+      user_install <tool> <conda-forge-package> -- <command>
+    else
+      case "$PKG_MANAGER" in
+        apt) as_root apt-get install -y <package> ;;
+        dnf) as_root dnf install -y <package> ;;
+        pacman) as_root pacman -S --noconfirm <package> ;;
+        *) user_install <tool> <conda-forge-package> -- <command> ;;
+      esac
+    fi
     ;;
 esac
 

@@ -130,17 +130,17 @@ case "$OS" in
     brew_install <formula>
     ;;
   linux)
-    case "$PKG_MANAGER" in
-      apt) apt_install <pkg> ;;
-      dnf) dnf_install <pkg> ;;
-      pacman) pkg_install <pkg> ;;
-      zypper) pkg_install <pkg> ;;
-      apk) pkg_install <pkg> ;;
-      *)
-        # Universal fallback: the tool's official installer, or die with the manual link
-        curl -fsSL https://example.com/install.sh | sh
-        ;;
-    esac
+    if ! is_root; then
+      # Not root: no sudo. The tool's own per-user installer, or conda-forge
+      user_install <tool> <conda-forge-package> -- <command>
+    else
+      case "$PKG_MANAGER" in
+        apt) apt_install <pkg> ;;
+        dnf) dnf_install <pkg> ;;
+        pacman | zypper | apk) pkg_install <pkg> ;;
+        *) user_install <tool> <conda-forge-package> -- <command> ;;
+      esac
+    fi
     ;;
   windows)
     if pkg_check winget; then
@@ -176,7 +176,13 @@ info "<tool> installed successfully."
 | `brew_install <formula>` | macOS only, no-op elsewhere |
 | `apt_install <pkg>` | Debian/Ubuntu only, no-op elsewhere |
 | `dnf_install <pkg>` | Fedora/RHEL only, no-op elsewhere |
-| `as_root <cmd...>` | Run as root directly or via `sudo`; dies when neither is available |
+| `is_root` | Returns 0 when running as root. Only then use the system package manager; any other user gets a per-user install, so nothing asks for a password |
+| `can_root` | Returns 0 for root or passwordless sudo. Only for a tool with no per-user install, such as Docker |
+| `as_root <cmd...>` | Run as root directly or via `sudo -n`; dies instead of prompting |
+| `user_install <name> <package>... -- <command>...` | Install conda-forge packages with no root into `~/.local/share/octomind/pkgs/<name>` (micromamba, pinned by checksum) and link the commands into `~/.local/bin`. Works on Linux and macOS, x86_64 and arm64 |
+| `user_packages <name> <package>...` | The same install without linked commands, for shared libraries a tool loads |
+| `ensure_python3` | Make python3 available: system package for root, otherwise `user_install` |
+| `sha256_of <file>` | Print the SHA-256 of a file, to compare a download with a pinned value |
 | `install_dep <org/tool>` | Run another dep script as a prerequisite; sources PATH after |
 | `info <msg>` | Print informational message to stderr |
 | `warn <msg>` | Print warning to stderr |
@@ -204,7 +210,7 @@ For plain deps (`type: dep`) — copy `templates/dep-tool.md`, must include:
 bash scripts/lint-deps.sh deps/<org>/<tool>.sh
 ```
 
-Checks, with the code each failure prints: the six header lines in order (`HEADER_SHORT` for fewer than six header lines, `HEADER_DEP`, `HEADER_TYPE`, `HEADER_DESC`, `HEADER_CHECK`, `HEADER_URL`); `# dep:` equals the file path (`HEADER_DEP_MISMATCH`); the description is 120–155 chars and reads `<Name> - <what it does>` (`HEADER_DESC_SHORT`, `HEADER_DESC_LONG`, `HEADER_DESC_NAME`); the path is exactly `deps/<org>/<tool>.sh`; the companion `.md` exists (`COMPANION_MISSING`), its H1 equals `<org>/<tool>` (`COMPANION_H1_MISMATCH`) and it has the `##` sections for its type (`COMPANION_MCP_SECTION`, `COMPANION_DEP_SECTION`). It does not check platform coverage or the executable bit — test the script on an installed and a clean machine.
+Checks, with the code each failure prints: the six header lines in order (`HEADER_SHORT` for fewer than six header lines, `HEADER_DEP`, `HEADER_TYPE`, `HEADER_DESC`, `HEADER_CHECK`, `HEADER_URL`); `# dep:` equals the file path (`HEADER_DEP_MISMATCH`); the description is 120–155 chars and reads `<Name> - <what it does>` (`HEADER_DESC_SHORT`, `HEADER_DESC_LONG`, `HEADER_DESC_NAME`); the path is exactly `deps/<org>/<tool>.sh`; the companion `.md` exists (`COMPANION_MISSING`), its H1 equals `<org>/<tool>` (`COMPANION_H1_MISMATCH`) and it has the `##` sections for its type (`COMPANION_MCP_SECTION`, `COMPANION_DEP_SECTION`). It does not check platform coverage or the executable bit — test the script on an installed and a clean machine. A line that calls `sudo` fails with `SUDO_CALL`; `sudo` inside a message is not a call.
 
 Format the script with `shfmt -w -s -i 2 -ci deps/<org>/<tool>.sh`; the pre-commit hook runs the same command, and `lint-deps.sh` is not part of pre-commit, so run it by hand.
 
@@ -305,6 +311,7 @@ brew_install something
 
 ## Checklist
 
+- [ ] No sudo and no password prompt: system packages only behind `is_root`, a per-user install for every other user?
 - [ ] File at `deps/<org>/<tool>.sh` (org matches GitHub org or tool namespace)
 - [ ] Header comments on lines 2–6 in order: `# dep:`, `# type:`, `# description:`, `# check:`, URL
 - [ ] Sources `deps/lib/platform.sh` — never re-implements platform detection

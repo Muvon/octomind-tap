@@ -4,7 +4,7 @@ title: "PDF Editing: Merge, Split, Fill, Redact and Protect"
 description: "Merge, split, rotate, fill, watermark, compress, password-protect or redact existing PDF files, then check the result. Use when a PDF must be changed."
 license: Apache-2.0
 compatibility: "Requires: python3 and uv (pypdf, PyMuPDF on demand); poppler (pdftotext, pdfinfo, pdftoppm) for checks. Optional: qpdf. macOS/Linux."
-capabilities: shell documents
+capabilities: shell documents programming-python
 rules:
   - match((?i)\b(merge|combine|join|concatenate|stitch|append)\s+(\w+\s+){0,4}(pdfs?|pdf\s+files?)\b)
   - match((?i)\b(split|rotate|reorder|rearrange|flatten|unlock)\s+(this\s+|the\s+|my\s+|a\s+|these\s+)?(\w+\s+){0,2}pdfs?\b|\b(split|rotate|reorder|rearrange|delete|remove|extract|pull\s+out|drop|swap)\s+(the\s+|these\s+|those\s+|my\s+|a\s+|some\s+)?(\w+\s+){0,2}pages?\b.{0,40}\b(from|of|in|out\s+of)\s+(this\s+|the\s+|my\s+|a\s+)?(\w+\s+){0,2}pdfs?\b)

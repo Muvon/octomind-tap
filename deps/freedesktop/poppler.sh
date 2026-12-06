@@ -14,14 +14,6 @@ source "$DEPS_LIB/platform.sh"
 WIN_RELEASE="v26.09.0-0"
 WIN_SHA="7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0"
 
-sha256_of() {
-  if pkg_check sha256sum; then
-    sha256sum "$1" | cut -d' ' -f1
-  else
-    shasum -a 256 "$1" | cut -d' ' -f1
-  fi
-}
-
 install_windows() {
   local tmp bin
   tmp="$(mktemp -d)"
@@ -44,21 +36,31 @@ if pkg_check pdftotext && pkg_check pdfinfo; then
 fi
 
 info "poppler utilities not found — installing..."
-case "$PKG_MANAGER" in
-  brew) brew install poppler ;;
-  apt) apt_install poppler-utils ;;
-  dnf) dnf_install poppler-utils ;;
-  pacman) as_root pacman -S --noconfirm poppler ;;
-  zypper) as_root zypper --non-interactive install poppler-tools ;;
-  apk) as_root apk add --no-cache poppler-utils ;;
-  *)
-    if [[ $OS == "windows" ]]; then
-      install_windows
-    else
-      die "Install poppler-utils (pdftotext, pdfinfo, pdffonts) with your package manager: https://poppler.freedesktop.org"
-    fi
-    ;;
-esac
+# Any user but root, and a machine with no package manager, gets a per-user install.
+install_user() {
+  user_install poppler poppler -- pdftotext pdfinfo pdffonts pdftoppm pdfimages
+}
+
+if [[ $OS == "windows" ]]; then
+  install_windows
+elif [[ $OS == "macos" ]]; then
+  if pkg_check brew; then
+    brew install poppler
+  else
+    install_user
+  fi
+elif ! is_root; then
+  install_user
+else
+  case "$PKG_MANAGER" in
+    apt) as_root apt-get install -y poppler-utils ;;
+    dnf) as_root dnf install -y poppler-utils ;;
+    pacman) as_root pacman -S --noconfirm poppler ;;
+    zypper) as_root zypper --non-interactive install poppler-tools ;;
+    apk) as_root apk add --no-cache poppler-utils ;;
+    *) install_user ;;
+  esac
+fi
 
 if ! pkg_check pdftotext; then
   die "poppler installed but pdftotext is not in PATH"

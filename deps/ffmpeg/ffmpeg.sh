@@ -23,11 +23,19 @@ if pkg_check ffmpeg && has_text_filters ffmpeg; then
   exit 0
 fi
 
+# The conda-forge build has libass and freetype and installs with no root.
+install_user() {
+  user_install ffmpeg ffmpeg -- ffmpeg ffprobe
+  has_text_filters ffmpeg || warn "This ffmpeg lacks libass/freetype: caption burning (ass, subtitles) and drawtext will fail."
+}
+
 FULL=""
 case "$OS" in
   macos)
     if ! pkg_check brew; then
-      die "brew not found. Install Homebrew first: https://brew.sh"
+      install_user
+      info "ffmpeg installed successfully."
+      exit 0
     fi
     FULL="$(brew --prefix)/opt/ffmpeg-full/bin/ffmpeg"
     if ! { [[ -x $FULL ]] && has_text_filters "$FULL"; }; then
@@ -49,6 +57,11 @@ case "$OS" in
 
   linux)
     info "Installing ffmpeg..."
+    if ! is_root; then
+      install_user
+      info "ffmpeg installed successfully."
+      exit 0
+    fi
     case "$PKG_MANAGER" in
       apt)
         as_root apt-get update
@@ -68,7 +81,7 @@ case "$OS" in
         as_root apk add ffmpeg
         ;;
       *)
-        die "No supported package manager. Install ffmpeg manually: https://ffmpeg.org/download.html"
+        install_user
         ;;
     esac
     ;;

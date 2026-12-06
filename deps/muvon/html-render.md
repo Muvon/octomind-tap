@@ -12,6 +12,7 @@ html-render — the tap's HTML-to-image renderer. It opens an HTML file or URL i
 | `html-render shot logo.html -o out --size 512x512 --transparent` | PNG with a transparent background |
 | `html-render shot https://example.com -o out --size 1280x800 --style '#cookie{display:none} .email{filter:blur(8px)}'` | Inject CSS before the checks and the screenshot, to hide a banner or blur personal data on a captured page |
 | `html-render shot ad.html -o out --size 1080x1080 --no-check` | Skip the layout checks |
+| `html-render browser` | Print the path of the Chromium it uses, for another tool that needs a browser |
 | `html-render --help` | Every option |
 
 ## Common Usage

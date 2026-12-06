@@ -271,6 +271,9 @@ def find_browser():
         p = shutil.which(name)
         if p:
             cands.append(p)
+    # The Chromium dep writes this launcher on a Linux machine that lacks Chromium's shared libraries.
+    playwright_dir = os.environ.get("OCTOMIND_PLAYWRIGHT_DIR") or Path.home() / ".local/share/octomind/playwright"
+    cands.append(str(Path(playwright_dir) / "chromium"))
     caches = [
         (Path.home() / ".cache/puppeteer", ("chrome-headless-shell/*/*/chrome-headless-shell", "chrome/*/*/chrome")),
         (Path.home() / ".cache/ms-playwright", ("chromium-*/chrome-*/chrome",)),
@@ -395,7 +398,7 @@ def cmd_render(args):
     if not browser:
         die(
             "no Chrome, Edge, Chromium, or Firefox found for PDF/PNG export; install one, "
-            "or set CHROME_PATH (`npx playwright@1.64.1 install chromium`)"
+            "or set CHROME_PATH"
         )
     out_dir = Path(args.out_dir).resolve() if args.out_dir else deck.parent
     out_dir.mkdir(parents=True, exist_ok=True)

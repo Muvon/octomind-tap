@@ -27,19 +27,38 @@ have_chromium() {
   " 2>/dev/null
 }
 
-# Root or passwordless sudo: Playwright may also install Chromium's system libraries (Linux).
-can_install_system_deps() {
+# Chromium loads shared libraries (NSS, ATK, X11 and others) that a Linux server or
+# container image often lacks, and such a machine has no fonts either. Root on apt
+# gets both from Playwright. Any other user gets the libraries from conda-forge and
+# the fonts from muvon/office-fonts, with a launcher that starts Chromium with them.
+CHROMIUM_LIBS_ROOT="$USER_PKG_ROOT/chromium-libs"
+CHROMIUM_LIBS=(nss nspr atk-1.0 at-spi2-atk at-spi2-core cairo libcups dbus libexpat libgbm glib pango alsa-lib
+  libxkbcommon xorg-libx11 xorg-libxcomposite xorg-libxdamage xorg-libxext xorg-libxfixes xorg-libxrandr libxcb
+  fontconfig)
+LAUNCHER="${PREFIX}/chromium"
+
+chromium_path() {
+  node -p "require('${PREFIX}/node_modules/playwright').chromium.executablePath()" 2>/dev/null
+}
+
+missing_libraries() {
+  local report
   [[ $OS == "linux" ]] || return 1
-  [[ "$(id -u)" -eq 0 ]] && return 0
-  pkg_check sudo && sudo -n true 2>/dev/null
+  report="$(LD_LIBRARY_PATH="$CHROMIUM_LIBS_ROOT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ldd "$(chromium_path)" 2>/dev/null || true)"
+  [[ $report == *"not found"* ]]
+}
+
+# The launcher names one Chromium build, so a new build needs a new launcher.
+launcher_current() {
+  [[ ! -d $CHROMIUM_LIBS_ROOT ]] || grep -qF "\"$(chromium_path)\"" "$LAUNCHER" 2>/dev/null
 }
 
 if ! pkg_check node || ! pkg_check npm; then
   install_dep nodejs/node
 fi
 
-# Fast path — pinned package and its Chromium are present
-if [[ "$(installed_version)" == "$PLAYWRIGHT_VERSION" ]] && have_chromium; then
+# Fast path — pinned package, its Chromium and the libraries it loads are present
+if [[ "$(installed_version)" == "$PLAYWRIGHT_VERSION" ]] && have_chromium && ! missing_libraries && launcher_current; then
   exit 0
 fi
 
@@ -52,18 +71,37 @@ fi
 
 if ! have_chromium; then
   info "Installing Playwright's Chromium..."
-  if can_install_system_deps; then
-    node "$PLAYWRIGHT_CLI" install --with-deps chromium >/dev/null ||
-      die "Chromium install failed"
-  else
-    node "$PLAYWRIGHT_CLI" install chromium >/dev/null ||
-      die "Chromium install failed"
-    if [[ $OS == "linux" ]]; then
-      warn "If rendering fails on missing libraries, run: sudo node $PLAYWRIGHT_CLI install-deps chromium"
-    fi
-  fi
+  node "$PLAYWRIGHT_CLI" install chromium >/dev/null ||
+    die "Chromium install failed"
 fi
 
 have_chromium || die "Chromium is still missing after install"
+
+if missing_libraries; then
+  # Playwright installs the system packages itself, on apt only.
+  if is_root && [[ $PKG_MANAGER == "apt" ]]; then
+    node "$PLAYWRIGHT_CLI" install-deps chromium >/dev/null ||
+      warn "Playwright could not install Chromium's system libraries"
+  fi
+  if missing_libraries; then
+    user_packages chromium-libs "${CHROMIUM_LIBS[@]}"
+    # Chromium's default sans, serif and monospace are Arial, Times New Roman and
+    # Courier New; it accepts only fonts with the same metrics in their place.
+    install_dep muvon/office-fonts
+  fi
+fi
+
+if [[ -d $CHROMIUM_LIBS_ROOT ]]; then
+  {
+    printf '#!/bin/sh\n'
+    printf '[ -e /etc/fonts/fonts.conf ] || export FONTCONFIG_PATH="%s"\n' "$CHROMIUM_LIBS_ROOT/etc/fonts"
+    printf 'LD_LIBRARY_PATH="%s${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" exec "%s" "$@"\n' "$CHROMIUM_LIBS_ROOT/lib" "$(chromium_path)"
+  } >"$LAUNCHER"
+  chmod 755 "$LAUNCHER"
+fi
+
+if missing_libraries; then
+  warn "Chromium still misses shared libraries; list them with: ldd $(chromium_path)"
+fi
 
 info "playwright@${PLAYWRIGHT_VERSION} with Chromium installed in ${PREFIX}"

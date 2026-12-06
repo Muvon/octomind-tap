@@ -258,7 +258,8 @@ Every dep script must:
 1. Source `deps/lib/platform.sh` — all helpers and variables come from here, never re-implement
 2. Exit 0 immediately if already installed (`pkg_check <command>`)
 3. Install on every supported platform: macOS (brew, official-installer fallback) + Linux (apt/dnf/pacman/zypper/apk + universal curl/wget fallback)
-4. Verify the tool is in PATH after install; add `~/.local/bin` or `~/.cargo/bin` if needed
+4. Never use sudo where a per-user install exists, and never wait for a password: the system package manager is for root (`is_root`), every other user gets a per-user install (the tool's own installer, or `user_install`)
+5. Verify the tool is in PATH after install; add `~/.local/bin` or `~/.cargo/bin` if needed
 
 **Required header comments** (parsed by tooling):
 
@@ -293,6 +294,12 @@ if pkg_check "<command>"; then exit 0; fi
 | `pkg_check <cmd>` | 0 if command exists — fast-path exit and post-install verify |
 | `pkg_install <pkg>` | Install via detected package manager (same name on all PMs) |
 | `brew_install` / `apt_install` / `dnf_install` | Platform-scoped, no-op elsewhere |
+| `is_root` | 0 when running as root: only then is the system package manager used |
+| `can_root` / `as_root <cmd...>` | For a tool with no per-user install (Docker): root or passwordless sudo; `as_root` dies instead of prompting |
+| `user_install <name> <package>... -- <command>...` | No-root install: conda-forge packages into `~/.local/share/octomind/pkgs/<name>`, the commands linked into `~/.local/bin` |
+| `user_packages <name> <package>...` | The same without commands, for shared libraries |
+| `ensure_python3` | python3 from the system package for root, else a per-user install |
+| `sha256_of <file>` | SHA-256 of a download, for checking it against a pinned value |
 | `install_dep <org/tool>` | Run another dep script as prerequisite; sources PATH env after |
 | `info` / `warn` / `die` | stderr messaging; `die` exits 1 |
 
@@ -388,7 +395,7 @@ octomind workflow <name> --dry-run    # touched workflow
 
 **Capability done** — lints pass; `default.toml` symlink resolves; pins present; `mcp-versions.sh test` speaks MCP.
 
-**Dep done** — `lint-deps.sh` passes (headers, `# type:`, companion `.md`, platform coverage); `bash deps/<org>/<tool>.sh` exits 0 on an already-installed machine and installs on a clean one.
+**Dep done** — `lint-deps.sh` passes (headers, `# type:`, companion `.md`, platform coverage, no direct `sudo` call: `SUDO_CALL`); `bash deps/<org>/<tool>.sh` exits 0 on an already-installed machine and installs on a clean one.
 
 **Full-repo done** — all six lint scripts + `pre-commit run --all-files` exit 0.
 
@@ -410,6 +417,7 @@ octomind workflow <name> --dry-run    # touched workflow
 - Set `name = "..."` inside `[[roles]]` — injected at runtime from the tag
 - Add a `server_ref` without a matching `[[mcp.servers]]` block in the capability file
 - Launch an npx/uvx server without an exact version pin
+- Call `sudo` in a dep script or let one wait for a password — a user who is not root gets a per-user install; `as_root` is only for a tool that has none
 - Add `orchestration` to an agent that neither starts copies of itself nor hands tasks to other agents, or `runtime` to any agent but `octomind` — `runtime` is high-trust only
 - Create a capability directory without adding it to both the `link` calls and the `DECLARED` array in `setup-symlinks.sh`
 - Put a manifest or any other file directly under `agents/`, add files other than `default.toml` and `skills/` to an agent directory, add a variant file to this tap, or put a skill anywhere but `agents/<agent>/skills/<skill>/`

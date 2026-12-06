@@ -14,6 +14,9 @@ const PLAYWRIGHT_DIR =
   process.env.OCTOMIND_PLAYWRIGHT_DIR ||
   path.join(os.homedir(), '.local', 'share', 'octomind', 'playwright');
 const DEP_NAME = 'microsoft/playwright-chromium';
+// The dep writes this launcher on a Linux machine that lacks Chromium's shared
+// libraries: it starts Chromium with the copies installed for the user.
+const CHROMIUM_LAUNCHER = path.join(PLAYWRIGHT_DIR, 'chromium');
 
 const DEFAULT_SCALE = 2;
 const DEFAULT_JPEG_QUALITY = 90;
@@ -56,6 +59,8 @@ const HELP = `html-render - render HTML to PNG or JPEG at several sizes, with la
 
 Usage:
   html-render shot <input> -o <dir> --size WxH [--size WxH ...] [options]
+  html-render browser    Print the path of the Chromium this tool uses, for
+                         another tool that needs a browser.
 
 <input> is a local .html file or an http(s) URL.
 
@@ -124,6 +129,11 @@ function parseArgs(argv) {
     process.exit(0);
   }
   const command = args.shift();
+  if (command === 'browser') {
+    const launcher = fs.existsSync(CHROMIUM_LAUNCHER) ? CHROMIUM_LAUNCHER : loadPlaywright().chromium.executablePath();
+    process.stdout.write(`${launcher}\n`);
+    process.exit(0);
+  }
   if (command !== 'shot') usage(`unknown command "${command}"`);
 
   const valueOf = (flag) => {
@@ -591,7 +601,7 @@ async function main() {
   const { chromium } = loadPlaywright();
   fs.mkdirSync(opts.output, { recursive: true });
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(fs.existsSync(CHROMIUM_LAUNCHER) ? { executablePath: CHROMIUM_LAUNCHER } : {});
   let errors = 0;
   try {
     for (const size of opts.sizes) errors += await renderSize(browser, opts, source, size, stem);

@@ -3,7 +3,7 @@ name: data-pdf-extraction
 title: "PDF Table Extraction: Digital and Scanned to CSV"
 description: "Extract tables and text from PDF files, digital or scanned, into CSV that matches the totals printed in the document. Use when PDF data must become rows."
 license: Apache-2.0
-compatibility: "Requires: python3 and uv. Optional: poppler (pdftotext, pdffonts, pdfimages, pdftoppm), tesseract, Java 8+ for tabula. macOS/Linux."
+compatibility: "Requires: python3 and uv; every step can run on Python packages that uv fetches. Used when installed: poppler (pdftotext, pdffonts, pdfimages, pdftoppm), tesseract, Java 8+ for tabula. macOS/Linux."
 rules:
   - match((?i)\b(extract|pull|scrape|parse|lift|grab|convert|turn|get|read)\b.{0,50}\b(tables?|rows|line\s+items|transactions|figures|numbers|data|text|columns)\b.{0,40}\b(from|out\s+of|in|of)\s+(this\s+|the\s+|my\s+|our\s+|these\s+|those\s+|a\s+|an\s+)?(\w+\s+){0,3}(pdfs?|scans?|scanned)\b)
   - match((?i)\bpdfs?\s+(tables?|to\s+(csv|excel|xlsx|spreadsheet|dataframe|pandas|rows))\b|\b(tables?|statements?|invoices?|reports?)\b.{0,40}\bpdf\b.{0,40}\b(into|to|as)\s+(a\s+)?(csv|excel|spreadsheet|dataframe|pandas)\b)
@@ -45,6 +45,22 @@ pdftotext -layout -f N -l N file.pdf - | head -40
 | No fonts, one page-sized image per page, `pdftotext` prints almost nothing | Scan | OCR path |
 | Fonts and a page-sized image | A scan that already has a recognition layer, or a digital page with a background image | Treat the layer as untrusted: compare it with the rendered page before using it |
 | Text prints garbled | Broken font mapping | OCR path on a rendered page |
+
+Without poppler, pdfplumber gives the same facts and renders the page, run as `uv run --with pdfplumber python classify.py file.pdf`:
+
+```python
+import sys
+import pdfplumber
+
+with pdfplumber.open(sys.argv[1]) as pdf:
+    for number, page in enumerate(pdf.pages, 1):
+        fonts = sorted({char["fontname"] for char in page.chars})
+        wide = [i for i in page.images if i["x1"] - i["x0"] > 0.9 * page.width]
+        print(number, len(page.chars), "chars", fonts[:3], len(wide), "page-wide images")
+        page.to_image(resolution=300).save(f"page{number}.png", quantize=False)
+```
+
+No characters and one page-wide image is a scan. `quantize=False` keeps the full-colour image; recognition can return nothing from the default palette image.
 
 A scan that has been through recognition lists a font and keeps its page-sized image, hence the third row. pypdf's documentation warns that errors accumulate in such text layers and that pypdf cannot detect them.
 
@@ -91,6 +107,7 @@ Keep the cell text as printed in a raw CSV and derive the numeric CSV from it wi
 1. Render at 300 ppi: `pdftoppm -r 300 -png -gray -singlefile -f N -l N file.pdf page` writes `page.png` (poppler's default is 150; without `-singlefile` the page number is added to the name and padded for long documents). Tesseract works best at 300 dpi or more, and may read the dark borders around scanned pages as characters.
 2. Crop away scanner borders. Tesseract's guide says it has a problem recognizing data from tables without custom segmentation, so crop a ruled table to its cells or columns before recognizing it.
 3. Recognize with word confidences: `tesseract page.png out --psm 6 tsv`. Mode 6 assumes one uniform block; the `conf` column is per word and `-1` marks rows that are not words. Add `-l` for the document's language only when that language pack is installed.
+   Without Tesseract, RapidOCR runs from Python packages alone: `uv run --with rapidocr --with onnxruntime python ocr.py page.png`, where `RapidOCR()(path)` returns `boxes`, `txts` and `scores`. Each box is one text fragment with its corner positions and a score from 0 to 1, not a table row: group fragments into rows by vertical position and into columns by horizontal position.
 4. Review every numeric word under a confidence threshold you state in the log. A wrong digit or a lost decimal point (`8.5` read as `85`) can carry high confidence, so the totals check below still applies to every table.
 5. For a searchable PDF, `uv run --with ocrmypdf ocrmypdf --force-ocr --sidecar text.txt in.pdf out.pdf` (OCRmyPDF: MPL-2.0, Python 3.11 or later, needs Tesseract). `--force-ocr` rasterizes every page, so use `--skip-text` when some pages already have text. Add `--output-type pdf` to avoid the default PDF/A-2b output. Then `pdftotext -layout out.pdf -` gives aligned text to split.
 
@@ -142,6 +159,7 @@ Scope limits: analysis of the extracted data, charts, spreadsheet formulas, data
 - tabula-java: https://github.com/tabulapdf/tabula-java ; tabula-py: https://github.com/chezou/tabula-py
 - OCRmyPDF: https://ocrmypdf.readthedocs.io/en/latest/introduction.html , https://ocrmypdf.readthedocs.io/en/latest/cookbook.html
 - Package metadata (license, Python version): https://pypi.org/project/camelot-py/ , https://pypi.org/project/ocrmypdf/
+- RapidOCR: https://github.com/RapidAI/RapidOCR , https://pypi.org/project/rapidocr/
 - Tesseract: https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html , https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html
 - pypdf, extracting text: https://pypdf.readthedocs.io/en/stable/user/extract-text.html
 - Unicode CLDR, number patterns: https://unicode.org/reports/tr35/tr35-numbers.html

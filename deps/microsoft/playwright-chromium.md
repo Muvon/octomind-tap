@@ -1,6 +1,6 @@
 # microsoft/playwright-chromium
 
-Playwright's Node library, pinned to version 1.65.1, with the Chromium build that version needs. It is installed into a private folder, `~/.local/share/octomind/playwright` (or the folder named by `OCTOMIND_PLAYWRIGHT_DIR`), so it does not touch global npm packages or a project's `node_modules`. The `html-render` command loads Playwright from this folder. On Linux the installer also adds Chromium's system libraries when it runs as root or with passwordless sudo; otherwise it prints the command to run. Needs Node.js, which the installer adds through `nodejs/node` when missing.
+Playwright's Node library, pinned to version 1.65.1, with the Chromium build that version needs. It is installed into a private folder, `~/.local/share/octomind/playwright` (or the folder named by `OCTOMIND_PLAYWRIGHT_DIR`), so it does not touch global npm packages or a project's `node_modules`. The `html-render` command loads Playwright from this folder. Chromium loads shared libraries and fonts that a Linux server or container image often lacks. Root on an apt system gets them from Playwright. Any other user gets them with no sudo: the libraries from conda-forge under `~/.local/share/octomind/pkgs/chromium-libs`, the Liberation fonts through `muvon/office-fonts`, and a launcher, `~/.local/share/octomind/playwright/chromium`, that starts Chromium with both. `html-render` and `slide-deck` use the launcher when it exists. Needs Node.js, which the installer adds through `nodejs/node` when missing.
 
 ## Key Commands
 
