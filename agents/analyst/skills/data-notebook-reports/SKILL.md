@@ -67,7 +67,7 @@ uv run --with papermill --with ipykernel papermill report.ipynb report-2026-11.i
 ```
 
 - `-p` sets one value; numbers and booleans are typed from their look, and `-r` forces a string. `-f params.yaml` reads values from a file. `-k` names the kernel and overrides the kernel name in the notebook metadata.
-- Quarto uses the same tag and takes values on the command line: `quarto render report.ipynb -P month:2026-11`.
+- Quarto uses the same tag and takes values on the command line: `quarto render report.ipynb --execute -P month:2026-11`. Quarto does not run the cells of an .ipynb unless `--execute` is passed, and it applies the values to a notebook file through the papermill package: install it in the Python Quarto runs, then confirm the page shows the value you passed.
 
 ### Environment and seeds
 
@@ -140,4 +140,4 @@ Scope limits: the content of the analysis, chart design, the structure of a data
 - Rule et al., "Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks", PLOS Computational Biology, 2019: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007
 - nbconvert, "Using as a command line tool": https://nbconvert.readthedocs.io/en/latest/usage.html and "Removing cells": https://nbconvert.readthedocs.io/en/latest/removing_cells.html
 - Papermill, "Execute": https://papermill.readthedocs.io/en/latest/usage-execute.html
-- Quarto: https://quarto.org/docs/computations/parameters.html , https://quarto.org/docs/computations/execution-options.html , https://quarto.org/docs/output-formats/html-code.html , https://quarto.org/docs/projects/code-execution.html
+- Quarto: https://quarto.org/docs/computations/parameters.html , https://quarto.org/docs/computations/execution-options.html , https://quarto.org/docs/output-formats/html-code.html , https://quarto.org/docs/projects/code-execution.html , https://quarto.org/docs/tools/jupyter-lab.html

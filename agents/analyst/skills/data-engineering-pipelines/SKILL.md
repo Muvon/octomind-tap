@@ -7,7 +7,7 @@ compatibility: "Needs read access to schemas and sample data; a PostgreSQL tool 
 capabilities: database-postgres devdocs codesearch-semantic memory-read memory-write
 rules:
   - match((?i)\b(build|design|write|create|fix|debug|set\s+up|rework|implement)\s+(an?\s+|the\s+|my\s+|our\s+)?(\w+\s+){0,2}(pipeline|etl|elt|ingestion|data\s+warehouse|warehouse\s+model|incremental\s+load|load\s+job)\b)
-  - match((?i)\b(backfill|idempotent|incremental\s+loads?|dbt|sqlmesh|data\s+quality|data\s+freshness|freshness|slowly\s+changing|lineage|medallion|schema[\s-]drift|upsert|reruns?)\b)
+  - match((?i)\b(backfill|idempotent|incremental\s+loads?|dbt|sqlmesh|data\s+quality|data\s+freshness|freshness|slowly\s+changing|lineage|medallion|schema[\s-]drift|upsert)\b|\breruns?\b.{0,60}\b(pipelines?|etl|elt|dags?|ingestion|jobs?|duplicat\w+|safely)\b|\b(pipelines?|etl|elt|dags?|ingestion|jobs?|loads?|imports?)\b.{0,60}\breruns?\b)
   - match((?i)\b(staging|intermediate)\b.{0,80}\b(models?|layers?|transforms?)\b|\bdeclare\b.{0,20}\bgrain\b|\b(star\s+schema|marts?)\b)
   - match((?i)\b(dashboard|table|numbers|report)\b.{0,60}\b(stale|out\s+of\s+date|missing\s+rows|drift(ed)?|don'?t\s+match|look\s+wrong|zero|empty)\b)
   - match((?i)\bpostgres(ql)?\b.{0,100}\b(vacuum|bloat|partition\w*|workload|inserts?|rollup)\b)
