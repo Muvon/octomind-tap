@@ -1,28 +1,28 @@
 ---
 name: design-graphics-kit
 title: "Brand Kit and Logo: SVG and PNG Assets"
-description: "Make logos, social graphics, posters, and a simple brand kit as SVG and PNG files with a usage sheet (sizes, colours, clear space). Use for brand visuals."
+description: "Make logos, posters, flyers, banners and a simple brand kit as SVG and PNG files with a usage sheet (sizes, colours, clear space). Use for brand visuals."
 license: Apache-2.0
 compatibility: "Needs a shell with an SVG renderer (rsvg-convert, magick, or inkscape) for PNG export, an image generator for text-free pictures, and web access for platform size pages."
 capabilities: shell webfetch image-gen
 rules:
-  - match((?i)\b(make|design|create|draw|generate)\b.{0,25}\b(a\s+|my\s+|our\s+)?(logo|brand\s+kit|poster|flyer|social\s+(media\s+)?graphics?|banner|icon\s+set)\b)
+  - match((?i)\b(make|design|create|draw|generate)\b.{0,25}\b(a\s+|my\s+|our\s+)?(logo|brand\s+kit|poster|flyer|banner|icon\s+set)\b)
   - match((?i)\b(brand\s+kit|logo\s+(design|concepts?|variations?|versions?)|usage\s+sheet)\b)
   - match((?i)\b(svg|png)\b.{0,30}\b(logo|poster|banner|icon)\b)
   - semantic(design a simple brand kit with colours and fonts, 0.72)
   - semantic(make a logo for my project as SVG, 0.72)
-  - semantic(create social media graphics and a poster for my event, 0.72)
+  - semantic(design a poster and a flyer for my event, 0.72)
   - semantic(put together a brand kit with logo sizes and clear space, 0.72)
   - semantic(design a banner image in our brand colours, 0.72)
 ---
 
 ## Overview
 
-This skill delivers finished image files: logos, social graphics, posters and flyers, covers and banners, icon sets of a few glyphs, and a simple brand kit (colours, fonts, logo versions) that a small team can use without a designer in the room. A mark has to work at 16 px and on a poster, in one colour and on a dark background, before it is called done.
+This skill delivers finished image files: logos, posters and flyers, covers and banners, icon sets of a few glyphs, and a simple brand kit (colours, fonts, logo versions) that a small team can use without a designer in the room. A mark has to work at 16 px and on a poster, in one colour and on a dark background, before it is called done.
 
 The approach is a designer with a terminal: a short concept first, then vector files written by hand (SVG) for anything with shapes or type, and generated images only for text-free pictures. Never ask an image model to spell a word, and say plainly when a file is a draft for a human designer to refine.
 
-It does not cover brand strategy, naming, or voice; video thumbnails; interface design and UX review; presentation decks; trademark clearance; print production and press-ready files; or photography and retouching of real people.
+It does not cover brand strategy, naming, or voice; images and carousels for social posts; ad creatives; video thumbnails; interface design and UX review; presentation decks; trademark clearance; print production and press-ready files; or photography and retouching of real people.
 
 ## Mental model
 
@@ -70,7 +70,7 @@ Likeness and ownership:
 
 ## Output format
 
-Files go under `./design-out/<slug>/`: `concepts.md` (three directions and the pick), `logo/` (`logo.svg`, `logo-mono.svg`, `logo-reversed.svg`, PNG exports), `social/`, `poster/`, and `usage-sheet.md`.
+Files go under `./design-out/<slug>/`: `concepts.md` (three directions and the pick), `logo/` (`logo.svg`, `logo-mono.svg`, `logo-reversed.svg`, PNG exports), `poster/`, and `usage-sheet.md`.
 
 `usage-sheet.md` holds: logo versions and when to use each; the clear-space rule and minimum size; a palette table (name, HEX, RGB, use, contrast pair and ratio); fonts with licence; a sizes table per platform with source page and date; a do and don't list (stretch, recolour, busy backgrounds); and open items for a human designer.
 

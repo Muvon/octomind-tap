@@ -1,27 +1,25 @@
 ---
 name: html-graphics
-title: "HTML to Image: Social Graphics, Ads and Carousels"
-description: "Write social media graphics, ad creatives and carousels as HTML, then render PNG or JPEG at every platform size with layout checks. Use for posts and ads."
+title: "HTML to Image: Ad Creatives and Link Preview Cards"
+description: "Write ad creatives, Open Graph link-preview cards and framed screenshots as HTML, then render PNG or JPEG at every ad size with layout checks. Use for ads."
 license: Apache-2.0
 compatibility: "Requires: Node.js 18+ and Playwright's Chromium (the installer adds both) and the html-render command on PATH. Web access for platform size pages. macOS/Linux."
 capabilities: shell html-render
 rules:
-  - match((?i)\b(make|design|create|build|produce)\b.{0,30}\b(ad\s+creatives?|display\s+ads?|ad\s+images?|image\s+ads?)\b)
-  - match((?i)\b(make|design|create|build|export|render)\b.{0,30}\b(carousel|quote\s+card|stat\s+card|social\s+card|og\s+image|link[\s-]preview\s+image|open\s+graph\s+image)\b)
+  - match((?i)\b(make|design|create|build|produce)\b.{0,30}\b(ad\s+creatives?|display\s+ads?|ad\s+images?|image\s+ads?|carousel\s+ads?|ad\s+carousels?)\b)
+  - match((?i)\b(make|design|create|build|export|render)\b.{0,30}\b(social\s+card|og\s+image|link[\s-]preview\s+image|open\s+graph\s+image)\b)
   - match((?i)\b(render|export|screenshot)\b.{0,40}\bhtml\b.{0,40}\b(png|jpe?g|images?|sizes)\b)
   - match((?i)\b(frame|mock\s*up|put)\b.{0,30}\bscreenshots?\b.{0,40}\b(browser|frame|shadow|background)\b)
   - semantic(make an ad creative in every placement size, 0.72)
-  - semantic(design an instagram carousel I can post, 0.72)
   - semantic(render this html to png at stories and feed sizes, 0.72)
-  - semantic(turn this stat into a quote card for linkedin, 0.72)
   - semantic(make a link preview image for our blog post, 0.72)
 ---
 
 ## Overview
 
-This skill delivers finished marketing image files: ad creatives, carousel slides, social cards, quote and stat cards, framed product screenshots and link-preview images. Each one is written as an HTML page, rendered to PNG at every placement size in headless Chromium, and checked by the `html-render` command for clipped text, overlaps, missing fonts and low contrast. The deliverable is the PNG files plus the HTML source they came from.
+This skill delivers finished marketing image files: ad creatives, ad carousel slides, framed product screenshots and link-preview images. Each one is written as an HTML page, rendered to PNG at every placement size in headless Chromium, and checked by the `html-render` command for clipped text, overlaps, missing fonts and low contrast. The deliverable is the PNG files plus the HTML source they came from.
 
-It does not cover logos and brand kits, video thumbnails, or slide decks.
+It does not cover images and carousels for organic social posts, logos and brand kits, video thumbnails, or slide decks.
 
 ## Mental model
 

@@ -54,6 +54,9 @@ jobs:
       - name: Test writer routing and URL-free skill guidance
         run: python3 scripts/test-writer-skill-routing.py
 
+      - name: Test designer graphics skill routing
+        run: python3 scripts/test-social-visual-routing.py
+
       - name: Test website Open Graph checks and skill routing
         run: |
           python3 scripts/test-og-skill-routing.py
