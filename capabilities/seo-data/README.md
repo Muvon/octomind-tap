@@ -9,7 +9,7 @@ Users select one provider with `[capabilities] seo-data = "<provider>"` in their
 | Provider | Evidence | Required environment | Access |
 |---|---|---|---|
 | `public` (default) | Public pages and search discovery | None | Keyless; upstream search may rate-limit |
-| `dataforseo` | Keyword, SERP, competitor, backlink API data, and API-captured AI answers with citations | `DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` | API credentials, Node.js 22+, pay-per-use |
+| `dataforseo` | Keyword, SERP, competitor, backlink API data, and API-captured AI answers with citations | `DATAFORSEO_AUTH` | Hosted MCP, base64 Basic auth token from API Access, pay-per-use |
 | `ahrefs` | Ahrefs keywords, backlinks and actual Ahrefs DR | `AHREFS_MCP_TOKEN` | Hosted MCP, MCP-scoped key, eligible paid plan/units; check client eligibility |
 | `semrush` | Keyword, domain and backlink reports | `SEMRUSH_API_KEY` | Hosted MCP, eligible subscription and API units |
 | `seranking` | Keywords, SERPs, backlinks and domain data | `SERANKING_API_KEY` | Hosted MCP, SE Ranking/SE Visible API Dashboard key and entitlement |
@@ -28,6 +28,7 @@ Remote providers use native HTTP MCP with documented header authentication, not 
 - Ahrefs: `Authorization: Bearer <MCP token>` at `https://api.ahrefs.com/mcp/mcp`. Generate an MCP-scoped key in Ahrefs account settings; its external endpoint is for permitted AI clients, not custom API scripts/bridges. Confirm Octomind client eligibility with Ahrefs before use.
 - Semrush: `Authorization: Apikey <API key>` at `https://mcp.semrush.com/v2/mcp`.
 - SE Ranking: `X-Api-Key: <API key>` at `https://api.seranking.com/mcp`.
+- DataForSEO: `Authorization: Basic <token>` at `https://mcp.dataforseo.com/v3/mcp`. The token is the base64 of the API login and password, shown on the API Access page.
 - Serpstat (local npm server) reads `SERPSTAT_API_TOKEN`, not `SERPSTAT_API_KEY`.
 
 Secrets are injected through `env`/`headers`, never arguments. Offline resolution preserves placeholders; it does not authenticate. Hosted providers need no local dep scripts.

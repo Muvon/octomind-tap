@@ -76,6 +76,7 @@ class ProviderTests(unittest.TestCase):
             "ahrefs": ("https://api.ahrefs.com/mcp/mcp", "Authorization", "Bearer {{ENV:AHREFS_MCP_TOKEN}}"),
             "semrush": ("https://mcp.semrush.com/v2/mcp", "Authorization", "Apikey {{ENV:SEMRUSH_API_KEY}}"),
             "seranking": ("https://api.seranking.com/mcp", "X-Api-Key", "{{ENV:SERANKING_API_KEY}}"),
+            "dataforseo": ("https://mcp.dataforseo.com/v3/mcp", "Authorization", "Basic {{ENV:DATAFORSEO_AUTH}}"),
         }
         for provider, (url, key, value) in specs.items():
             with self.subTest(provider=provider):
