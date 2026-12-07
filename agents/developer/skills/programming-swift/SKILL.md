@@ -72,6 +72,7 @@ Use `InlineArray`, `Span` and the unique containers for a demonstrated storage o
 - Do not hide a failure behind `try?`, a sentinel or an empty collection.
 - A force unwrap or `try!` states a precondition the programmer regards as impossible; add a comment that says why. Do not use `fatalError` for a caller-handleable error.
 - Document a computed property's complexity unless O(1).
+- Read each API at its call site: argument labels carry the meaning, as in `remove(at:)` versus `remove(_:)`. Do not encode the label in the base name, as in `deleteTrack(at:)` beside `delete(track:)`.
 - In a library, write `internal import` (6.0+) for a dependency that is not part of the public API, so no public declaration exposes it by accident.
 - A library logs mainly at `debug` and `trace`, uses `warning` and `error` sparingly, and reports failures by throwing; the application decides what to log.
 
@@ -86,6 +87,9 @@ Reviewers report these in machine-written Swift; replace each.
 - An unfamiliar API is confirmed in the documentation or by compiling; invented APIs are a known failure.
 - Many types in one file become one primary type per file; large files lengthen builds.
 - A test that sleeps to wait for async work awaits the work or uses `confirmation()`.
+- A hand-written memberwise `init`, `Equatable`, `Hashable` or `Codable` conformance, or a `CodingKeys` enum whose cases match the property names, becomes the compiler-synthesized one; write it by hand only when it must behave differently.
+- A comment that restates the code is deleted; comment only what the code cannot say: a reason, an invariant or a constraint.
+- When editing existing code, change only what the task needs and keep the file's naming, layout and idiom; do not reformat, rename, document or modernize the rest.
 
 ## Packages and tests
 
@@ -145,5 +149,7 @@ actor Downloads {
 - Matt Massicotte: [Problematic Swift Concurrency Patterns](https://www.massicotte.org/problematic-patterns), [Non-Sendable types](https://www.massicotte.org/non-sendable)
 - Paul Hudson: [What to fix in AI-generated Swift code](https://www.hackingwithswift.com/articles/281/what-to-fix-in-ai-generated-swift-code), [Swift Concurrency Agent Skill](https://github.com/twostraws/Swift-Concurrency-Agent-Skill)
 - Swift Server Workgroup: [incubation process](https://www.swift.org/sswg/incubation-process.html), [log levels](https://www.swift.org/documentation/server/guides/libraries/log-levels.html)
+- swift-format [UseSynthesizedInitializer](https://github.com/swiftlang/swift-format/blob/main/Documentation/RuleDocumentation.md#usesynthesizedinitializer)
+- Google engineering practices: [comments](https://google.github.io/eng-practices/review/reviewer/looking-for.html#comments), [small changes](https://google.github.io/eng-practices/review/developer/small-cls.html)
 - [Migrating a test from XCTest](https://github.com/swiftlang/swift-testing/blob/main/Sources/Testing/Testing.docc/MigratingFromXCTest.md)
 - SwiftLint [unhandled_throwing_task](https://realm.github.io/SwiftLint/unhandled_throwing_task.html)

@@ -51,6 +51,7 @@ Traps: a primary-constructor parameter is a captured parameter that can be reass
 - An enum can hold unnamed numeric values: reject unknown external values. On C# 15, model a fixed set of cases with `union` or `closed` so the compiler checks exhaustiveness.
 - Use `DateTimeOffset` for timestamps in API types. Take `TimeProvider` instead of reading `DateTime.UtcNow`, so tests control time.
 - Pass `StringComparison.Ordinal` or `OrdinalIgnoreCase` when comparing identifiers, keys and paths; overloads without it can be culture-sensitive.
+- Follow the repository's `.editorconfig` for brace placement and namespace style (block or file-scoped); don't impose your own.
 - Return request and response records from HTTP endpoints, not EF entities, which leak navigation properties.
 - LINQ is deferred: materialize once instead of enumerating an `IEnumerable<T>` twice.
 
@@ -89,6 +90,7 @@ Traps: a primary-constructor parameter is a captured parameter that can be reass
 ## Failures
 
 - Catch where recovery or translation is meaningful and rethrow with `throw;`. Outside the `catch` block use `ExceptionDispatchInfo.Capture(e).Throw()`.
+- Log a failure once, with structured context, at the boundary that handles it (the endpoint or worker loop). Inner layers rethrow or translate without logging it again.
 - Don't catch `Exception` to return a default, and don't turn canceled, unauthorized or failed work into an empty success.
 - Retry only bounded, transient failures of operations that are safe to repeat.
 
@@ -110,6 +112,8 @@ Reviewers report these in generated .NET code. Do the opposite.
 - Obsolete APIs: `WebClient`, `BinaryFormatter`, `RNGCryptoServiceProvider`. Use `HttpClient`, System.Text.Json and `RandomNumberGenerator`.
 - Silencing trim, AOT or nullable warnings with `#pragma`, `NoWarn` or `!`. Fix the cause; for trimming, annotate with `DynamicallyAccessedMembers` or `RequiresUnreferencedCode`.
 - Skipping or commenting out a failing test.
+- Reformatting, renaming or modernizing lines the task does not need when changing existing code. Leave untouched lines exactly as written.
+- Comments that restate the next line. Write one only for what the code cannot say: a reason, a constraint, a trap.
 - Missing output encoding: in one study, 45% of generated C# samples failed security tests, and XSS defenses failed in 86% of relevant samples across four languages. Let Razor encode `@` values; never build HTML, script or SQL by concatenating untrusted input.
 
 ## Example
@@ -156,4 +160,4 @@ There is no `catch`: stopping cancels the wait, and any other exception reaches 
 - Contracts: [nullable reference types](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references), [records](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record), [string comparison](https://learn.microsoft.com/en-us/dotnet/standard/base-types/best-practices-strings), [exceptions](https://learn.microsoft.com/en-us/dotnet/standard/exceptions/best-practices-for-exceptions)
 - Services: [DI guidelines](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines), [options validation](https://learn.microsoft.com/en-us/dotnet/core/extensions/options), [HttpClient guidelines](https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines), [logging source generation](https://learn.microsoft.com/en-us/dotnet/core/extensions/logging/source-generation)
 - Data: [EF Core efficient querying](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying), [DbContext lifetime](https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/)
-- Coding agents: [dotnet/runtime agent instructions](https://github.com/dotnet/runtime/blob/main/.github/copilot-instructions.md), [dotnet/skills](https://github.com/dotnet/skills), [Veracode GenAI report](https://www.veracode.com/blog/genai-code-security-report/)
+- Coding agents: [dotnet/runtime agent instructions](https://github.com/dotnet/runtime/blob/main/.github/copilot-instructions.md), [dotnet/skills](https://github.com/dotnet/skills), [ASP.NET Core agent instructions](https://github.com/dotnet/aspnetcore/blob/main/.github/copilot-instructions.md), [EF Core agent instructions](https://github.com/dotnet/efcore/blob/main/.github/copilot-instructions.md), [Veracode GenAI report](https://www.veracode.com/blog/genai-code-security-report/)

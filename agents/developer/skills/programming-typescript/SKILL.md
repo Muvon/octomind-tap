@@ -48,17 +48,19 @@ Use a feature only when the project's minimum version has it.
 - When Node runs `.ts` files by type stripping, enable `erasableSyntaxOnly`, `verbatimModuleSyntax`, and `rewriteRelativeImportExtensions`, and import with the `.ts` extension. Stripping rejects `enum`, namespaces with runtime code, parameter properties, and `import =`. It ignores `tsconfig.json`, so `paths` fail. It does no type checking and refuses `.tsx` and files under `node_modules`.
 - `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` are not part of `strict`; `tsc --init` writes both since 5.9. Add them only when the task covers compiler settings.
 - Do not add `skipLibCheck` to hide an error: it hides conflicts between declaration files.
+- Keep `strict` enabled, and do not set any option in its family (`noImplicitAny`, `strictNullChecks`, `useUnknownInCatchVariables`) to `false`.
 
 ## Types
 
 - Accept `unknown` for untrusted values, and validate shape and domain before building an internal value. `JSON.parse` returns `any`; assign its result to `unknown`. Use the project's schema library for complex input, not for a three-field check.
 - Model state as a discriminated union, not as optional fields plus flags. End a `switch` over it with an assignment to `never`, so a new variant fails to compile. A `default` that returns or throws a generic value hides it; only a `default` that assigns to `never` is safe.
 - `as` is a downcast that silences an error, and `!` adds no runtime check. Narrow with a guard, or throw. Use `satisfies` to check an expression against a type and keep its inferred type; annotate when the wider type is the contract.
-- A type parameter relates two positions, so it appears at least twice, counting the return type. `parse<T>(text: string): T` is an assertion in disguise: return `unknown`. Infer the element, `<T>(items: T[])`, not the container, `<A extends unknown[]>(items: A)`.
+- A type parameter relates two positions, so it appears at least twice, counting the return type. `parse<T>(text: string): T` is an assertion in disguise: return `unknown`. Infer the element, `<T>(items: T[])`, not the container, `<A extends unknown[]>(items: A)`. Prefer a readable concrete type over generic machinery that only abbreviates one implementation.
 - Prefer one signature with a union or an optional parameter over overloads that differ in one position. Type a callback whose result is ignored as returning `void`, not `any`.
 - Compose object types with `interface ... extends`, not `&`: property conflicts are reported and the relation is cached. Use `type` for unions, tuples, and mapped types.
 - Annotate the return type of exported functions and let locals infer. Declaration output stays small, and `isolatedDeclarations` requires it. Give a long conditional type its own alias so the checker can cache it.
 - In new code, prefer a union of literals or an `as const` object with a derived union over an `enum`: it is plain JavaScript and survives type stripping. Leave existing enums alone.
+- Use `import type` for dependencies that are erased at run time. Keep a side-effect import (`import "./setup"`) when it is required.
 - Default with `??`, not `||`, so a valid `0`, `''` or `false` survives.
 - `{}` means any value except `null` and `undefined`, not an empty object.
 - Fix the type before reaching for a suppression. If one must stay, use `@ts-expect-error` with a description, not `@ts-ignore`.
@@ -79,6 +81,10 @@ Reviewers report these in machine-written TypeScript.
 - A whole function wrapped in `try`/`catch` that logs and returns a generic failure. Catch only what this code can handle; let the rest reach the layer that tells failures apart.
 - Compatibility shims, fallback parsing, and two-format branches for code that has no consumers yet. Write the one current format.
 - Runtime validation of a value whose type is already known. Validate once at the boundary and rely on the type inside.
+- Comments that restate the code: a line above the statement it describes, or a `@param` that repeats the name and type. Write a comment only for what the code cannot say, such as a reason, a constraint, or a unit.
+- An options object, type parameter, callback hook, or extra mode for a need nobody stated, and unrequested logging or retry logic. Build what the task names.
+- An edit that renames, reformats, or restructures code the task did not touch. Change only what the task needs and keep the file's existing style.
+- A hand-written job the platform already does. Deep-copy with `structuredClone`, not a JSON round trip or a field-by-field clone that rebuilds each `Map` and `Date`.
 - About 94% of the compilation errors in LLM-generated TypeScript are type errors, not syntax errors. Run the project's type check before reporting the work as done.
 
 ## Example
@@ -121,5 +127,5 @@ export function parseRole(value: unknown): Role {
 - [TypeScript performance wiki](https://github.com/microsoft/TypeScript/wiki/Performance), [design goals](https://github.com/microsoft/TypeScript/wiki/TypeScript-Design-Goals), [FAQ](https://github.com/microsoft/TypeScript/wiki/FAQ)
 - Handbook: [generic function guidelines](https://www.typescriptlang.org/docs/handbook/2/functions.html), [exhaustiveness checking](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), [objects vs enums](https://www.typescriptlang.org/docs/handbook/enums.html), [declaration do's and don'ts](https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html)
 - typescript-eslint: [supported versions](https://typescript-eslint.io/users/dependency-versions/), [no-floating-promises](https://typescript-eslint.io/rules/no-floating-promises/), [no-unnecessary-type-parameters](https://typescript-eslint.io/rules/no-unnecessary-type-parameters/), [switch-exhaustiveness-check](https://typescript-eslint.io/rules/switch-exhaustiveness-check/), [return-await](https://typescript-eslint.io/rules/return-await/), [only-throw-error](https://typescript-eslint.io/rules/only-throw-error/), [ban-ts-comment](https://typescript-eslint.io/rules/ban-ts-comment/)
-- [Google TypeScript style guide](https://google.github.io/styleguide/tsguide.html), [Effective TypeScript: iterating over objects](https://effectivetypescript.com/2020/05/26/iterate-objects/), [Total TypeScript: TSConfig cheat sheet](https://www.totaltypescript.com/tsconfig-cheat-sheet), [Ultracite: type escape hatches](https://www.ultracite.ai/research/type-escape-hatches)
+- [Google TypeScript style guide](https://google.github.io/styleguide/tsguide.html), [unicorn prefer-structured-clone](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-structured-clone.md), [Claude prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Effective TypeScript: iterating over objects](https://effectivetypescript.com/2020/05/26/iterate-objects/), [Total TypeScript: TSConfig cheat sheet](https://www.totaltypescript.com/tsconfig-cheat-sheet), [Ultracite: type escape hatches](https://www.ultracite.ai/research/type-escape-hatches)
 - Generated code: [Mining Type Constructs Using Patterns in AI-Generated Code](https://arxiv.org/html/2602.17955v2), [Type-Constrained Code Generation with Language Models](https://arxiv.org/pdf/2504.09246), [VS Code issue 269213](https://github.com/microsoft/vscode/issues/269213), [Mistakes Coding Agents Make Frequently](https://www.solberg.is/common-llm-mistakes), [Writing TypeScript with AI](https://sjer.red/blog/2025/writing-typescript-with-ai/)

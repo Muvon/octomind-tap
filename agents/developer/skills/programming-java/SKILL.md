@@ -43,6 +43,7 @@ Module imports and compact source files suit scripts and prototypes; Google Java
 
 ## Types and data
 
+- Use a record for a transparent value and an ordinary class for identity or a controlled lifecycle; do not turn an existing class into a record, or add a record beside it, when its `equals`, state or lifecycle would change.
 - Records are shallowly immutable. Copy a mutable component in the compact constructor. `List.copyOf` takes a snapshot and rejects a null list and null elements. `Collections.unmodifiableList` is a live view of the list it wraps.
 - Record equality compares each reference component with `Objects.equals`, so an array component compares by identity. Use a `List` component, or write `equals` and `hashCode`.
 - In a compact constructor assign to and read the parameter. Assigning the field is a compile error, and the accessor reads a field that is not set yet.
@@ -89,6 +90,7 @@ Studies of machine-written Java (Sonar, Veracode, ChatGPT) report these habits. 
 - Superseded: JNI by the Foreign Function and Memory API where the minimum version allows it.
 - Hard-coded passwords, unchecked file paths and unencoded output: read secrets from configuration, validate paths, encode output.
 - More code than the task needs, with high cognitive complexity and elaborate concurrency: write the shortest structure that meets the contract.
+- Comments that restate the code (`// trim whitespace` above `trim()`): comment only what the code cannot say, such as a reason, a constraint or a non-obvious consequence.
 - Style: one variable per declaration, no reassigned parameters, for-each where the index is unused, no public fields, interface types such as `List` in declarations.
 
 ## Tooling and tests
@@ -144,4 +146,4 @@ sealed interface Lookup {
 - Concurrency: [virtual threads](https://docs.oracle.com/en/java/javase/27/core/virtual-threads.html), [JEP 444](https://openjdk.org/jeps/444), [JEP 491](https://openjdk.org/jeps/491), [JEP 506](https://openjdk.org/jeps/506), [JEP 543](https://openjdk.org/jeps/543)
 - Retired APIs: [JEP 421](https://openjdk.org/jeps/421), [JEP 472](https://openjdk.org/jeps/472), [JEP 498](https://openjdk.org/jeps/498)
 - Checks: [Error Prone](https://errorprone.info/bugpatterns), [Google style](https://google.github.io/styleguide/javaguide.html), [JSpecify](https://jspecify.dev/docs/user-guide/), [Spring](https://docs.spring.io/spring-framework/reference/core/null-safety.html), [JUnit](https://docs.junit.org/current/release-notes/), [JMH](https://github.com/openjdk/jmh)
-- Generated code: [Sonar study](https://arxiv.org/html/2508.14727), [Sonar summary](https://www.sonarsource.com/blog/the-coding-personalities-of-leading-llms/), [ChatGPT study](https://arxiv.org/pdf/2307.12596), [Veracode](https://www.veracode.com/blog/genai-code-security-report/)
+- Generated code: [Sonar study](https://arxiv.org/html/2508.14727), [Sonar summary](https://www.sonarsource.com/blog/the-coding-personalities-of-leading-llms/), [ChatGPT study](https://arxiv.org/pdf/2307.12596), [Veracode](https://www.veracode.com/blog/genai-code-security-report/), [Google code review: comments](https://google.github.io/eng-practices/review/reviewer/looking-for.html)

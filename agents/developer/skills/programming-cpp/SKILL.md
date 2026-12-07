@@ -47,7 +47,7 @@ Use a row only when the selected standard and every supported compiler and libra
 - For an optional input, take `const T*` or add an overload. `const std::optional<T>&` copies a `T` argument into a temporary.
 - Loop over a map with `const auto&` or structured bindings. `const std::pair<K, V>&` copies every element, because the element type is `std::pair<const K, V>`.
 - Prefer `push_back` to `emplace_back` when both accept the argument. `emplace_back` also calls explicit constructors, so a wrong argument can compile.
-- A moved-from standard object is valid but unspecified; check an operation's preconditions before reuse.
+- A moved-from standard object is valid but unspecified; check an operation's preconditions before reuse. A custom type defines its own valid moved-from state and documents it; don't leave it to a bare `= default` move.
 - A base deleted through a base pointer needs a public virtual destructor; otherwise make it protected and nonvirtual.
 - Don't define namespace-scope objects with nontrivial destructors, and review any with dynamic initialization (initialization order). Use `constexpr` or `constinit` data, or a function-local static: its initialization is thread-safe, so don't hand-write double-checked locking.
 
@@ -84,6 +84,8 @@ Studies of machine-generated C and C++ report these faults; check a draft for ea
 
 - Compile failures come mostly from missing includes, wrong types, and misread APIs. Confirm an unfamiliar signature in the project's headers or vendor documentation, not from memory.
 - Legacy facilities appear, for example `rand` and `srand` instead of `<random>`.
+- Comments restate the code. Comment only a reason or a constraint the code cannot show.
+- A fix rewrites unrelated code. Change only the lines the fix needs; report other problems in words and leave unrelated code, names, and formatting as they are.
 - Among the most critical weaknesses reported in generated C++ are unchecked return values, buffer copies without a size check, out-of-bounds writes, integer overflow, and memory that is never released. Check every status result, bound every copy by the destination size, and let an owning type release memory.
 - In one benchmark, generated C++ was about twice as likely as human code to trigger a sanitizer-confirmed runtime violation after controlling for code length and test pass-rate: a passing test run is not evidence of memory safety.
 
@@ -122,7 +124,7 @@ C++23: parse the whole input and return the failure, not a default.
 - GCC: [releases](https://gcc.gnu.org/releases.html), [GCC 16 changes](https://gcc.gnu.org/gcc-16/changes.html), [C++ support](https://gcc.gnu.org/projects/cxx-status.html), [libstdc++ status](https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html), [libstdc++ macros](https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_macros.html), [instrumentation options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html).
 - Clang and libc++: [Clang 23 release notes](https://releases.llvm.org/23.1.0/tools/clang/docs/ReleaseNotes.html), [Clang 22 release notes](https://releases.llvm.org/22.1.0/tools/clang/docs/ReleaseNotes.html), [C++ support](https://clang.llvm.org/cxx_status.html), [libc++ 23 release notes](https://releases.llvm.org/23.1.0/projects/libcxx/docs/ReleaseNotes.html), [libc++ hardening](https://libcxx.llvm.org/Hardening.html), [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), [clang-tidy checks](https://clang.llvm.org/extra/clang-tidy/checks/list.html).
 - [MSVC release notes](https://learn.microsoft.com/en-us/cpp/overview/what-s-new-for-msvc?view=msvc-180), [CMake C++ modules](https://cmake.org/cmake/help/latest/manual/cmake-cxxmodules.7.html), [CMake target model](https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html).
-- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), [comments rule](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#rl-comments), [LLVM incremental development](https://llvm.org/docs/DeveloperPolicy.html#incremental-development).
 - Abseil tips: [string_view](https://abseil.io/tips/1), [emplace](https://abseil.io/tips/112), [optional](https://abseil.io/tips/163), [dangling](https://abseil.io/tips/180), [reader locks](https://abseil.io/tips/197).
 - [Google C++ style guide](https://google.github.io/styleguide/cppguide.html), [Chromium C++ feature list](https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++-features.md), [LLVM coding standards](https://llvm.org/docs/CodingStandards.html), [const data members](https://quuxplusone.github.io/blog/2022/01/23/dont-const-all-the-things/).
 - Library contracts: [expected access](https://en.cppreference.com/w/cpp/utility/expected/operator*), [from_chars](https://en.cppreference.com/w/cpp/utility/from_chars), [stoi](https://en.cppreference.com/w/cpp/string/basic_string/stol), [moved-from library objects](https://eel.is/c++draft/lib.types.movedfrom), [jthread](https://eel.is/c++draft/thread.jthread.class).

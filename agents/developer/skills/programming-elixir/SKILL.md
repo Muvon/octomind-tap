@@ -60,6 +60,8 @@ Use a feature only when the project's minimum version has it. "Warns" means a de
 - A supervisor allows 3 restarts in 5 seconds by default (`:max_restarts`, `:max_seconds`), then exits with `:shutdown`. `Registry` needs a `name:` in its child spec; give a `DynamicSupervisor` one when other processes address it by name.
 - `Task.async/1` links the task to the caller, and the task must be awaited. Inside a GenServer use `Task.Supervisor.async_nolink/3` and handle both the reply and the `:DOWN` message.
 - `Task.async_stream/3` defaults to `max_concurrency: System.schedulers_online()`, `timeout: 5000`, `on_timeout: :exit` (the caller exits) and `ordered: true` (results are buffered). Set each one for the downstream system. Use `Task.Supervisor.async_stream_nolink` when a failing task must not stop the caller.
+- Start every long-running process under a supervisor; start processes created at runtime with `DynamicSupervisor.start_child/2`, not a bare `start_link` from a request handler.
+- Choose the supervisor strategy from the dependencies between children: `:one_for_one` only when children are independent, `:rest_for_one` when a child needs those started before it (a poller that uses a connection starts after it), `:one_for_all` when they cannot work apart.
 - Supervision is not durable storage. Work that must survive node loss goes through the project's job queue, with idempotent effects.
 
 ## Ecto, Phoenix and LiveView
@@ -87,6 +89,7 @@ Phoenix (in the `AGENTS.md` of new projects) and `usage_rules` ship these correc
 - Put one module in a file; nesting several can cause cyclic dependencies.
 - Add no dependency for date and time arithmetic; zone-aware work needs a time zone database.
 - Prepend with `[x | list]` instead of `list ++ [x]`.
+- Do not write a comment that restates the code (`# Remove duplicates` above `Enum.uniq/1`); comment only a reason the names and calls cannot show.
 
 ## Tests
 

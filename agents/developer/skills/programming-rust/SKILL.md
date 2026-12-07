@@ -107,7 +107,7 @@ Cancelling a future means dropping it: `select!` drops losing branches, `timeout
 
 - Remove unneeded `return`, `Box` around locals or `Vec`, redundant casts, and `unsafe` where safe code works.
 - When porting from C#, Java or C++, don't copy constructs one for one. After moving an item, leave no re-export at its old path.
-- Doc comments describe the code as it is, not how the change was designed.
+- Doc comments describe the code as it is, not how the change was designed. A comment says why, not what: write none that repeats the code next to it (for example, restating what `insert` returns beside `if seen.insert(x)`).
 - Confirm a crate exists before adding it.
 
 ## Example
@@ -146,4 +146,4 @@ async fn send_or_keep<T>(tx: &mpsc::Sender<T>, msg: T, limit: Duration) -> Resul
 - Async: [select!](https://docs.rs/tokio/latest/tokio/macro.select.html), [shared state](https://tokio.rs/tokio/tutorial/shared-state), [shutdown](https://tokio.rs/tokio/topics/shutdown), [spawn_blocking](https://docs.rs/tokio/latest/tokio/task/fn.spawn_blocking.html), [blocking](https://ryhl.io/blog/async-what-is-blocking/), [actors](https://ryhl.io/blog/actors-with-tokio/), [cancel safety](https://rfd.shared.oxide.computer/rfd/400), [futurelock](https://rfd.shared.oxide.computer/rfd/0609), [cancellation](https://sunshowers.io/posts/cancelling-async-rust/).
 - Unsafe and lints: [Rustonomicon](https://doc.rust-lang.org/nomicon/working-with-unsafe.html), [safety comments](https://std-dev-guide.rust-lang.org/policy/safety-comments.html), [Miri](https://github.com/rust-lang/miri), [Clippy groups](https://doc.rust-lang.org/clippy/lints.html), [lint attributes](https://doc.rust-lang.org/reference/attributes/diagnostics.html).
 - Testing and performance: [test organization](https://doc.rust-lang.org/book/ch11-03-test-organization.html), [integration tests](https://matklad.github.io/2021/02/27/delete-cargo-integration-tests.html), [how to test](https://matklad.github.io/2021/05/31/how-to-test.html), [nextest](https://nexte.st/), [Performance Book](https://nnethercote.github.io/perf-book/heap-allocations.html), [inline](https://matklad.github.io/2021/07/09/inline-in-rust.html).
-- Generated code: [RustEvo](https://arxiv.org/abs/2503.16922), [translation study](https://arxiv.org/html/2405.11514), [AI guidelines](https://microsoft.github.io/rust-guidelines/guidelines/ai/index.html), [crate hallucination](https://arxiv.org/abs/2606.08444).
+- Generated code: [RustEvo](https://arxiv.org/abs/2503.16922), [translation study](https://arxiv.org/html/2405.11514), [AI guidelines](https://microsoft.github.io/rust-guidelines/guidelines/ai/index.html), [rustc conventions](https://rustc-dev-guide.rust-lang.org/conventions.html), [crate hallucination](https://arxiv.org/abs/2606.08444).

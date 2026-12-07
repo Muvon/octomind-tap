@@ -85,6 +85,8 @@ Reviewers report these patterns in generated SwiftUI. In new code write the repl
 - Use `Button` instead of `onTapGesture` unless the tap location or count matters; give icon buttons text for VoiceOver: `Button("Add", systemImage: "plus", action: add)`.
 - Use Dynamic Type text styles instead of `.font(.system(size:))`, and `containerRelativeFrame` or `visualEffect` instead of `GeometryReader` with fixed frames.
 - Use `Text(value, format:)` instead of `String(format:)`; `Task.sleep(for:)` instead of `Task.sleep(nanoseconds:)`; do not patch an isolation error with `DispatchQueue.main.async`.
+- Filter text the person typed with `localizedStandardContains`, not `contains`, a lowercased comparison or `localizedCaseInsensitiveContains`.
+- Comment only what the code cannot say, such as a reason or a constraint. Do not add a comment that restates the line or view below it.
 - Generated code invents APIs: confirm unfamiliar symbols on their documentation page.
 
 ## Performance and tests
@@ -140,4 +142,4 @@ struct SearchScreen: View {
 - [Transaction.updates](https://developer.apple.com/documentation/storekit/transaction/updates), [PurchaseResult](https://developer.apple.com/documentation/storekit/product/purchaseresult), [long-running tasks](https://developer.apple.com/documentation/backgroundtasks/performing-long-running-tasks-on-ios-and-ipados)
 - [Required reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api), [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), HIG [accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [privacy](https://developer.apple.com/design/human-interface-guidelines/privacy)
 - Xcode 27 agent skills, exported: [swiftui-specialist](https://github.com/artemnovichkov/xcode-skills), [test-modernizer](https://github.com/ChoiysApple/Xcode-27-Skills)
-- Paul Hudson: [AI-generated Swift code](https://www.hackingwithswift.com/articles/281/what-to-fix-in-ai-generated-swift-code), [SwiftUI agent skill](https://github.com/twostraws/SwiftUI-Agent-Skill)
+- Paul Hudson: [AI-generated Swift code](https://www.hackingwithswift.com/articles/281/what-to-fix-in-ai-generated-swift-code), [SwiftUI agent skill](https://github.com/twostraws/SwiftUI-Agent-Skill), [Swift rules](https://raw.githubusercontent.com/twostraws/SwiftUI-Agent-Skill/main/swiftui-pro/references/swift.md); Kodeco [Swift style guide](https://raw.githubusercontent.com/kodecocodes/swift-style-guide/main/README.markdown)

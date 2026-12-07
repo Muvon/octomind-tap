@@ -66,7 +66,7 @@ Check each when moving from 15 or earlier.
 - Put `'use cache'` on the async component or function whose output is reusable, with `cacheTag` for targeted invalidation. Call `cacheLife` in every cached scope: without it the `default` profile applies (stale 5 minutes, revalidate 15 minutes, no expiry), and a short-lived cache nested in such a scope fails the prerender.
 - Request data (`cookies()`, `headers()`, `searchParams`) cannot be read in a cached scope or in a helper it calls. Read it outside and pass values in as arguments, which join the cache key. On a dynamically rendered route the error appears only when the route runs: `next build` passes and `next start` fails, so request the route.
 - Arguments and return values must be serializable: class instances, functions, symbols and `URL` objects are rejected. `children` and Server Actions pass through when the cached function does not read them. A thrown error reaches the caller without its class or custom properties: return `{ ok: false, code }` for expected failures. `React.cache` values from outside the scope are not visible inside it.
-- A component that reads request data must sit inside `<Suspense>`; outside one it is a build error. Awaiting the session at the top of a layout holds `{children}` behind it. `new Date()` and `Math.random()` fail the prerender; call `await connection()` first when the value must differ per request.
+- A component that reads request data must sit inside `<Suspense>`, with a fallback that fits the final layout (a skeleton, not a loading line); outside one it is a build error. Awaiting the session at the top of a layout holds `{children}` behind it. `new Date()` and `Math.random()` fail the prerender; call `await connection()` first when the value must differ per request.
 - `'use cache: private'` may read `cookies()` when a session helper cannot take values as arguments; its result stays in the browser. `'use cache: remote'` uses a shared durable handler at the cost of a network lookup; skip it when keys are mostly unique per request.
 - The default handler keeps entries in memory: serverless hosts usually lose them between requests, and every host on deploy. With a durable handler and a Turbopack build (16.5), a `'use cache: remote'` entry survives a deploy while the function's code, its imports, the Next.js version and the environment variables it reads are unchanged and it has not expired. Read variables by name: `process.env[key]` puts the build ID back in the key.
 - `generateStaticParams` must return at least one param; without the export the route renders on every request. Remove `dynamicParams` and `runtime` exports. A Route Handler's `GET` cannot carry the directive; call a cached helper from it.
@@ -77,6 +77,8 @@ Check each when moving from 15 or earlier.
 ## Server Functions, auth and data
 
 - Every export of a `'use server'` file is reachable by a direct POST, even when nothing imports it, so export no helpers there. Authenticate and authorize inside each function: a page-level check does not cover the page's actions, and a Proxy `matcher` that excludes a path also skips Server Function calls on it.
+- For a form that changes data, pass a Server Function to the form's `action` instead of adding a Route Handler and a client-side `fetch`.
+- Let an unexpected error in a Server Component throw to the nearest `error.tsx`; do not catch it in the page to render a fallback or substitute empty data.
 - Schema validation checks shape only. Accept an ID plus the change, re-read the row using the session, and check ownership. Return what the UI renders, not database records.
 - Keep data access in `server-only` modules that check authorization and return minimal objects. Only that layer imports database packages and reads `process.env`; `'use server'` functions delegate to it.
 - Do not gate access in a layout: layouts do not re-render on navigation, and returning `null` from one does not stop nested segments or Server Actions.
@@ -107,6 +109,9 @@ Next.js and Vercel report these for machine-written code.
 - Page code written without first reading the project's `next.config`, so a required flag is missing. Check each flag the code depends on; report a missing one instead of enabling it silently.
 - Running `next build` only to check compilation. While editing, read compile errors from the running dev server instead.
 - Refactors that undo instant navigations, such as a `cookies()` read added to a shared header. Keep `instant()` Playwright tests and rerun them.
+- Edits that rewrite more than the task needs. In an existing file, change only what the task needs and keep its formatting, naming and structure.
+- `next.config` options the task does not need. Write only the options required; do not restate defaults such as `reactStrictMode: true`.
+- Extra code nobody asked for. Write what the task asks and nothing more: no added fields, handlers, helpers, types, headers or error branches.
 
 ## Example
 
@@ -154,4 +159,4 @@ export async function removeItem(itemId: string) {
 - [Server Actions](https://nextjs.org/docs/app/guides/server-actions), [Data Security](https://nextjs.org/docs/app/guides/data-security), [Authentication](https://nextjs.org/docs/app/guides/authentication), [Authentication with Cache Components](https://nextjs.org/docs/app/guides/authentication-with-cache-components)
 - [proxy.js](https://nextjs.org/docs/app/api-reference/file-conventions/proxy), [after](https://nextjs.org/docs/app/api-reference/functions/after), [Self-Hosting](https://nextjs.org/docs/app/guides/self-hosting), [Production checklist](https://nextjs.org/docs/app/guides/production-checklist)
 - [AI Coding Agents](https://nextjs.org/docs/app/guides/ai-agents), [AGENTS.md agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), [16.3 AI improvements](https://nextjs.org/blog/next-16-3-ai-improvements), [v0 case study](https://nextjs.org/blog/making-v0-navigations-instant)
-- [Common App Router mistakes](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them)
+- [Common App Router mistakes](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them), [Error handling](https://nextjs.org/docs/app/getting-started/error-handling), [reactStrictMode](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactStrictMode), [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), [What to look for in a review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)

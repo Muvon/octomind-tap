@@ -37,6 +37,7 @@ Use an API only at or above the listed version.
 - To reset a subtree's state when its identity changes, pass a different `key`, not an effect.
 - Keep state next to the components that read it; lift it only to the closest shared owner. Before adding context, pass props, or pass JSX as `children`. Shareable navigation state belongs in the URL.
 - A new `value` reference on a context provider re-renders every consumer, even one that reads only part of it. Put data and setters in separate contexts; keep the value stable when the compiler is off.
+- Make props describe what the component does or shows, not which caller or internal branch uses it: a `variant="billing"` prop that switches branches inside the component is the caller leaking in.
 - Define components at module scope; one declared inside another is a new type each render, so React destroys its state and DOM.
 - Key list items by ids from the data; index keys fail when items are inserted, deleted or reordered; never generate keys during render.
 
@@ -62,6 +63,7 @@ Use an API only at or above the listed version.
 - An Action is a function React runs in a Transition: one passed to `startTransition`, `<form action>` or `useActionState`. A state update after `await` inside it needs another `startTransition`.
 - Call the `useOptimistic` setter inside an Action; elsewhere the value flashes and reverts. The optimistic value ends with the Action, so a failure restores the real value without rollback code.
 - `useActionState(reducerAction, initialState)` returns `[state, dispatchAction, isPending]`. Return expected failures as state; thrown errors reach the nearest error boundary.
+- For an ordinary form, leave the inputs uncontrolled and read the values from `FormData` on submit or in an Action; control an input only when React must drive its value, such as live formatting or dependent fields.
 - A function passed to `<form action>` resets uncontrolled fields when it succeeds. `useFormStatus` reports only a parent `<form>`: call it in a child of the form.
 - Error boundaries do not catch errors from event handlers or asynchronous callbacks, except those thrown in a `startTransition` Action.
 
@@ -85,6 +87,8 @@ Reported in generated React code:
 - `forwardRef` in new components, and ref callbacks without a cleanup function. With a React 19 minimum, take `ref` as a prop and return a cleanup function.
 - Refs that track state. Changing a ref does not re-render; keep what rendering depends on in state, and never read or write `ref.current` during render.
 - Business logic such as authentication inside components. Put it in a module outside React and connect it through a hook.
+- Comments that restate the code. Write a comment only for a reason the code cannot show.
+- Props, options and features the task did not ask for, such as a tooltip nobody requested. Add them when a second use needs them.
 
 ## Example
 
@@ -143,6 +147,7 @@ function RenameForm() {
 - API pages: [`use`](https://react.dev/reference/react/use), [`useEffectEvent`](https://react.dev/reference/react/useEffectEvent), [`useActionState`](https://react.dev/reference/react/useActionState), [`useOptimistic`](https://react.dev/reference/react/useOptimistic), [`useTransition`](https://react.dev/reference/react/useTransition), [`Activity`](https://react.dev/reference/react/Activity), [`ViewTransition`](https://react.dev/reference/react/ViewTransition), [`browser`](https://react.dev/reference/react-dom/browser)
 - [The Useless useCallback](https://tkdodo.eu/blog/the-useless-use-callback), [Why You Want React Query](https://tkdodo.eu/blog/why-you-want-react-query)
 - [Before You memo()](https://overreacted.io/before-you-memo/)
+- [Google TypeScript style guide](https://google.github.io/styleguide/tsguide.html), [AHA Programming](https://kentcdodds.com/blog/aha-programming)
 - [Application State Management with React](https://kentcdodds.com/blog/application-state-management-with-react)
 - [React rendering behavior](https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/)
 - [Cloudflare outage, 2025-09-12](https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/)

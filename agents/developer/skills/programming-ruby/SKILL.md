@@ -44,6 +44,7 @@ Use a feature only when the project's minimum Ruby is at least the listed versio
 
 - Rescue the specific class at the place that recovers or translates. A bare `rescue` catches `StandardError`. Never rescue `Exception`: it traps signals and `exit`. Prefer a standard-library class such as `ArgumentError` or `KeyError` over a new exception class.
 - Do not use `rescue nil`, the `rescue` modifier, an empty `rescue`, or a fallback empty collection that turns failed I/O or bad data into success. Do not `return` from `ensure`: the return replaces the exception.
+- When wrapping a failure in another exception, raise it from inside the `rescue` so the original stays as `cause`, or pass `cause:` explicitly when raising outside it; a message string alone discards the original class and backtrace.
 - Prefer the operation's own limits over `Timeout.timeout` for I/O; it cannot enforce a limit on code that rescues the exception or sits in an `ensure`. Use `open_timeout`, `read_timeout` and `write_timeout` on `Net::HTTP`, `Regexp.timeout` for patterns run on untrusted text.
 - Parse untrusted JSON with `JSON.parse`. `JSON.load` can build arbitrary objects through `create_additions`. `YAML.load` now calls `safe_load`: allow what a document needs with `permitted_classes:` or `aliases: true`, and do not switch to `unsafe_load`. Never pass untrusted data to `Marshal.load`, `Kernel#open` or `URI.open`.
 - To serialize custom types, use a `JSON::Coder` block (in Ruby 4.0's json); a `to_json` override changes the whole process.
@@ -71,6 +72,8 @@ Linters and reviews of machine-written Ruby report these habits.
 - Hoarding: commented-out code, `OldName = NewName` aliases and unused variables kept "for compatibility", a leftover `binding.pry`. Delete them.
 - Comments that restate the code, and emoji or typographic Unicode in code and log strings.
 - A new service object, concern, query layer or gem where the application already solves it another way. Match the neighboring code.
+- A hand-written loop with an accumulator where one method names the operation: use `tally`, `group_by`, `sum`, `max_by`, `partition` or `each_slice` first.
+- In an existing file, write new code in that file's style, and leave the lines the task does not touch unchanged.
 - Removing a callback, validation or authorization check because it looks redundant in the file being edited. Find what depends on it first.
 
 ## Rails persistence and jobs
@@ -127,7 +130,7 @@ end
 - [Keyword argument delegation](https://www.ruby-lang.org/en/news/2019/12/12/separation-of-positional-and-keyword-arguments-in-ruby-3-0/)
 - [Upgrading to RubyGems/Bundler 4](https://blog.rubygems.org/2025/12/03/upgrade-to-rubygems-bundler-4.html)
 - [Ruby Style Guide](https://rubystyle.guide/); RuboCop [Style](https://docs.rubocop.org/rubocop/latest/cops_style.html), [Lint](https://docs.rubocop.org/rubocop/latest/cops_lint.html), [Security](https://docs.rubocop.org/rubocop/latest/cops_security.html)
-- Style guides: [Shopify](https://ruby-style-guide.shopify.dev/), [GitLab](https://docs.gitlab.com/development/backend/ruby_style_guide/), [37signals](https://github.com/basecamp/fizzy/blob/main/STYLE.md)
+- Style guides: [Shopify](https://ruby-style-guide.shopify.dev/), [GitLab](https://docs.gitlab.com/development/backend/ruby_style_guide/), [37signals](https://github.com/basecamp/fizzy/blob/main/STYLE.md), [thoughtbot](https://raw.githubusercontent.com/thoughtbot/guides/main/general/README.md)
 - Jean Boussier: [thread safety](https://byroot.github.io/ruby/performance/2025/01/29/so-you-want-to-remove-the-gvl.html), [I/O-bound apps](https://byroot.github.io/ruby/performance/2025/01/23/the-mythical-io-bound-rails-app.html), [JSON API](https://byroot.github.io/ruby/json/2025/08/02/whats-wrong-with-the-json-gem-api.html)
 - Sandi Metz, [The Wrong Abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction)
 - [rubocop-claude](https://www.ruby-toolbox.com/projects/rubocop-claude) and [Planet Argon on agentic coding](https://blog.planetargon.com/blog/entries/when-agentic-coding-goes-off-the-rails)

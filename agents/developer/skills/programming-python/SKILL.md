@@ -43,6 +43,7 @@ Traps:
 
 ## Types and data
 
+- Annotate public boundaries and non-obvious internal contracts; use `list[T]`, `dict[K, V]` and `T | None` on supported versions.
 - Parameters take the abstract type the function needs (`Iterable`, `Sequence`, `Mapping`); return values use the concrete type (`list`, `dict`). Avoid union return types: every caller then needs an `isinstance` check.
 - Use `object` for a value the function accepts without inspecting, and `Any` only where the type cannot be expressed. Annotate `float`, not `int | float`.
 - `TypedDict` describes shape without runtime validation. A runtime-checkable `Protocol` checks that methods exist, not their signatures. Use `TypeIs` only when the predicate identifies the type exactly.
@@ -68,6 +69,7 @@ Traps:
 
 - Release resources with `with` or `ExitStack`; finalizers and garbage collection do not guarantee timely cleanup.
 - Keep import time free of heavy work and global configuration changes.
+- Public submodules are valid APIs. Don't re-export everything from `__init__.py`: it is unnecessary and can introduce import cycles.
 - In `pyproject.toml`, write `license` as an SPDX expression string (the table form is deprecated), avoid an upper bound on `requires-python`, and put dev and test dependencies in `[dependency-groups]`, which stay out of package metadata.
 - An application pins every dependency, transitive ones included, to exact versions in a lockfile kept apart from the loose requirements, and commits it. With uv: commit `uv.lock` and pass `--locked` in CI, so a stale lockfile fails instead of being rewritten.
 - Run `python -m pip`, not bare `pip`, so the install goes to the interpreter you named.
@@ -92,6 +94,7 @@ Studies of machine-generated code report these patterns. Check your output for t
 - Generated code tends to fail quietly: a broad `try/except`, for example a handler that logs and returns a default. Let the error propagate unless the contract names a fallback. Don't add checks, retries or fallbacks for cases the types and the task rule out.
 - The opposite gap also occurs: missing `None` checks and early returns on error paths the contract does name. Handle those.
 - I/O repeated inside a loop: read once, batch the queries.
+- Comments that repeat the code ("# skip rows with missing values" above the `continue`). Comment only a reason the code cannot show.
 - Generic names and drift from the repository's idioms: copy naming, layout and error style from neighboring code.
 - Legacy idioms from older training data: `typing.List` and `Optional[X]` where `list[X]` and `X | None` are allowed, `asyncio.get_event_loop().run_until_complete(...)` instead of `asyncio.run(...)`, `datetime.utcnow()`, `open()` without `with`.
 
@@ -137,7 +140,7 @@ class PoolConfig:
 
 - Releases: [status](https://devguide.python.org/versions/), [3.15.2](https://www.python.org/downloads/release/python-3152/), [3.15](https://docs.python.org/3.15/whatsnew/3.15.html), [3.14](https://docs.python.org/3.15/whatsnew/3.14.html), [3.13](https://docs.python.org/3.15/whatsnew/3.13.html), [3.12](https://docs.python.org/3.15/whatsnew/3.12.html), [3.11](https://docs.python.org/3.15/whatsnew/3.11.html), [3.10](https://docs.python.org/3.15/whatsnew/3.10.html).
 - Library: [asyncio tasks](https://docs.python.org/3.15/library/asyncio-task.html), [free threading](https://docs.python.org/3.15/howto/free-threading-python.html), [annotationlib](https://docs.python.org/3.15/library/annotationlib.html), [logging](https://docs.python.org/3.15/howto/logging.html), [tarfile](https://docs.python.org/3.15/library/tarfile.html).
-- Typing and style: [typing practices](https://typing.python.org/en/latest/reference/best_practices.html), [Google style guide](https://google.github.io/styleguide/pyguide.html), [Ruff rules](https://docs.astral.sh/ruff/rules/).
+- Typing and style: [typing practices](https://typing.python.org/en/latest/reference/best_practices.html), [PEP 8](https://peps.python.org/pep-0008/), [Google style guide](https://google.github.io/styleguide/pyguide.html), [Ruff rules](https://docs.astral.sh/ruff/rules/).
 - Packaging and tests: [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/), [dependency groups](https://packaging.python.org/en/latest/specifications/dependency-groups/), [uv sync](https://docs.astral.sh/uv/concepts/projects/sync/), [pytest practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html).
 - Maintainer essays: Schlawack on [subclassing](https://hynek.me/articles/python-subclassing-redux/), [asyncio](https://hynek.me/articles/waiting-in-asyncio/), [pinning](https://hynek.me/articles/semver-will-not-save-you/); Cannon on [named tuples](https://snarky.ca/dont-use-named-tuples-in-new-apis/), [pip](https://snarky.ca/why-you-should-use-python-m-pip/); Glyph on [constructors](https://blog.glyph.im/2025/04/stop-writing-init-methods.html); McGugan on [tasks](https://textual.textualize.io/blog/2023/02/11/the-heisenbug-lurking-in-your-async-code/); Smith on [timeouts](https://vorpus.org/blog/timeouts-and-cancellation-for-humans/).
 - Generated code: [deprecated APIs](https://arxiv.org/abs/2406.09834), [API evolution](https://arxiv.org/abs/2604.09515), [package hallucinations](https://arxiv.org/abs/2605.17062), [quiet failures](https://arxiv.org/abs/2604.17587), [defensive work](https://arxiv.org/abs/2610.08662), [pull-request comparison](https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report), [training cut-offs](https://simonwillison.net/2025/Mar/11/using-llms-for-code/).

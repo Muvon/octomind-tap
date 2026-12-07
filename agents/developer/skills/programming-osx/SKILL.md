@@ -39,6 +39,8 @@ Use an API only when the deployment target reaches it, or guard it.
 - Choose a scene per window role: `WindowGroup` (many windows), `Window` (one), `DocumentGroup`, `Settings`, `MenuBarExtra`. An app whose primary scene is `Window` quits when it closes. Keep selection, navigation and drafts per window.
 - Route menu commands to the active window: publish its state with `focusedSceneValue`, read it with `@FocusedValue` inside `Commands`, and disable the command when the value is nil. Never target `NSApplication.shared.windows.first`.
 - Keep every menu item visible; disable it when inapplicable.
+- Add a standard menu item with SwiftUI's built-in command sets, such as `SidebarCommands()`, before writing a custom command.
+- An action that edits user content registers with the window's undo manager.
 - Give icons to all or none of a menu group. On the 27 SDK an item keeps its image only with `preferredImageVisibility` (AppKit) or `.labelStyle(.titleAndIcon)` (SwiftUI); use them for items that name an object.
 - Declare a `Settings` scene: it supplies the app-menu item and Command-Comma. Open it from code with `SettingsLink` or `openSettings`, not the private `showSettingsWindow:` selector.
 - A menu bar extra shows a menu unless a menu cannot hold the feature. Let the user remove it (`isInserted`); an app that lives only in the menu bar terminates when they do. `LSUIElement` only hides the Dock icon. Activation is a request the system may refuse; do not assume a window became key after `NSApp.activate()`.
@@ -65,7 +67,9 @@ Use an API only when the deployment target reaches it, or guard it.
 - A command-line helper inside a sandboxed app carries just `com.apple.security.app-sandbox` and `com.apple.security.inherit`, is embedded in `Contents/MacOS`, and is built without `get-task-allow`.
 - Put entitlements on executables only; do not apply them to library code. A denied access is an error to report, not a reason for a broader entitlement.
 - Store secrets with `SecItem` and `kSecUseDataProtectionKeychain`; that needs a keychain access group authorized by a provisioning profile, and existing file-based items or a daemon must stay file-based.
-- Surface save conflicts, and never replace an unreadable document with an empty one.
+- Surface save conflicts. Never replace an unreadable document with an empty one, and never delete data or start a fresh store to recover from a failed migration; report the failure.
+- Validate a restored identifier (bookmark, saved path, document URL) against the current file and permissions: on a missing file or failed access, show an error and clear the stale entry; no silent `return` or `try?`.
+- Keep large synchronous file reads off the main actor: move them to a background task and hop back for UI updates.
 - Coordinate access to files other processes can change with `NSFileCoordinator`.
 
 ## Helpers and XPC
@@ -89,6 +93,10 @@ Use an API only when the deployment target reaches it, or guard it.
 ## Defaults of generated code to undo
 
 - Legacy Objective-C-era API where a current replacement exists, and AppKit where the project's SwiftUI covers the need. Check the symbol page for deprecation; stay in the project's framework.
+- A comment that repeats the statement below it. Comment only a reason, constraint or caveat the code cannot show.
+- Edits beyond the task: change only the needed lines, follow the file's style, keep refactoring and restyling separate.
+- A manager type, protocol, custom error, option or async variant the task did not ask for.
+- Hand-rolled display formatting, such as byte-count unit math. Use Foundation formatters: `ByteCountFormatter` or `.formatted(.byteCount(style: .file))`.
 - A guessed `xcodebuild` command. Run `xcodebuild -list`, then build with a listed `-scheme` and `-destination 'platform=macOS'`.
 
 ## Example
@@ -136,4 +144,4 @@ func withBookmarkedFile<T>(
 - Files: [sandbox access](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox), [security scope](https://developer.apple.com/documentation/foundation/nsurl/startaccessingsecurityscopedresource()), [Hardened Runtime](https://developer.apple.com/documentation/security/hardened-runtime), [sandboxed helper](https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app), [keychains](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains).
 - Helpers: [SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice), [migration](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos), [setCodeSigningRequirement](https://developer.apple.com/documentation/foundation/nsxpcconnection/setcodesigningrequirement(_:)), [XPCPeerRequirement](https://developer.apple.com/documentation/xpc/xpcpeerrequirement).
 - Distribution: [signing](https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac), [packaging](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution), [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution), [notarytool](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow), [updaters](https://developer.apple.com/documentation/security/updating-mac-software), [Sparkle](https://sparkle-project.org/documentation/), [Sparkle sandboxing](https://sparkle-project.org/documentation/sandboxing/), [xcodebuild](https://developer.apple.com/library/archive/technotes/tn2339/_index.html).
-- Generated code: [field report](https://www.indragie.com/blog/i-shipped-a-macos-app-built-entirely-by-claude-code), [macos-app-skills](https://github.com/fayazara/macos-app-skills).
+- Generated code: [SidebarCommands](https://developer.apple.com/documentation/swiftui/sidebarcommands), [ByteCountFormatter](https://developer.apple.com/documentation/foundation/bytecountformatter), [what to look for in review](https://google.github.io/eng-practices/review/reviewer/looking-for.html), [small changes](https://google.github.io/eng-practices/review/developer/small-cls.html), [NetNewsWire coding guidelines](https://github.com/Ranchero-Software/NetNewsWire/blob/main/Technotes/CodingGuidelines.md), [field report](https://www.indragie.com/blog/i-shipped-a-macos-app-built-entirely-by-claude-code), [macos-app-skills](https://github.com/fayazara/macos-app-skills).
