@@ -2,7 +2,7 @@
 
 > Run a fully-configured AI agent with one command — no setup, no config files, no API plumbing.
 
-The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **34 agents**, 347 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
+The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **35 agents**, 347 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
 
 ```bash
 octomind run                   # the global assistant
@@ -90,7 +90,7 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 | `model/` | Embedding model fine-tune powering capability auto-activation | — |
 | `bin/load` | The resolver: merges capabilities into the final manifest (stdout) | — |
 
-The 34 agents:
+The 35 agents:
 
 | Agent | Title | What it does |
 |-------|-------|--------------|
@@ -113,6 +113,7 @@ The 34 agents:
 | `lawyer` | AI Legal Assistant – Legal Research & Rights Info | Researches laws and statutes by country, explains rights, reviews contracts, and drafts demand letters for consumer and visa matters. Not legal advice. |
 | `marketer` | AI Marketing Agent – Email, Growth, PR, Social | An AI marketing agent for founders and small teams: lifecycle emails and newsletters, growth plans, paid media setup, partner programs, PR and social. |
 | `mechanic` | AI Mechanic – Car Warning Lights, Quotes, Used Cars | Triages car symptoms and warning lights, calls DIY versus mechanic, checks repair quotes, plans maintenance and builds used-car checklists. Safety first. |
+| `mentor` | AI Mentor – Find What Went Wrong and What to Try Next | Business and personal mentor that finds why an effort missed the result you wanted, then proposes one grounded next step with a stop rule. |
 | `merchant` | AI Ecommerce Assistant – Listings, Pricing, Orders | Handles seller-side ecommerce: product listings, pricing and margins, orders, refunds, marketplace accounts and store policies. Asks before any change. |
 | `octomind` | Octomind Assistant – Config, Taps & Workflows | Answers Octomind CLI, config, runtime and Besydr questions, edits config.toml, builds tap agents, skills, capabilities, deps and workflow pipelines. |
 | `operator` | AI Web Scraper & UI Automation – Browser, Desktop, Mobile | Drives web pages, desktop and mobile apps for browser automation: scrapes data, fills forms, runs flows, posts approved copy, returns files and step logs. |
