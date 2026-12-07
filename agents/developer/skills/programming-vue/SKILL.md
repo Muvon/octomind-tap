@@ -100,8 +100,6 @@ Reviewers of machine-written Vue code report these defaults.
 
 - Options API (`data()`, `methods`) in a Composition API project. Match the neighbouring files.
 - `reactive` where separate refs are safer. Use `ref`.
-- A value drilled through several component layers. Use `provide` and `inject` when the middle layers only relay it.
-- Untyped props and emits. Type them and run `vue-tsc`.
 - Comments that label what the next line or block does (`// Define props`, `// Remaining characters`). Write a comment only where the reason is not evident from the code.
 - A whole feature in one component. Split it by responsibility and move stateful logic into composables.
 
@@ -146,7 +144,7 @@ const { user } = useUser(() => id) // a getter keeps the destructured prop react
 
 - Installed versions and API style were read first; nothing written needs a newer version; no pre-release in production.
 - No destructured `reactive` object, no bare prop passed to `watch` or a composable, no side effect in `computed`.
-- Props and emits are typed; no prop is mutated; SSR state is created per request.
+- No prop is mutated; SSR state is created per request.
 - Lint, `vue-tsc` and component tests were run, or the report says they were not.
 
 ## References

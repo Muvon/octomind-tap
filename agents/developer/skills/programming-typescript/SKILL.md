@@ -61,7 +61,6 @@ Use a feature only when the project's minimum version has it.
 - Annotate the return type of exported functions and let locals infer. Declaration output stays small, and `isolatedDeclarations` requires it. Give a long conditional type its own alias so the checker can cache it.
 - In new code, prefer a union of literals or an `as const` object with a derived union over an `enum`: it is plain JavaScript and survives type stripping. Leave existing enums alone.
 - Use `import type` for dependencies that are erased at run time. Keep a side-effect import (`import "./setup"`) when it is required.
-- Default with `??`, not `||`, so a valid `0`, `''` or `false` survives.
 - `{}` means any value except `null` and `undefined`, not an empty object.
 - Fix the type before reaching for a suppression. If one must stay, use `@ts-expect-error` with a description, not `@ts-ignore`.
 

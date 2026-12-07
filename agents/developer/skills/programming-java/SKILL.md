@@ -85,7 +85,6 @@ Studies of machine-written Java (Sonar, Veracode, ChatGPT) report these habits. 
 - Generic exceptions thrown or caught: throw the specific type the codebase defines and catch only what this code can handle.
 - Resources left open on some path.
 - Dead code: delete unused variables, parameters, helpers and empty classes.
-- Ignored return values of API calls: use or check them.
 - APIs and cryptographic primitives remembered from older code: confirm each against the Javadoc of the project's release. Deprecated examples: `finalize()` (use try-with-resources, or `java.lang.ref.Cleaner` for long-lived resources), `new URL(...)` (parse with `URI`, call `toURL()`), `sun.misc.Unsafe` memory access (use `VarHandle`).
 - Superseded: JNI by the Foreign Function and Memory API where the minimum version allows it.
 - Hard-coded passwords, unchecked file paths and unencoded output: read secrets from configuration, validate paths, encode output.
