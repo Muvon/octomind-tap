@@ -1,7 +1,7 @@
 ---
 name: programming-ruby
-title: "Ruby and Rails Development Best Practices"
-description: "Ruby and Rails practices: objects, services, ActiveRecord persistence, transactions, Active Job boundaries. Use when writing or reviewing Ruby or Rails."
+title: "Ruby and Rails Best Practices: Errors, Jobs, Data"
+description: "Ruby and Rails best practices: errors and timeouts, untrusted input, concurrency, ActiveRecord persistence and Active Job. Use when writing Ruby or Rails."
 license: Apache-2.0
 compatibility: "Requires a supported Ruby and Bundler; Rails guidance applies only to Rails projects."
 rules:
@@ -11,85 +11,124 @@ rules:
 
 ## Overview
 
-Write idiomatic Ruby with explicit data contracts and predictable persistence. As of 2026-10: Ruby 4.0 is the current stable line and Rails 8.1 (8.1.4) the latest Rails; Rails 7.2 has shipped its final release, so treat 7.2 apps as upgrade candidates. Rails guidance below targets Rails 8.x APIs. Check `.ruby-version`, the Gemfile/lockfile, Ruby implementation, and Rails version before using newer features. Preserve existing application conventions and dependencies; a small change does not need a new service layer or gem extraction.
+As of 2026-12: Ruby 4.0.10 is the current stable release and 3.4.13 is also in normal maintenance; 3.3 gets security and selected fixes until 2027-03-31 (expected); 3.2 reached end of life on 2026-04-01; 4.1.0-preview1 is a preview, not a target. Rails 8.1.4.1 is the latest Rails; 8.0 left security support on 2026-11-07 and 7.2.4 was the last 7.2 release, so treat both as upgrade candidates. Read `.ruby-version`, the Gemfile, the lockfile and any gemspec `required_ruby_version` before using a feature. A newer installed Ruby, Bundler or Rails does not authorize raising the project's minimum version or changing `.rubocop.yml` or other project settings.
 
 ## Mental model
 
-Ruby's flexibility makes names and failure contracts important. Keep domain behavior near the object that owns it; extract orchestration only when it has independent responsibilities. Rails conventions reduce boilerplate, but callbacks, transactions, and asynchronous jobs have distinct timing and failure semantics.
+Ruby checks almost nothing before run time, so names, argument shapes and failure contracts carry the design. An error raised at the boundary costs less than a `nil` that travels. Keep behavior on the object that owns the data; Sandi Metz's rule is to prefer duplication over the wrong abstraction. In Rails, callbacks, transactions and jobs run at different times and fail differently.
 
-## Current language features
+## Version gates
 
-- Ruby 3.2+ `Data.define` describes fixed value records; members cannot be reassigned, but referenced strings/arrays/hashes are not deeply frozen. `Struct` is mutable unless frozen. Copy/freeze nested values only when the contract needs it.
-- Ruby 3.4's implicit block parameter `it` suits a short, obvious block; use named parameters for nested or nontrivial logic. New syntax should improve readability rather than demonstrate novelty.
-- Ruby 4 makes `Set` a core class and adds `Array#rfind` for reverse search. Keep older-version `require "set"` compatibility when the repository supports older Rubies.
-- Ruby 4's Ruby Box and Ractor remain experimental; ZJIT is also experimental. Do not introduce them or switch JITs as routine cleanup.
-- Keep frozen-string policy explicit and consistent with the project. `# frozen_string_literal: true` freezes literals, not all strings; use `+""` or an owned duplicate when mutation is intended.
+Use a feature only when the project's minimum Ruby is at least the listed version. A bundled gem is a gem installed with Ruby that Bundler loads only when the Gemfile or gemspec declares it.
+
+- 3.2: `Data.define`. Anonymous `*` and `**` parameters can be passed on to another call (anonymous `&` since 3.1). `Regexp.timeout=` and `Regexp.new(source, timeout:)` bound match time.
+- 3.3: `RubyVM::YJIT.enable` turns YJIT on at run time.
+- 3.4: `it` refers to the only block parameter. Mutating a string literal in a file with no `frozen_string_literal` comment warns under `-W:deprecated`. Error messages quote with `'` and name the class (`'Object#foo'`), and `Hash#inspect` prints `{user: 1}` and `{"user" => 1}`: do not assert on message or inspect text. `base64`, `bigdecimal`, `csv`, `drb` and `mutex_m` became bundled gems.
+- 4.0: `Set` and `Pathname` are core classes. `Array#rfind`. `instance_variables_to_inspect` keeps secrets out of `#inspect`. `Socket.tcp` and `TCPSocket.new` take `open_timeout:`.
+- 4.0 removals: process creation through `Kernel#open("| cmd")`, `Ractor.yield` and `Ractor#take` (use `Ractor::Port`), `SortedSet`, the `cgi` library except `cgi/escape`, `--rjit`. `Net::HTTP` no longer adds a default `Content-Type` to requests with a body: set it. `ostruct`, `logger`, `benchmark`, `irb` and `rdoc` became bundled gems.
+- 4.0 experimental: `Ruby::Box`, ZJIT (not advised for production) and Ractor. Do not introduce them.
+- 4.1 preview, not released: deprecates `ruby2_keywords` (removal planned for 4.4), removes `ObjectSpace._id2ref`, freezes every `Regexp` except instances of subclasses and the string `Symbol#to_s` returns, and moves `prism` to bundled gems. Do not rely on the old behavior in new code.
 
 ## Values and control flow
 
-- Use keyword arguments where positional arguments hide intent. Forward positional arguments, keywords, and blocks accurately; Ruby 3 distinguishes a positional hash from keyword arguments.
-- Prefer `fetch` for required hash/configuration keys; use `[]`, `dig`, and `&.` only where absence is valid. A chain of nil-tolerant operations must not conceal a missing invariant.
-- Ruby treats only `nil` and `false` as falsey. `||=` does not cache a valid false/nil result; use an explicit initialization check when those results matter.
-- Use explicit parsing such as `Integer(text, 10)` for validated integer input; `to_i` can silently accept malformed data. Keep absence distinct from invalid syntax.
-- Use `map` for transformation, `each` for effects, and `filter_map` only when discarding both nil and false is intended. Keep long chains readable with named intermediate values.
-- A `return` inside a normal block exits its enclosing method; an escaped proc can raise `LocalJumpError` when that method has returned. A lambda's `return` exits the lambda. Use `next` for the current block invocation.
-- Predicate methods conventionally end in `?`; `!` identifies a more dangerous counterpart, not a universal promise to mutate or raise. Follow the specific method contract.
+- Define value records as `Point = Data.define(:x, :y)`, with a block for methods. `class Point < Data.define(...)` adds a needless class level. Every member is required, positionally or by keyword; to convert or default, override `initialize` with keywords and call `super`. `with` returns a changed copy. Members are not deep-frozen. Avoid `OpenStruct`: RuboCop flags it for performance, compatibility and security, and it needs a Gemfile entry on 4.0.
+- Use `it` only in a one-line block; name the parameter in multi-line or nested blocks.
+- Delegate all arguments with `def call(...) = target(...)` or with explicit `*args, **kwargs, &block`. Add `ruby2_keywords` only for a gem that still runs on Ruby 2.6.
+- Use `fetch` for required hash, `ENV` and configuration keys; use `[]`, `dig` and `&.` only where absence is valid. Replace a chain of `&.` with `.` and one explicit check where `nil` is legal.
+- Parse numbers with `Integer(text, 10)` and `Float(text)`; `"".to_i` is `0`. `Integer` still ignores surrounding whitespace and embedded underscores, and with no base reads `"0100"` as octal and `"0x1A"` as hex. A non-zero base requires a string. Pass `exception: false` to get `nil` in place of an error.
+- `return` in a block exits the enclosing method, and raises `LocalJumpError` once that method has returned; `next` ends the block call.
+- Call `public_send`, not `send`, so visibility still applies. Avoid monkeypatching and needless metaprogramming.
+- Keep the project's `frozen_string_literal` policy in new files. Build a mutable buffer with `+""`, not by mutating a literal.
 
-## Errors and resources
+## Errors, timeouts and untrusted input
 
-- Rescue the specific error where recovery or translation is meaningful. Ordinary custom errors derive from `StandardError`; do not broadly rescue `Exception`, which includes shutdown and interrupt conditions.
-- Preserve causes when wrapping failures. Avoid rescue modifiers, empty rescues, and fallback empty collections that convert broken I/O or invalid data into success.
-- Use block forms of resource APIs, or `ensure` when cleanup must span custom control flow. Do not return from `ensure`, which can replace results or suppress errors.
-- Bound retries to identified transient failures and account for side effects already performed. Prefer an explicit not-found result only where the caller expects one.
+- Rescue the specific class at the place that recovers or translates. A bare `rescue` catches `StandardError`. Never rescue `Exception`: it traps signals and `exit`. Prefer a standard-library class such as `ArgumentError` or `KeyError` over a new exception class.
+- Do not use `rescue nil`, the `rescue` modifier, an empty `rescue`, or a fallback empty collection that turns failed I/O or bad data into success. Do not `return` from `ensure`: the return replaces the exception.
+- Prefer the operation's own limits over `Timeout.timeout` for I/O; it cannot enforce a limit on code that rescues the exception or sits in an `ensure`. Use `open_timeout`, `read_timeout` and `write_timeout` on `Net::HTTP`, `Regexp.timeout` for patterns run on untrusted text.
+- Parse untrusted JSON with `JSON.parse`. `JSON.load` can build arbitrary objects through `create_additions`. `YAML.load` now calls `safe_load`: allow what a document needs with `permitted_classes:` or `aliases: true`, and do not switch to `unsafe_load`. Never pass untrusted data to `Marshal.load`, `Kernel#open` or `URI.open`.
+- To serialize custom types, use a `JSON::Coder` block (in Ruby 4.0's json); a `to_json` override changes the whole process.
+- Retry only identified transient failures, with a bound, counting side effects already performed.
+
+## Concurrency
+
+- Only `nil` and `false` are falsey, so `||=` does not cache those results. `||=` is also a check followed by an assignment, not one atomic step: two threads can both compute. Accept that only for an idempotent computation; otherwise assign eagerly or hold a `Mutex`. A `Hash.new` default proc that writes to the hash is not thread-safe either.
+- Do not raise thread counts assuming a Rails app waits on I/O. Jean Boussier's analysis concludes most are not I/O-bound, and Rails lowered the generated Puma default from 5 threads to 3. Change thread or process counts only with a measurement.
+
+## Dependencies and tooling
+
+- Run tools through `bundle exec` or binstubs. Bundler 4 ships with Ruby 4.0 and no longer remembers `bundle install` flags: `--deployment`, `--frozen`, `--path`, `--without` and `--with` are gone, so use `bundle config set --local without development test`. `bundle install --binstubs` became `bundle binstubs <gem>`. Write `bundle install` in scripts, not bare `bundle`.
+- Bundler 4 refuses a second global `source` and global `path` or `git` sources. Use a `source "..." do` block or per-gem `path:` and `git:`.
+- New lockfiles get a `CHECKSUMS` section. `bundle lock --add-checksums` adds it to an existing lockfile; run it only when asked.
+- Declare a gem that Ruby moved to bundled gems before requiring it. Do not add any other gem for a task the standard library or an existing dependency covers.
+- Before a Ruby upgrade, run the tests with `-W:deprecated` or `Warning[:deprecated] = true`.
+
+## Generated-code defaults to undo
+
+Linters and reviews of machine-written Ruby report these habits.
+
+- Defensive code around values that cannot be `nil` or calls that cannot fail: `rescue nil`, `&.` chains, `user && user.name`. Call the method and let a real error surface.
+- Silencing RuboCop with `# rubocop:disable`. Fix the offense.
+- Hoarding: commented-out code, `OldName = NewName` aliases and unused variables kept "for compatibility", a leftover `binding.pry`. Delete them.
+- Comments that restate the code, and emoji or typographic Unicode in code and log strings.
+- A new service object, concern, query layer or gem where the application already solves it another way. Match the neighboring code.
+- Removing a callback, validation or authorization check because it looks redundant in the file being edited. Find what depends on it first.
 
 ## Rails persistence and jobs
 
-- Keep entity behavior on the model when cohesive; extract a query, form, or orchestration object only when it clarifies a real boundary. Controllers should adapt HTTP and authorize operations, not dictate arbitrary class counts.
-- Rails 8's `params.expect` can require and permit an expected parameter shape together. Strong Parameters filter assignment; they do not authorize access or validate all domain constraints.
-- Back uniqueness and cross-record invariants with database constraints and appropriate locking. A model validation alone cannot prevent races. Choose eager loading based on accessed relationships.
-- Transactions cover database work on their connection; they do not roll back HTTP calls or restore in-memory objects. Use raising persistence methods when failure must abort; ordinary `save` returning false does not trigger rollback automatically.
-- `ActiveRecord::Rollback` rolls back but is swallowed by the transaction boundary. Do not rescue database statement errors inside a transaction and continue using a potentially aborted transaction.
-- Schedule external effects after commit when appropriate; use durable coordination when delivery must survive a process crash. Make jobs safe under duplicate execution and bounded retries.
-- On Rails 8.1, long-running jobs can include `ActiveJob::Continuable` and split work into `step`s with a cursor so a deploy or restart resumes from the last completed step. Each step must still be idempotent, because a step interrupted mid-way reruns.
-- Rails 8.1's `has_many :x, deprecated: true` reports remaining uses of an association before removal; prefer it over deleting an association blind.
-- Active Job supports records via GlobalID, which reloads them later. Choose IDs, records, or explicit snapshots according to desired semantics and handle deletion before execution. Verify enqueue-after-commit behavior for the actual adapter/database setup.
+- Follow the application's layering. 37signals keeps thin controllers that call models directly and shallow jobs that delegate to models. GitLab avoids new Active Record callbacks because their invocation order is not obvious. Add neither a layer nor a callback the surrounding code does not already use.
+- On Rails 8, `params.expect` is the preferred way to require and permit; it is stricter about arrays versus hashes and answers 400 on a missing key. It does not authorize.
+- Back uniqueness and cross-record invariants with database constraints and locks; a validation alone loses races.
+- A transaction covers database work on its connection, not HTTP calls or in-memory state. `save` returning false does not roll back; use `save!` when failure must abort.
+- `ActiveRecord::Rollback` rolls back and is then swallowed. Raised in a nested `transaction` block it rolls back nothing unless that block passed `requires_new: true`. Do not rescue `ActiveRecord::StatementInvalid` inside a transaction and continue; restart the whole transaction.
+- Rails 8 puts Solid Queue on a separate database by default, so an enqueue is not part of the application transaction. Set `enqueue_after_transaction_commit = true` on the job or `ApplicationJob` when a job must wait for the commit; use durable coordination when delivery must survive a process crash.
+- Make jobs safe to run twice. Record arguments travel as GlobalID and are reloaded at run time: handle a deleted record.
+- Rails 8.1: `ActiveJob::Continuable` splits a job into `step`s that resume after a restart; an interrupted step reruns, so advance its cursor and keep it idempotent. `has_many :posts, deprecated: true` reports remaining uses before removal.
 
 ## Example
 
-Preserve a legitimate false value and reject a malformed required value:
+A value record that converts at the boundary and validates in one place:
 
 ```ruby
 # frozen_string_literal: true
 
-def read_settings(input)
-  enabled = input.fetch("enabled")
-  unless enabled == true || enabled == false
-    raise ArgumentError, "enabled must be boolean"
+RetryPolicy = Data.define(:attempts, :backoff) do
+  def self.from_env(env = ENV)
+    new(
+      # fetch: an unset variable is a KeyError, not a nil that fails later
+      # base 10: "3x" raises and "010" is ten, not octal eight
+      attempts: Integer(env.fetch("RETRY_ATTEMPTS"), 10),
+      backoff: Float(env.fetch("RETRY_BACKOFF", "0.5"))
+    )
   end
 
-  attempts = Integer(input.fetch("attempts"), 10)
-  raise ArgumentError, "attempts must be positive" unless attempts.positive?
+  def initialize(attempts:, backoff:)
+    raise ArgumentError, "attempts must be positive" unless attempts.positive?
 
-  { enabled: enabled, attempts: attempts }
+    super(attempts:, backoff:)
+  end
 end
 ```
 
-This boundary expects string input for `attempts`, such as form/config text. Missing keys and malformed values remain explicit failures.
+`initialize` receives keywords even for positional `new` calls, so the check covers both.
 
 ## Checklist
 
-- Check Ruby/Rails version gates and retain the project's formatter and testing conventions.
-- Distinguish nil/false/missing from invalid data; check mutation and block-return semantics.
-- Verify transaction failure, database constraints, job duplication, and commit timing.
-- Use installed project commands through `bundle exec`, binstubs, or a Rails 8.1 `bin/ci` when present and authorized; test observable behavior with the existing Minitest/RSpec setup. Do not replace fixtures or test libraries by preference.
+- Features used are within the project's declared Ruby, Bundler and Rails minimum; no version or configuration file changed without a request.
+- No `rescue nil`, rescue modifier, `rescue Exception`, `Timeout.timeout` used in place of the operation's own limits for I/O, `JSON.load` or `unsafe_load` on untrusted data.
+- No new gem, layer, callback, linter suppression, commented-out code or compatibility alias that the task did not need.
+- Transaction failure, constraint, commit timing and duplicate job execution are covered.
+- Checks run through `bundle exec`, binstubs or `bin/ci` with the existing Minitest or RSpec setup.
 
 ## References
 
-- [Ruby release lines](https://www.ruby-lang.org/en/downloads/releases/)
-- [Ruby 4.0 features and experimental status](https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/)
-- [Ruby 3.4 changes](https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/)
-- [Data immutability](https://docs.ruby-lang.org/en/4.0/Data.html), [Proc control flow](https://docs.ruby-lang.org/en/4.0/Proc.html), and [Hash access](https://docs.ruby-lang.org/en/4.0/Hash.html)
-- [Rails 8.1 release](https://rubyonrails.org/2025/10/22/rails-8-1)
-- [Strong Parameters](https://api.rubyonrails.org/classes/ActionController/Parameters.html)
-- [Active Record transactions](https://api.rubyonrails.org/classes/ActiveRecord/Transactions/ClassMethods.html)
-- [Active Job and transaction behavior](https://guides.rubyonrails.org/active_job_basics.html)
+- Ruby [releases](https://www.ruby-lang.org/en/downloads/releases/) and [branches](https://www.ruby-lang.org/en/downloads/branches/)
+- Ruby release notes: [4.1.0-preview1](https://www.ruby-lang.org/en/news/2026/10/12/ruby-4-1-0-preview1-released/), [4.0.0](https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/), [3.4.0](https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/), [3.3.0](https://www.ruby-lang.org/en/news/2023/12/25/ruby-3-3-0-released/), [3.2.0](https://www.ruby-lang.org/en/news/2022/12/25/ruby-3-2-0-released/)
+- Ruby 4.0 docs: [Data](https://docs.ruby-lang.org/en/4.0/Data.html), [Kernel#Integer](https://docs.ruby-lang.org/en/4.0/Kernel.html), [Proc](https://docs.ruby-lang.org/en/4.0/Proc.html), [Hash](https://docs.ruby-lang.org/en/4.0/Hash.html), [Timeout](https://docs.ruby-lang.org/en/4.0/Timeout.html), [Net::HTTP](https://docs.ruby-lang.org/en/4.0/Net/HTTP.html), [JSON](https://docs.ruby-lang.org/en/4.0/JSON.html), [JSON::Coder](https://docs.ruby-lang.org/en/4.0/JSON/Coder.html), [Psych](https://docs.ruby-lang.org/en/4.0/Psych.html)
+- [Keyword argument delegation](https://www.ruby-lang.org/en/news/2019/12/12/separation-of-positional-and-keyword-arguments-in-ruby-3-0/)
+- [Upgrading to RubyGems/Bundler 4](https://blog.rubygems.org/2025/12/03/upgrade-to-rubygems-bundler-4.html)
+- [Ruby Style Guide](https://rubystyle.guide/); RuboCop [Style](https://docs.rubocop.org/rubocop/latest/cops_style.html), [Lint](https://docs.rubocop.org/rubocop/latest/cops_lint.html), [Security](https://docs.rubocop.org/rubocop/latest/cops_security.html)
+- Style guides: [Shopify](https://ruby-style-guide.shopify.dev/), [GitLab](https://docs.gitlab.com/development/backend/ruby_style_guide/), [37signals](https://github.com/basecamp/fizzy/blob/main/STYLE.md)
+- Jean Boussier: [thread safety](https://byroot.github.io/ruby/performance/2025/01/29/so-you-want-to-remove-the-gvl.html), [I/O-bound apps](https://byroot.github.io/ruby/performance/2025/01/23/the-mythical-io-bound-rails-app.html), [JSON API](https://byroot.github.io/ruby/json/2025/08/02/whats-wrong-with-the-json-gem-api.html)
+- Sandi Metz, [The Wrong Abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction)
+- [rubocop-claude](https://www.ruby-toolbox.com/projects/rubocop-claude) and [Planet Argon on agentic coding](https://blog.planetargon.com/blog/entries/when-agentic-coding-goes-off-the-rails)
+- Rails: [releases](https://rubyonrails.org/category/releases), [maintenance policy](https://rubyonrails.org/maintenance), [8.1 release](https://rubyonrails.org/2025/10/22/rails-8-1), [Parameters](https://api.rubyonrails.org/classes/ActionController/Parameters.html), [transactions](https://api.rubyonrails.org/classes/ActiveRecord/Transactions/ClassMethods.html), [Active Job](https://guides.rubyonrails.org/active_job_basics.html)

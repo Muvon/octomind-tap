@@ -1,6 +1,6 @@
 ---
 name: programming-php
-title: "PHP Development Best Practices"
+title: "PHP Best Practices: Types, Composer and Analysis"
 description: "Writes and reviews typed PHP in Composer projects: runtime compatibility, PHP 8.5 pipes, PHP 8.6 partial function application, and migration checks."
 license: Apache-2.0
 compatibility: "PHP 8.2+ and Composer. Newer features require the corresponding PHP version and compatible tooling."
@@ -11,117 +11,133 @@ rules:
 
 ## Overview
 
-Write clear PHP with explicit types, validated inputs, and small, cohesive functions and objects. Apply modern features where they simplify the task; preserve existing project conventions except for the brace rule below.
+Write typed PHP that runs on the project's minimum runtime, validates input at its boundaries, and passes the project's analyzer and tests. Preserve project conventions except for the brace rule below.
 
 ## Mental model
 
-PHP is dynamically typed with optional declarations and opt-in strict scalar checking. Types describe values; validation checks inputs; constructors and mutations enforce business invariants.
+Types describe values; validation checks inputs; constructors and mutations enforce business invariants. A PHPDoc type is a claim the analyzer trusts, not a runtime check.
 
 ## Runtime
 
-- PHP 8.6 reached GA on 2026-11-19. As of 2026-12-03, PHP.net lists 8.6.0 and 8.5.13 as the latest releases in those branches. Check PHP.net for current patches and support dates; use the latest patch of the chosen supported branch, not the version in this snapshot.
-- For a version-sensitive answer or edit, check the official release notes, migration guide, and manual rather than relying on model recall or treating an accepted RFC as proof of availability. Reproduce unfamiliar syntax with `php -l` and a small behavior test on the target interpreter; report if only documentation was checked.
-- Determine the minimum runtime from Composer requirements, `config.platform`, CI, and deployment. Match syntax, extensions, dependencies, and analyzer settings to that minimum. A runtime condition cannot hide unsupported syntax in the same file.
-- Composer's platform setting simulates dependency resolution, not runtime compatibility. Verify with `composer check-platform-reqs` in the target environment. Preserve version constraints unless an upgrade is requested.
+- As of 2026-12: PHP 8.6.0 (GA 2026-11-19) is current; latest patches are 8.5.13, 8.4.28, 8.3.37, 8.2.36. On 2026-12-31, 8.2 reaches end of life and 8.4 leaves active support. Tooling: Composer 2.11.3, PHPStan 2.4.0 (PHP 8.6 support since 2.3.6), PHPUnit 13 (needs PHP 8.4; 12 needs 8.3), PER Coding Style 3.0. Use the project branch's latest patch, not this snapshot.
+- A newer toolchain does not authorize raising the project's minimum version or changing project settings. Find the minimum runtime in Composer `require.php`, `config.platform`, CI and deployment, and match syntax, extensions, dependencies and analyzer settings to it. A runtime version check cannot hide newer syntax from an older parser.
+- For a version-sensitive edit, read the release notes, migration guide and manual, not recall; an accepted RFC does not prove availability. Test unfamiliar syntax with `php -l` on the target interpreter, and report when only documentation was checked.
+- `config.platform` fakes platform versions for dependency resolution; verify with `composer check-platform-reqs` in the target environment. PHPStan infers `phpVersion` from `config.platform.php`, and Rector's empty `->withPhpSets()` reads `composer.json`: don't give either a higher version.
 
-## Style and design
+## Features by minimum version
 
-- Always place function, method, and closure opening braces on the final signature line: `function name(): void {`. For multiline signatures, place the brace after the closing parenthesis and any return type. This overrides PER/PSR-12 brace placement.
-- Follow other repository formatting rules. Without an existing standard, use PHP-FIG PER Coding Style (3.1 at research time) with this brace exception.
-- Use descriptive names, guard clauses, and focused functions. Prefer a clear loop to clever callbacks or nested ternaries. Add abstractions for real responsibilities, not pattern compliance.
-- Inject dependencies; separate calculations from I/O. Preserve framework/ORM conventions and Composer PSR-4 mappings. Don't introduce layers, repository wrappers, or a message bus for simple CRUD.
-- Keep request state out of shared long-running services. Respect ORM/proxy requirements before adding `final`, readonly properties, or hooks.
+Read the migration guide of every version an upgrade crosses.
 
-## Types and correctness
+| PHP | Available | Deprecated or changed |
+|-----|-----------|-----------------------|
+| 8.2 | | Dynamic properties: declare the property. `"${var}"`: write `"{$var}"`. |
+| 8.3 | Typed class constants; `#[\Override]` on methods (a removed parent method becomes a compile error); `json_validate()` | `get_class()` without arguments. |
+| 8.4 | Property hooks; `public private(set)`; `array_find()` (use `array_find_key()` to tell a matched `null` from no match), `array_find_key()`, `array_any()`, `array_all()`; `new Foo()->method()`; `mb_trim()`; `BcMath\Number`; lazy objects (leave them to the framework) | Implicit nullability: write `?T $x = null`. `E_USER_ERROR` in `trigger_error()`. |
+| 8.5 | `\|>` pipe; `clone($object, ['property' => $value])`; `#[\NoDiscard]` with `(void)`; static closures and first-class callables in constant expressions; `array_first()`, `array_last()`; `Uri\Rfc3986\Uri`, `Uri\WhatWg\Url`; `#[\Override]` on properties | Casts `(integer)`, `(boolean)`, `(double)`, `(binary)`; backticks; `null` as an array offset or in `array_key_exists()`; `__sleep()` and `__wakeup()` (use `__serialize()`, `__unserialize()`). `disable_classes` is removed. |
+| 8.6 | Partial function application; `Time\Duration` for timeouts (no calendar units); `clamp()`; `SortDirection`; readonly property defaults (the constructor cannot reassign them); `#[\Override]` on class constants and enum cases; `StreamErrorMode::Exception` | `return` in `finally`; returning a value from `__construct()`; `is_double()`, `is_long()`, `is_integer()`, `doubleval()`; `spl_object_hash()` (use `spl_object_id()`); `mb_ereg()`, `mb_split()` (use PCRE with `u`); `strcoll()`, `SORT_LOCALE_STRING` (use `Collator`); objects passed to `array_walk()` or `http_build_query()`. `trim()` also strips `\f`; `fclose()`, `file_put_contents()` and `copy()` return `false` when flush or close fails; sessions default to strict mode, HttpOnly and SameSite=Lax. |
 
-- Use `declare(strict_types=1);` in new PHP files; assess coercion changes before adding it to existing files. Scalar argument strictness follows the caller's file and does not validate external data.
-- Type parameters, returns, and properties. Narrow external `mixed`; use PHPDoc only for additional contracts such as `list<User>`, array shapes, and generics. PHPDoc is not runtime validation.
-- Prefer constructor promotion and readonly value objects for stable data. Readonly is shallow: contained objects can still mutate. Prefer `DateTimeImmutable` for immutable dates.
-- Enforce invariants at construction and mutation, including CLI/queue callers. An `int` is not necessarily positive. Use integer minor units or decimal arithmetic for exact money.
-- Use enums for closed sets, backed enums for scalar serialization, and constants for independent values. Validate scalar types before `tryFrom()`; use `from()` when invalid values should throw.
-- Prefer `===`, strict `in_array(..., true)`, and explicit absence checks. `empty()` conflates zero/false with absence; `isset()` and `??` conflate null with missing keys. Use `array_key_exists()` when needed.
-- Use `match` for strict selection and `?->` for expected absence. Don't hide unhandled enum cases with a fallback. Named arguments couple callers to parameter names.
+Limits:
 
-## Modern features
-
-Use only when the minimum runtime and tooling support them.
-
-| PHP | Useful features | Important limits |
-|-----|-----------------|------------------|
-| 8.3 | Typed class constants; `#[\Override]` on methods | Preserve parent/interface contracts. |
-| 8.4 | Property hooks; `public private(set)` | Keep hooks local and free of I/O. Hooked properties cannot be readonly; restricted setters still permit internal mutation. |
-| 8.4 | `array_find()`, `array_find_key()`, `array_any()`, `array_all()`; native lazy objects | Use the key variant to distinguish a matched null from absence. Let compatible frameworks manage lazy objects. |
-| 8.5 | `\|>` pipe operator | The left value is passed as one argument to the callable on the right: `$value \|> trim(...)`. Use a closure to bind other arguments on 8.5; `?` placeholders require 8.6. |
-| 8.5 | Static closures and first-class callables in constant expressions | Use `static function (...) { ... }`, not `static fn`, in constants, defaults, or attribute arguments. Arbitrary calls still aren't constant expressions. |
-| 8.5 | `clone($object, ['property' => $value])`; `#[\NoDiscard]` | Clone-with can update readonly properties where setter visibility permits. It is shallow and does not rerun the constructor. Use `(void)` only for intentional discards. |
-| 8.5 | `array_first()`, `array_last()`; `Uri\Rfc3986\Uri`, `Uri\WhatWg\Url` | Endpoint helpers return null for empty arrays or stored null values. Choose the required URL standard; parsing does not authorize destinations. |
-| 8.5–8.6 | `#[\Override]` on more declarations | Methods since 8.3, properties since 8.5, class constants and enum cases since 8.6. PHP 8.5 also adds asymmetric visibility for static properties. |
-| 8.6 | Readonly instance-property defaults; parameter doc comments | A default initializes the readonly property, so the constructor cannot overwrite it. Read parameter comments via `ReflectionParameter::getDocComment()`. `ReflectionProperty::isReadable()` and `isWritable()` expose read/write capability. |
-| 8.6 | `Time\Duration`, `clamp($value, $min, $max)`, `SortDirection` | Use Duration for elapsed time and timeouts, not calendar intervals. Clamp accepts comparable values; use `SortDirection::Ascending` or `SortDirection::Descending` for typed sort APIs. |
-| 8.6 | `Io\Poll`; structured stream errors | Poll provides scalable stream readiness monitoring for event loops. Opt into stream exceptions with `StreamErrorMode::Exception`; align handling with the project's existing I/O conventions. |
+- A hooked property (8.4) cannot be readonly. `$this->items[] = $x` fails on a backed property with a `set` hook: assign the whole array.
+- Pipe (8.5): the right side takes one parameter, not by reference. Parenthesize an arrow function.
+- Constant-expression closures (8.5) must be `static function` and capture nothing; arrow functions are rejected.
+- Clone-with (8.5) applies overrides after `__clone()`, respects visibility and can set readonly properties. The copy is shallow and no constructor runs: recheck invariants.
+- `array_first()` and `array_last()` return `null` for an empty array, the same as a stored `null`.
+- Parsing a URL does not authorize its destination.
 
 ### Partial function application (PHP 8.6+)
 
-Bind arguments now and get a `Closure` without calling the target. Bound expressions are evaluated once when the closure is created, unlike expressions in an arrow function body.
+A call with a placeholder returns a `Closure` instead of calling the function: `array_filter($versions, version_compare(?, '8.6', '>='))`, `$status |> str_replace('-', '_', ?)`.
 
-- `?` leaves one required argument, even if the original parameter had a default. A named placeholder such as `subject: ?` comes after positional arguments; named placeholders set the order of the corresponding closure parameters.
-- A bare `...` forwards the remaining parameters, preserving defaults and variadics; use it at most once and only last. `trim(...)` alone is the existing first-class callable syntax, available since 8.1. Without `...`, extra positional arguments to the partial closure are not forwarded.
-- The closure preserves exposed parameter types, pass-by-reference modes, and the original return type. Partial calls can be constant expressions when their bound arguments are constant expressions and the callable is valid there.
-- Don't combine placeholders with `new`, `?->`, or argument unpacking. Keep an arrow function on PHP 8.5 and earlier; a runtime version check cannot hide 8.6 syntax from an older parser.
+- `?` stands for one argument; that closure parameter is required even when the original has a default. `...` stands for all remaining parameters, keeps defaults and variadics, and comes once, last. Without `...` the closure ignores extra arguments.
+- A named placeholder `subject: ?` follows positional arguments; closure parameters take the order in which named placeholders are written.
+- Provided arguments are evaluated once, when the closure is created; an arrow function re-evaluates its body per call.
+- Placeholders cannot be combined with `new`, `?->`, argument unpacking, or scope-reading functions such as `compact()`.
+- On 8.5 and earlier keep an arrow function.
 
-```php
-$versions = ['8.4', '8.5', '8.6', '8.7', '9.0'];
-$supported = array_filter($versions, version_compare(?, '8.6', '>='));
-$normalized = 'in-progress' |> str_replace('-', '_', ?); // 'in_progress'
-```
+## Style and design
 
-For a PHP 8.5-compatible filter, pass `static fn (string $version): bool => version_compare($version, '8.6', '>=')` instead. Prefer a closure when binding time, argument order, or extra arguments would make the partial call harder to read.
+- Place function, method, and closure opening braces on the final signature line: `function name(): void {`. For multiline signatures, place the brace after the closing parenthesis and any return type. This overrides PER and PSR-12 brace placement.
+- Follow other repository formatting rules; without a standard, use PER Coding Style 3.0 with this brace exception.
+- Return a class, not an associative array, for a record with known fields.
+- Declare a class `final` when an interface covers its public API; extend by composition. Check ORM proxy and test-double requirements before adding `final`, readonly properties or hooks.
+- Preserve framework, ORM and PSR-4 conventions. Don't add layers, repository wrappers or a message bus for simple CRUD.
+- Workers that stay in memory (Laravel Octane, FrankenPHP worker mode, Symfony Messenger) reuse services and static state across requests. Don't inject the request or container into a long-lived object or keep request data in statics; reset a stateful Symfony service through `ResetInterface`.
+- Use `DateTimeImmutable`. For a future local-time event, store the timezone identifier (`America/Montreal`) with the timestamp: a UTC offset cannot give the local time months later.
 
-### Upgrade checks
+## Types and analysis
 
-Read each crossed version's migration guide. Avoid ordinary dynamic properties (deprecated in 8.2) and implicit nullability (deprecated in 8.4); use explicit `?T $value = null` where appropriate.
+- Use `declare(strict_types=1);` in new files; assess coercion changes before adding it to existing ones. It follows the calling file, covers scalar declarations only, and does not validate external data.
+- Declare native types. Add PHPDoc only for what they cannot express: `list<User>`, `non-empty-string`, array shapes, generics. Don't repeat the native signature in PHPDoc.
+- Inline `@var` is a last resort: PHPStan trusts it unchecked. Fix the type at its source, or narrow with `assert($x instanceof Foo)` or a helper annotated `@phpstan-assert`.
+- Keep the project's PHPStan level. From level 9 an explicit `mixed` can only be passed on, and level 10 includes implicit `mixed`: narrow instead of casting.
+- Suppress one finding with `// @phpstan-ignore <identifier> (reason)`, keep an existing `@phpstan-ignore-line` unless the project's config disallows it. Don't regenerate the baseline to hide errors in new code.
+- Named arguments make parameter names public API; a library can forbid them with `@no-named-arguments`.
+- Enforce invariants at construction and mutation: an `int` is not necessarily positive. Use integer minor units or decimal arithmetic for money. Readonly is shallow.
+- Check the scalar type before `tryFrom()`; use `from()` when an invalid value should throw. Don't hide unhandled enum cases behind a `match` default.
+- Use `===` and `in_array(..., true)`. Prefer an explicit check such as `$list === []` over `empty()` in new code; leave existing uses alone. `isset()` and `??` treat `null` as missing; use `array_key_exists()` when that matters.
 
-- 8.5: use canonical casts such as `(int)` and `(bool)`, not deprecated aliases; replace backtick execution. `disable_classes` was removed. Audit nullable array keys instead of silently converting missing IDs to empty strings.
-- 8.6: remove `return` from `finally` blocks; it is deprecated and can swallow an exception or override a return value. Review session defaults (strict mode, HttpOnly and SameSite=Lax), custom session handlers, form-feed trimming, and stream writes that can now return `false` on flush or close failure.
+## Dependencies and tests
+
+- Commit `composer.lock` for applications and libraries. Library users do not get its locked versions, so also run CI with `composer update` and `composer update --prefer-lowest`.
+- Use `^` constraints in library code. Preserve existing constraints unless an upgrade is requested; `composer update vendor/package` keeps every other locked version.
+- Composer blocks versions with security advisories or malware flags during `update` and `require` by default (`config.policy`; `config.audit` is deprecated). Report a blocked package; don't disable the policy or add an ignore.
+- PHPUnit 12 removed doc-comment annotations: write `#[DataProvider('rows')]` and `#[Test]`, with `public static` data providers. Use `createStub()` to isolate a dependency and `createMock()` only to verify a call; expectations on a stub no longer work.
 
 ## Boundaries and errors
 
-- Decode JSON with `JSON_THROW_ON_ERROR`, then validate shape and values. Don't cast malformed input into plausible data or deserialize untrusted PHP objects.
-- Preserve established exception/result conventions. Catch specific failures, retain exception causes, and use `finally` for owned resources. Catch `Throwable` at execution boundaries where appropriate; don't turn programming bugs into success.
-- Bind SQL values; allowlist identifiers and sort directions. Use transactions, database constraints, and appropriate locking for related writes. Bound queries, prevent N+1 access, and preserve applied migrations.
-- Make retried mutations idempotent and coordinate external effects with durable state. Validate and authorize separately; serialize explicit responses and escape output for its destination. Use password hashing APIs and cryptographic random tokens; exclude secrets from logs.
+- Decode JSON with `JSON_THROW_ON_ERROR`, then validate shape and values; don't cast malformed input into plausible data. Never pass untrusted input to `unserialize()`, whatever `allowed_classes` is.
+- Preserve established exception and result conventions. Catch specific failures, keep the cause, and catch `Throwable` only at execution boundaries.
+- Bind SQL values; allowlist identifiers and sort directions. Use transactions, constraints and locking for related writes. Don't edit applied migrations.
+- In `$_FILES`, `name`, `full_path` and `type` come from the client: don't build the stored path from them or trust the type.
+- Make retried mutations idempotent. Authorize separately from validation, escape output for its destination, use password hashing APIs and cryptographic random tokens, and keep secrets out of logs.
+
+## Defaults of generated code to undo
+
+Reported patterns in machine-generated PHP:
+
+- A nullable return used as if never `null`, decoded JSON treated as a typed array without a check, a call to a method that exists only in another library. Narrow before use; confirm the method in the installed package.
+- Deprecated framework methods or syntax. Check the installed version's documentation.
+- `catch (Throwable)` that hides a failure, a 200-line controller action, a query inside a loop. Rethrow, log or handle in every catch; move business logic out of the controller; query once.
+- Injection and upload flaws: in one study 26% of 2,500 GPT-4-generated PHP sites were exploitable and upload code was insecure 78% of the time. Bind, escape and validate uploads in every script, including throwaway ones.
+- Unused variables and nested `if` blocks left after rounds of fixes, comments that restate the next line, placeholder bodies. Remove them.
 
 ## Example
 
-Validate a positive integer without coercing strings, floats, or booleans:
+Decode a payload into a typed object without coercion (`Order` has typed promoted properties; `Status` is a string-backed enum):
 
 ```php
 <?php
 
 declare(strict_types=1);
 
-function positiveInt(mixed $value): int {
-    if (!is_int($value) || $value < 1) {
-        throw new InvalidArgumentException('Expected a positive integer.');
+function decodeOrder(string $json): Order {
+    $data = json_decode($json, true, 16, JSON_THROW_ON_ERROR);
+
+    if (!is_array($data) || !is_int($data['id'] ?? null) || !is_string($data['status'] ?? null)) {
+        throw new InvalidArgumentException('Order needs an integer id and a string status.');
     }
 
-    return $value;
+    // from() throws on an unknown status.
+    return new Order($data['id'], Status::from($data['status']));
 }
 ```
 
-`positiveInt(2)` succeeds; `'2'`, `2.5`, `true`, `0`, and `null` fail. Domain objects must also enforce their own invariants.
+`{"id":"7","status":"open"}` is rejected: the string id is not cast.
 
 ## Checklist
 
-- [ ] Runtime, dependencies, syntax, and analyzer targets agree.
-- [ ] Braces follow the same-line rule; new abstractions improve clarity.
-- [ ] Inputs, invariants, authorization, and persistence behavior are checked.
-- [ ] Relevant syntax/style checks, PHPStan or Psalm, and PHPUnit or Pest pass using existing project tooling and execution permissions. Test behavior and failure cases; use strict assertions where types matter.
-- [ ] Dependency changes include Composer validation, platform checks, and an advisory audit. Report unexecuted checks; don't suppress findings or broadly update dependencies to make checks pass.
+- [ ] Syntax, dependencies and analyzer targets match the project's minimum version; no project setting was raised.
+- [ ] Braces follow the same-line rule.
+- [ ] No pattern from the generated-code list remains.
+- [ ] PHPStan or Psalm and PHPUnit or Pest pass with the project's tooling; tests cover failure cases.
+- [ ] Dependency changes pass `composer validate`, `composer check-platform-reqs` and `composer audit`. Report unexecuted checks; don't suppress findings or broadly update dependencies to make checks pass.
 
 ## References
 
-- Versions and upgrades: [support table](https://www.php.net/supported-versions.php), [8.3 migration](https://www.php.net/manual/en/migration83.php), [8.4 migration](https://www.php.net/manual/en/migration84.php), [8.5 release](https://www.php.net/releases/8.5/en.php) and [migration](https://www.php.net/manual/en/migration85.php), [8.6 release](https://www.php.net/releases/8.6/en.php) and [migration](https://www.php.net/manual/en/migration86.php).
-- PHP 8.6 partial function application: [release example](https://www.php.net/releases/8.6/en.php#partial-function-application) and [language manual](https://www.php.net/manual/en/functions.partial-application.php).
-- Language semantics: [types](https://www.php.net/manual/en/language.types.declarations.php), [properties](https://www.php.net/manual/en/language.oop5.properties.php), [hooks](https://www.php.net/manual/en/language.oop5.property-hooks.php), [cloning](https://www.php.net/manual/en/language.oop5.cloning.php).
-- Tooling: [PER style](https://www.php-fig.org/per/coding-style/), [PHPStan types](https://phpstan.org/writing-php-code/phpdoc-types), [Composer platform](https://getcomposer.org/doc/06-config.md#platform).
+- PHP: [supported versions](https://www.php.net/supported-versions.php); [8.6 release](https://www.php.net/releases/8.6/en.php), [migration](https://www.php.net/manual/en/migration86.php); [8.5 release](https://www.php.net/releases/8.5/en.php), [migration](https://www.php.net/manual/en/migration85.php); [8.4 release](https://www.php.net/releases/8.4/en.php), [migration](https://www.php.net/manual/en/migration84.php); [8.3 release](https://www.php.net/releases/8.3/en.php); [8.2 deprecations](https://www.php.net/manual/en/migration82.deprecated.php).
+- Language: [partial application](https://www.php.net/manual/en/functions.partial-application.php), its [RFC](https://wiki.php.net/rfc/partial_function_application_v2), [pipe](https://www.php.net/manual/en/language.operators.functional.php), [constant-expression closures](https://wiki.php.net/rfc/closures_in_const_expr), [cloning](https://www.php.net/manual/en/language.oop5.cloning.php), [hooks](https://www.php.net/manual/en/language.oop5.property-hooks.php), [visibility](https://www.php.net/manual/en/language.oop5.visibility.php), [strict typing](https://www.php.net/manual/en/language.types.declarations.php), [unserialize](https://www.php.net/manual/en/function.unserialize.php), [uploads](https://www.php.net/manual/en/features.file-upload.post-method.php).
+- PHPStan: [levels](https://phpstan.org/user-guide/rule-levels), [PHPDoc basics](https://phpstan.org/writing-php-code/phpdocs-basics), [types](https://phpstan.org/writing-php-code/phpdoc-types), [narrowing](https://phpstan.org/writing-php-code/narrowing-types), [ignoring errors](https://phpstan.org/user-guide/ignoring-errors), [baseline](https://phpstan.org/user-guide/baseline), [config](https://phpstan.org/config-reference). Rector: [set lists](https://getrector.com/documentation/set-lists).
+- Composer: [basic usage](https://getcomposer.org/doc/01-basic-usage.md), [libraries](https://getcomposer.org/doc/02-libraries.md), [config](https://getcomposer.org/doc/06-config.md), [CLI](https://getcomposer.org/doc/03-cli.md), [versions](https://getcomposer.org/doc/articles/versions.md). PHPUnit: [version 12](https://phpunit.de/announcements/phpunit-12.html), [support](https://phpunit.de/supported-versions.html), [data providers](https://docs.phpunit.de/en/12.5/writing-tests-for-phpunit.html).
+- Practice: [PER](https://www.php-fig.org/per/coding-style/), [Garfield](https://www.garfieldtech.com/blog/array-type-hint), [Pivetta](https://ocramius.github.io/blog/when-to-declare-classes-final/), [Noback](https://matthiasnoback.nl/2018/09/final-classes-by-default-why/), [Rethans](https://derickrethans.nl/storing-date-time-in-database.html), [Doctrine](https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/best-practices.html), [Octane](https://laravel.com/docs/13.x/octane), [FrankenPHP](https://frankenphp.dev/docs/worker/), [Messenger](https://symfony.com/doc/current/messenger.html), [symfony/ai](https://github.com/symfony/ai/blob/main/AGENTS.md).
+- Generated code: [PHP security study](https://arxiv.org/abs/2404.14459), [Laravel AI docs](https://laravel.com/docs/13.x/ai), [gate order](https://dev.to/iamirondev/phpstan-first-the-gate-order-i-use-for-ai-written-php-code-5055), [Sloppy](https://github.com/Heyosseus/sloppy).

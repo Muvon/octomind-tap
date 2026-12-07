@@ -1,7 +1,7 @@
 ---
 name: programming-python
-title: "Python Development Best Practices"
-description: "Python practices: architecture, type-driven design, boundary validation, library choices beyond scripts. Use when writing or reviewing Python projects."
+title: "Python Best Practices: Types, Errors and Packaging"
+description: "Python best practices: type hints and data modeling, errors and logging, modules, packaging and concurrency. Use when writing or reviewing Python code."
 license: Apache-2.0
 compatibility: "Requires the Python interpreter and environment selected by the project."
 capabilities: programming-python
@@ -15,77 +15,129 @@ rules:
 
 ## Overview
 
-Write Python with clear data contracts, deliberate effects, and predictable failure behavior. As of 2026-10: Python 3.15 is the newest stable release (2026-10-09), 3.14 is in bugfix, and 3.10 reached end of life on 2026-10-01. Read `requires-python`, environment pins, dependency lockfiles, type-checker settings, and CI first. Use features supported by every required interpreter; don't raise the minimum version or replace the project's tooling during unrelated work. Recheck official releases when updating this guidance.
+Write Python whose data contracts, effects and failure behavior are explicit. As of 2026-12: Python 3.15.2 (2026-10-25) is the newest stable release, 3.15 and 3.14 receive bugfixes, 3.11 to 3.13 receive security fixes only, and 3.10 reached end of life on 2026-10-01. Read `requires-python`, environment pins, lockfiles, linter and type-checker settings, and CI before writing. Use only syntax and library features that every supported interpreter has. A newer interpreter or tool on the machine does not authorize raising the minimum version, changing settings, or replacing tools during unrelated work.
 
 ## Mental model
 
-Annotations describe a contract; validation enforces it. Keep boundary parsing explicit, represent trusted data with small types, and make ownership of mutable state and resources visible. A function or module is enough until a class or abstraction solves a concrete lifecycle or substitution problem.
+Annotations describe a contract; only validation enforces it. Parse untrusted input once at the boundary into small typed values and pass those inward. An error either reaches a caller that can act on it or stops the program: a handler that returns a default hides the failure. A function or module is enough until a class solves a concrete lifecycle or substitution problem.
 
-## Recent features and migration traps
+## What each minimum version allows
 
-| Version | Useful change and boundary |
-|---------|----------------------------|
-| 3.11 | `TaskGroup`, exception groups/`except*`, and `asyncio.timeout` support structured concurrent failure handling. |
-| 3.12 | `type Alias = ...` and type-parameter syntax (`def first[T](...)`) simplify typed APIs; older interpreters cannot parse them. |
-| 3.13 | `TypeIs` supports narrowing both branches; use it only when its condition exactly identifies the claimed type. |
-| 3.14 | Annotations are deferred by default; `annotationlib` supports introspection. T-strings produce `Template` objects, and free-threaded builds are officially supported. |
-| 3.15 | `lazy import` / `lazy from ... import` at module scope (PEP 810), built-in `frozendict` (PEP 814) and `sentinel` (PEP 661), unpacking in comprehensions (`[*xs for xs in groups]`), `TaskGroup.cancel()`, TypedDict `extra_items` (PEP 728), and the `profiling.sampling` profiler that attaches to a running PID. I/O defaults to UTF-8 regardless of locale (PEP 686). |
+A feature is usable only when the minimum version is at or above its line.
 
-Don't assume annotation values are eagerly evaluated or all strings. Use `typing.get_type_hints` when evaluated types are needed, or appropriate `annotationlib` formats for introspection; evaluating annotations can execute code. T-strings preserve literal and interpolated parts for a processor: they do not automatically escape HTML or parameterize SQL, and they are not interchangeable with `str`.
+- 3.10: `X | None` unions, `match`, `zip(strict=True)`, dataclass `slots=True` and `kw_only=True`.
+- 3.11: `asyncio.TaskGroup`, `asyncio.timeout()`, `except*`, `typing.Self`, `tomllib`, `StrEnum`, `datetime.UTC`, `exc.add_note()`.
+- 3.12: `type Alias = ...` and `def first[T](...)`, `@typing.override`, `itertools.batched`. `datetime.utcnow()` and `utcfromtimestamp()` are deprecated. `distutils` is removed and a new venv has no `setuptools`.
+- 3.13: `TypeIs`, `warnings.deprecated`, `copy.replace`, type-parameter defaults, `ReadOnly` TypedDict items. Nineteen legacy modules such as `cgi` and `telnetlib` are removed.
+- 3.14: annotations are evaluated lazily, so forward references need no quotes; `from __future__ import annotations` is deprecated but behaves as before. T-strings (`t"..."`) produce a `Template`, not a `str`. A `return`, `break` or `continue` that leaves a `finally` block emits `SyntaxWarning`. `asyncio.get_event_loop()` raises `RuntimeError` when no loop exists and the asyncio policy classes are deprecated: use `asyncio.run(main(), loop_factory=...)`. `forkserver` replaces `fork` as the default start method on POSIX platforms other than macOS. `tarfile` extraction defaults to the `data` filter. The free-threaded build is officially supported.
+- 3.15: `lazy import` at module scope, built-in `frozendict` and `sentinel`, unpacking in comprehensions (`[*xs for xs in groups]`), `TaskGroup.cancel()`, `TypedDict` `closed=` and `extra_items=`, and `profiling.sampling`, which attaches to a running PID. Text I/O defaults to UTF-8 on every platform.
 
-Lazy imports defer import errors and import-time side effects to first use; don't make a module lazy when its import registers plugins or must fail fast at startup. `frozendict` is not a `dict` subclass, so `isinstance(x, dict)` checks miss it; check `collections.abc.Mapping` where both are valid. The UTF-8 default changes behavior on Windows and non-UTF-8 locales; keep passing `encoding=` explicitly in code that supports older interpreters.
+Traps:
+
+- Don't assume annotations are evaluated eagerly or are strings. Read them with `annotationlib.get_annotations(obj, format=Format.FORWARDREF)` or `typing.get_type_hints`; evaluating annotations can execute code.
+- T-strings do not escape HTML or parameterize SQL by themselves; a processor must.
+- A lazy import raises its error at first use, not at import time. Don't make a module lazy when its import registers plugins or must fail at startup. Code that also runs on older interpreters lists the modules in `__lazy_modules__` instead.
+- `frozendict` is not a `dict` subclass: check `collections.abc.Mapping` where both are valid.
+- Keep passing `encoding="utf-8"` while any supported interpreter is older than 3.15.
+- From 3.15 a `@contextmanager` function used as a decorator stays open while the decorated `async def` or generator runs. Before 3.15 it exits when the coroutine or generator object is created; use `with` inside the body there.
 
 ## Types and data
 
-- Annotate public boundaries and non-obvious internal contracts; use `list[T]`, `dict[K, V]`, and `T | None` on supported versions. Use `object` for unknown data that must be narrowed; isolate necessary `Any` at untyped integration points.
-- `TypedDict` describes dictionary shape without runtime validation. `Protocol` describes structural behavior; a runtime-checkable protocol does not verify method signatures or semantic correctness.
-- Use dataclasses for records; choose `frozen=True` when reassignment is unwanted and `slots=True` when its restrictions fit. Frozen fields do not freeze nested lists or dictionaries. Use `default_factory` for mutable defaults.
-- Validate untrusted values once at entry and pass trusted values inward. Choose strict validation or explicit coercion deliberately; don't let a serializer or modeling library quietly change the input contract.
-- Use an explicit `is None` check when zero, `False`, or an empty collection is valid. Truthiness-based defaults can erase meaningful input.
+- Parameters take the abstract type the function needs (`Iterable`, `Sequence`, `Mapping`); return values use the concrete type (`list`, `dict`). Avoid union return types: every caller then needs an `isinstance` check.
+- Use `object` for a value the function accepts without inspecting, and `Any` only where the type cannot be expressed. Annotate `float`, not `int | float`.
+- `TypedDict` describes shape without runtime validation. A runtime-checkable `Protocol` checks that methods exist, not their signatures. Use `TypeIs` only when the predicate identifies the type exactly.
+- Use dataclasses for records: `frozen=True` when reassignment is unwanted, `slots=True` when its restrictions fit, `default_factory` for mutable defaults. Frozen fields do not freeze nested lists or dictionaries.
+- Prefer a dataclass over a named tuple for a new API: a named tuple commits you to index and attribute access for good.
+- Keep `__init__` to assigning attributes. Put I/O, parsing and async setup in a `classmethod` factory, so callers and tests can build the object without the side effect.
+- Prefer composition; subclass to share code mainly to bend a class you do not control. Describe the interface with a `Protocol`.
+- Choose strict validation or explicit coercion deliberately; don't let a serializer or modeling library quietly change the input contract.
+- Use timezone-aware datetimes: `datetime.now(UTC)`, or `timezone.utc` before 3.11. `utcnow()` returns a naive value.
+- Pass `zip(a, b, strict=True)` when lengths must match: plain `zip` truncates silently.
+- Don't put `functools.cache` or `lru_cache` on a method: the cache keeps every instance alive.
 
-## Errors, resources, and module design
+## Errors and logging
 
-- Catch specific failures close to the operation that can recover. A top-level handler may catch broadly to report failure, but should not pretend success. Add a domain exception when callers need that distinction; preserve causes with `raise ... from ...`.
-- Don't replace missing required configuration, failed I/O, or invalid input with defaults. Suppress only a named, expected failure whose absence is part of the contract. Keep sensitive input out of exception messages and logs.
-- Use `with`/`async with` for resources and `ExitStack` for dynamic groups. Make cleanup observable where failure matters; finalizers and garbage collection do not guarantee timely cleanup.
-- Keep imports free of heavyweight work and mutable global configuration. Public submodules are valid APIs; re-exporting everything from `__init__.py` is unnecessary and can introduce cycles.
-- Use `pyproject.toml` for modern package metadata and `[dependency-groups]` (PEP 735) for dev/test dependencies. A `src/` layout helps test installed-package behavior; flat layouts and requirements files still have valid uses. Preserve the established package/environment tools unless changing them is part of the task. For a new project with no established tooling, uv (`uv.lock`, `uv run`) plus Ruff for lint and format is the common default; commit the lockfile for applications.
+- Catch the specific exception where recovery is possible, and keep the `try` body to the call that raises it: a wide body hides unrelated errors. Catch `Exception` only to re-raise, or at an isolation point (worker loop, request handler) that records the failure.
+- Preserve the cause with `raise ... from exc`. Add a domain exception when callers need the distinction. Delete a handler that only re-raises.
+- Don't replace missing required configuration, failed I/O or invalid input with a default. Suppress only a named, expected failure. Keep sensitive input out of exception messages and logs.
+- Validate with `if` and `raise`, not `assert`: assertions are not guaranteed to run.
+- Pass `check=True` to `subprocess.run`, or `check=False` when you read `returncode` yourself, and a `timeout` to every `requests` call. Otherwise failures pass silently and requests can hang forever.
+- Log through `logging.getLogger(__name__)` and pass values as arguments (`logger.info("loaded %s", path)`), not in an f-string, so formatting happens only when emitted. Use `logger.exception` inside a handler to keep the traceback. A library adds no handler except `NullHandler` and does not log to the root logger.
+
+## Resources, modules and packaging
+
+- Release resources with `with` or `ExitStack`; finalizers and garbage collection do not guarantee timely cleanup.
+- Keep import time free of heavy work and global configuration changes.
+- In `pyproject.toml`, write `license` as an SPDX expression string (the table form is deprecated), avoid an upper bound on `requires-python`, and put dev and test dependencies in `[dependency-groups]`, which stay out of package metadata.
+- An application pins every dependency, transitive ones included, to exact versions in a lockfile kept apart from the loose requirements, and commits it. With uv: commit `uv.lock` and pass `--locked` in CI, so a stale lockfile fails instead of being rewritten.
+- Run `python -m pip`, not bare `pip`, so the install goes to the interpreter you named.
+- A new pytest project uses a `src/` layout and `--import-mode=importlib`, so tests import the installed package.
 
 ## Concurrency
 
-- Use async I/O for concurrent awaitable operations and threads for blocking I/O. In a GIL-enabled interpreter, pure-Python CPU work generally needs processes, isolated interpreters, or native code that releases the GIL for parallelism.
-- Free-threaded builds can execute Python threads in parallel, but extensions may re-enable the GIL. Verify runtime and dependency support; protect compound shared mutations with locks rather than relying on container internals.
-- `TaskGroup` cancels siblings after an ordinary task failure and waits for cleanup. Propagate `CancelledError` after necessary cleanup; swallowing it can break task groups and timeouts. `gather` has different failure semantics and remains useful when those semantics are intended.
-- Keep blocking work off the event loop with appropriate executors or `to_thread`. Bound queued work; cancelling an awaiting coroutine does not necessarily stop a running thread.
-- Python 3.14 no longer defaults to `fork` on any platform. Make process-pool entry points importable, guard startup with `if __name__ == "__main__":`, and explicitly choose a multiprocessing context only when required. `InterpreterPoolExecutor` provides isolated interpreters, not shared mutable globals.
+- On a GIL-enabled interpreter, CPU-bound Python needs processes, isolated interpreters or native code that releases the GIL; threads help only blocking I/O and such native code.
+- Start related tasks in `asyncio.TaskGroup`: after the first failure it cancels the siblings and waits for them. `asyncio.gather` leaves the other awaitables running when one raises. Store the result of a bare `asyncio.create_task`: the loop holds only a weak reference, so it can be garbage-collected mid-run.
+- Don't give an async function a `timeout` parameter. The caller wraps the call in `async with asyncio.timeout(...)`, so one deadline covers the whole operation.
+- Clean up in `try/finally` and let `CancelledError` propagate; swallowing it breaks task groups and timeouts.
+- Don't block the event loop: no `time.sleep`, `requests` call or blocking `open` inside `async def`. Use an async library or `asyncio.to_thread`, and wait on an `asyncio.Event` instead of polling with `sleep`. Cancelling an awaiting coroutine does not stop a thread that is already running.
+- A free-threaded build runs threads in parallel, but importing an extension not marked as supporting it re-enables the GIL; check `sys._is_gil_enabled()`. Guard compound shared mutations with `threading.Lock` instead of relying on container internals, and don't share one iterator between threads.
+- For process pools, keep entry points importable and guard startup with `if __name__ == "__main__":`. `InterpreterPoolExecutor` (3.14) gives isolated interpreters, not shared mutable globals.
+
+## Defaults of generated code to undo
+
+Studies of machine-generated code report these patterns. Check your output for them.
+
+- An API recalled from memory may be deprecated or gone in the installed version. Read the pinned version's documentation or source before calling an API this repository does not already use.
+- A package name can be invented. Before adding a dependency, confirm on the package index that the name exists and is the project you mean.
+- Generated code tends to fail quietly: a broad `try/except`, for example a handler that logs and returns a default. Let the error propagate unless the contract names a fallback. Don't add checks, retries or fallbacks for cases the types and the task rule out.
+- The opposite gap also occurs: missing `None` checks and early returns on error paths the contract does name. Handle those.
+- I/O repeated inside a loop: read once, batch the queries.
+- Generic names and drift from the repository's idioms: copy naming, layout and error style from neighboring code.
+- Legacy idioms from older training data: `typing.List` and `Optional[X]` where `list[X]` and `X | None` are allowed, `asyncio.get_event_loop().run_until_complete(...)` instead of `asyncio.run(...)`, `datetime.utcnow()`, `open()` without `with`.
 
 ## Example
 
-A missing optional value may use a default; an invalid supplied value must fail:
+A factory builds the frozen record. An absent value gets the default; an invalid one fails with its cause:
 
 ```python
-def parse_workers(raw: str | None) -> int:
-    if raw is None:
-        return 4
-    try:
-        workers = int(raw)
-    except ValueError as exc:
-        raise ValueError("worker count must be an integer") from exc
-    if workers < 1:
-        raise ValueError("worker count must be positive")
-    return workers
+from collections.abc import Mapping
+from dataclasses import dataclass
+from typing import Self  # 3.11+
+
+DEFAULT_WORKERS = 4
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
+class PoolConfig:
+    workers: int
+
+    @classmethod
+    def from_env(cls, env: Mapping[str, str]) -> Self:
+        raw = env.get("WORKERS")
+        if raw is None:
+            return cls(workers=DEFAULT_WORKERS)
+        try:
+            workers = int(raw)
+        except ValueError as exc:
+            raise ValueError("WORKERS must be an integer") from exc
+        if workers < 1:
+            raise ValueError("WORKERS must be at least 1")
+        return cls(workers=workers)
 ```
 
 ## Checklist
 
-- [ ] Syntax and libraries match the supported Python versions and interpreter build.
-- [ ] Types are validated at boundaries; mutable defaults and truthiness don't change meaning.
-- [ ] Errors, cleanup, cancellation, and worker shutdown preserve the contract.
-- [ ] When authorized, use the project's formatter, linter, type checker, and focused tests. Cover invalid input and concurrent cleanup; report skipped checks without installing missing tools implicitly.
+- [ ] Syntax and library calls exist on every supported Python version and interpreter build.
+- [ ] Input is validated at the boundary; truthiness checks, mutable defaults and naive datetimes don't change meaning.
+- [ ] No handler hides a failure; causes are chained; cleanup, cancellation and worker shutdown preserve the contract.
+- [ ] New dependencies and unfamiliar library calls were checked against the package index and the installed version.
+- [ ] When authorized, run the project's formatter, linter, type checker and focused tests; report skipped checks without installing missing tools implicitly.
 
 ## References
 
-- [Release status](https://www.python.org/downloads/), [Python 3.15 changes](https://docs.python.org/3.15/whatsnew/3.15.html), and [Python 3.14 changes](https://docs.python.org/3.14/whatsnew/3.14.html).
-- [Typing](https://docs.python.org/3.14/library/typing.html), [dataclasses](https://docs.python.org/3.14/library/dataclasses.html), [annotation introspection](https://docs.python.org/3.14/library/annotationlib.html), and [t-strings](https://docs.python.org/3.14/library/string.templatelib.html).
-- [Async task contracts](https://docs.python.org/3.14/library/asyncio-task.html), [free threading](https://docs.python.org/3.14/howto/free-threading-python.html), [multiprocessing](https://docs.python.org/3.14/library/multiprocessing.html), and [executors](https://docs.python.org/3.14/library/concurrent.futures.html).
-- [uv project workflow](https://docs.astral.sh/uv/) and [PyPA layout tradeoffs](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/).
+- Releases: [status](https://devguide.python.org/versions/), [3.15.2](https://www.python.org/downloads/release/python-3152/), [3.15](https://docs.python.org/3.15/whatsnew/3.15.html), [3.14](https://docs.python.org/3.15/whatsnew/3.14.html), [3.13](https://docs.python.org/3.15/whatsnew/3.13.html), [3.12](https://docs.python.org/3.15/whatsnew/3.12.html), [3.11](https://docs.python.org/3.15/whatsnew/3.11.html), [3.10](https://docs.python.org/3.15/whatsnew/3.10.html).
+- Library: [asyncio tasks](https://docs.python.org/3.15/library/asyncio-task.html), [free threading](https://docs.python.org/3.15/howto/free-threading-python.html), [annotationlib](https://docs.python.org/3.15/library/annotationlib.html), [logging](https://docs.python.org/3.15/howto/logging.html), [tarfile](https://docs.python.org/3.15/library/tarfile.html).
+- Typing and style: [typing practices](https://typing.python.org/en/latest/reference/best_practices.html), [Google style guide](https://google.github.io/styleguide/pyguide.html), [Ruff rules](https://docs.astral.sh/ruff/rules/).
+- Packaging and tests: [pyproject.toml](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/), [dependency groups](https://packaging.python.org/en/latest/specifications/dependency-groups/), [uv sync](https://docs.astral.sh/uv/concepts/projects/sync/), [pytest practices](https://docs.pytest.org/en/stable/explanation/goodpractices.html).
+- Maintainer essays: Schlawack on [subclassing](https://hynek.me/articles/python-subclassing-redux/), [asyncio](https://hynek.me/articles/waiting-in-asyncio/), [pinning](https://hynek.me/articles/semver-will-not-save-you/); Cannon on [named tuples](https://snarky.ca/dont-use-named-tuples-in-new-apis/), [pip](https://snarky.ca/why-you-should-use-python-m-pip/); Glyph on [constructors](https://blog.glyph.im/2025/04/stop-writing-init-methods.html); McGugan on [tasks](https://textual.textualize.io/blog/2023/02/11/the-heisenbug-lurking-in-your-async-code/); Smith on [timeouts](https://vorpus.org/blog/timeouts-and-cancellation-for-humans/).
+- Generated code: [deprecated APIs](https://arxiv.org/abs/2406.09834), [API evolution](https://arxiv.org/abs/2604.09515), [package hallucinations](https://arxiv.org/abs/2605.17062), [quiet failures](https://arxiv.org/abs/2604.17587), [defensive work](https://arxiv.org/abs/2610.08662), [pull-request comparison](https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report), [training cut-offs](https://simonwillison.net/2025/Mar/11/using-llms-for-code/).

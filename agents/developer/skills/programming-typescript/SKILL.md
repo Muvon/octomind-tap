@@ -1,7 +1,7 @@
 ---
 name: programming-typescript
-title: "TypeScript Development Best Practices"
-description: "TypeScript practices: types that match runtime guarantees, module boundaries, tsconfig and version choices. Use when writing or reviewing TypeScript code."
+title: "TypeScript Best Practices: Types, tsconfig, Async"
+description: "TypeScript best practices: types that match runtime guarantees, tsconfig and toolchain setup, async failures. Use when writing or reviewing TypeScript."
 license: Apache-2.0
 compatibility: "Requires Node.js and a package manager (npm/pnpm/yarn)."
 capabilities: programming-nodejs
@@ -12,77 +12,114 @@ rules:
 
 ## Overview
 
-Write code whose types describe real runtime guarantees, with small APIs and explicit failure behavior. As of 2026-10: TypeScript 7.0 (native compiler, released 2026-07-08) is the current stable release; 6.0 remains the line for tools that need the JavaScript compiler API. Read the repository's compiler version, inherited configuration, package exports, runtime targets, and toolchain constraints before applying newer features. A language update does not authorize a dependency or framework migration.
+Write types that state what the program guarantees at run time, and keep the places where a type can be wrong few and visible. As of 2026-12: TypeScript 7.0, the native compiler written in Go, is the stable release (announced 2026-07-08; npm `latest` is 7.0.2). TypeScript 7.1 is a release candidate (2026-12-04), not stable. TypeScript 6.0 (2026-03-23; latest patch 6.0.3) is the last line built on the JavaScript compiler, and tools that need the old compiler API still run on it. Before using a feature, read the installed compiler version, the `tsconfig.json` chain including `extends`, and the runtime targets. A newer installed toolchain does not authorize raising the minimum version, changing compiler options, or migrating a dependency.
 
 ## Mental model
 
-TypeScript checks JavaScript before execution; it does not validate JSON, freeze objects, or install runtime APIs. Keep external uncertainty at the boundary, then use ordinary control flow and domain types internally. Prefer a readable concrete type over generic machinery that only abbreviates one implementation.
+- Types are erased. TypeScript does not validate JSON or install runtime APIs: `target` and `lib` describe the runtime and add no polyfill. `readonly` and `as const` restrict the compiler only; a mutable alias can still change the object.
+- The type system is unsound on purpose: provable correctness is a stated non-goal. `any`, `as`, `!`, index access, and unvalidated input are where a type can claim what the value does not have.
+- Types are structural and open. A value of type `T` can carry extra properties, so `for...in` and `Object.entries` give `string` keys. Do not assert them to `keyof T`; use a `Map` when keys must be typed.
 
-## Version and configuration
+## What each version allows
 
-- TypeScript 7 is the native compiler, installed through the regular `typescript` package (`tsc`). It ships no programmatic compiler API (a new API is expected in 7.1). Tools that embed the compiler or language service (typescript-eslint type-aware rules, Vue, Svelte, Astro, MDX, Angular templates) stay on 6.0; run them side by side via `@typescript/typescript6` (`tsc6`) as the release notes describe. Do not invent a fallback compiler on failure.
-- In 6/7, `strict` defaults to true, `types` to `[]`, and `rootDir` to the configuration directory; 7 also defaults `module` to `esnext` and enables `noUncheckedSideEffectImports`. Declare intended global types and source root explicitly when needed; inspect emitted paths during migration.
-- TypeScript 7 rejects options deprecated in 6, including `baseUrl`, `moduleResolution: node10`/`classic`, AMD/UMD/System module output, ES5 targets, and `esModuleInterop: false`; `import ... assert` must become `with`. Fix the underlying configuration; suppressing deprecations is not a durable migration.
-- When code runs directly under Node's built-in type stripping (no build step), enable `erasableSyntaxOnly` and `verbatimModuleSyntax`: stripping cannot handle `enum`, `namespace` with values, or parameter properties, and it does not type-check.
-- Keep `strict` enabled. Consider `noUncheckedIndexedAccess` for potentially missing indexed values and `exactOptionalPropertyTypes` when absence differs from explicit `undefined`; neither follows automatically from `strict`. Introduce them within the authorized configuration scope.
-- Match `module` and `moduleResolution` to execution: Node-aware modes for Node resolution, `bundler` for a bundler. `paths` changes type resolution, not emitted imports. Prefer package exports/imports or the existing resolver over new aliases.
-- Pin `target`/`lib` to supported environments. New declarations do not supply polyfills. Use `import type` for erased dependencies, preserving any intentionally required side-effect import.
+Use a feature only when the project's minimum version has it.
 
-## Types that carry their weight
+- 4.9: `satisfies`.
+- 5.0: `const` type parameters, so callers need no `as const`; `verbatimModuleSyntax`; `moduleResolution: bundler`.
+- 5.2: `using` declarations. The runtime must provide `Symbol.dispose` or a polyfill.
+- 5.4: `NoInfer<T>`, for a parameter that must not widen the inferred `T`.
+- 5.5: inferred type predicates, so `.filter(x => x !== undefined)` narrows without a hand-written `x is T`; `isolatedDeclarations`; `${configDir}`.
+- 5.6: a condition that is always truthy or always nullish is an error; `noUncheckedSideEffectImports`.
+- 5.7: `rewriteRelativeImportExtensions`; `es2024` target and lib; typed arrays are generic over their buffer type.
+- 5.8: `erasableSyntaxOnly`; `module: node18`; `require()` of ES modules under `module: nodenext`.
+- 5.9: `import defer`; `module: node20`, which stays fixed and implies `target: es2023`, while `nodenext` keeps moving.
+- 6.0 defaults: `strict: true`, `module: esnext`, a floating `target` (`es2025` in 6.0), `types: []`, `rootDir` at the config directory, `noUncheckedSideEffectImports: true`.
+- 6.0 deprecations: `target: es5`, `downlevelIteration`, `moduleResolution: node10` and `classic`, AMD, UMD and SystemJS output, `baseUrl`, `esModuleInterop: false`, `alwaysStrict: false`, namespaces declared with the `module` keyword, and `import ... assert` (write `with`). `outFile` is removed. `tsc path/to/file.ts` is an error in a directory that has a `tsconfig.json`; run the project.
+- 6.0 additions: package.json `imports` keys that start with `#/`; `es2025` target and lib; `Temporal` and `Map.prototype.getOrInsert` types under `lib: esnext`.
+- 7.0: everything deprecated in 6.0 is a hard error. `ignoreDeprecations: "6.0"` silences them on 6.0 only. There is no stable programmatic API. Type checking runs in parallel; leave `--checkers` (default 4) as the project set it, because another count can surface order-dependent results. Template literal inference splits a string by code point, not by UTF-16 unit.
+- 7.1 (release candidate): a new API under `typescript/sync` and `typescript/async`, `es2026` target and lib, import attributes on ambient module declarations.
 
-- Accept `unknown` for untrusted values; validate shape and domain constraints before constructing an internal value. Use existing schema tooling for complex boundaries, not a new dependency for a three-field check.
-- Prefer discriminated unions to combinations of optional fields and flags. Use exhaustive narrowing with `never` so new variants require a decision.
-- Use `satisfies` to check a known expression's compatibility while retaining useful inference. It is not runtime validation or a replacement for every annotation. Assertions and non-null `!` require a concrete invariant.
-- Annotate public contracts and ambiguous returns; let locals infer. Add a generic only when it expresses a relationship between inputs and outputs. Keep conditional/mapped types bounded and understandable.
-- `readonly`, `Readonly<T>`, and `as const` provide compile-time restrictions, not runtime deep immutability. A mutable alias can still change an object. Copy or freeze only where ownership requires it.
-- Distinguish missing, empty, and invalid values. Use `??` only for an intentional nullish default; avoid `||` when zero, false, or an empty string is valid.
+## Toolchain and configuration
+
+- Keep a side-by-side 6.0 setup when the repository has one. TypeScript 7.0 ships no compiler API; typescript-eslint supports TypeScript `>=4.8.4 <6.1.0`; as of the 7.0 announcement, Vue, Svelte, Astro, MDX, and Angular template checks still rely on 6.0; check the project's tooling. The documented layout aliases `typescript` to `npm:@typescript/typescript6` (binary `tsc6`) and installs 7 under a second alias that provides `tsc`. Do not collapse the aliases or invent a fallback compiler.
+- Under the 6.0 defaults, list global type packages (`"types": ["node"]`) and set `rootDir` when sources sit below the config directory. Missing globals or output under `dist/src` come from these defaults.
+- Replace `baseUrl` by writing `paths` targets relative to the config file. `paths` changes type resolution and never the emitted import, so a published library must not depend on it. Package.json `imports` is the standard replacement.
+- Choose module settings by what loads the output. Node: `module: nodenext`, or pinned `node18` or `node20`. A bundler: `module: preserve` or `esnext` with `moduleResolution: bundler`. A library: a Node mode even when its users bundle, because `bundler` resolution accepts extensionless imports that fail in Node; set `target` to the lowest runtime supported.
+- When Node runs `.ts` files by type stripping, enable `erasableSyntaxOnly`, `verbatimModuleSyntax`, and `rewriteRelativeImportExtensions`, and import with the `.ts` extension. Stripping rejects `enum`, namespaces with runtime code, parameter properties, and `import =`. It ignores `tsconfig.json`, so `paths` fail. It does no type checking and refuses `.tsx` and files under `node_modules`.
+- `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` are not part of `strict`; `tsc --init` writes both since 5.9. Add them only when the task covers compiler settings.
+- Do not add `skipLibCheck` to hide an error: it hides conflicts between declaration files.
+
+## Types
+
+- Accept `unknown` for untrusted values, and validate shape and domain before building an internal value. `JSON.parse` returns `any`; assign its result to `unknown`. Use the project's schema library for complex input, not for a three-field check.
+- Model state as a discriminated union, not as optional fields plus flags. End a `switch` over it with an assignment to `never`, so a new variant fails to compile. A `default` that returns or throws a generic value hides it; only a `default` that assigns to `never` is safe.
+- `as` is a downcast that silences an error, and `!` adds no runtime check. Narrow with a guard, or throw. Use `satisfies` to check an expression against a type and keep its inferred type; annotate when the wider type is the contract.
+- A type parameter relates two positions, so it appears at least twice, counting the return type. `parse<T>(text: string): T` is an assertion in disguise: return `unknown`. Infer the element, `<T>(items: T[])`, not the container, `<A extends unknown[]>(items: A)`.
+- Prefer one signature with a union or an optional parameter over overloads that differ in one position. Type a callback whose result is ignored as returning `void`, not `any`.
+- Compose object types with `interface ... extends`, not `&`: property conflicts are reported and the relation is cached. Use `type` for unions, tuples, and mapped types.
+- Annotate the return type of exported functions and let locals infer. Declaration output stays small, and `isolatedDeclarations` requires it. Give a long conditional type its own alias so the checker can cache it.
+- In new code, prefer a union of literals or an `as const` object with a derived union over an `enum`: it is plain JavaScript and survives type stripping. Leave existing enums alone.
+- Default with `??`, not `||`, so a valid `0`, `''` or `false` survives.
+- `{}` means any value except `null` and `undefined`, not an empty object.
+- Fix the type before reaching for a suppression. If one must stay, use `@ts-expect-error` with a description, not `@ts-ignore`.
 
 ## Async work and failures
 
-- Use `await` for readable sequential dependencies; promise composition remains legitimate. Preserve an existing async API's rejection semantics when simplifying it.
-- Start independent bounded work together. `Promise.all` rejects on failure but does not cancel siblings; `allSettled` is useful only when callers actually handle each outcome.
-- Propagate supported cancellation signals and deadlines through I/O. Avoid detached promises; explicitly own completion and rejection handling.
-- Preserve error context with `cause` where supported. Narrow caught values before reading properties. Follow the module's established thrown-error or result-union contract.
-- Recover only when an alternative is valid for the operation. Never translate a failed request or malformed payload into a successful empty collection. Retry only identified transient failures, with bounds and appropriate idempotency.
+- Await, return, or attach a handler to every promise. An `async` callback passed to `map` or `forEach` produces promises that nothing awaits: collect them with `Promise.all`. `Promise.all` rejects on the first failure and does not cancel the rest; use `allSettled` only when the caller handles each outcome.
+- Inside `try`, write `return await promise`, so the `catch` sees the rejection.
+- A caught value is `unknown` under `strict`. Narrow it with `instanceof Error` before reading properties. Throw only `Error` objects, and attach `cause` when wrapping one.
+- Follow the module's existing contract: thrown errors or a result union. Pass the caller's cancellation signal and deadline into I/O.
+- Recover only when the alternative is valid for the operation. A failed request or a malformed payload is never a successful empty collection. Retry only identified transient failures and idempotent operations, with a bound.
+
+## Defaults of generated code to undo
+
+Reviewers report these in machine-written TypeScript.
+
+- `any`, `as any`, and `!` added to make an error go away. Agent-written pull requests add `any` about nine times as often as human ones. Fix the type where it is declared, or narrow with a guard.
+- A whole function wrapped in `try`/`catch` that logs and returns a generic failure. Catch only what this code can handle; let the rest reach the layer that tells failures apart.
+- Compatibility shims, fallback parsing, and two-format branches for code that has no consumers yet. Write the one current format.
+- Runtime validation of a value whose type is already known. Validate once at the boundary and rely on the type inside.
+- About 94% of the compilation errors in LLM-generated TypeScript are type errors, not syntax errors. Run the project's type check before reporting the work as done.
 
 ## Example
 
-Validate a boundary without asserting a desired type:
+A closed set without an `enum`, and a boundary check without an assertion:
 
 ```typescript
-type User = Readonly<{ id: string; enabled: boolean }>;
+// A const object is plain JavaScript, so it runs under type stripping.
+export const Role = { Admin: "admin", Member: "member" } as const;
+export type Role = (typeof Role)[keyof typeof Role];
 
-function parseUser(value: unknown): User {
-  if (
-    typeof value !== "object" || value === null ||
-    !("id" in value) || typeof value.id !== "string" ||
-    value.id.length === 0 ||
-    !("enabled" in value) || typeof value.enabled !== "boolean"
-  ) {
-    throw new TypeError("Invalid user payload");
+// satisfies keeps the literal keys and fails to compile when a Role is missing.
+const seatLimit = { admin: 5, member: 50 } satisfies Record<Role, number>;
+
+export function parseRole(value: unknown): Role {
+  const role = Object.values(Role).find((known) => known === value);
+  if (role === undefined) {
+    // Throwing keeps an unknown role from becoming a default one.
+    throw new TypeError(`Unknown role: ${String(value)}`);
   }
-
-  return { id: value.id, enabled: value.enabled };
+  return role;
 }
 ```
 
-The boolean check preserves valid `false`; it does not replace malformed input with a default.
-
 ## Checklist
 
-- Confirm compiler, framework tooling, module resolution, and runtime compatibility.
-- Validate external data; justify assertions and intentional defaults.
-- Keep state variants exhaustive and public types simpler than their implementations.
-- Check cancellation, rejection ownership, and partial-failure semantics.
-- Use existing type-check/lint/test scripts and installed tools when execution is authorized; test invalid inputs and meaningful async failures. Report skipped checks.
+- Minimum TypeScript version, `tsconfig` chain, and module mode are confirmed. No version or setting changed without a request.
+- No new `any`, `as`, `!`, `@ts-ignore`, or `skipLibCheck` silences an error.
+- External data enters as `unknown` and is validated once. Unions are handled exhaustively.
+- Exported functions have explicit return types. Each type parameter relates two positions. Syntax is erasable where the project strips types.
+- Every promise is awaited, returned, or handled. No failure becomes an empty result.
+- Run the existing type-check, lint, and test scripts when execution is authorized. Report skipped checks.
 
 ## References
 
-- [TypeScript 7.0 release and compiler API compatibility](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
-- [TypeScript 6.0 migration details](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html)
-- [Node.js type stripping limits](https://nodejs.org/api/typescript.html)
-- [Module resolution reference](https://www.typescriptlang.org/docs/handbook/modules/reference.html)
-- [Narrowing and exhaustiveness](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)
-- [Object types and readonly limits](https://www.typescriptlang.org/docs/handbook/2/objects.html)
-- [Indexed access checking](https://www.typescriptlang.org/tsconfig/noUncheckedIndexedAccess.html) and [exact optional properties](https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html)
-- [The satisfies operator](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html)
+- [Announcing TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/) and [7.1 RC](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)
+- [TypeScript 6.0 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html); earlier notes: [5.9](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-9.html), [5.8](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-8.html), [5.7](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html), [5.6](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-6.html), [5.5](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-5.html), [5.4](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html), [5.2](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html), [5.0](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html), [4.9](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html)
+- [Choosing compiler options](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html), [module resolution reference](https://www.typescriptlang.org/docs/handbook/modules/reference.html), [TSConfig reference](https://www.typescriptlang.org/tsconfig/)
+- [Node.js type stripping](https://nodejs.org/api/typescript.html)
+- [TypeScript performance wiki](https://github.com/microsoft/TypeScript/wiki/Performance), [design goals](https://github.com/microsoft/TypeScript/wiki/TypeScript-Design-Goals), [FAQ](https://github.com/microsoft/TypeScript/wiki/FAQ)
+- Handbook: [generic function guidelines](https://www.typescriptlang.org/docs/handbook/2/functions.html), [exhaustiveness checking](https://www.typescriptlang.org/docs/handbook/2/narrowing.html), [objects vs enums](https://www.typescriptlang.org/docs/handbook/enums.html), [declaration do's and don'ts](https://www.typescriptlang.org/docs/handbook/declaration-files/do-s-and-don-ts.html)
+- typescript-eslint: [supported versions](https://typescript-eslint.io/users/dependency-versions/), [no-floating-promises](https://typescript-eslint.io/rules/no-floating-promises/), [no-unnecessary-type-parameters](https://typescript-eslint.io/rules/no-unnecessary-type-parameters/), [switch-exhaustiveness-check](https://typescript-eslint.io/rules/switch-exhaustiveness-check/), [return-await](https://typescript-eslint.io/rules/return-await/), [only-throw-error](https://typescript-eslint.io/rules/only-throw-error/), [ban-ts-comment](https://typescript-eslint.io/rules/ban-ts-comment/)
+- [Google TypeScript style guide](https://google.github.io/styleguide/tsguide.html), [Effective TypeScript: iterating over objects](https://effectivetypescript.com/2020/05/26/iterate-objects/), [Total TypeScript: TSConfig cheat sheet](https://www.totaltypescript.com/tsconfig-cheat-sheet), [Ultracite: type escape hatches](https://www.ultracite.ai/research/type-escape-hatches)
+- Generated code: [Mining Type Constructs Using Patterns in AI-Generated Code](https://arxiv.org/html/2602.17955v2), [Type-Constrained Code Generation with Language Models](https://arxiv.org/pdf/2504.09246), [VS Code issue 269213](https://github.com/microsoft/vscode/issues/269213), [Mistakes Coding Agents Make Frequently](https://www.solberg.is/common-llm-mistakes), [Writing TypeScript with AI](https://sjer.red/blog/2025/writing-typescript-with-ai/)

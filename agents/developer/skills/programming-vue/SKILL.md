@@ -1,7 +1,7 @@
 ---
 name: programming-vue
-title: "Vue.js Development Best Practices"
-description: "Vue.js 3 practices: script setup, reactivity, props and models, state, SSR hydration, Vapor Mode status. Use when writing or reviewing Vue code."
+title: "Vue Best Practices: Reactivity, Components, SSR"
+description: "Vue 3 best practices: reactivity rules, script setup components, state and routing, SSR hydration, testing. Use when writing or reviewing Vue.js code."
 license: Apache-2.0
 compatibility: "Requires Node.js and a package manager."
 capabilities: programming-nodejs
@@ -19,97 +19,140 @@ rules:
 
 ## Overview
 
-Write Vue 3 single-file components with explicit reactive state, typed props and events, and no hydration surprises. As of 2026-11: Vue 3.5.45 (2026-11-05) is the stable release; Vue 3.6 is at release candidate 15 (2026-11-12) and is not stable. Vue 2 reached end of life on 2023-12-31. Read the installed `vue` version, whether the project uses the Composition or Options API, `<script setup>`, TypeScript, Vite or Nuxt, and the state library before editing; keep what the project uses.
+Write Vue 3 single-file components with reactive connections that hold, typed props and events, and matching server and client renders. As of 2026-12: Vue 3.5.47 (2026-12-03) is the stable release; Vue 3.6 is at release candidate 18 (2026-12-04) and is not stable. Vue 2 reached end of life on 2023-12-31. Also current: Vue Router 5.6.1, Pinia 4.1.0, Vite 8.4.1, Vitest 5.1.2, Nuxt 4.7.1.
+
+Before editing, read the installed versions of `vue`, router, store, Vite or Nuxt, and the API style in use (Composition or Options API, `<script setup>`, TypeScript). Keep what the project uses. A newer release or a newer toolchain on the machine does not authorize raising the project's minimum versions or changing its settings.
 
 ## Mental model
 
-A component's `setup` runs once. Reactive state is tracked when it is read inside a render, `computed` or `watch`, so reading a value outside those (or copying it out of a reactive object) breaks the connection. Templates describe output from state; side effects belong in watchers or lifecycle hooks, not in computed values or templates.
+A component's `setup` runs once. Vue records a dependency when a reactive property is read during the synchronous run of a render, a `computed` getter or a watcher. A value read outside those, copied out of a reactive object, or read after an `await` is a snapshot with no connection.
+
+## Version gates
+
+Use a feature only at or above its line.
+
+- Vue 3.3: `generic` attribute on `<script setup>`, `defineOptions`, `defineSlots`, imported types in `defineProps`, `defineEmits<{ change: [id: number] }>()`, `toValue()` and `MaybeRefOrGetter`.
+- Vue 3.4: `defineModel()` is stable and is the recommended way to implement component `v-model`; `:id` same-name shorthand; watcher option `once: true`; a `computed` getter receives its previous value and triggers effects only when the value changed.
+- Vue 3.5: variables destructured from `defineProps` stay reactive, and native defaults (`const { count = 0 } = defineProps<{ count?: number }>()`) replace `withDefaults`; `useTemplateRef('name')` replaces a `ref(null)` named after the template `ref`; `useId()`; `onWatcherCleanup()`; numeric `deep` on watchers; `data-allow-mismatch`; lazy hydration of async components (`hydrate: hydrateOnVisible()`); `<Teleport defer>`.
+- Vue 3.6 (release candidate): Vapor Mode, and `@vue/reactivity` rebuilt on alien-signals. Vue's release policy: no pre-releases in production, and pin them to an exact version.
+- Vue Router 5 (2026-01-29): no breaking changes for Vue Router 4 code that does not use unplugin-vue-router (file-based routing moved into core). Since 5.0.3, calling `next` in a navigation guard logs a deprecation warning: return `false`, a route location, or nothing.
+- Pinia 4 (2026-07-14): ESM only, and `@vue/devtools-api` must be installed next to `pinia`.
+- Vite 8 (2026-03-12): Rolldown and Oxc replace Rollup and esbuild; it needs Node.js 20.19+ or 22.12+. `build.rollupOptions` is renamed `build.rolldownOptions` and the `esbuild` option is deprecated for `oxc`; the old names are still converted.
+- Vitest 5 (2026-09-03): requires Node.js 22 and Vite 6.4, clears mocks before each test by default, and fails a test whose asynchronous assertion is not awaited.
 
 ## Reactivity rules
 
-- Use `ref` for primitives and replaceable values, `reactive` for objects that are never reassigned. Destructuring a `reactive` object or reading `.value` into a plain variable loses reactivity; use `toRefs`, `toRef`, or a getter.
-- Since Vue 3.5, variables destructured from `defineProps` in `<script setup>` stay reactive, and defaults use native syntax: `const { count = 0 } = defineProps<{ count?: number }>()`. Pass them to `watch` or a composable as a getter (`() => count`), not as the bare value.
-- `computed` must be pure and return a value; no fetches, no assignments to other state. Use `watch` or `watchEffect` for effects.
-- `onWatcherCleanup()` (3.5) registers cleanup inside a watcher, for example aborting a stale request when the source changes.
-- `useTemplateRef('name')` (3.5) replaces matching a `ref` variable to a template `ref` attribute by name; it also works with dynamic ref bindings.
-- `useId()` (3.5) gives IDs that match between server and client; use it for `label`/`for` and ARIA attributes instead of random values.
-- `defineModel()` (stable since 3.4) is the way to implement `v-model` on a component; do not hand-write the `modelValue` prop plus `update:modelValue` emit for new code.
-- Large immutable data (big lists, third-party instances) goes in `shallowRef` or `markRaw` to avoid deep proxying.
+- Declare state with `ref`. `reactive` cannot hold primitives, cannot be replaced, and loses its connection when a property is destructured or passed to a function. Composables return a plain object of refs.
+- Hold large data that is replaced as a whole (fetched lists) and external library instances in `shallowRef`. Update it by assigning `.value`; mutating inside it triggers nothing.
+- Pass a prop to `watch` or a composable as a getter (`() => props.id`, or `() => id` when destructured), never as the bare value. A composable taking `MaybeRefOrGetter` reads it with `toValue()` inside its watcher, so the read is tracked.
+- `watchEffect` tracks only what it reads before its first `await`. For asynchronous work use `watch` with an explicit source.
+- `watch(reactiveObject, ...)` is implicitly deep and traverses every nested property; a getter returning an object fires only when the object is replaced. Watch the property you need, or cap traversal with a numeric `deep`.
+- Create watchers and register lifecycle hooks synchronously in `setup`. A watcher created in a timer or promise callback is not bound to the component and leaks.
+- Cancel stale asynchronous work in the watcher. Call `onWatcherCleanup()` before the first `await`; after one, or below Vue 3.5, use the callback's `onCleanup` argument.
+- Keep `computed` getters free of side effects and never mutate their result. A getter that builds a new object each run always counts as changed: compare with the previous value and return it when nothing differs.
+- `defineModel({ default })` de-syncs when the parent passes no value: the parent holds `undefined`, the child the default. Set the initial value in the parent.
 
-## Components, props and events
+## Components and templates
 
-- Declare props and emits with types (`defineProps<...>()`, `defineEmits<...>()`). Props flow down; changes flow up as events. Never mutate a prop.
-- Give `v-for` a stable domain `:key`, never the index for reorderable lists, and never put `v-if` on the same element as `v-for`.
-- Prefer slots and composition to option-flag props. Keep non-trivial logic in composables (`useX()` functions) that return refs, rather than in templates.
-- Type-check single-file components with `vue-tsc`, not plain `tsc`. Pin `vue` with a tilde range (`~3.5.45`), because the Vue team states TypeScript definitions can change incompatibly between minor versions and compiled output from a newer minor compiler may not run on an older minor runtime.
+- Keep props passed to list children stable: pass `:active="item.id === activeId"`, not `:active-id="activeId"`, so that only the items whose state changed update.
+- Never mutate a prop, including nested fields of object props; emit an event.
+- With `provide` and `inject`, keep mutations inside the provider, wrap the value in `readonly()` to enforce that, and use `Symbol` keys in a large app or a library.
+- A `<script setup>` component exposes nothing to a parent's template ref; list what the parent may call in `defineExpose`.
+- Top-level `await` in `<script setup>` compiles to `async setup()`, which needs a `<Suspense>` ancestor, still an experimental feature. Do not add it to a project without Suspense.
+- Give `v-for` a stable id as `:key`, and never put `v-if` on the same element.
+- Never pass user-provided content to `v-html` or use it as a component template. Sanitize user-provided URLs on the backend.
+- Type-check with `vue-tsc`, not `tsc`. Pin `vue` with a tilde range (`~3.5.47`): a minor release may change TypeScript definitions incompatibly.
 
-## State management
+## State and routing
 
-- Local state stays in the component. Shared state in small apps can be a module-level `reactive` store or a composable.
-- For larger apps use Pinia (maintained by the Vue core team); Vuex is in maintenance mode, so new code uses Pinia.
-- In SSR a module-level singleton store is shared by every request and leaks one user's data into another response (cross-request state pollution). Create the app, router and stores per request; Pinia is built for this.
+- A Pinia setup store returns every state ref, and none of them `readonly`; otherwise SSR, devtools and plugins break. Put private state in a second store used only inside the first.
+- Read the store object directly (`store.count`). Destructure state only through `storeToRefs()`; actions can be destructured directly.
+- Hold replaceable arrays and objects of a store in `ref`, not `reactive`: assigning `store.items = []` to a `reactive` field disconnects it from the store state without an error. Type empty state as `ref<User>()`, not `ref({} as User)`.
+- Do not write getters that only return state. Keep state that must survive a reload or a shared link (filters, pagination) in the route query, not the store.
+- Call `useStore()` inside `setup`, a navigation guard, or a function that runs after Pinia is installed, not at module top level.
+- Load every route with a dynamic import (`() => import('./UserView.vue')`). Do not use `defineAsyncComponent` for a route component.
+- A param change reuses the component instance, so `onMounted` does not run again. Watch `() => route.params.id`, not the whole `route`, or set `props: true` on the route and take the param as a prop.
 
 ## SSR and hydration
 
-- Only `setup` (the `<script setup>` root) and the Options API `beforeCreate`/`created` run on the server. `onMounted` and friends run only in the browser, so browser-only code (`window`, `document`, timers) goes there, with cleanup in `onBeforeUnmount`.
-- Hydration mismatches come from invalid HTML nesting (`<div>` in `<p>`), random values, and time-zone dependent output. Fix the cause; use `data-allow-mismatch` (3.5) only for values that must differ, such as dates, and scope it (`text`, `children`, `class`, `style`, `attribute`).
-- Hydrate with `createSSRApp`, not `createApp`. Teleports should target a dedicated container, not `<body>`.
-- Lazy hydration (3.5): `defineAsyncComponent({ hydrate: hydrateOnVisible() })` delays hydrating below-the-fold components.
-- Use Nuxt (4.6.0 on 2026-10-05) or VitePress instead of a hand-built SSR setup when the project allows; a static site may need SSG, not SSR.
+- Module-level state (a `ref`, `reactive` object or store singleton) is shared by every request on the server and leaks one user's data into another response. Create the app, router and stores per request. In Nuxt, use `useState('key', init)`, not an exported `ref`.
+- Only `setup` and the Options API `beforeCreate` and `created` run on the server. Browser globals, timers and listeners go in `onMounted`, with cleanup on unmount.
+- Hydration mismatches come from invalid HTML nesting (`<div>` inside `<p>`), random values, and time-zone dependent output. Fix the cause: generate ids with `useId()` and render client-only values after mount. Use `data-allow-mismatch` only for values that must differ, limited to `text`, `children`, `class`, `style` or `attribute`.
+- Under SSR, teleport into a dedicated container, not `<body>`.
+- In Nuxt, fetch in `setup` with `useFetch` or `useAsyncData`; a bare `$fetch` there runs on the server and again on the client. Use `$fetch` for requests made only from the browser.
 
-## Version status and Vapor Mode
+## Vapor Mode (3.6 release candidate)
 
-- Vue 3.6 introduces Vapor Mode, an opt-in compilation mode that skips the virtual DOM; it applies only to `<script setup>` components with the `vapor` attribute. Its own notes call it feature-complete in the 3.6 beta but unstable, so use it only for small new apps or isolated regions, and keep Vapor and virtual-DOM regions separate.
-- Vapor does not support the Options API, `app.config.globalProperties`, `getCurrentInstance()` or `@vue:` per-element lifecycle events. Suspense is unsupported in Vapor-only apps.
-- 3.6 also rewrites `@vue/reactivity` on alien-signals. Do not pin production to a release candidate; re-check the Vue releases page for the stable 3.6.0 before recommending it.
-- Vite 8 (2026-03-12) is the current major build tool; read the installed Vite and Node.js requirements before upgrading either.
+- Vapor Mode compiles a component without the virtual DOM; opt in with `<script setup vapor>`. The release notes recommend it for a performance-sensitive page or a small new app, with Vapor and virtual-DOM regions kept apart.
+- Vapor components do not support the Options API, `app.config.globalProperties`, `getCurrentInstance()` (returns `null`), `@vue:` lifecycle events or `v-memo`, and their template refs do not expose `$el`, `$props` or `$attrs`.
 
-## Examples
+## Testing
 
-Bad: destructured reactive object, effect in `computed`, index key.
+- Assert what a component does through its props, emitted events, slots and rendered DOM. Do not assert private state or methods, and do not rely on snapshots alone.
+- `await` the Vue Test Utils methods `trigger()` and `setValue()`. For promises Vue does not know about, `await flushPromises()`.
+- `createTestingPinia()` stubs every action by default; pass `stubActions: false` to run them.
 
-```vue
-<script setup>
-const state = reactive({ items: [] });
-const { items } = state;                    // no longer reactive
-const total = computed(() => { fetchTotal(); return 0; });
-</script>
-<template><li v-for="(item, i) in items" :key="i">{{ item.name }}</li></template>
-```
+## Defaults of generated code to undo
 
-Good: reactive source kept, effect in a watcher with cleanup, stable key.
+Reviewers of machine-written Vue code report these defaults.
+
+- Options API (`data()`, `methods`) in a Composition API project. Match the neighbouring files.
+- `reactive` where separate refs are safer. Use `ref`.
+- A value drilled through several component layers. Use `provide` and `inject` when the middle layers only relay it.
+- Untyped props and emits. Type them and run `vue-tsc`.
+- A whole feature in one component. Split it by responsibility and move stateful logic into composables.
+
+Separately, when the installed version has the replacement, do not write the older form: a `modelValue` prop with an `update:modelValue` emit, `withDefaults`, `next()` in guards, `build.rollupOptions`, or Vuex (in maintenance mode; new code uses Pinia).
+
+## Example
+
+A composable that takes a getter, holds fetched data shallowly and drops a stale response (Vue 3.5+).
 
 ```vue
 <script setup lang="ts">
-import { reactive, ref, watch, onWatcherCleanup } from 'vue';
+import { onWatcherCleanup, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue'
 
-type Item = { id: string; name: string };
-const state = reactive({ items: [] as Item[] });
-const total = ref(0);
+type User = { id: string; name: string }
 
-watch(() => state.items.length, async () => {
-  const controller = new AbortController();
-  onWatcherCleanup(() => controller.abort());
-  total.value = await fetchTotal(controller.signal);
-});
+function useUser(id: MaybeRefOrGetter<string>) {
+  const user = shallowRef<User>() // replaced as a whole, so no deep proxy
+  watch(
+    () => toValue(id),
+    async (currentId) => {
+      let stale = false
+      onWatcherCleanup(() => { stale = true }) // before the first await
+      const response = await fetch(`/api/users/${currentId}`)
+      const data: User = await response.json()
+      if (!stale) user.value = data // a newer id has its own request
+    },
+    { immediate: true },
+  )
+  return { user }
+}
+
+const { id } = defineProps<{ id: string }>()
+const { user } = useUser(() => id) // a getter keeps the destructured prop reactive
 </script>
-<template><li v-for="item in state.items" :key="item.id">{{ item.name }}</li></template>
+
+<template>
+  <p v-if="user">{{ user.name }}</p>
+</template>
 ```
 
 ## Checklist
 
-- Installed Vue, Vite or Nuxt version and API style were read before editing; no release candidate in production.
-- No destructured reactive state, no side effects in `computed`, no mutated props.
-- Props, emits and models are typed; `vue-tsc` passes.
-- Keys are stable ids; no `v-if` with `v-for` on one element.
-- SSR code creates state per request and keeps browser APIs in `onMounted`.
-- Lint, type-check and component tests were run, or the report says they were not.
+- Installed versions and API style were read first; nothing written needs a newer version; no pre-release in production.
+- No destructured `reactive` object, no bare prop passed to `watch` or a composable, no side effect in `computed`.
+- Props and emits are typed; no prop is mutated; SSR state is created per request.
+- Lint, `vue-tsc` and component tests were run, or the report says they were not.
 
 ## References
 
-- [Vue releases](https://vuejs.org/about/releases) and [Vue core releases on GitHub](https://github.com/vuejs/core/releases)
-- [Vue 3.5 announcement](https://blog.vuejs.org/posts/vue-3-5)
-- [State management](https://vuejs.org/guide/scaling-up/state-management.html)
-- [Server-side rendering](https://vuejs.org/guide/scaling-up/ssr.html)
-- [Vue 3.6 beta 1 notes (Vapor Mode)](https://github.com/vuejs/core/releases/tag/v3.6.0-beta.1)
-- [Nuxt blog](https://nuxt.com/blog) and [Vite blog](https://vite.dev/blog)
+- [Vue release policy](https://vuejs.org/about/releases), [core releases](https://github.com/vuejs/core/releases), [3.6 RC notes](https://github.com/vuejs/core/releases/tag/v3.6.0-rc.1)
+- Announcements: [3.5](https://blog.vuejs.org/posts/vue-3-5), [3.4](https://blog.vuejs.org/posts/vue-3-4), [3.3](https://blog.vuejs.org/posts/vue-3-3)
+- Vue guide: [reactivity](https://vuejs.org/guide/essentials/reactivity-fundamentals.html), [watchers](https://vuejs.org/guide/essentials/watchers.html), [props](https://vuejs.org/guide/components/props.html), [composables](https://vuejs.org/guide/reusability/composables.html), [performance](https://vuejs.org/guide/best-practices/performance.html), [security](https://vuejs.org/guide/best-practices/security.html), [SSR](https://vuejs.org/guide/scaling-up/ssr.html), [testing](https://vuejs.org/guide/scaling-up/testing.html)
+- Pinia: [stores](https://pinia.vuejs.org/core-concepts/), [testing](https://pinia.vuejs.org/cookbook/testing.html), author's [mistakes](https://masteringpinia.nuxt.dev/blog/top-5-mistakes-to-avoid-when-using-pinia) and [tips](https://masteringpinia.nuxt.dev/blog/my-top-5-tips-for-using-pinia)
+- Vue Router: [guards](https://router.vuejs.org/guide/advanced/navigation-guards.html), [lazy loading](https://router.vuejs.org/guide/advanced/lazy-loading.html), [version 5](https://router.vuejs.org/guide/migration/v4-to-v5.html)
+- [Vite 8 migration](https://vite.dev/guide/migration), [Vitest 5](https://github.com/vitest-dev/vitest/releases/tag/v5.0.0), [Nuxt data fetching](https://nuxt.com/docs/4.x/getting-started/data-fetching)
+- Generated code: [Vue in the Age of AI](https://www.programwitherik.com/blog/vue-in-the-age-of-ai/), [Vue agent skills](https://vueschool.io/articles/vuejs-tutorials/vue-agent-skills-for-reliable-ai-development/), [vuejs-ai skills](https://github.com/vuejs-ai/skills)
+

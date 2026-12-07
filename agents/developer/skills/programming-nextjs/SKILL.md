@@ -1,7 +1,7 @@
 ---
 name: programming-nextjs
-title: "Next.js Development Best Practices"
-description: "Next.js 16 App Router practices: Cache Components, async request APIs, proxy, Turbopack, server actions, upgrade breaks. Use for Next.js apps and upgrades."
+title: "Next.js Best Practices: App Router and Caching"
+description: "Next.js best practices for the App Router: Cache Components, Server Functions, auth, self-hosting, upgrade breaks. Use for Next.js apps and upgrades."
 license: Apache-2.0
 compatibility: "Requires Node.js and a package manager."
 capabilities: programming-nodejs
@@ -20,93 +20,138 @@ rules:
 
 ## Overview
 
-Build and upgrade Next.js applications on the App Router. As of 2026-11: Next.js 16.4 (2026-10-06) is the latest stable minor; it ships React 19.3. Read the installed `next` version, the router in use (`app/` or `pages/`), `next.config.*`, and the hosting target before changing code. Next.js ships a security release every month and out-of-band fixes between them (latest seen: 2026-11-03); check the Next.js blog for the current advisory and keep the project on a patched version.
+Build and upgrade Next.js applications on the App Router. As of 2026-12: Next.js 16.5 (2026-12-02) is the latest stable minor; React 19.3 ships since 16.4. 16.x is Active LTS; 15.x gets security releases through 2027-01-31. Before changing code, read the installed `next` version, the router (`app/` or `pages/`), `next.config.*` and the hosting target.
+
+A newer Next.js release does not authorize raising the project's minimum Next.js, Node.js or TypeScript version, or enabling flags such as `cacheComponents` or `reactCompiler`. Use what the installed version and config allow, and propose the rest.
+
+Security releases come about monthly, plus out-of-band fixes. Latest: 2026-11-03 (16.4.5, 15.5.29); next: 2026-12-15 on 16.5.x. Keep the project patched.
 
 ## Mental model
 
-A Next.js route is rendered by React on the server, and each piece of it is either computed per request or cached. Cache Components is the 16.x model for deciding which: you mark a component or function with `'use cache'`, everything not marked renders at request time, and a Suspense boundary decides what the user sees first. Cache Components becomes the default in Next.js 17; since 16.4 `create-next-app` turns it on for new apps. Existing apps opt in with `cacheComponents: true` and `partialPrefetching: true` in `next.config`, and enabling it is not a rename: it can fail builds on uncached data outside `<Suspense>`.
+Each piece of a route is either computed per request or cached. `next.config.*` decides which of two caching models applies:
+
+- Cache Components (`cacheComponents: true`, paired with `partialPrefetching: true` since 16.3). Nothing is cached unless marked `'use cache'`. The rest renders at request time behind a Suspense boundary; cached and static parts form a prerendered shell. Default in Next.js 17; `create-next-app` turns it on since 16.4.
+- The previous model (flag off): `fetch` options, `unstable_cache` and the route segment configs `dynamic`, `revalidate`, `fetchCache`.
+
+Write for the model the project is on. With the flag on, a segment exporting one of those configs is an error, and enabling it is a migration: builds can fail on uncached data outside `<Suspense>`.
+
+## What each version allows
+
+- 15.5: `npx next typegen` for `PageProps`, `LayoutProps`, `RouteContext`
+- 16.0 (2025-10-21): `cacheComponents`, `'use cache'`, `cacheLife`, `cacheTag`, `updateTag`, `refresh`, `proxy.ts`, stable `reactCompiler` option
+- 16.1 (2025-12-18): Turbopack file system cache for `next dev` by default
+- 16.2 (2026-03-18): Stable Adapter API; docs for the installed version in `node_modules/next/dist/docs/`
+- 16.3 (2026-08-03): `partialPrefetching`; `catchError` from `next/error`; root params from `next/root-params`; `import.meta.glob`; file system cache for `next build` by default; TypeScript 7 for build type checks; `instant()` from `@next/playwright`
+- 16.4 (2026-10-06): `ensureStatic`; `navigation()` and `prefetch()` from `next/cache`
+- 16.5 (2026-12-02): `'use cache: remote'` entries reused across deploys; `next build --analyze`; `<Link prefetch="navigation">`
 
 ## Version 16 breaking changes
 
-Check each when a project moves from 15 or earlier.
+Check each when moving from 15 or earlier.
 
-| Area | Change in 16 |
-|---|---|
-| Runtime | Node.js 20.9+ and TypeScript 5.1+ required; browsers Chrome/Edge/Firefox 111+, Safari 16.4+ |
-| Bundler | Turbopack is the default for `next dev` and `next build`; a custom `webpack` config fails `next build` unless you pass `--webpack` (or `--turbopack` to ignore it) |
-| Request APIs | `cookies()`, `headers()`, `draftMode()`, `params`, `searchParams` are async only; run the `next-async-request-api` codemod and `npx next typegen` for `PageProps`/`LayoutProps` |
-| Middleware | `middleware.ts` is renamed `proxy.ts` with an exported `proxy` function; it runs on the Node.js runtime only. Keep `middleware` if you need the edge runtime |
-| Caching | `revalidateTag(tag, profile)` needs a second argument (for example `'max'`); `updateTag` (Server Actions only) gives read-your-writes; `cacheLife` and `cacheTag` lost their `unstable_` prefix |
-| Removed | `next lint` (use ESLint or Biome directly), AMP, `serverRuntimeConfig`/`publicRuntimeConfig`, `experimental.ppr`, `experimental.dynamicIO`, `experimental.useCache` |
-| Parallel routes | Every slot needs an explicit `default.js` or the build fails |
-| Images | `minimumCacheTTL` default 4 hours; `qualities` default `[75]` (other `q` values return 400); local IP optimization blocked; at most 3 redirects; `images.domains` deprecated in favor of `remotePatterns` |
-| Scroll | Next.js no longer overrides `scroll-behavior: smooth` on navigation; add `data-scroll-behavior="smooth"` to `<html>` for the old behavior |
+- Runtime: Node.js 20.9+ and TypeScript 5.1+ required; browsers Chrome/Edge/Firefox 111+, Safari 16.4+
+- Bundler: Turbopack is the default; a custom `webpack` config fails `next build` unless you pass `--webpack` (or `--turbopack` to ignore it)
+- Request APIs: `cookies()`, `headers()`, `draftMode()`, `params`, `searchParams` are async only
+- Middleware: `middleware.ts` becomes `proxy.ts` exporting `proxy`, Node.js runtime only. Keep `middleware` for the edge runtime
+- Caching: `revalidateTag(tag, profile)` needs a second argument (for example `'max'`)
+- Removed: `next lint` (run ESLint or Biome directly; `next build` no longer lints), AMP, `serverRuntimeConfig`/`publicRuntimeConfig`, `experimental.ppr`, `experimental.dynamicIO`, `experimental.useCache`, the `First Load JS` build column
+- Parallel routes: Every slot needs an explicit `default.js` or the build fails
+- Images: `minimumCacheTTL` default 4 hours; `qualities` default `[75]` (other `q` values return 400); local IP optimization blocked; at most 3 redirects; `images.domains` deprecated in favor of `remotePatterns`; a local `src` with a query string needs `images.localPatterns.search`
+- Scroll: No override of `scroll-behavior: smooth` on navigation; add `data-scroll-behavior="smooth"` to `<html>` to restore it
 
-The codemod `npx @next/codemod@canary upgrade latest` covers the config, lint, proxy and prefix changes; `npx next@canary upgrade --agent=latest` prepares guides for a coding agent. Run the app's build and tests after; a green build does not prove runtime behavior.
+`npx @next/codemod@canary upgrade latest` does not migrate the async request APIs: run `npx @next/codemod@canary next-async-request-api .`, then `npx next typegen`. Do not enable React Compiler or Cache Components to complete an upgrade. A green build does not prove runtime behavior.
 
-## Caching and rendering rules
+## Caching and rendering with Cache Components
 
-- Put `'use cache'` on the smallest component or function whose output is reusable; pair it with `cacheLife('hours')` or a named profile, and `cacheTag` for targeted invalidation.
-- Request data (`cookies()`, `headers()`, `searchParams`) cannot be read inside a cached scope. Read it outside, and pass the values in as arguments, which become part of the cache key.
-- Set `cacheLife` explicitly in every cached scope; without it the `default` profile applies (stale 5 minutes, revalidate 15 minutes, no expiry). Arguments and return values must be serializable: class instances, symbols and `URL` objects are rejected.
-- Default runtime cache is in memory. On serverless hosts entries usually do not persist between requests, and no cache entry survives a new deploy because the build ID is part of the key; check the host's cache handler before relying on it.
-- Wrap request-time components in `<Suspense>` with a fallback that fits the final layout.
-- Use `export const ensureStatic = 'navigation'` (16.4) on a route or layout to fail the build when a dynamic component enters a page that must stay static; `'prefetch'` and `'shell'` are weaker levels.
-- Use `await navigation()` or `await prefetch()` (from `next/cache`, 16.4) inside a component to keep expensive cached work out of prefetches until the user navigates.
-- After a mutation, call `updateTag` when the user must see the change immediately, `revalidateTag(tag, 'max')` when stale-while-revalidate is acceptable, and `refresh()` to refresh the client router.
+- Put `'use cache'` on the async component or function whose output is reusable, with `cacheTag` for targeted invalidation. Call `cacheLife` in every cached scope: without it the `default` profile applies (stale 5 minutes, revalidate 15 minutes, no expiry), and a short-lived cache nested in such a scope fails the prerender.
+- Request data (`cookies()`, `headers()`, `searchParams`) cannot be read in a cached scope or in a helper it calls. Read it outside and pass values in as arguments, which join the cache key. On a dynamically rendered route the error appears only when the route runs: `next build` passes and `next start` fails, so request the route.
+- Arguments and return values must be serializable: class instances, functions, symbols and `URL` objects are rejected. `children` and Server Actions pass through when the cached function does not read them. A thrown error reaches the caller without its class or custom properties: return `{ ok: false, code }` for expected failures. `React.cache` values from outside the scope are not visible inside it.
+- A component that reads request data must sit inside `<Suspense>`; outside one it is a build error. Awaiting the session at the top of a layout holds `{children}` behind it. `new Date()` and `Math.random()` fail the prerender; call `await connection()` first when the value must differ per request.
+- `'use cache: private'` may read `cookies()` when a session helper cannot take values as arguments; its result stays in the browser. `'use cache: remote'` uses a shared durable handler at the cost of a network lookup; skip it when keys are mostly unique per request.
+- The default handler keeps entries in memory: serverless hosts usually lose them between requests, and every host on deploy. With a durable handler and a Turbopack build (16.5), a `'use cache: remote'` entry survives a deploy while the function's code, its imports, the Next.js version and the environment variables it reads are unchanged and it has not expired. Read variables by name: `process.env[key]` puts the build ID back in the key.
+- `generateStaticParams` must return at least one param; without the export the route renders on every request. Remove `dynamicParams` and `runtime` exports. A Route Handler's `GET` cannot carry the directive; call a cached helper from it.
+- Component state and form inputs persist across navigations; add resets where code relied on unmounting.
+- `export const ensureStatic = 'navigation'` (16.4) fails the build when request-time rendering enters that page or layout. `await navigation()` or `await prefetch()` keeps expensive cached work out of earlier loading stages.
+- After a mutation: `updateTag` when the user must see the change in the same response, `revalidateTag(tag, 'max')` when stale content is acceptable, `refresh()` when the view depends on uncached state. `redirect` throws: call it outside `try/catch`, after the revalidation calls.
 
-## Server boundaries and security
+## Server Functions, auth and data
 
-- A Server Action is a public HTTP endpoint. Authenticate and authorize inside each one, validate its arguments against a schema, and never trust values the client could edit.
-- Keep secrets in server-only modules. Read environment variables on the server; only `NEXT_PUBLIC_` variables reach the browser. Use `connection()` before reading `process.env` when a value must be read at request time and not baked in at build.
-- `'use client'` marks the client module boundary; do not import server-only code into it. Props passed from a Server Component to a Client Component are serialized into the page, so do not pass secrets or whole database rows.
-- The 2025 React Server Components protocol vulnerabilities (CVE-2025-66478 and a follow-up of 2025-12-11) required patched releases; confirm the installed version is current rather than assuming.
+- Every export of a `'use server'` file is reachable by a direct POST, even when nothing imports it, so export no helpers there. Authenticate and authorize inside each function: a page-level check does not cover the page's actions, and a Proxy `matcher` that excludes a path also skips Server Function calls on it.
+- Schema validation checks shape only. Accept an ID plus the change, re-read the row using the session, and check ownership. Return what the UI renders, not database records.
+- Keep data access in `server-only` modules that check authorization and return minimal objects. Only that layer imports database packages and reads `process.env`; `'use server'` functions delegate to it.
+- Do not gate access in a layout: layouts do not re-render on navigation, and returning `null` from one does not stop nested segments or Server Actions.
+- In `proxy.ts`, read only the session cookie, with no database calls: it runs on every route, including prefetches, and without a `matcher` on static files too.
+- The client sends Server Actions one at a time, so `Promise.all` over them does not parallelize. Do parallel work inside one action or a Server Component.
+- Do not `fetch` the app's own Route Handlers from a Server Component; call the function directly.
+- `after()` is best-effort: not retried, and lost when the server stops. Use a queue for email or payments.
+- `forbidden()` and `unauthorized()` need `experimental.authInterrupts`. Set `experimental.serverActions.allowedOrigins` when a proxy or CDN changes the host.
+
+## Self-hosting
+
+- Several instances need the same `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` (else "Failed to find Server Action"), a `deploymentId` so version skew triggers a full reload, and one build shared by all containers.
+- `revalidateTag` invalidates only the instance that ran it. Use a shared cache handler that implements `refreshTags()`.
+- After a deploy, a client on the previous build can call an action ID that no longer exists: offer a retry.
+- Streaming needs unbuffered proxies end to end; for nginx set `X-Accel-Buffering: no`.
+- `NEXT_PUBLIC_` variables are inlined at `next build`; for one image promoted through environments, read the value on the server at request time.
 
 ## Other mechanics
 
-- `next/image`: set `remotePatterns` with protocol, hostname and pathname; allow only the `qualities` the app uses; give width and height or `fill` to avoid layout shift.
-- React Compiler: `reactCompiler: true` is stable but off by default and adds build time; the Rust version is experimental (`experimental.turbopackRustReactCompiler`). Profile before enabling.
-- Bundle size: the 16.4 Turbopack Bundle Analyzer lists the largest client routes and diffs snapshots; use it before adding a library. Next.js 16 removed the `First Load JS` column from build output, so measure with Lighthouse or field data.
-- Version-matched docs: `node_modules/next/dist/docs/` holds the docs for the installed version; read those instead of the website when versions differ.
+- `reactCompiler: true` is stable, off by default, and adds build time via Babel.
+- Bundle size: `next build --analyze` (16.5) reports from the production build.
 
-## Examples
+## Defaults of generated code to undo
 
-Bad: dynamic data read inside a cached function.
+Next.js and Vercel report these for machine-written code.
 
-```tsx
-async function Cart() {
-  'use cache';
-  const user = (await cookies()).get('uid'); // not allowed in a cached scope
-}
-```
+- APIs from another version: older patterns where the project uses `'use cache'`, `connection()` or `forbidden()`, or 16.x APIs on an older release. Check the installed version against the list above and read `node_modules/next/dist/docs/` (16.2+) before relying on memory.
+- Page code written without first reading the project's `next.config`, so a required flag is missing. Check each flag the code depends on; report a missing one instead of enabling it silently.
+- Running `next build` only to check compilation. While editing, read compile errors from the running dev server instead.
+- Refactors that undo instant navigations, such as a `cookies()` read added to a shared header. Keep `instant()` Playwright tests and rerun them.
 
-Good: read request data outside and pass it in.
+## Example
 
 ```tsx
-async function CartPage() {
-  const uid = (await cookies()).get('uid')?.value;
-  return <Suspense fallback={<CartSkeleton />}><Cart uid={uid} /></Suspense>;
+// app/cart/page.tsx
+export default function CartPage() {
+  return <Suspense fallback={<CartSkeleton />}><CartForUser /></Suspense>;
 }
 
-async function Cart({ uid }: { uid?: string }) {
+async function CartForUser() {
+  const user = await getCurrentUser(); // reads the session cookie: inside the boundary
+  return <Cart userId={user.id} />;
+}
+
+async function Cart({ userId }: { userId: string }) {
   'use cache';
-  cacheLife('minutes');
-  // uid is part of the cache key
+  cacheLife('minutes'); // explicit, not the 15-minute default
+  cacheTag(`cart-${userId}`); // the userId argument is part of the cache key
+  return <CartItems items={await getCartItems(userId)} />;
+}
+
+// app/cart/actions.ts
+'use server';
+
+export async function removeItem(itemId: string) {
+  const { userId } = await removeCartItem(itemId); // server-only layer checks ownership
+  updateTag(`cart-${userId}`); // the response carries the updated cart
 }
 ```
 
 ## Checklist
 
-- Installed Next.js version is patched against the latest security release.
-- Router, `next.config.*`, and hosting target were read before edits.
-- Request APIs are awaited; `proxy.ts` replaces `middleware.ts` unless the edge runtime is required.
-- `revalidateTag` calls have two arguments; no removed flags remain.
-- Every Server Action authenticates, authorizes and validates.
+- Installed Next.js is patched; router, caching model, config and hosting target were read; no minimum version raised and no flag enabled unasked.
+- Request APIs are awaited, read outside cached scopes and inside `<Suspense>`.
+- Every cached scope calls `cacheLife`; every Server Function authenticates, authorizes the resource and validates input.
+- `revalidateTag` has two arguments; `redirect` is outside `try/catch`; no removed flags or segment configs remain.
 - Build, lint and tests were run, or the report lists what was only read.
 
 ## References
 
-- [Next.js blog](https://nextjs.org/blog) and [Next.js 16.4](https://nextjs.org/blog/next-16-4)
+- Next.js blog: [16.5](https://nextjs.org/blog/next-16-5), [16.4](https://nextjs.org/blog/next-16-4), [16.3](https://nextjs.org/blog/next-16-3), [16.2](https://nextjs.org/blog/next-16-2), [16.1](https://nextjs.org/blog/next-16-1), [16](https://nextjs.org/blog/next-16), [security releases](https://nextjs.org/blog/next-security-release-program), [support policy](https://nextjs.org/support-policy)
 - [Upgrading to version 16](https://nextjs.org/docs/app/guides/upgrading/version-16)
 - [Migrating to Cache Components](https://nextjs.org/docs/app/guides/migrating-to-cache-components)
-- [React 19.3](https://react.dev/blog/2026/09/09/react-19-3)
+- [use cache](https://nextjs.org/docs/app/api-reference/directives/use-cache), [use cache: remote](https://nextjs.org/docs/app/api-reference/directives/use-cache-remote), [use cache: private](https://nextjs.org/docs/app/api-reference/directives/use-cache-private), [cacheLife](https://nextjs.org/docs/app/api-reference/functions/cacheLife), [connection](https://nextjs.org/docs/app/api-reference/functions/connection)
+- [Server Actions](https://nextjs.org/docs/app/guides/server-actions), [Data Security](https://nextjs.org/docs/app/guides/data-security), [Authentication](https://nextjs.org/docs/app/guides/authentication), [Authentication with Cache Components](https://nextjs.org/docs/app/guides/authentication-with-cache-components)
+- [proxy.js](https://nextjs.org/docs/app/api-reference/file-conventions/proxy), [after](https://nextjs.org/docs/app/api-reference/functions/after), [Self-Hosting](https://nextjs.org/docs/app/guides/self-hosting), [Production checklist](https://nextjs.org/docs/app/guides/production-checklist)
+- [AI Coding Agents](https://nextjs.org/docs/app/guides/ai-agents), [AGENTS.md agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), [16.3 AI improvements](https://nextjs.org/blog/next-16-3-ai-improvements), [v0 case study](https://nextjs.org/blog/making-v0-navigations-instant)
+- [Common App Router mistakes](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them)

@@ -1,7 +1,7 @@
 ---
 name: programming-osx
-title: "macOS App Development with SwiftUI and AppKit"
-description: "Build native Mac apps with SwiftUI and AppKit. Review window restoration, keyboard commands, sandboxed file access and distribution before release."
+title: "macOS App Development: SwiftUI and AppKit"
+description: "macOS app development with SwiftUI and AppKit: windows and commands, AppKit bridging, sandboxed files, XPC helpers, signing, notarization and updates."
 license: Apache-2.0
 compatibility: "Requires Xcode and the project's supported macOS SDK/deployment target; signing tools for distribution."
 capabilities: programming-swift
@@ -14,88 +14,126 @@ rules:
 
 ## Overview
 
-Use for native macOS app implementation and review. Focus on windows, commands, files, sandbox boundaries, and distribution; preserve the application's SwiftUI/AppKit architecture and deployment contract.
+Use for native Mac app code: scenes, menus, AppKit bridging, sandboxed files, helpers, signing and distribution. Swift language rules are out of scope.
+
+As of 2026-12 the shipping toolchain is Xcode 27.2 (27B52, Swift 6.4) and macOS 27.2.1; 27.3 is in beta. Xcode 27 runs only on Apple silicon Macs with macOS 26.6 or later and builds for deployment targets macOS 12 through 27. A newer toolchain does not authorize raising `MACOSX_DEPLOYMENT_TARGET` or changing project settings: sandbox, hardened runtime, entitlements, architectures, project file format. First read the target's deployment target, entitlements and scenes. Check each API's availability on its symbol page against the deployment target, not the host OS. A new-SDK build does not prove a run on the oldest supported OS.
 
 ## Mental model
 
-A Mac app may have many independently focused windows and continue running with none visible. Model document, scene, and process lifetimes separately. File access and helper execution depend on explicit user/system authority, not just a path or process-wide singleton.
+A Mac app has many independently focused windows and runs with none open, so document, window and process lifetimes differ. The right to read a file or start a helper comes from a grant tied to the app's code signature and entitlements, never from a path. Many behaviors depend on the linked SDK, not the running OS: a newer Xcode changes them without a code change.
 
-## Platform gate
+## What each macOS version allows
 
-December 1, 2026 baseline: Apple's release feed lists Xcode 27.2 (27B52) and macOS 27.2.1 as released; 27.3 is a beta track, not the shipping baseline. At each upgrade check the release feed and SDK matrix, then record `xcodebuild -version`, `xcodebuild -showsdks`, the scheme's `MACOSX_DEPLOYMENT_TARGET` and Swift language mode from `xcodebuild -showBuildSettings`. Distinguish the host, build SDK, runtime and minimum OS. For an adoption decision, cite the Apple symbol page and its availability on this platform (DocC JSON under `metadata.platforms` when the page requires JavaScript). Compare it with the project target, not the host OS. Record the scheme, build configuration and test destination; a successful build with a new SDK is not a successful run on the oldest supported OS. If no matching SDK or runtime is available, report documented availability separately from checks not run.
+Use an API only when the deployment target reaches it, or guard it.
 
-MenuBarExtra, NavigationSplitView, and SMAppService are available from macOS 13; Observation and SwiftData from macOS 14. Keep a supported AppKit implementation when it fits. Avoid speculative compatibility layers or raising deployment targets just to use a newer spelling.
+- 12 and 13: return `true` from `applicationSupportsSecureRestorableState(_:)`.
+- 13: `MenuBarExtra`, `Window`, `NavigationSplitView`, `SMAppService` (`SMLoginItemSetEnabled` and `SMJobBless` are deprecated from 13), `NSXPCConnection.setCodeSigningRequirement(_:)`.
+- 14: Observation, SwiftData, `SettingsLink`, `openSettings`, `NSApplication.activate()`, `XPCSession`. Linked on the 14 SDK, `NSView.clipsToBounds` defaults to `false`. Entering another app's sandbox container prompts the user.
+- 15: `defaultLaunchBehavior(_:)`, `restorationBehavior(_:)`. App group containers are protected. Users can no longer Control-click past Gatekeeper.
+- 26: Liquid Glass (`glassEffect(_:in:)`, `NSGlassEffectView`), `XPCPeerRequirement`. Linked on the 26 SDK, `URLSession` requires TLS 1.2 by default. On macOS 26, `NSLog` string arguments are redacted in the unified log (use `Logger`).
+- 27: `Document`, `ReadableDocument` and `WritableDocument` replace the deprecated `FileDocument` and `ReferenceFileDocument`; prefer `Document` for new code, the old protocols remain available. `activate(ignoringOtherApps:)` is deprecated; the macOS 14 AppKit notes already say not to use it. Linked on the 27 SDK, menus hide item images. Gesture recognizers run only in the first hit-tested view hierarchy. Another team's containers are denied without a prompt, `launchd` refuses quarantined property lists, and installer packages without `hostArchitecture` default to arm64. Intel-only code stops running in macOS 28, legacy games excepted.
+- Xcode 27: `ARCHS_STANDARD` drops x86_64 once the deployment target is 27. `@State` is a macro: give a property a default value or assign it in `init`, not both. Xcode 27.2 adds an opt-in JSON `.xcproj` project format.
 
-## Windows, commands, and UI
+## Windows, scenes and commands
 
-- Use WindowGroup for independently instantiable windows, Window for a unique utility window, and DocumentGroup when document ownership fits. Keep window-specific selection, navigation, and drafts out of a process-global model.
-- Route commands to the focused scene/selection using focused values or the established responder chain. Disable unavailable actions and provide keyboard shortcuts; don't locate a target with `NSApplication.shared.windows.first`.
-- Store scene restoration values separately from documents. `@SceneStorage` is for lightweight restoration, not durable user content. Validate restored identifiers against current files and permissions.
-- Use native Table, sidebar, toolbar, Settings, and menu patterns where suitable. Preserve keyboard focus, selection, undo/redo, VoiceOver labels, and resizing; don't port touch-only interaction unchanged.
-- Use system controls/materials for macOS 26 styling, applying Liquid Glass to navigation/control surfaces deliberately. Test contrast and reduced transparency instead of layering decorative effects over content.
-- Bridge AppKit with representables or hosting views/controllers at a clear boundary. Update existing native objects rather than recreating them on every render; remove observers and break callback ownership cycles during teardown.
-- A menu-bar app needs explicit open/settings/quit behavior. `LSUIElement` controls Dock presence; it does not define the entire window-activation policy. Use MenuBarExtra or NSStatusItem according to actual behavior required.
+- Choose a scene per window role: `WindowGroup` (many windows), `Window` (one), `DocumentGroup`, `Settings`, `MenuBarExtra`. An app whose primary scene is `Window` quits when it closes. Keep selection, navigation and drafts per window.
+- Route menu commands to the active window: publish its state with `focusedSceneValue`, read it with `@FocusedValue` inside `Commands`, and disable the command when the value is nil. Never target `NSApplication.shared.windows.first`.
+- Keep every menu item visible; disable it when inapplicable.
+- Give icons to all or none of a menu group. On the 27 SDK an item keeps its image only with `preferredImageVisibility` (AppKit) or `.labelStyle(.titleAndIcon)` (SwiftUI); use them for items that name an object.
+- Declare a `Settings` scene: it supplies the app-menu item and Command-Comma. Open it from code with `SettingsLink` or `openSettings`, not the private `showSettingsWindow:` selector.
+- A menu bar extra shows a menu unless a menu cannot hold the feature. Let the user remove it (`isInserted`); an app that lives only in the menu bar terminates when they do. `LSUIElement` only hides the Dock icon. Activation is a request the system may refuse; do not assume a window became key after `NSApp.activate()`.
+- SwiftUI restores windows on launch; set `.restorationBehavior(.disabled)` on About and other transient windows. `@SceneStorage` holds small view state only: it dies with the window and must not hold model data or secrets.
+- AppKit restoration: set `isRestorable` and a `restorationClass`, encode identifiers (not document data), call `invalidateRestorableState()` when they change, and call the restore completion handler on every path: AppKit waits for each window.
+- A sheet blocks quit by default. Set `preventsApplicationTerminationWhenModal` to `false` on sheets that guard no unsaved data, so restart can quit.
+- Standard controls get Liquid Glass without code. Remove custom bar backgrounds and sidebar `NSVisualEffectView` instances that cover it, and limit custom glass (`NSGlassEffectView` with a `contentView`) to a few controls. Test with Reduce Transparency.
 
-## Files and sandbox boundaries
+## AppKit input and bridging
 
-- Separate App Sandbox from Hardened Runtime: sandbox entitlements constrain resource access; hardened runtime and signing govern execution protections. Direct distribution does not require the same sandbox policy as the Mac App Store.
-- Let users select external files through supported panels/document APIs. Persist security-scoped bookmarks when access must survive relaunch; resolve stale bookmarks and refresh them through the documented flow.
-- For a security-scoped URL, balance each successful `startAccessingSecurityScopedResource()` with `stopAccessingSecurityScopedResource()`. Keep access active for the whole operation; denial is an error, not a reason to retry through an unrestricted path.
-- Use coordinated/document-aware access for externally managed documents. Preserve file contents and surface save conflicts; don't replace an unreadable document with an empty one or delete data to recover from migration failure.
-- Store credentials in Keychain. Grant only entitlements needed by the feature; a broadly permissive entitlement is not a fix for an unexplained access failure.
+- Replace `mouseDown` overrides and tracking loops with the dedicated API: selection delegate callbacks, `menu(for:)`, dragging delegate methods, control events, gesture recognizers.
+- A custom `NSGestureRecognizer` overrides `location(in:)` and always reaches a terminal state; on macOS 27 the base implementation returns zero. The `NSGestureRecognizerCrashOnMissingOverrides` default finds gaps.
+- A control that ignores clicks usually sits under a sibling view: resize it, or for an overlay return `nil` from `hitTest(_:)`.
+- Set `autorecalculatesKeyViewLoop` on windows whose views change; otherwise the Tab order is yours to maintain.
+- Views no longer clip: in `draw(_:)` fill `bounds`, not `dirtyRect`, and hide a subtree with `isHidden`, not a zero-size parent.
+- Bridge at one edge: create the AppKit object in `makeNSView`, update it in `updateNSView`, remove observers in `dismantleNSView`.
 
-## Helpers, lifecycle, and distribution
+## Files, sandbox and secrets
 
-- Keep UI state on its intended actor and long-running work outside the UI execution path. Closing a window and quitting the process are distinct events; explicitly own tasks, observers, and subprocesses.
-- Use SMAppService for supported login-item/helper registration. Handle enabled, disabled, and approval-required states explicitly; don't repeatedly register to defeat a user's choice. Give XPC services and extensions narrow interfaces and validate requests.
-- Don't add privileged helpers or system extensions unless the requested feature requires their privileges. Entitlement eligibility and approval flow must be verified for the actual extension type.
-- For direct distribution, follow Developer ID signing, hardened runtime, notarization, and ticket stapling requirements for the artifact. Sign nested code correctly and test the delivered package on a clean machine; local development launch does not prove Gatekeeper behavior.
-- Preserve the existing update channel. If updates are part of the task, verify authenticity, compatibility, and recoverable failure; don't add an updater dependency solely as a best-practice recommendation.
+- App Sandbox limits which resources the process reaches; Hardened Runtime blocks code injection and is required for notarization. Direct distribution does not require the sandbox.
+- A URL from an open or save panel arrives with access already started: call `stopAccessingSecurityScopedResource()` when finished. A URL resolved from a stored bookmark has no access until `startAccessingSecurityScopedResource()` returns `true`. Each unbalanced start leaks kernel resources.
+- Persist access with a `.withSecurityScope` bookmark (plus `.securityScopeAllowOnlyReadAccess` when reading is enough) and replace the stored data when it resolves stale. To hand a file to an XPC service or helper, send a bookmark created with no options.
+- Reach an app group container only through `containerURL(forSecurityApplicationGroupIdentifier:)`. For a Developer ID app the group identifier starts with the Team ID or is in the provisioning profile; otherwise the system prompts or denies.
+- A command-line helper inside a sandboxed app carries just `com.apple.security.app-sandbox` and `com.apple.security.inherit`, is embedded in `Contents/MacOS`, and is built without `get-task-allow`.
+- Put entitlements on executables only; do not apply them to library code. A denied access is an error to report, not a reason for a broader entitlement.
+- Store secrets with `SecItem` and `kSecUseDataProtectionKeychain`; that needs a keychain access group authorized by a provisioning profile, and existing file-based items or a daemon must stay file-based.
+- Surface save conflicts, and never replace an unreadable document with an empty one.
+- Coordinate access to files other processes can change with `NSFileCoordinator`.
 
-## Prove the desktop workflow
+## Helpers and XPC
 
-- For large file-backed documents consider [ReadableDocument](https://developer.apple.com/documentation/swiftui/readabledocument) on macOS 27+, rather than copying an entire file into memory on open. Choose by measured need; keep the supported document model on older targets. Verify that opening, canceling and reopening a representative large file preserves its contents.
-- Exercise two windows on different documents. Switch focus, invoke a menu command, undo, close one window and restore the other. Repeat keyboard-only and with VoiceOver; a passing single-window screenshot cannot establish correct command routing.
-- Measure time to first editable window and peak memory during a representative open/save using Instruments in a release configuration. Record hardware, dataset, baseline and result. Check the app's supported architectures and the minimum OS of bundled helpers in the delivered artifact, not just the app target.
+- Register login items, agents and daemons with `SMAppService`. Ship agent and daemon plists in `Contents/Library/LaunchAgents` or `Contents/Library/LaunchDaemons` with `BundleProgram`.
+- Read `status` before relying on a helper. On `.requiresApproval` explain what the helper does and offer `SMAppService.openSystemSettingsLoginItems()`. A daemon starts only after an administrator approves it. Do not re-register over the user's choice.
+- Constrain the peer before the connection resumes: `setCodeSigningRequirement(_:)` on `NSXPCConnection`, or an `XPCPeerRequirement` such as `.isFromSameTeam(andMatchesSigningIdentifier:)` on `XPCSession` and `XPCListener`. Validate every request.
+- Add a privileged helper or system extension only when the feature needs it.
+
+## Signing, notarization and updates
+
+- Sign from the inside out, one `codesign` call per code item. Do not sign with `--deep`: it applies one set of entitlements to everything and skips code in odd places.
+- For Developer ID add `--timestamp` to every item, and `-o runtime` plus `--entitlements` only to main executables. Give a bare tool an identifier with `-i`. Do not run `codesign` under `sudo`.
+- Copy and archive with `ditto` (`ditto -c -k --keepParent`); `cp` breaks framework symlinks.
+- Sign each container too: the installer package with the Developer ID Installer identity, the disk image with the Developer ID Application identity and its own identifier.
+- Notarize with `xcrun notarytool submit <file> --keychain-profile <name> --wait`; `altool` stopped working for this on 2023-11-01. Read `notarytool log` even on success. Run `xcrun stapler staple`; a zip cannot be stapled, so staple its contents and zip again.
+- Test the delivered container on a Mac that never ran the product; a local launch does not prove Gatekeeper. On first launch Gatekeeper may run the app from a randomized path: never reach files outside the bundle by relative path. Check the architectures and minimum OS of bundled helpers too.
+- An updater writes new code to a temporary file and renames it over the old one. Overwriting signed code in place crashes later with `Code Signature Invalid`.
+- Keep the project's update channel; add no updater unasked. With Sparkle: EdDSA-signed archives (`SUPublicEDKey`), HTTPS, and in a sandboxed app the Installer XPC service (`SUEnableInstallerLauncherService`).
+
+## Defaults of generated code to undo
+
+- Legacy Objective-C-era API where a current replacement exists, and AppKit where the project's SwiftUI covers the need. Check the symbol page for deprecation; stay in the project's framework.
+- A guessed `xcodebuild` command. Run `xcodebuild -list`, then build with a listed `-scheme` and `-destination 'platform=macOS'`.
 
 ## Example
 
-Keep authority alive and guarantee balanced cleanup for a resolved security-scoped URL:
+Resolve a stored bookmark, hand back refreshed data when it is stale, and keep start and stop balanced:
 
 ```swift
 import Foundation
 
 enum FileAccessError: Error { case denied }
 
-func withFileAccess<T>(
-    to url: URL, perform operation: (URL) throws -> T
+func withBookmarkedFile<T>(
+    _ bookmark: inout Data, perform work: (URL) throws -> T
 ) throws -> T {
+    var isStale = false
+    let url = try URL(
+        resolvingBookmarkData: bookmark, options: .withSecurityScope,
+        relativeTo: nil, bookmarkDataIsStale: &isStale)
+    // Resolving a stored bookmark does not extend the sandbox.
     guard url.startAccessingSecurityScopedResource() else {
         throw FileAccessError.denied
     }
+    // An unbalanced start leaks kernel resources until relaunch.
     defer { url.stopAccessingSecurityScopedResource() }
-    return try operation(url)
+    if isStale {
+        bookmark = try url.bookmarkData(options: .withSecurityScope)
+    }
+    return try work(url)
 }
 ```
 
-This helper is for security-scoped URLs; ordinary container URLs use their normal access path. Keep large synchronous I/O out of UI execution.
-
 ## Checklist
 
-- [ ] Symbol availability and deployment target agree; beta APIs are identified.
-- [ ] Window focus, scene restoration, and document ownership are explicit.
-- [ ] File access, cleanup, denial, and save conflicts are handled.
-- [ ] Helpers and distribution use the intended entitlements and lifecycle.
-- [ ] Relevant sandbox, UI, and distribution checks ran when authorized; limits are stated.
+- [ ] APIs are available at the deployment target or guarded; no project setting changed.
+- [ ] Two windows on different documents exercised: focus, menu command, undo, close, relaunch; keyboard only and with VoiceOver.
+- [ ] Security-scoped access balanced, stale bookmarks refreshed, denial and save conflicts surfaced.
+- [ ] Every `SMAppService` status handled; XPC peers constrained.
+- [ ] Release artifact signed inside out, notarized, stapled, opened on a clean Mac; checks not run are stated.
 
 ## References
 
-- For language-mode and actor-isolation questions, use the [Swift language guidance](../programming-swift/SKILL.md).
-
-- [Apple release feed](https://developer.apple.com/news/releases/rss/), [SwiftUI updates](https://developer.apple.com/documentation/updates/swiftui) and [measuring app performance](https://developer.apple.com/documentation/xcode/improving-your-app-s-performance).
-- [Xcode/SDK matrix](https://developer.apple.com/xcode/system-requirements)
-- [Security-scoped access](https://developer.apple.com/documentation/foundation/url/startaccessingsecurityscopedresource())
-- [SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice)
-- [Notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)
-- [Distribution testing](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)
-- [Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/)
+- Versions: [feed](https://developer.apple.com/news/releases/rss/releases.rss), [support](https://developer.apple.com/support/xcode/), Xcode [27](https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes), [27.2](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes), macOS [27](https://developer.apple.com/documentation/macos-release-notes/macos-27-release-notes), [26](https://developer.apple.com/documentation/macos-release-notes/macos-26-release-notes), [26.4](https://developer.apple.com/documentation/macos-release-notes/macos-26_4-release-notes), [15](https://developer.apple.com/documentation/macos-release-notes/macos-15-release-notes), [AppKit 14](https://developer.apple.com/documentation/macos-release-notes/appkit-release-notes-for-macos-14), [Gatekeeper](https://developer.apple.com/news/?id=saqachfa).
+- Windows: [Window](https://developer.apple.com/documentation/swiftui/window), [MenuBarExtra](https://developer.apple.com/documentation/swiftui/menubarextra), [Settings](https://developer.apple.com/documentation/swiftui/settings), [focusedSceneValue](https://developer.apple.com/documentation/swiftui/view/focusedscenevalue(_:_:)), [SceneStorage](https://developer.apple.com/documentation/swiftui/scenestorage), [activate()](https://developer.apple.com/documentation/appkit/nsapplication/activate()), [menus](https://developer.apple.com/design/human-interface-guidelines/menus), [menu bar](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), [WWDC24 windows](https://developer.apple.com/videos/play/wwdc2024/10148/), [menu bar settings](https://steipete.me/posts/2025/showing-settings-from-macos-menu-bar-items/).
+- AppKit: [WWDC26 289](https://developer.apple.com/videos/play/wwdc2026/289/), [WWDC25 310](https://developer.apple.com/videos/play/wwdc2025/310/), [Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass), [clipsToBounds](https://developer.apple.com/documentation/appkit/nsview/clipstobounds), [NSViewRepresentable](https://developer.apple.com/documentation/swiftui/nsviewrepresentable).
+- Files: [sandbox access](https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox), [security scope](https://developer.apple.com/documentation/foundation/nsurl/startaccessingsecurityscopedresource()), [Hardened Runtime](https://developer.apple.com/documentation/security/hardened-runtime), [sandboxed helper](https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app), [keychains](https://developer.apple.com/documentation/technotes/tn3137-on-mac-keychains).
+- Helpers: [SMAppService](https://developer.apple.com/documentation/servicemanagement/smappservice), [migration](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos), [setCodeSigningRequirement](https://developer.apple.com/documentation/foundation/nsxpcconnection/setcodesigningrequirement(_:)), [XPCPeerRequirement](https://developer.apple.com/documentation/xpc/xpcpeerrequirement).
+- Distribution: [signing](https://developer.apple.com/documentation/xcode/creating-distribution-signed-code-for-the-mac), [packaging](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution), [notarization](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution), [notarytool](https://developer.apple.com/documentation/security/customizing-the-notarization-workflow), [updaters](https://developer.apple.com/documentation/security/updating-mac-software), [Sparkle](https://sparkle-project.org/documentation/), [Sparkle sandboxing](https://sparkle-project.org/documentation/sandboxing/), [xcodebuild](https://developer.apple.com/library/archive/technotes/tn2339/_index.html).
+- Generated code: [field report](https://www.indragie.com/blog/i-shipped-a-macos-app-built-entirely-by-claude-code), [macos-app-skills](https://github.com/fayazara/macos-app-skills).

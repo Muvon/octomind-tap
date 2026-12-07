@@ -1,7 +1,7 @@
 ---
 name: programming-go
-title: "Go Development Best Practices"
-description: "Idiomatic Go best practices for AI coding agents: architecture, concurrency design, and standard-library-first patterns. Auto-activates in Go projects."
+title: "Go Best Practices: Packages, Errors and Concurrency"
+description: "Go (Golang) best practices: packages and interfaces, errors, concurrency and lifecycle, HTTP, files and tests. Use when writing or reviewing Go code."
 license: Apache-2.0
 compatibility: "Requires the Go toolchain selected by the project."
 rules:
@@ -11,77 +11,136 @@ rules:
 
 ## Overview
 
-Write explicit Go with small packages, inspectable errors, and bounded concurrency. As of 2026-10: Go 1.27 is the current stable release (1.27.2 at research time; 1.26 is the other supported line). Read `go.mod`, `go.work`, toolchain directives, build tags, and CI before introducing newer APIs. Use a supported toolchain, but preserve the module's language compatibility unless an upgrade is requested. Recheck official releases when updating this guidance.
+Write Go a reviewer can verify by reading: small packages, concrete types, inspectable errors, goroutines with an owner. As of 2026-12: Go 1.27 is the current stable release (1.27.4, released 2026-11-10) and 1.26 is the other supported line (1.26.11). Go 1.28 is a draft expected in February 2027; do not write for it.
+
+The `go` line in `go.mod` or `go.work` is the contract: it is the module's minimum Go version, the compiler rejects language features newer than it, and it selects runtime defaults. A newer installed toolchain does not authorize raising it, adding a `toolchain` line, or changing build tags, `GODEBUG` settings or CI. Change those only when the task asks for an upgrade; read them before using the version table.
 
 ## Mental model
 
-Keep control flow and ownership visible. Ordinary functions, structs, and explicit dependency wiring solve most problems. Add an interface, generic abstraction, goroutine, or dependency when it removes a concrete coupling or limitation; don't create infrastructure for hypothetical reuse.
+- Use the least mechanism: a core language construct, then the standard library, then a dependency the module already has, then a new one.
+- Keep control flow and ownership visible. Prefer plain functions, structs and wiring in `main` to interfaces, generics, goroutines, `init` functions and mutable package-level variables.
+- Write synchronous functions: they return their result and finish their goroutines first. The caller adds concurrency.
+- Abstract for a use that exists, not one you expect.
 
-## Recent features and compatibility
+## Version gates
 
-| Version | Useful change and boundary |
-|---------|----------------------------|
-| 1.22 | Loop variables declared by the loop have per-iteration semantics; preexisting variables assigned by the loop still share storage. `ServeMux` supports method and wildcard patterns. |
-| 1.23 | Range-over-function iterators and `iter`, `slices`, and `maps` helpers can replace custom collection plumbing. |
-| 1.25 | `sync.WaitGroup.Go` couples task startup with completion accounting; the function must not panic. `testing/synctest` supports deterministic concurrent tests. |
-| 1.26 | `new(expr)` allocates an initialized value (handy for optional pointer fields). `errors.AsType[T]` is a typed `errors.As`. `go fix` became a modernizer suite with `//go:fix inline` API migration. Green Tea GC is the default. |
-| 1.27 | Methods may declare type parameters. Interface methods still cannot, and generic methods cannot implement interface methods. Struct-literal keys may be nested field selectors. `encoding/json/v2`, `encoding/json/jsontext`, and `crypto/mldsa` are stable. `go test` runs the `stdversion` vet check by default. Darwin requires macOS 13+. |
+Use a row only when the module's `go` line is at or above it.
 
-In Go 1.27, `encoding/json` is reimplemented on top of v2: the v1 API and semantics are kept, but error text may differ (`GOEXPERIMENT=nojsonv2` is a temporary opt-out). Calling `encoding/json/v2` directly rejects duplicate object names and invalid UTF-8 by default and changes other wire behavior; test existing payloads before migrating. `simd` and `simd/archsimd` remain behind `GOEXPERIMENT=simd`; don't treat them as stable APIs.
+| Go | Available from this version |
+|---|---|
+| 1.21 | Built-ins `min`, `max`, `clear`. Packages `slices`, `maps`, `cmp`, `log/slog`. `sync.OnceValue`. `context.WithoutCancel`. |
+| 1.22 | Each loop iteration gets new variables: drop `x := x`. `for i := range n`. `ServeMux` patterns with a method and wildcards (`"GET /items/{id}"`, read with `r.PathValue("id")`). `math/rand/v2`. |
+| 1.23 | Range-over-function iterators and `iter`; `slices.Collect`, `slices.Sorted(maps.Keys(m))`. Unreferenced timers and tickers are collected without `Stop`, and timer channels are unbuffered: `time.After` in a loop is fine and `Reset` needs no drain. |
+| 1.24 | `tool` directives in `go.mod` replace `tools.go`. `for b.Loop()` in benchmarks. `t.Context()`. `os.Root` confines file access to a directory. JSON `omitzero`. `strings.SplitSeq`. `runtime.AddCleanup` instead of `SetFinalizer`. `crypto/rand.Read` never returns an error. |
+| 1.25 | `sync.WaitGroup.Go`. `testing/synctest` (`synctest.Test`, `synctest.Wait`). `GOMAXPROCS` follows the cgroup CPU limit on Linux; setting it by hand turns that off. `http.CrossOriginProtection`. vet adds `waitgroup` and `hostport` (build addresses with `net.JoinHostPort`). |
+| 1.26 | `new(expr)` for optional pointer fields. `errors.AsType[E](err)`. `go fix` rewrites older idioms and applies `//go:fix inline`. `ReverseProxy.Director` is deprecated: use `Rewrite`. |
+| 1.27 | Methods may declare type parameters; interface methods may not, and a generic method cannot implement an interface method. `encoding/json/v2` and `encoding/json/jsontext` are available; `encoding/json` keeps its behavior on the v2 engine, but error text may differ (`GOEXPERIMENT=nojsonv2` opts out for now). New `uuid` package. `goroutineleak` profile in `runtime/pprof`. `go test` runs the `stdversion` check; vet reports `%w` applied to a `*E` when `E` implements `error`. HTTP/1 response bodies drain on `Close`. `gofmt` realigns a few files: keep that out of feature diffs. |
 
-When the task is modernization, run `go fix ./...` on a clean tree and review its diff separately from feature changes. Modernizers are intended to preserve behavior; still run tests afterward.
+- Not stable: `simd`, `simd/archsimd` (behind `GOEXPERIMENT=simd`), `runtime/secret`.
+- Calling `encoding/json/v2` directly changes wire behavior (duplicate names and invalid UTF-8 rejected, case-sensitive field matching): test stored payloads first.
+- To update idioms, preview with `go fix -diff ./...` on a clean tree, keep the result as its own change, and run it twice: one fix can enable another.
 
-## Packages, types, and interfaces
+## Defaults of generated code to replace
 
-- Keep a package cohesive and its exported surface small. `internal/` limits imports to the subtree rooted at its parent directory; it does not mean strictly “same module.” Preserve the existing layout when it serves the task.
-- Define a small interface at the consumer when substitution is needed; don't export an interface for every concrete implementation. Return concrete values unless hiding representation is part of the API.
-- Use generics when the same algorithm works across types. `sync.Pool` is not `sync.Pool[T]`; verify signatures instead of inventing typed variants.
-- Prefer useful zero values where possible; use constructors for required invariants. A typed nil pointer inside an interface is a non-nil interface: return an explicit `nil` on success for `error` results.
-- Treat slices as views over possibly shared storage. Copy before retaining data that the caller may mutate or reuse. Do not copy mutexes, wait groups, or other synchronization values after use.
+The Go team reports that coding assistants write older idioms even when a newer form exists. Write the newer form when the `go` line allows it:
 
-## Errors and boundaries
+- `any`, not `interface{}`. `strings.Cut` and `strings.CutPrefix`, not index arithmetic or `HasPrefix` plus `TrimPrefix`. `min` and `max`, not `if` clamps. `for range n`, not a three-clause counting loop.
+- `slices.Contains`, `slices.Sort` for ordered types and the `maps` functions, not hand-written loops or `sort.Slice`. Exception: `slices.Clone` of a nil slice returns nil, unlike `append([]T{}, s...)`, which returns an empty non-nil slice.
+- `wg.Go(f)`, not `wg.Add(1)` with `defer wg.Done()`. `errors.AsType`, not a declared target and `errors.As`. `atomic.Int64` and the other atomic types, not `sync/atomic` functions on a plain integer.
+- `omitzero`, not `omitempty`, on `time.Time` and struct fields.
+- In tests: `for b.Loop()`, not a loop over `b.N`; `t.Context()`, not `context.WithCancel(context.Background())`.
+- No deprecated APIs: `io/ioutil` (use `io` and `os`), `rand.Seed` (the generator seeds itself since 1.20), `ReverseProxy.Director`.
 
-- Return errors with operation context; use `%w` when callers should inspect the cause. Check with `errors.Is` or `errors.As`, not error-string matching.
-- Choose exported sentinel or typed errors only for recovery decisions callers need. Wrapping exposes a cause as part of your API; don't expose implementation errors accidentally.
-- Handle or return failures. Log where the request/job is finally handled, avoiding duplicate logs at every layer. Don't turn invalid configuration, malformed input, or failed I/O into successful zero values.
-- Close response bodies and files promptly; check write and close errors where they affect durability. Put per-item cleanup in a helper instead of accumulating loop-scoped `defer` calls until a long function exits.
-- Set HTTP timeouts and body limits appropriate to the operation; pass request contexts through network and database calls. Reuse clients and transports.
+## Packages, types and interfaces
+
+- Define an interface in the consuming package, with only the methods it calls. The implementing package returns concrete types, with no interface for mocking.
+- Use a type parameter when the same code works for every type; when it only calls methods, take an interface.
+- For many optional inputs, pass an option struct as the last parameter. Variadic option functions need much more code; use them only when it pays off, as when most calls pass none. Never put a context in an option struct.
+- A function that can fail returns `error`, never a concrete error pointer type: a nil pointer stored in an `error` is not nil. Return a literal `nil` on success.
+- Avoid embedding types in exported structs unless the embedding gives a tangible benefit: the embedded methods become your API, and removing them breaks callers.
+- Copy a slice or map before storing an argument or returning state.
+- Hold a `sync.Mutex` by value, give its type pointer receivers, never copy the type.
+- Use `time.Duration` and `time.Time` in signatures, not integers.
+- Use `netip.Addr` in new code, not `net.IP`: it is immutable, comparable and usable as a map key.
+- Name a package for what it provides, not `util` or `common`. An `internal/` package is importable only from the tree rooted at the parent of `internal`.
+- `sync.Pool` has no type parameter: store pointers.
+
+## Errors
+
+- Wrapping with `%w` makes the wrapped error part of your API. Wrap when callers should match the cause; use `%v` to hide an implementation detail and at system boundaries such as RPC and storage.
+- Put `%w` at the end: `fmt.Errorf("load config: %w", err)`. Add only what the cause lacks; `os` errors already carry the path. Leave out "failed to": it repeats at every level.
+- Handle an error once: return or log it, not both. Only `main` calls `os.Exit` or `log.Fatal`.
+- Report a missing result with an `ok` or `error` return, not a special value such as -1.
+- Export an error value or type only for a caller decision.
+- Never turn invalid configuration, malformed input or failed I/O into a successful zero value. Check `Close` errors on files you wrote.
 
 ## Concurrency and lifecycle
 
-- Every goroutine needs an owner, completion/error handling, and a way to finish. A `WaitGroup` waits; it does not cancel work. Bound parallel work and queues.
-- Pass `context.Context` explicitly as the first parameter for operations with cancellation/deadlines. Don't store request contexts in long-lived structs; call returned cancellation functions to release resources.
-- Choose a mutex for simple shared state and channels for coordination or ownership transfer. The sending owner closes a channel after its final send; multiple producers need coordinated closure.
-- Use `errgroup` when coordinated work needs error propagation and cancellation. Its context only helps if blocking operations observe cancellation.
+- Before writing `go`, decide who waits for the goroutine, what stops it, and where its error goes.
+- Start goroutines for concurrent work and let them exit when done. Bound work in flight with `errgroup.SetLimit` or a semaphore channel; a pool of long-lived workers leaves idle goroutines behind.
+- `wg.Add` runs before the `go` statement, never inside the goroutine. The function passed to `wg.Go` must not panic.
+- Make channels usually unbuffered or size 1; a larger buffer needs a stated reason. The sending side closes a channel after its last send; with several senders, one coordinator closes it after all of them finish.
+- `errgroup.WithContext` stops only the workers that watch its context.
+- Pass `context.Context` as the first parameter and do not store it in a struct. Always call the cancel function. Pass the request context through network and database calls. Use your own type for context keys, not a string, and `context.WithoutCancel` for work that must outlive the request.
+- Test time-dependent code in `synctest.Test`, not with real sleeps. `go test -race` reports only races that execute, so cover shutdown and error paths.
+
+## HTTP, files and data
+
+- A zero `http.Server`, `http.ListenAndServe`, `http.Get` and `http.DefaultClient` have no timeouts: set `ReadHeaderTimeout`, `IdleTimeout` and, unless handlers stream, `WriteTimeout` on a server and `Timeout` on a client. Register handlers on your own `ServeMux`; any imported package can add routes to `http.DefaultServeMux`.
+- Reuse clients and transports. Close every response body; also read it to EOF below Go 1.27 or when it may be large: Close drains only up to a limit. Limit request bodies with `http.MaxBytesReader`.
+- Open outside-supplied paths through `os.Root`; `filepath.Join` plus a check is open to `..` segments, symlinks and check-then-use races. Below Go 1.24, validate with `filepath.IsLocal`.
+- Generate keys and secrets with `crypto/rand`, not `math/rand` or `math/rand/v2`.
+- Log with `log/slog`: key-value attributes, `LogAttrs` on hot paths.
+- Put per-item cleanup in a helper, not a `defer` inside a loop.
+
+## Tests
+
+- Add a case as one table row; add a test with every bug fix.
+- Failure messages name the function and inputs, got before want. Use `t.Errorf` so the test keeps going; `t.Fatalf` is for failed setup, on the test's own goroutine only.
+- Compare structures with `cmp.Diff` where the module has go-cmp, not `reflect.DeepEqual`. Avoid introducing an assertion library.
+- Test HTTP and RPC integrations over the real transport against a test server.
 
 ## Example
 
-Preserve parse errors and reject values outside the domain:
+Bounded fan-out behind a synchronous signature. `errgroup` is in `golang.org/x/sync`; without it, use a `sync.WaitGroup` and a semaphore channel.
 
 ```go
-func parseWorkers(raw string) (int, error) {
-	n, err := strconv.Atoi(raw)
-	if err != nil {
-		return 0, fmt.Errorf("parse worker count: %w", err)
+// fetchAll returns bodies in input order; no goroutine outlives the call.
+func fetchAll(ctx context.Context, urls []string, limit int,
+	fetch func(context.Context, string) ([]byte, error)) ([][]byte, error) {
+	g, ctx := errgroup.WithContext(ctx)
+	g.SetLimit(limit) // g.Go blocks at the limit
+	out := make([][]byte, len(urls))
+	for i, u := range urls { // per-iteration variables: go 1.22
+		g.Go(func() error {
+			body, err := fetch(ctx, u)
+			if err != nil {
+				return fmt.Errorf("fetch %q: %w", u, err)
+			}
+			out[i] = body // one writer per index: no mutex
+			return nil
+		})
 	}
-	if n < 1 {
-		return 0, fmt.Errorf("worker count must be positive")
+	if err := g.Wait(); err != nil {
+		return nil, err
 	}
-	return n, nil
+	return out, nil
 }
 ```
 
-This function uses the standard `fmt` and `strconv` packages.
-
 ## Checklist
 
-- [ ] Language features and standard-library symbols match the module's declared version.
-- [ ] Errors, nil interfaces, shared slices, cleanup, and cancellation preserve the contract.
-- [ ] New concurrency has bounded work and a defined shutdown path.
-- [ ] When authorized, use project formatting, vet, focused tests, and race tests on supported targets. Exercise invalid inputs and concurrent shutdown; report skipped checks.
+- [ ] The `go` line allows every feature and symbol used; `go.mod`, build tags and CI are unchanged unless the task asked.
+- [ ] No older idiom or deprecated API where a replacement is available.
+- [ ] Each `%w` exposes its cause on purpose; each error is handled once; success returns a literal `nil`.
+- [ ] Every goroutine has a waiter, a stop signal and a bound. Servers and clients have timeouts.
+- [ ] When allowed to run commands: `gofmt`, `go vet ./...`, focused tests, `go test -race`. Report skips.
 
 ## References
 
-- [Release history](https://go.dev/doc/devel/release), [Go 1.27](https://go.dev/doc/go1.27), [Go 1.26](https://go.dev/doc/go1.26), and [Go 1.25](https://go.dev/doc/go1.25).
-- [Language specification](https://go.dev/ref/spec) and [Go code review guidance](https://go.dev/wiki/CodeReviewComments).
-- [Context lifecycle](https://pkg.go.dev/context), [synchronization contracts](https://pkg.go.dev/sync), and [JSON v2](https://pkg.go.dev/encoding/json/v2).
+- Versions: [releases](https://go.dev/doc/devel/release), [1.27](https://go.dev/doc/go1.27), [1.26](https://go.dev/doc/go1.26), [1.25](https://go.dev/doc/go1.25), [1.24](https://go.dev/doc/go1.24), [1.23](https://go.dev/doc/go1.23), [1.22](https://go.dev/doc/go1.22), [1.21](https://go.dev/doc/go1.21), [1.20](https://go.dev/doc/go1.20), [1.28 draft](https://go.dev/doc/go1.28), [go.mod](https://go.dev/doc/modules/gomod-ref).
+- Tooling: [go fix](https://go.dev/blog/gofix), [its analyzers](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize), [staticcheck](https://staticcheck.dev/docs/checks/), [race detector](https://go.dev/doc/articles/race_detector).
+- Style: [Code Review Comments](https://go.dev/wiki/CodeReviewComments), Google [guide](https://google.github.io/styleguide/go/guide), [decisions](https://google.github.io/styleguide/go/decisions), [best practices](https://google.github.io/styleguide/go/best-practices), [Uber guide](https://github.com/uber-go/guide/blob/master/style.md), [Practical Go](https://dave.cheney.net/practical-go/presentations/qcon-china.html), [FAQ](https://go.dev/doc/faq).
+- Errors, types, context: [Errors in Go 1.13](https://go.dev/blog/go1.13-errors), [errors](https://pkg.go.dev/errors), [When To Use Generics](https://go.dev/blog/when-generics), [Contexts and structs](https://go.dev/blog/context-and-structs), [context](https://pkg.go.dev/context).
+- Concurrency, tests: [Rethinking Classical Concurrency Patterns](https://drive.google.com/file/d/1nPdvhB0PutEJzdCq5ms6UI58dp50fcAN/view), [errgroup](https://pkg.go.dev/golang.org/x/sync/errgroup), [sync](https://pkg.go.dev/sync), [time](https://pkg.go.dev/time), [synctest](https://pkg.go.dev/testing/synctest), [Go Testing By Example](https://research.swtch.com/testing).
+- HTTP, files, data: [Exposing Go on the Internet](https://blog.cloudflare.com/exposing-go-on-the-internet/), [net/http timeouts](https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/), [net/http](https://pkg.go.dev/net/http), [os.Root](https://go.dev/blog/osroot), [netip](https://pkg.go.dev/net/netip), [netaddr](https://tailscale.com/blog/netaddr-new-ip-type-for-go), [slog](https://pkg.go.dev/log/slog), [JSON v2](https://pkg.go.dev/encoding/json/v2).

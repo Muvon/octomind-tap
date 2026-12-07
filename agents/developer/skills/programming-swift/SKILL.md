@@ -1,7 +1,7 @@
 ---
 name: programming-swift
-title: "Swift Programming: Concurrency and Packages"
-description: "Review Swift concurrency, actor isolation and task ownership. Check API design and Swift Package Manager compatibility against your supported toolchain."
+title: "Swift Best Practices: Concurrency, Actors, Packages"
+description: "Swift best practices: concurrency, actor isolation, task cancellation, API design, Swift Package Manager and tests. Use when writing or reviewing Swift."
 license: Apache-2.0
 compatibility: "Requires the project's Swift toolchain; newer features are gated by compiler, language mode, and target platform."
 capabilities: programming-swift
@@ -12,77 +12,138 @@ rules:
 
 ## Overview
 
-Use for Swift language implementation and review across packages, services, and apps. Keep platform UI, persistence, and distribution decisions in their platform context; focus here on values, APIs, concurrency, and explicit failures.
+Use for Swift language, standard library, concurrency and package work; UI frameworks, persistence and distribution belong to their platform context.
+
+As of 2026-12 the current release is Swift 6.4.2; 6.4 shipped in 2026-09. A newer toolchain does not authorize raising `swift-tools-version`, the language mode or a deployment target, or changing isolation and feature settings. Write for the project's oldest supported compiler.
 
 ## Mental model
 
-Value semantics control mutation; actor isolation controls access; task structure controls lifetime. None substitutes for the others. Make these contracts visible instead of quieting compiler diagnostics with unchecked annotations or detached tasks.
+Value semantics control mutation; actor isolation controls access; task structure controls lifetime. None substitutes for another. Code stays on one actor until a measurement shows it is blocked. For a data-race diagnostic, express the isolation that is true now; do not quiet it with an unchecked annotation, a detached task or a refactor.
 
-## Version and isolation gate
+## Settings that change what code means
 
-Swift 6.4 is a released toolchain, not a minimum requirement. Record `swift --version` (use `xcrun swift --version` for the selected Xcode), `swift-tools-version`, language mode, upcoming-feature flags, default isolation and deployment targets separately. A Swift 6 compiler can compile in Swift 5 language mode. Use the linked Swift.org release notes for shipped features, not an accepted proposal alone. For a version-sensitive change, cite the release or language reference and the project setting that enables it. Compile a minimal use in the affected target; if the matching toolchain is unavailable, distinguish documented support from a build not run.
+Read these per target first; each is set per module, so dependencies can differ.
 
-- Swift 6 language mode enables data-race safety checks. Migrate boundaries deliberately; don't assume a toolchain upgrade changes the package's language mode.
-- Swift 6.2 adds opt-in default MainActor isolation and `NonisolatedNonsendingByDefault`, under which nonisolated async functions inherit caller isolation. Read actual settings before inferring where a function runs. `async` does not mean background execution.
-- `@concurrent` on supported toolchains explicitly moves eligible async work to the concurrent executor. Use it for computation that must leave an actor, not as an annotation on every async function.
-- Swift 6.2 also introduces `InlineArray` and `Span`; use them for demonstrated fixed-storage or borrowing requirements. Swift 6.3 adds `@c` interoperability; prefer supported declarations over underscored attributes when the compiler and C contract permit them.
-- Swift 6.4 adds `withTaskCancellationShield` (SE-0504) for cleanup that must finish despite cancellation, awaited async calls in `defer` (SE-0493), `@diagnose` for in-source warning control (SE-0522), module selectors (`Module::name`, SE-0491), and noncopyable containers (`UniqueBox`, `UniqueArray`). Shield only bounded cleanup, not ordinary work; don't use `@diagnose` to silence a diagnostic whose cause is unresolved.
+- Compiler (`swift --version`), `swift-tools-version` and language mode. Swift 6 language mode is opt-in, but a manifest with `swift-tools-version` 6.0 or later enables it for all targets unless `swiftLanguageModes` overrides it; a Swift 6 compiler also compiles Swift 5 mode.
+- Default isolation. `-default-isolation MainActor`, or `.defaultIsolation(MainActor.self)` in a manifest (6.2+), makes unannotated declarations main-actor isolated; otherwise the default is `nonisolated`. In such a module an explicit `@MainActor` is redundant and a missing one is not a bug.
+- `NonisolatedNonsendingByDefault` (upcoming feature, 6.2+). With it, a nonisolated async function runs on the caller's actor. Without it, the function switches to the global executor. `async` alone does not decide where code runs; this setting does.
+- Other upcoming features, such as `ExistentialAny`, `MemberImportVisibility` and `InternalImportsByDefault`.
 
-## Values and API design
+For a version-sensitive change, cite the release notes or the proposal's "Implemented (Swift x.y)" status; an accepted proposal alone is not a shipped feature. Compile a minimal use in the affected target, or say support is documented but not built.
 
-- Prefer structs for independent values and enums with associated values for distinct states. Use classes for identity or shared lifecycle; don't impose reference semantics merely to enable inheritance.
-- A struct containing a mutable class reference is not deeply independent. Keep mutation private, and validate invariants at creation rather than distributing checks through callers.
-- Read APIs at their call sites. Labels should distinguish meaning (`remove(at:)` versus `remove(_:)`); expose minimal access and document non-obvious ownership, failure, or complexity contracts.
-- Use generics or `some Protocol` when one concrete type remains statically determined. Use `any Protocol` for a heterogeneous existential contract; neither guarantees value semantics.
-- Add protocols where substitution or a boundary is useful, not for every concrete type. Keep computed properties predictable; expensive or failing work usually deserves an explicit method.
-- Model valid absence with Optional. Use `throws` for failures and typed throws only when a stable error set benefits callers; don't replace informative failures with `try?`, sentinel values, or empty collections.
+## What each version allows
 
-## Concurrency and resource lifetime
+- 6.0: opt-in Swift 6 language mode; typed throws; `Mutex` and `Atomic` in `Synchronization`; `sending` parameters and results; access levels on imports (`internal import`); Swift Testing.
+- 6.1: `nonisolated` on types and extensions; trailing commas in tuples and in argument, parameter, generic and capture lists; `withTaskGroup` infers the child result type.
+- 6.2: default MainActor isolation; `@concurrent`; `nonisolated(nonsending)`; isolated conformances (`@MainActor Equatable`); `isolated deinit`; `Task.immediate`; `InlineArray`; `Span`; opt-in strict memory safety.
+- 6.3: `@c`, plus `@implementation` for a function declared in a C header; module selectors (`ModuleA::getValue()`); `Issue.record("...", severity: .warning)` and `try Test.cancel()`.
+- 6.4: `withTaskCancellationShield`; `await` inside `defer`; `@diagnose(DeprecatedDeclaration, as: warning, reason: "...")`; `UniqueBox`, `UniqueArray` and `Iterable`; `XCTAssert` inside Swift Testing and `#expect` inside XCTest; Swift Build as SwiftPM's default build system.
 
-- Actors protect isolated mutable state. Actor references can cross isolation boundaries; accessing isolated members requires the appropriate isolation, often `await`. Transfer data using Sendable values or valid ownership transfer, not unsafe shared references.
-- An actor method can interleave with other work at each await. Recheck state after suspension when correctness depends on it; serial access does not make a multi-await operation atomic.
-- Prefer `async let` and task groups for child work that belongs to the current operation. Bound large fan-out. A `Task {}` is unstructured and may inherit actor context; retain its handle when explicit cancellation or result observation is needed.
-- `Task.detached` loses inherited context and structured cancellation. Use only for a deliberate independent boundary, with explicit lifetime and failure handling.
-- Cancellation is cooperative. Propagate cancellation rather than displaying it as failure; check it in long computations and before publishing stale results. Don't assume cancellation guarantees an underlying callback or I/O operation stopped.
-- Checked continuations must resume exactly once on every path; bridge cancellation and callback lifetimes explicitly. Use `defer` for synchronous cleanup and deliberate asynchronous cleanup where necessary.
-- `@unchecked Sendable`, `nonisolated(unsafe)`, and force operations require a documented invariant; don't use them to bypass an unresolved ownership problem.
+Use `InlineArray`, `Span` and the unique containers for a demonstrated storage or borrowing need. Use `@diagnose` only when the diagnostic's cause is understood, and give the reason.
 
-## Packages and checks
+## Isolation and shared state
 
-- Preserve the dependency manager and target layout. Create an SPM target only for a real reusable or independently testable boundary; macros require their supported compiler-plugin setup. Swift 6.4 makes Swift Build SwiftPM's default build system; if a package build changes behavior after a toolchain upgrade, check that first.
-- Follow existing formatters and tests. Swift Testing supports modern unit tests; XCTest remains appropriate for existing suites, UI automation, and XCTest-specific facilities. On Swift 6.4, `XCTAssert` works inside Swift Testing and `#expect` inside XCTest, so suites can migrate incrementally; don't migrate tests merely for syntax.
-- Test actor reentrancy, cancellation, and invalid input when affected. Distinguish source review from checks actually executed under the supported toolchain.
+- Put a global actor on the whole type: a non-Sendable type with one `@MainActor` property, created off the main actor, can never reach it.
+- Leave a library's async functions `nonisolated` so the caller decides whether to offload. Mark a function `@concurrent` (6.2+) only for CPU-heavy work such as parsing or image decoding; ordinary async I/O already suspends.
+- An actor protects mutable state. One with no stored properties should be a nonisolated async function, and one rarely fits a protocol with synchronous requirements.
+- When the API must stay synchronous, guard the state with `Mutex` and `withLock` (6.0+; needs iOS 18 or macOS 15 on Apple platforms) instead of an actor; the type stays checked `Sendable`. Keep the critical section short; waiting threads block.
+- An actor method can interleave with other calls at every `await`. Do not reuse a value read from actor state before the suspension, or force-unwrap it after.
+- Global-actor-isolated types are already `Sendable`. A non-Sendable type is valid; give its async methods an `isolation: isolated (any Actor)? = #isolation` parameter.
+- `@unchecked Sendable` is only for a type that internal locking or a serial queue makes thread-safe. `nonisolated(unsafe)` is only for a variable whose every access is guarded by an external lock or queue. Write the invariant in a comment.
+- For a module that has not migrated, use `@preconcurrency import`. Use `MainActor.assumeIsolated` only where a callback is known to arrive on the main actor, and treat it as temporary.
+- Do not wait for async work with `DispatchSemaphore` or `DispatchGroup`; it deadlocks eventually.
+
+## Tasks, cancellation and cleanup
+
+- Use `async let` and task groups for work that belongs to the current operation. A `Task { }` inside a loop becomes a task group; use `withDiscardingTaskGroup` when children return nothing. A group starts every child eagerly, so bound large fan-out.
+- Make a function `async` rather than wrapping its body in `Task { }` when the caller can await it. Keep the handle of an unstructured task that must be cancelled; `cancel()` only sets a flag.
+- `Task { try await work() }` discards the thrown error. Handle it inside the closure or await `value`.
+- On 6.2+, prefer a `@concurrent` function called from a plain `Task` over `Task.detached`. A detached task also drops priority and task-local values.
+- Cancellation is not a failure. Catch `CancellationError` before other errors and do not retry or report it. A CPU-bound loop sees cancellation only if it calls `Task.checkCancellation()` or reads `Task.isCancelled`. Cancellation does not prove the underlying callback or I/O stopped.
+- Resume a continuation exactly once on every path, including early returns and callbacks that may never fire. Use checked variants so a missed or double resume is diagnosed.
+- Create streams with `AsyncStream.makeStream(of:)`. Set a buffering policy such as `.bufferingNewest(n)`, finish the continuation on every cleanup path and stop the source in `onTermination`.
+- Cleanup that must finish despite cancellation, on 6.4: `defer { await withTaskCancellationShield { await close() } }`, and shield only bounded cleanup. Before 6.4, `await` in `defer` does not compile; call async cleanup on each exit path.
+
+## Values, errors and API design
+
+- A struct that holds a mutable class reference is not an independent value.
+- Use generics or `some P` when the concrete type is statically known. `any P` is for heterogeneous storage: a value larger than three words is heap-allocated and calls are dispatched dynamically.
+- Use untyped `throws` by default. Typed throws fits three cases: errors handled exhaustively inside one module or package, generic code that only passes through its caller's errors, and Embedded or allocation-free code. One error type today is not a reason: it blocks adding a second failure source.
+- Do not hide a failure behind `try?`, a sentinel or an empty collection.
+- A force unwrap or `try!` states a precondition the programmer regards as impossible; add a comment that says why. Do not use `fatalError` for a caller-handleable error.
+- Document a computed property's complexity unless O(1).
+- In a library, write `internal import` (6.0+) for a dependency that is not part of the public API, so no public declaration exposes it by accident.
+- A library logs mainly at `debug` and `trace`, uses `warning` and `error` sparingly, and reports failures by throwing; the application decides what to log.
+
+## Defaults of generated code to undo
+
+Reviewers report these in machine-written Swift; replace each.
+
+- `Task.sleep(nanoseconds:)` becomes `Task.sleep(for: .seconds(1))`.
+- `DispatchQueue.main.async` added to get past a concurrency error becomes correct isolation.
+- `@unchecked Sendable`, `Task.detached` or `MainActor.run` added to silence a diagnostic becomes an actor, a value type, a `sending` parameter or a `@MainActor` function called with `await`.
+- `String(format: "%.2f", x)` becomes `x.formatted(.number.precision(.fractionLength(2)))` where the deployment target has it.
+- An unfamiliar API is confirmed in the documentation or by compiling; invented APIs are a known failure.
+- Many types in one file become one primary type per file; large files lengthen builds.
+- A test that sleeps to wait for async work awaits the work or uses `confirmation()`.
+
+## Packages and tests
+
+- Preserve the dependency manager and target layout; add a target only for an independently testable boundary.
+- Do not hardcode the build output path: Swift Build, the default from 6.4, writes elsewhere; ask `swift build --show-bin-path`. If a package fails only on 6.4, compare with `--build-system native` and report the difference instead of keeping the fallback.
+- Follow the existing test framework; do not migrate tests for syntax. Before 6.4, an `XCTAssert` helper called from a Swift Testing test does not report its failure, so do not mix the two there.
+- In Swift Testing, a suite's `init` replaces `setUp` and a class or actor suite's `deinit` replaces `tearDown`; `try #require(x)` replaces `XCTUnwrap`; `confirmation()` replaces `XCTestExpectation`. The work must finish before the `confirmation` closure returns: make the code under test `async` or return its `Task` handle.
+- Test actor reentrancy, cancellation and invalid input when affected. State which checks ran under the supported toolchain.
 
 ## Example
 
-Keep an actor's invariant inside a non-suspending operation:
+Callers asking for the same URL share one download, and no state read before a suspension is reused after it:
 
 ```swift
-actor Inventory {
-    private var available = 10
+import Foundation
 
-    func reserve(_ quantity: Int) -> Bool {
-        guard quantity > 0, quantity <= available else { return false }
-        available -= quantity
-        return true
+actor Downloads {
+    private var finished: [URL: Data] = [:]
+    private var inFlight: [URL: Task<Data, Error>] = [:]
+
+    func data(for url: URL) async throws -> Data {
+        if let data = finished[url] { return data }
+        if let task = inFlight[url] { return try await task.value }
+
+        let task = Task { try await fetch(url) }
+        inFlight[url] = task  // before the first suspension
+        defer { inFlight[url] = nil }
+
+        let data = try await task.value
+        finished[url] = data  // the local, not a read made before the await
+        return data
     }
 }
 ```
 
-A caller uses `await inventory.reserve(2)` across isolation. If remote authorization is added before mutation, state must be revalidated after that await or reserved with an explicit rollback protocol.
+`fetch` is the project's download function. The task is unstructured on purpose: other callers may still await it after the first is cancelled.
 
 ## Checklist
 
-- [ ] Compiler, language mode, isolation flags, and deployment target are known.
-- [ ] Value ownership and actor access remain correct across suspension.
-- [ ] Every task and callback bridge has a lifetime and failure path.
-- [ ] Absence, cancellation, and failure remain distinct.
-- [ ] Relevant checks were run when authorized; skipped checks are stated.
+- [ ] Compiler, language mode, default isolation and upcoming features were read for the target; none was changed.
+- [ ] Every feature used exists in the project's minimum Swift version.
+- [ ] Every task, continuation and stream has an owner, a cancellation path and an error path.
+- [ ] Absence, cancellation and failure remain distinct.
+- [ ] No unchecked annotation, detached task or GCD hop was added to silence a diagnostic.
+- [ ] Checks run and checks skipped are stated.
 
 ## References
 
-- [Swift 6.4](https://www.swift.org/blog/swift-6.4-released/), [Swift 6.3](https://www.swift.org/blog/swift-6.3-released/), and [Swift 6.2](https://www.swift.org/blog/swift-6.2-released/)
-- [Compiler and SDK matrix](https://developer.apple.com/xcode/system-requirements)
-- [Concurrency](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/)
-- [Migration guide](https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/incrementaladoption/)
-- [API design guidelines](https://www.swift.org/documentation/api-design-guidelines/)
+- Swift release posts: [6.4](https://www.swift.org/blog/swift-6.4-released/), [6.3](https://www.swift.org/blog/swift-6.3-released/), [6.2](https://www.swift.org/blog/swift-6.2-released/), [6.1](https://www.swift.org/blog/swift-6.1-released/), [6.0](https://www.swift.org/blog/announcing-swift-6/); [release list](https://www.swift.org/install/macos/); [Xcode compiler and language modes](https://developer.apple.com/xcode/system-requirements)
+- [SwiftPM 6.4 release notes](https://docs.swift.org/latest/documentation/packagemanagerdocs/6.4/)
+- [Swift 6 migration guide](https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/incrementaladoption/) and its [source](https://github.com/swiftlang/swift-migration-guide/tree/main/Guide.docc)
+- [NonisolatedNonsendingByDefault](https://docs.swift.org/compiler/documentation/diagnostics/nonisolated-nonsending-by-default/)
+- [Concurrency in The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/)
+- Proposals: [SE-0335](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0335-existential-any.md), [SE-0409](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0409-access-level-on-imports.md), [SE-0413](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0413-typed-throws.md), [SE-0433](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0433-mutex.md), [SE-0466](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0466-control-default-actor-isolation.md), [SE-0491](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0491-module-selectors.md), [SE-0493](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0493-defer-async.md), [SE-0504](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0504-task-cancellation-shields.md), [SE-0522](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0522-source-warning-control.md), [ST-0021](https://github.com/swiftlang/swift-evolution/blob/main/proposals/testing/0021-targeted-interoperability-swift-testing-and-xctest.md)
+- [API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/)
+- [Embracing Swift concurrency, WWDC25](https://developer.apple.com/videos/play/wwdc2025/268/)
+- Matt Massicotte: [Problematic Swift Concurrency Patterns](https://www.massicotte.org/problematic-patterns), [Non-Sendable types](https://www.massicotte.org/non-sendable)
+- Paul Hudson: [What to fix in AI-generated Swift code](https://www.hackingwithswift.com/articles/281/what-to-fix-in-ai-generated-swift-code), [Swift Concurrency Agent Skill](https://github.com/twostraws/Swift-Concurrency-Agent-Skill)
+- Swift Server Workgroup: [incubation process](https://www.swift.org/sswg/incubation-process.html), [log levels](https://www.swift.org/documentation/server/guides/libraries/log-levels.html)
+- [Migrating a test from XCTest](https://github.com/swiftlang/swift-testing/blob/main/Sources/Testing/Testing.docc/MigratingFromXCTest.md)
+- SwiftLint [unhandled_throwing_task](https://realm.github.io/SwiftLint/unhandled_throwing_task.html)

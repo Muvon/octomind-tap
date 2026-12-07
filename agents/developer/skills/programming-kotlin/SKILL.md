@@ -1,7 +1,7 @@
 ---
 name: programming-kotlin
-title: "Kotlin Development Best Practices"
-description: "Idiomatic Kotlin practices: null-safety, coroutine scopes, Flow, Android and Multiplatform boundaries. Use when writing or reviewing Kotlin code."
+title: "Kotlin Best Practices: Coroutines, Flow and Nulls"
+description: "Kotlin best practices: null safety, API shape, coroutine scopes, Flow and state, Android and Multiplatform boundaries. Use when writing Kotlin code."
 license: Apache-2.0
 compatibility: "Requires the project's Kotlin toolchain; JDK for JVM targets, Android SDK for Android, platform tools for Native targets."
 rules:
@@ -12,76 +12,123 @@ rules:
 
 ## Overview
 
-Use for Kotlin implementation and review across JVM, Android, and Multiplatform projects. Prefer concise expressions with visible ownership and failure semantics; preserve the repository's architecture and toolchain constraints.
+Use for Kotlin implementation and review on JVM, Android, and Multiplatform. Follow the repository's architecture, lint rules, and toolchain.
 
 ## Mental model
 
-Nullability describes absence, immutability describes ownership, and coroutine scopes describe lifetime. These are separate contracts: `val`, `List`, and `suspend` do not by themselves guarantee immutable data, thread safety, or background execution.
+Nullability describes absence, read-only types describe who may mutate, and coroutine scopes describe lifetime. These are separate contracts: `val`, `List`, and `suspend` do not by themselves guarantee immutable data, thread safety, or background execution. `CancellationException` is the signal that stops a coroutine, not a failure; catching it broadly keeps cancelled work running.
 
 ## Version gate
 
-As of 2026-10: Kotlin 2.4 is the stable language line (2.4.21 at research time; 2.5.0 planned for December 2026). It stabilizes context parameters, explicit backing fields, the `@all` meta-target, and new use-site annotation defaulting rules. Explicit context arguments, collection literals, and improved compile-time constants remain experimental behind compiler flags. Check the actual compiler, language/API version, Gradle plugin, JVM target, and platform compatibility before using new syntax.
+As of 2026-12: Kotlin 2.5.0 is the stable release (2 December 2026) and kotlinx.coroutines is at 1.11.0. Before choosing syntax, read the project's Kotlin, language, API, JVM target, Gradle, and Android Gradle plugin (AGP) versions. A newer machine toolchain does not authorize raising the minimum version, changing project settings, or adding compiler flags.
 
-Use context parameters for an existing contextual API need, not to obscure ordinary constructor dependencies. Explicit backing fields can expose a narrower public type without a second property. New annotation targeting can affect frameworks and generated code; verify effective targets during upgrades. Do not enable experimental features merely to shorten an example.
+What the project's minimum version allows:
 
-## Values and readable APIs
+- 2.2.0: guard conditions in `when`, non-local `break` and `continue`, multi-dollar interpolation (`$$"..."`), `Base64` and `HexFormat`.
+- 2.3.0: nested type aliases; `when` exhaustiveness that counts earlier checks and returns; `return` in an expression body that declares its return type; `kotlin.time.Clock` and `kotlin.time.Instant`.
+- 2.3.20: context receivers no longer compile. Overloads that differ only by context parameters are ambiguous.
+- 2.4.0: context parameters, explicit backing fields, the `@all:` annotation target, and new annotation defaulting (constructor parameter, then property, then field). `kotlin.uuid.Uuid` is stable except `generateV4()` and `generateV7()`. `-language-version=1.9` and the K1 compiler are removed.
+- 2.5.0: name-based destructuring `(val name, val age) = person`; the unused return value checker runs by default; `@IntroducedAt`; Kotlin/Wasm is stable. `-language-version` 2.0 and 2.1 are rejected, a compiler JDK below 17 is an error, Gradle 8.14 to 9.8.1 is the fully compatible range with AGP 8.8.2 or later, and the `kotlin-android` plugin is deprecated in favor of AGP 9 built-in Kotlin.
 
-- Prefer `val`, but remember it fixes the reference, not its contents. `List<T>` is a read-only interface that may alias mutable storage; snapshot at ownership boundaries. Data-class `copy()` is shallow.
-- Use data classes for values and sealed types for closed outcomes. Exhaustive `when` without a default exposes newly added cases; don't fabricate an unknown case unless external input really needs one.
-- Normalize Java platform types at the interop boundary. Use `require` for invalid arguments and `check` for invalid state; `!!` needs a proven invariant, not optimism about input.
-- Nullable returns represent expected absence. Don't use `?: emptyList()`, `getOrDefault`, or `runCatching` to turn parsing or network failures into valid-looking data.
-- Prefer named arguments and small functions over nested scope functions. Use `let`, `apply`, and `also` only when their receiver and result remain obvious. Extensions should reveal domain vocabulary without hiding I/O in property-like access.
-- Write explicit public return types. Prefer straightforward collections until sequence laziness or reduced intermediates benefits the actual workload; sequences are not automatically faster.
+Experimental in 2.5.0: explicit context arguments, companion blocks, full value classes, `onTrue` and `ifOrNull`. Not in the 2.5.0 stable list: check before use: collection literals, `getOrElseIfMissing`, `allDistinct`, `StackTraceRecoverable`.
 
-## Coroutines and streams
+Consequences:
 
-- Launch into a scope with an owner and cancellation policy. Use `coroutineScope` for related work that should fail together; supervision isolates child failures only when each failure has a handler. Avoid ownerless GlobalScope work.
-- `suspend` does not switch threads. Blocking functions used by UI callers must move blocking work to an appropriate injected dispatcher; already-suspending network APIs usually need no IO wrapper. CPU-heavy work belongs on a suitable computation dispatcher.
-- Propagate `CancellationException`; broad catches and `runCatching` can capture it. Long computations must check cancellation. Use `NonCancellable` only for narrowly bounded suspending cleanup, not to keep normal work alive.
-- Await async results and bound fan-out when inputs are unbounded. A structured child can fail its parent before await; ignoring Deferred is not an error-handling policy.
-- A `flow {}` is cold; StateFlow/SharedFlow are hot. StateFlow conflates equal values, so update with immutable snapshots and `update` for concurrent read-modify-write.
-- SharedFlow is a broadcast mechanism, not durable event storage: with no subscribers, only replay values survive. Model important UI outcomes as state or an acknowledged durable operation when losing them would be incorrect.
-- Use `callbackFlow` with `awaitClose` to unregister callbacks. Choose buffering and overflow behavior explicitly; don't silently drop business-critical values.
+- From 2.5.0 ignoring the result of most standard-library calls warns. Use the value, or write `val _ = call()` when dropping it is intended.
+- Annotation defaulting decides where a bare annotation lands. For a Java framework reading the field or getter, write `@field:`, `@get:`, or `@all:`.
+- Positional destructuring binds by constructor order, so a reordered data class swaps values silently. Use the name-based form where the version allows.
+- Constructors cannot declare context parameters; ordinary dependencies stay constructor parameters.
+- From 2.4.0, `val state: StateFlow<T> field = MutableStateFlow(initial)` replaces the private `_state` pair. Below it, keep the pair and expose `asStateFlow()`.
+
+## Defaults of generated code to undo
+
+JetBrains' guidance for coding agents lists these default model mistakes in Kotlin:
+
+- `catch (e: Exception)` or `runCatching` around suspending calls swallows cancellation. Catch the specific type, or re-check cancellation first as in the Example. Never catch `Throwable`.
+- `async { a() }.await()` followed by another runs sequentially. Start every `async` inside one `coroutineScope`, then await.
+- A public `MutableStateFlow` or `MutableSharedFlow` lets every caller write. Expose `StateFlow` or `SharedFlow`.
+- `flow { withContext(io) { emit(x) } }` fails at runtime. Emit in the collector's context and apply `flowOn`, which moves only the operators above it.
+- `runBlocking` inside a suspend function blocks the thread. Keep it to `main` and tests.
+- `GlobalScope`, or a local `CoroutineScope(...)` that nobody cancels, leaks work. Use `coroutineScope { }` or an injected scope.
+- `first()` or `single()` on a hot flow suspends forever when nothing arrives. Add a timeout.
+- `!!` on a value that can be null. Use `requireNotNull(x) { "reason" }`, a real default, or a nullable type.
+- A `data class` for an entity with identity. Its equality changes when a field is mutated, which breaks sets and maps.
+- Spring or JPA classes without the `plugin.spring` and `plugin.jpa` compiler plugins: final classes cannot be proxied and entities lack a no-arg constructor.
+- `Dispatchers.Main` or `Dispatchers.IO` in common Multiplatform code.
+
+## Values, errors, and API shape
+
+- `val` fixes the reference, not the contents. `List<T>` is a read-only view that may alias mutable storage; snapshot at ownership boundaries. Data-class `copy()` is shallow and skips secondary constructors and factories, so put invariants in `init`.
+- Model closed outcomes as sealed types and match them with `when` without `else`, so a new case fails compilation instead of falling into the default.
+- Exceptions report logic errors: `require` for arguments, `check` for state, with a message that includes the offending value unless it is secret. For an expected failure return `null` when there is one cause and a sealed result when there are several. Call `toIntOrNull()` or `getOrNull()` instead of catching the throwing variant.
+- Do not use `?: emptyList()`, `getOrDefault`, or `runCatching` to turn parsing or network failures into valid-looking data.
+- Declare the Kotlin type on every public function or property whose value comes from Java; an inferred platform type moves the null failure to a distant caller.
+- Replace a `Boolean` parameter with two functions or an enum. At call sites name `Boolean` arguments and adjacent arguments of one type.
+- In a published library, use explicit API mode and explicit return types. Adding a parameter, even with a default, or narrowing a return type breaks binary compatibility; add an overload or `@IntroducedAt`. Keep data classes out of the public API: each new property changes the constructor and `copy` signatures. Raising the language or API version drops consumers on older compilers or standard libraries.
+- Give exceptions that cross coroutines a constructor taking only a message, a cause, or both, so stack trace recovery can copy them.
+
+## Coroutines
+
+- A suspending function does not block its caller. The class that does blocking work moves it with `withContext(dispatcher)`; callers and already-suspending APIs need no wrapper. Take dispatchers as constructor parameters with defaults so tests can replace them.
+- A `suspend` function returns when its work is done. An extension on `CoroutineScope` returns immediately and keeps working. Never combine the two. A function that returns `Flow` is not `suspend`; move its setup into the flow builder.
+- Launch into a scope whose owner cancels it. For work that must outlive the caller, launch in an injected long-lived scope and `join()` it.
+- Do not pass `Job()` or `SupervisorJob()` to a coroutine builder such as `launch` or `async`: it cuts the parent-child link, and kotlinx.coroutines 1.11.0 marks it as deprecated. Use `supervisorScope` when one child may fail without cancelling its siblings, and handle each failure inside the child.
+- A `CoroutineExceptionHandler` works only on a root `launch` or one launched directly in a `supervisorScope`. On other child coroutines and on `async` it is never called; `async` stores the failure until `await`.
+- `withTimeout` throws a `CancellationException` subtype, which the parent treats as normal cancellation. When a timeout is a failure, use `withTimeoutOrNull(...) ?: error(...)`. A timeout does not stop blocking JVM code; wrap that in `runInterruptible`.
+- Loops that never suspend call `ensureActive()` or `yield()`. Suspending cleanup in `finally` needs `withContext(NonCancellable)`; put only cleanup there. Close a resource in a `finally` outside the `withContext` that produced it, because cancellation discards the returned value.
+- To cap concurrent blocking calls on one resource, use `Dispatchers.IO.limitedParallelism(n)`; that view is not restricted by the shared IO limit.
+- Await every `async` result and bound fan-out when the input is unbounded.
+
+## Flow and state
+
+- `StateFlow` conflates by `equals`: an object mutated in place is not emitted, and slow collectors skip intermediate values. Change state with `update { it.copy(...) }`; `value = value.copy(...)` loses concurrent writes.
+- `SharedFlow` is not event storage. With no subscriber only replay values survive and `emit` returns at once; with `replay` above zero a new subscriber receives old events. When losing an outcome is incorrect, model it as state. On Android, ViewModel events become UI state updates.
+- `callbackFlow` ends with `awaitClose { unregister() }`; without it the builder throws. Choose buffer and overflow explicitly; never drop business-critical values silently.
+- For screen-scoped derived state use `stateIn(scope, SharingStarted.WhileSubscribed(5_000), initial)`, which keeps the upstream alive across a configuration change.
 
 ## Platform boundaries and verification
 
-- Android: hoist Compose state and collect flows with lifecycle-aware APIs. Preserve functioning Views-based code; toolkit adoption is not an instruction to rewrite unrelated screens. Keep long-lived work out of view-owned scopes.
-- Multiplatform: share logic that is actually portable; keep `expect`/`actual` seams small. Check each library's supported targets and stability rather than assuming JVM availability implies Native availability.
-- Follow existing serialization, formatting, and test libraries. Test coroutine behavior with `runTest` and dispatchers sharing its test scheduler; cover cancellation, delayed collectors, and errors, not only successful emissions.
+- Android: collect with `collectAsStateWithLifecycle` in Compose or `repeatOnLifecycle` in Views, never with a bare `launch` or `launchIn`, which runs while the view is hidden. The ViewModel starts coroutines and exposes state; lower layers expose suspend functions and flows. Keep working Views code.
+- Multiplatform: express a platform difference as a common interface with an `expect` factory function or an injected implementation; an `expect class` where an interface is enough is not recommended. For the Android target use the `com.android.kotlin.multiplatform.library` plugin with an `android` block on AGP 9 or later, or for new projects; on AGP 8.x `androidTarget` still works. The `macosX64`, `tvosX64`, and `watchosX64` targets are errors in 2.5.0, and watchOS and tvOS support is Beta. Check each library's supported targets.
+- Build: follow the existing serialization, formatting, and test libraries. Prefer KSP over kapt when the processor supports it. Run configured `detekt` and `ktlint` tasks and fix new findings rather than suppressing them.
+- Tests: `runTest` skips delays only on dispatchers that share its scheduler, so pass `testScheduler` to `StandardTestDispatcher` or `UnconfinedTestDispatcher`; `withContext(Dispatchers.Default)` runs in real time. Start collectors that never finish in `backgroundScope`, or the test hangs until the 60-second timeout. Cover cancellation, late collectors, and errors.
 
 ## Example
 
-Keep cancellation distinct from a recoverable network failure:
+A boundary that treats a timeout as a failure and keeps cancellation working:
 
 ```kotlin
-import java.io.IOException
-
-suspend fun <T> loadOrReport(
-    load: suspend () -> T,
-    report: (IOException) -> Unit,
-): T {
+suspend fun loadProfile(api: ProfileApi): Profile =
     try {
-        return load()
-    } catch (failure: IOException) {
-        report(failure)
-        throw failure
+        // withTimeout would throw a CancellationException subtype that the parent ignores.
+        withTimeoutOrNull(5.seconds) { api.fetch() } ?: error("profile fetch timed out")
+    } catch (e: Exception) {
+        // Rethrows only when this coroutine is cancelled; a CancellationException from
+        // elsewhere (awaiting a cancelled Deferred) is handled as a failure.
+        if (e is CancellationException) currentCoroutineContext().ensureActive()
+        throw ProfileUnavailable(cause = e)
     }
-}
 ```
 
-This JVM boundary reports only I/O failures; cancellation passes through unchanged. In ordinary lower-level code, simply propagate failures without catching.
+Elsewhere, let failures propagate.
 
 ## Checklist
 
-- [ ] New syntax fits compiler, plugins, and target; experiments are explicit.
-- [ ] Read-only interfaces do not leak unintended mutable aliases.
-- [ ] Coroutine lifetime, cancellation, and stream delivery are defined.
+- [ ] Syntax and APIs fit the project's versions; no new flags or opt-ins.
+- [ ] No broad catch or `runCatching` hides cancellation or a timeout.
+- [ ] Every coroutine has an owner; dispatchers are injected.
+- [ ] Mutable state is exposed read-only and changed through `update`.
 - [ ] Absence and failure are distinct; fallback behavior is contractual.
 - [ ] Relevant checks were run when authorized; skipped checks are stated.
 
 ## References
 
-- [Release process](https://kotlinlang.org/docs/releases.html) and [Kotlin 2.4 changes](https://kotlinlang.org/docs/whatsnew24.html)
-- [Collections](https://kotlinlang.org/docs/collections-overview.html)
-- [Coroutine practices](https://developer.android.com/kotlin/coroutines/coroutines-best-practices)
-- [SharedFlow contract](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/)
+- [Kotlin releases](https://kotlinlang.org/docs/releases.html); what's new in [2.5.0](https://kotlinlang.org/docs/whatsnew25.html), [2.4.20](https://kotlinlang.org/docs/whatsnew2420.html), [2.4.0](https://kotlinlang.org/docs/whatsnew24.html), [2.3.20](https://kotlinlang.org/docs/whatsnew2320.html), [2.3.0](https://kotlinlang.org/docs/whatsnew23.html), [2.2.0](https://kotlinlang.org/docs/whatsnew22.html)
+- [Unused return value checker](https://kotlinlang.org/docs/unused-return-value-checker.html), [context parameters](https://kotlinlang.org/docs/context-parameters.html), [destructuring](https://kotlinlang.org/docs/destructuring-declarations.html)
+- [Coding conventions](https://kotlinlang.org/docs/coding-conventions.html); library guidelines on [compatibility](https://kotlinlang.org/docs/api-guidelines-backward-compatibility.html), [predictability](https://kotlinlang.org/docs/api-guidelines-predictability.html), [readability](https://kotlinlang.org/docs/api-guidelines-readability.html), [debuggability](https://kotlinlang.org/docs/api-guidelines-debuggability.html), [simplicity](https://kotlinlang.org/docs/api-guidelines-simplicity.html)
+- Coroutines: [cancellation](https://kotlinlang.org/docs/coroutines-cancellation.html), [exceptions](https://kotlinlang.org/docs/exception-handling.html), [flows](https://kotlinlang.org/docs/coroutines-flow.html), [withTimeout](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/with-timeout.html), [StateFlow](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-state-flow/), [SharedFlow](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/-shared-flow/), [callbackFlow](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/callback-flow.html), [Dispatchers.IO](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/-i-o.html), [runTest](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html), [releases](https://github.com/Kotlin/kotlinx.coroutines/releases)
+- Roman Elizarov: [suspending convention](https://elizarov.medium.com/blocking-threads-suspending-coroutines-d33e11bf4761), [explicit concurrency](https://elizarov.medium.com/explicit-concurrency-67a8e8fd9b25), [context and scope](https://elizarov.medium.com/coroutine-context-and-scope-c8b255d59055), [exceptions](https://elizarov.medium.com/kotlin-and-exceptions-8062f589d07)
+- Android: [coroutine practices](https://developer.android.com/kotlin/coroutines/coroutines-best-practices), [StateFlow and SharedFlow](https://developer.android.com/kotlin/flow/stateflow-and-sharedflow), [UI events](https://developer.android.com/topic/architecture/ui-layer/events)
+- Multiplatform: [expected and actual declarations](https://kotlinlang.org/docs/multiplatform/multiplatform-expect-actual.html), [platform stability](https://kotlinlang.org/docs/multiplatform/supported-platforms.html)
+- detekt rule sets: [coroutines](https://detekt.dev/docs/rules/coroutines), [potential bugs](https://detekt.dev/docs/rules/potential-bugs)
+- [JetBrains Kotlin policy and pitfalls for coding agents](https://github.com/JetBrains/junie-extensions/tree/main/extensions/kotlin-engineer)

@@ -1,7 +1,7 @@
 ---
 name: programming-react
-title: "React Development Best Practices"
-description: "React practices: hooks, state boundaries, pure rendering, server components, library choices. Use when writing or reviewing React components and apps."
+title: "React Best Practices: State, Effects, Server Components"
+description: "React best practices: state boundaries, effects, memoization, Suspense and Actions, Server Components. Use when writing or reviewing React code."
 license: Apache-2.0
 compatibility: "Requires Node.js and a package manager."
 capabilities: programming-nodejs
@@ -13,80 +13,137 @@ rules:
 
 ## Overview
 
-Build React interfaces with explicit state ownership, pure rendering, and dependable loading and mutation behavior. As of 2026-10: React 19.3 (2026-09-09) is the latest stable release and React Compiler 1.0 is stable. Inspect installed React, framework, renderer, and compiler configuration first; documentation can include Canary-only APIs. Keep existing routing, styling, and state libraries unless the task requires changing them.
+Write React components where each piece of state has one owner, rendering is pure, and loading, failure and mutation states are handled. As of 2026-12: React 19.3.1 (2026-10-14) is the latest stable release, React Compiler is at 1.0 and `eslint-plugin-react-hooks` at 7.1.1. Read the installed `react` version, the framework, and the build and lint configuration first. A newer React, compiler or lint release does not authorize raising the project's minimum React version, enabling the compiler, or changing lint and build settings: write for the declared minimum and propose upgrades separately. Keep the existing routing, styling, data and state libraries unless the task is to change them.
 
 ## Mental model
 
-A render describes UI from a snapshot of props, state, and context; React may repeat or abandon it. Events cause user-directed changes, while effects synchronize committed UI with external systems. React's server component model requires supporting infrastructure; it is not automatically enabled by using React 19.
+A render computes UI from a snapshot of props, state and context. React may run it more than once or discard it, so it must have no side effects. Event handlers carry changes a user caused. Effects synchronize committed UI with a system outside React. State is either UI state that lives only in the browser or a cached copy of server data; the copy needs race handling and invalidation, so prefer the framework's loaders or the project's cache library when one exists.
+
+## What each version allows
+
+Use an API only at or above the listed version.
+
+- 17 and 18: React Compiler runs with `target: '17'` or `'18'` plus `react-compiler-runtime`.
+- 19.0 (2024-12-05): `ref` as a prop of function components (`forwardRef` still works); `<Context value>` as provider; cleanup functions returned from ref callbacks; `use`; `useActionState` (was `useFormState`), `useOptimistic`, `useFormStatus`, a function as `<form action>`. Removed: `propTypes` and `defaultProps` on function components, string refs, legacy context, `ReactDOM.render`, `ReactDOM.hydrate`, `findDOMNode`, `react-test-renderer/shallow`. `act` comes from `react`.
+- 19.2 (2025-10-01): `<Activity>`, `useEffectEvent`, `cacheSignal` (Server Components only); `useId` values start with `_r_`.
+- 19.3 (2026-09-09): `<ViewTransition>`, `addTransitionType`; `ref` on `<Fragment>`; `browser()` from `react-dom`; Server Components render a `<Context>` imported from a `'use client'` module; Strict Mode double-invokes effects during hydration.
+- Security: the `react-server-dom-*` packages below 19.0.4, 19.1.5 or 19.2.4 allow remote code execution or denial of service. Report such a lockfile entry; the fix is a same-minor patch.
+- Tooling: React Compiler 1.0 shipped 2025-10-07. `eslint-plugin-react-hooks` 6 made flat config the `recommended` preset; 7 adds the compiler-based rules to it (`set-state-in-effect`, `refs`, `purity`, `static-components` and others). They run without the compiler and replace `eslint-plugin-react-compiler`. Create React App is deprecated (2025-02-14).
 
 ## State and component boundaries
 
-- Store the smallest authoritative state. Derive filtered lists, counts, and validation summaries during render; do not mirror props or derived values through effects.
-- Keep state near its consumers. Lift it to the closest shared owner when necessary; use composition before introducing context or a global store. Shareable navigation state belongs in the URL.
-- Use functional updates when the next value depends on pending previous state. Treat props/state as immutable snapshots; mutate neither during rendering.
-- Model mutually exclusive UI states explicitly. Keep initial loading, refreshing existing data, empty results, and failures distinguishable; a failed fetch is not an empty list.
-- Define components at module scope to preserve identity. Use stable domain keys for reorderable lists; change a subtree's key only when resetting its state is intended.
-- Make props reflect behavior rather than internal switches. Follow framework export conventions; neither named exports nor one-component-per-file is universally required.
+- Store minimal state and compute the rest during render: filtered lists, counts, validity.
+- Replace booleans that must never be true together with one status value. Keep first load, refresh, empty result and failure distinguishable; a failed fetch is not an empty list.
+- To reset a subtree's state when its identity changes, pass a different `key`, not an effect.
+- Keep state next to the components that read it; lift it only to the closest shared owner. Before adding context, pass props, or pass JSX as `children`. Shareable navigation state belongs in the URL.
+- A new `value` reference on a context provider re-renders every consumer, even one that reads only part of it. Put data and setters in separate contexts; keep the value stable when the compiler is off.
+- Define components at module scope; one declared inside another is a new type each render, so React destroys its state and DOM.
+- Key list items by ids from the data; index keys fail when items are inserted, deleted or reordered; never generate keys during render.
 
-## Effects and current APIs
+## Effects
 
-- Hooks belong at the top level of components/custom hooks, before conditional returns. React's `use(resource)` is an exception: it permits conditions and loops, but still belongs inside a component or hook and cannot be wrapped in `try/catch`.
-- Effects must list their reactive dependencies and clean up subscriptions, timers, and pending work. Strict Mode's extra development setup/cleanup cycle exposes lifecycle errors; do not hide it with a "run once" ref.
-- React 19.2's `useEffectEvent` reads current values for non-reactive logic called from effects. It is not a dependency-avoidance trick, a UI event handler, or a callback to pass elsewhere.
-- React 19 permits function components to receive `ref` as a prop. Use this for new 19-targeted APIs; preserve `forwardRef` where older consumers need it.
-- React 19.2's `Activity` can hide UI while preserving state and cleaning up its effects. Use it when that lifecycle is needed; ordinary conditional rendering remains appropriate.
-- React Compiler can memoize supported code when enabled in the build. Do not assume it is active because React is installed. Profile before adding manual memoization; memoization must never be required for correctness.
-- Use the current `eslint-plugin-react-hooks` `recommended` preset; it includes compiler-derived rules (`set-state-in-render`, `set-state-in-effect`, `refs`) that work without the compiler installed and replace the separate `eslint-plugin-react-compiler`.
-- React 19.3 stabilizes `<ViewTransition>` with `addTransitionType`, and Fragment refs. View transitions animate only updates inside a Transition (`startTransition`, Suspense reveal, `useDeferredValue`); keep them progressive and respect reduced-motion preferences.
+- Name the external system an effect synchronizes with before writing it. With none, compute during render or do the work in the event handler that caused it.
+- List every reactive value the effect reads; never suppress `exhaustive-deps`. An object or function created during render is a new dependency each render: create it inside the effect or depend on primitive fields. A Cloudflare outage (2025-09-12) began with such an object repeating an API call.
+- Clean up every subscription, timer and connection. Strict Mode remounts components in development to expose missing cleanup; a run-once ref hides the bug.
+- A fetch in an effect needs an `ignore` flag set in cleanup so a slower earlier response cannot overwrite a later one, a `res.ok` check because `fetch` does not reject on HTTP errors, and a reset of stale data and error when the input changes.
+- `useEffectEvent` holds logic an effect triggers but whose inputs should not re-run it. Call it only from effects, never pass it to components or hooks, keep it out of dependency arrays, and never use it to quiet the dependency lint.
+- On 19.3, `use(browser())` in a Client Component inside `<Suspense>` marks browser-only UI and replaces `typeof window` checks and mounted flags set in effects.
 
-## Data, server boundaries, and forms
+## Memoization and React Compiler
 
-- Prefer existing framework loaders or cache infrastructure for shared server data. A small effect-based fetch is valid when it handles races, cancellation, and errors; a cache library is not mandatory.
-- Suspense handles participating data sources, lazy components, and promises consumed through `use`; it does not detect arbitrary effect-based fetching. Reuse a stable promise rather than creating one every client render.
-- Use Server Components only in a supporting framework. Keep secrets server-side, and authorize each server mutation. `"use client"` marks a module dependency boundary; Client Components can still be prerendered on the server.
-- Use native form semantics and labels. Controlled inputs are useful when React must drive their value; uncontrolled inputs and `FormData` suit many ordinary forms.
-- React 19 form actions and `useActionState` provide pending state and action results. `useFormStatus` observes its parent form, not a form rendered by the same component. Follow existing form infrastructure when it already meets the need.
-- Show expected validation failures as action state. Let unexpected failures reach the appropriate error boundary; handle event-handler and unrelated asynchronous failures explicitly because boundaries do not catch every error.
-- Keep optimistic state temporary and reconciled with authoritative results. Failed or conflicting mutations need recovery; avoid optimistic updates when the operation cannot be safely predicted.
+- Find out whether the compiler is on: `babel-plugin-react-compiler` or the framework's compiler option in the build configuration, or `react/compiler-runtime` imports in build output.
+- Compiler on: write plain values and functions; add `useMemo` or `useCallback` only where identity matters for control, such as an effect dependency. Leave existing manual memoization, because removing it can change compiled output. The compiler skips components that break the Rules of React without failing the build, so fix its lint diagnostics in code you touch. `"use no memo"` is a temporary debugging opt-out.
+- Compiler off: memoize only a measurably slow calculation, a prop of a `memo` component, or a value another hook depends on. One prop that is new each render defeats `memo`, and a component cannot control how callers create its props. First try moving state down or passing the expensive subtree as `children`. Code must work without memoization.
+
+## Suspense, Actions and forms
+
+- `use(promise)` needs the same promise object on every render: create it in a Server Component, loader, event handler or cache. `use(fetch(url))` creates a new one each render, as does `.then()` on a cached promise. `use` may be called conditionally but not inside `try`/`catch`; rejections go to the nearest error boundary.
+- Suspense does not see data fetched in an effect or event handler. When visible content suspends again, the fallback replaces it unless the update ran in `startTransition` or came from `useDeferredValue`.
+- An Action is a function React runs in a Transition: one passed to `startTransition`, `<form action>` or `useActionState`. A state update after `await` inside it needs another `startTransition`.
+- Call the `useOptimistic` setter inside an Action; elsewhere the value flashes and reverts. The optimistic value ends with the Action, so a failure restores the real value without rollback code.
+- `useActionState(reducerAction, initialState)` returns `[state, dispatchAction, isPending]`. Return expected failures as state; thrown errors reach the nearest error boundary.
+- A function passed to `<form action>` resets uncontrolled fields when it succeeds. `useFormStatus` reports only a parent `<form>`: call it in a child of the form.
+- Error boundaries do not catch errors from event handlers or asynchronous callbacks, except those thrown in a `startTransition` Action.
+
+## Server Components and Server Functions
+
+- Both need a supporting framework or bundler; React 19 alone does not enable them. A component is a Server Component unless its module has `'use client'` or is imported from one that does: the directive marks a boundary in the module graph, and everything behind it ships to the browser. Client Components can still be pre-rendered to HTML. `'use server'` marks Server Functions, not Server Components.
+- Server Function arguments are untrusted input: validate them and check inside each function that the user may perform the action. Use Server Functions for mutations, not recommended for reading data.
+- Read secrets from the environment at run time; a 2025 advisory exposed Server Function source code with hardcoded secrets.
+
+## Activity and View Transitions
+
+- `<Activity mode="hidden">` hides children with `display: none`, destroys their effects and keeps state and DOM; they still re-render at low priority. Use it for UI the user will likely return to; otherwise render conditionally. `<video>`, `<audio>` and `<iframe>` keep running while hidden unless an effect cleanup stops them.
+- `<ViewTransition>` animates only updates from a Transition, a Suspense reveal or `useDeferredValue`. Enter and exit animate only when it sits before any DOM node. Use `name` only for shared-element transitions, unique among mounted elements. Honor `prefers-reduced-motion`.
+
+## Defaults of generated code to undo
+
+Reported in generated React code:
+
+- `useState` plus `useEffect` for a value computable from props or state. Compute it during render.
+- `useCallback` and `useMemo` around every function and simple calculation.
+- `forwardRef` in new components, and ref callbacks without a cleanup function. With a React 19 minimum, take `ref` as a prop and return a cleanup function.
+- Refs that track state. Changing a ref does not re-render; keep what rendering depends on in state, and never read or write `ref.current` during render.
+- Business logic such as authentication inside components. Put it in a module outside React and connect it through a hook.
 
 ## Example
 
-Derive visible content directly and retain stable item identity:
+A React 19 form: validation failure as state, input kept through the automatic reset, pending state read in a child.
 
-```tsx
-type Item = { id: string; title: string; archived: boolean };
+```jsx
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 
-function ItemList({ items, showArchived }: {
-  items: readonly Item[];
-  showArchived: boolean;
-}) {
-  const visible = items.filter(item => showArchived || !item.archived);
+async function rename(previousState, formData) {
+  const name = formData.get("name");
+  if (typeof name !== "string" || name.trim() === "") {
+    // Expected failure: return it, do not throw.
+    return { error: "Name is required", submitted: formData };
+  }
+  await saveName(name); // a throw reaches the error boundary
+  return { error: null, submitted: null };
+}
+
+function SaveButton() {
+  // Reads the parent form; called in RenameForm, pending would stay false.
+  const { pending } = useFormStatus();
+  return <button disabled={pending}>Save</button>;
+}
+
+function RenameForm() {
+  const [state, action] = useActionState(rename, { error: null, submitted: null });
   return (
-    <ul>
-      {visible.map(item => <li key={item.id}>{item.title}</li>)}
-    </ul>
+    <form action={action}>
+      <label>
+        Name
+        <input name="name" defaultValue={state.submitted?.get("name") ?? ""} />
+      </label>
+      {state.error && <p role="alert">{state.error}</p>}
+      <SaveButton />
+    </form>
   );
 }
 ```
 
-No effect or duplicate state is needed. The caller remains responsible for distinguishing loading, failure, and a successful empty result.
-
 ## Checklist
 
-- Confirm the installed stable APIs and the framework's server/client model.
-- Give each value one owner; derive values without synchronization effects.
-- Check hook ordering, effect dependencies, cleanup, and stable identity.
-- Exercise keyboard interaction, labels, pending/error states, and mutation reconciliation.
-- Use existing installed lint, type-check, component, and critical-flow tests when authorized. Report what was source-reviewed versus executed.
+- React version, compiler status and lint preset come from the project; no API is newer than the minimum.
+- No derivable state or contradictory flags; each effect names an external system, lists its dependencies and cleans up.
+- Pending, failure and empty states are visible; stale responses are ignored; labels and keyboard interaction work.
+- Server Functions validate arguments and authorize the user.
+- Run the project's lint, type-check and tests when authorized; report what was run and what was only read.
 
 ## References
 
-- [Current React versions](https://react.dev/versions), [React 19.3](https://react.dev/blog/2026/09/09/react-19-3), and [React 19.2](https://react.dev/blog/2025/10/01/react-19-2)
-- [React Compiler 1.0 and hooks lint rules](https://react.dev/blog/2025/10/07/react-compiler-1)
-- [Removing unnecessary effects](https://react.dev/learn/you-might-not-need-an-effect)
-- [use and promise ownership](https://react.dev/reference/react/use)
-- [useEffectEvent constraints](https://react.dev/reference/react/useEffectEvent)
-- [Server Components](https://react.dev/reference/rsc/server-components)
-- [Form actions](https://react.dev/reference/react-dom/components/form) and [useActionState](https://react.dev/reference/react/useActionState)
-- [React 19 APIs](https://react.dev/blog/2024/12/05/react-19)
-- [React Compiler](https://react.dev/learn/react-compiler/introduction)
+- [Versions](https://react.dev/versions), [changelog](https://github.com/facebook/react/blob/main/CHANGELOG.md), [releases](https://github.com/facebook/react/releases)
+- Release posts: [19.3](https://react.dev/blog/2026/09/09/react-19-3), [19.2](https://react.dev/blog/2025/10/01/react-19-2), [19](https://react.dev/blog/2024/12/05/react-19), [19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide), [Compiler 1.0](https://react.dev/blog/2025/10/07/react-compiler-1)
+- [Lint rules](https://react.dev/reference/eslint-plugin-react-hooks), [lint changelog](https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/CHANGELOG.md)
+- [Server Components advisories](https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components), [`'use server'`](https://react.dev/reference/rsc/use-server), [`'use client'`](https://react.dev/reference/rsc/use-client)
+- [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect), [Synchronizing with Effects](https://react.dev/learn/synchronizing-with-effects)
+- API pages: [`use`](https://react.dev/reference/react/use), [`useEffectEvent`](https://react.dev/reference/react/useEffectEvent), [`useActionState`](https://react.dev/reference/react/useActionState), [`useOptimistic`](https://react.dev/reference/react/useOptimistic), [`useTransition`](https://react.dev/reference/react/useTransition), [`Activity`](https://react.dev/reference/react/Activity), [`ViewTransition`](https://react.dev/reference/react/ViewTransition), [`browser`](https://react.dev/reference/react-dom/browser)
+- [The Useless useCallback](https://tkdodo.eu/blog/the-useless-use-callback), [Why You Want React Query](https://tkdodo.eu/blog/why-you-want-react-query)
+- [Before You memo()](https://overreacted.io/before-you-memo/)
+- [Application State Management with React](https://kentcdodds.com/blog/application-state-management-with-react)
+- [React rendering behavior](https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/)
+- [Cloudflare outage, 2025-09-12](https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/)
+- Generated code: [pavi2410](https://pavi2410.com/blog/post-react-compiler-coding-guide), [The New Stack](https://thenewstack.io/why-ai-is-generating-lowest-common-denominator-react-code/), [DEV](https://dev.to/avery_code/github-copilot-stores-derived-state-in-useeffect-this-is-why-that-breaks-your-app-4agd)

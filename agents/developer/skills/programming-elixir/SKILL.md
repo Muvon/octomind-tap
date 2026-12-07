@@ -1,7 +1,7 @@
 ---
 name: programming-elixir
-title: "Elixir Development Best Practices"
-description: "Elixir and Phoenix practices: pattern matching, supervision, process lifecycle, concurrency design. Use when writing or reviewing a mix.exs project."
+title: "Elixir Best Practices: Processes, Ecto and Phoenix"
+description: "Elixir best practices: pattern matching, processes and tasks, Ecto, Phoenix and LiveView, tests. Use when writing or reviewing a mix.exs project."
 license: Apache-2.0
 compatibility: "Requires Elixir and Erlang/OTP."
 rules:
@@ -11,75 +11,135 @@ rules:
 
 ## Overview
 
-Write Elixir as clear data transformations with explicit process and failure ownership. As of 2026-10: Elixir 1.20 is the current stable line (released June 2026) and Phoenix 1.8.x the current Phoenix line, with gradual compiler type inference across language constructs. Inspect the project's Elixir/Erlang requirements and locked Phoenix/Ecto versions first. Elixir 1.20 requires OTP 27+; select a documented compatible pair rather than independently upgrading runtimes.
+Write Elixir as data transformations with explicit ownership of processes and failures. As of 2026-12: Elixir 1.20.5 is stable (1.21 is a release candidate), Erlang/OTP 29 is the current major, and current libraries are Phoenix 1.8.17, LiveView 1.2.15 and Ecto 3.15.0. Read `mix.exs` and `mix.lock` first: the `elixir:` requirement and locked versions decide which features you may use. A newer toolchain does not authorize raising minimum versions, upgrading dependencies, or changing compiler, formatter or linter settings.
 
 ## Mental model
 
-Modules organize behavior; processes own concurrent activity and state. Supervision restores failed processes, not lost database transactions or external side effects. Validate untrusted input and represent expected failures explicitly; let unexpected defects fail where a deliberate supervision boundary can handle them.
+Modules and functions organize code. Processes exist for runtime properties: concurrency, access to a shared resource, error isolation. A supervisor restarts a failed process; it does not restore a database transaction or undo an external side effect. Validate untrusted input at the boundary, then assert the shape you expect and let unexpected data crash the process. Return `{:error, reason}` only for failures the caller can act on.
 
-## Functions, data, and current typing
+## Version facts
 
-- Use functions and pattern matching for ordinary domain logic. A GenServer is not required to encapsulate a module or make it "OTP-first."
-- Use clauses and guards when they clarify accepted shapes. Validate untrusted input before entering functions whose patterns assume internal invariants; don't add catch-all success defaults to hide malformed data.
-- Keep `{:ok, value}`/`{:error, reason}` contracts consistent. Use `with` for dependent fallible steps, but normalize ambiguous failure shapes in their owning functions. A large `else` reconstructing which step failed signals unclear contracts.
-- Use `case` for branching and pipes for linear transformations; do not force every condition into `with`. Keep error reasons useful to callers without leaking sensitive input.
-- Elixir 1.20 infers types through expressions, guards, clauses, and dependency information. Treat verified-bug/dead-code warnings as evidence to investigate. This is not complete compile-time proof of program correctness.
-- Keep `@spec` and `@type` for documented contracts and existing analysis tools. Do not invent new set-theoretic annotation syntax: user-supplied signatures and typed structs for that system remain future work in the 1.20 release.
-- Structs provide a known shape, not automatic field validation. Use changesets or explicit constructors for boundary checks; `@enforce_keys` does not validate values.
-- Keep external keys as strings or map them through an explicit allowlist. Unbounded `String.to_atom/1` can exhaust the atom table; `to_existing_atom/1` still raises and does not prove an atom is allowed for this operation.
-- Use `Stream` for deferred traversal when needed; consume it deliberately. Avoid assuming laziness removes the memory cost of a later full materialization.
+Use a feature only when the project's minimum version has it. "Warns" means a deprecation warning.
 
-## Process and task ownership
+- 1.17 (OTP 25-27): `Duration`, `Date.shift/2`, `to_timeout(hour: 1)`. Warns on `'charlist'` (write `~c"charlist"`) and on decreasing ranges without a step (write `10..1//-1`).
+- 1.18 (OTP 25-27): built-in `JSON` (`JSON.encode!/1`, `JSON.decode/2`), so new code needs no JSON dependency. ExUnit `parameterize:` and `group:`. `mix format --migrate`. `unless` is soft-deprecated: write `if`. Warns on `List.zip/1` (use `Enum.zip/1`), `Tuple.append/2` (use `Tuple.insert_at/3`) and `warnings_as_errors` inside `elixirc_options` (pass `--warnings-as-errors`).
+- 1.19 (OTP 26-28): warns on `mix do a, b` (use `+`), the Logger `:backends` config (use `:default_handler`) and CLI settings in `def project` (move to `def cli`).
+- 1.20 (2026-06-03, OTP 27-29): the compiler infers types for every construct, including guards, function bodies and calls into dependencies; it warns on redundant clauses and unused `require`. Warns on `File.stream!(path, modes, lines_or_bytes)` (swap the last two), an unpinned size in a bit pattern (write `<<x::size(^n)>>`), `Logger.enable/1` and `Logger.disable/1` (use `Logger.put_process_level/2`, `Logger.delete_process_level/1`) and `xref: [exclude: ...]` (use `elixirc_options: [no_warn_undefined: ...]`).
+- 1.21 (release candidate): soft-deprecates `String.to_atom/1` and `:"a_#{b}"` in favor of `String.to_unsafe_atom/1`. Do not use 1.21 names on 1.20.
+- Phoenix 1.8: scopes in generators; `use Phoenix.Controller` warns without `:formats`.
+- LiveView 1.1: colocated hooks, `:key` on `:for`, LazyHTML replaces Floki in tests. 1.2: tests warn on a `phx-change` form without `id`.
+- Ecto 3.13: `Repo.transact/2`; `Repo.transaction/2` is soft-deprecated. 3.15: `validate_length/3` counts codepoints by default; inserting a struct whose association field holds a changeset raises (use `put_assoc/4`).
 
-- Introduce a GenServer when serial access to state or a managed lifecycle is needed. Long callbacks block its mailbox; move independent work to supervised tasks with explicit result handling.
-- Choose supervision strategy from dependency relationships: `:one_for_one` for independent children, `:rest_for_one` when later children depend on earlier ones. Specify restart/shutdown policy; a Task normally has temporary restart behavior.
-- `Task.async` links caller and task, so task failure can terminate its caller. Use supervised `async_nolink` when that coupling is undesirable, and consume results, failures, and monitor messages.
-- Bound fan-out with `Task.async_stream` or equivalent limits. Set concurrency according to downstream capacity, with a deliberate timeout policy. Lazy input alone does not make unbounded spawning safe.
-- Task closures copy captured data into another process. Extract only required values; avoid capturing an entire LiveView socket or large state object.
-- A `GenServer.call` timeout does not cancel work already accepted by the server. Account for uncertain completion before retrying a mutation; a cast provides no processing acknowledgement.
-- Do not synchronously call a GenServer from itself; direct self-calls fail rather than becoming useful serialization. Keep internal computation in functions, or redesign the interaction.
-- Supervision is not durable job storage. Work that must survive node loss needs the application's durable job mechanism and idempotent effects.
+## Types
 
-## Persistence and Phoenix boundaries
+- A type warning marks code that fails for every type the compiler inferred: fix it, or restructure so the compiler can prove the type.
+- Signatures for the new type system are not released. Keep `@spec` and `@type`; do not copy `$ integer() -> integer()` lines from talks or posts.
+- `%User{user | name: n}` warns unless the compiler can prove `user` is a `User`. Match `%User{} = user` where the variable is bound.
 
-- Changesets cast allowed external fields, validate domain rules, and translate declared database constraint failures. Back race-sensitive invariants with actual database constraints; preflight checks alone are insufficient.
-- Use `Ecto.Multi` for named dependent database operations when it improves clarity. Handle the failed operation and reason; returned `changes_so_far` contains prior operation results, while the transaction's database writes roll back. Transactions do not make external API calls reversible.
-- Respect existing Phoenix context APIs so controllers and LiveViews share authorization and domain rules. Avoid blanket rules forbidding meaningful domain validation in changesets.
-- Phoenix 1.8 generators thread a `Scope` struct (`current_scope`) from authentication into context functions. When the project uses scopes, pass the scope explicitly and filter queries by it rather than reading the user from assigns deep inside contexts.
-- Authorize protected operations on the server, including LiveView events. A hidden button and a successful initial mount do not establish ongoing authorization.
-- In supported LiveView versions, use `assign_async`/`start_async` for lifecycle-managed work, with loading/error rendering. Capture needed values before starting work; avoid blocking callbacks with `Task.await`.
-- Use streams for large changing collections when their identity/update model fits. They reduce retained collection state; they do not remove the need for query limits or pagination.
+## Functions and data
+
+- Read a required key with `map.key` or a pattern match, so a missing key raises at that line. Use `map[:key]` only for an optional key.
+- Use `and`, `or`, `not` when the operands are booleans; they raise when the first operand is not a boolean.
+- Keep `with` to the success path. Normalize each error shape in the function that produces it; use `else` only for one action that applies to every error.
+- Do not pipe the `{:ok, _} | {:error, _}` result of a side-effecting function into the next function; branch with `case` or `with`.
+- An option must not change the return type: write a second function. Replace overlapping boolean options with one atom option, such as `role: :admin`.
+- Do not use `try/rescue` for control flow; call the tuple-returning function. When a failure means a bug or a broken dependency, raise: use the `!` variant or match `{:ok, value} = ...`.
+- Don't add a catch-all clause that returns a success default for malformed data.
+- Map external strings to atoms through explicit clauses or `String.to_existing_atom/1`. Atoms are never garbage collected, and the VM limit is 1 048 576.
+- Name predicates `valid?`; reserve `is_valid` for guard-safe macros.
+- Read application configuration at runtime, inside functions. `Application.get_env/3` in a module attribute freezes the build-time value; when a compile-time read is required, use `Application.compile_env/3`. Do not call `Mix.env/0` in application code. A library takes options as arguments, not from the application environment.
+- Write a macro only when a function cannot do the job. Do not build module names with `Module.concat/2` in a module body or macro: the compiler stops tracking the dependency.
+
+## Processes and tasks
+
+- A GenServer around plain calculations queues every caller behind one process. Keep domain logic in pure functions and call them from the callbacks.
+- One module owns the interface of each process. Other modules call its functions, never `GenServer.call` on it.
+- `start_link/3` blocks until `init/1` returns. Return `{:ok, state, {:continue, :load}}` and do slow setup in `handle_continue/2`.
+- `GenServer.call/3` waits 5000 ms by default, then the caller exits. The server may still finish the request; if the caller caught the exit, the late reply lands in its mailbox. Before retrying a mutation, assume it happened. Prefer call over cast when unsure: call gives back-pressure.
+- Sending a message copies it, and so does a closure given to a task or `spawn`. Pass the fields the receiver needs, not a `conn`, a socket or a whole state.
+- A supervisor allows 3 restarts in 5 seconds by default (`:max_restarts`, `:max_seconds`), then exits with `:shutdown`. `Registry` needs a `name:` in its child spec; give a `DynamicSupervisor` one when other processes address it by name.
+- `Task.async/1` links the task to the caller, and the task must be awaited. Inside a GenServer use `Task.Supervisor.async_nolink/3` and handle both the reply and the `:DOWN` message.
+- `Task.async_stream/3` defaults to `max_concurrency: System.schedulers_online()`, `timeout: 5000`, `on_timeout: :exit` (the caller exits) and `ordered: true` (results are buffered). Set each one for the downstream system. Use `Task.Supervisor.async_stream_nolink` when a failing task must not stop the caller.
+- Supervision is not durable storage. Work that must survive node loss goes through the project's job queue, with idempotent effects.
+
+## Ecto, Phoenix and LiveView
+
+- Back every race-sensitive rule with a database constraint and its changeset counterpart, such as `unique_constraint/3`. `unsafe_validate_unique/4` only gives early feedback.
+- Do not list fields the program sets, such as `user_id`, in `cast/3`; set them on the struct.
+- On Ecto 3.13+, group dependent writes with `Repo.transact/2`: the function returns `{:ok, value}` or `{:error, reason}`, and an error rolls back. An `Ecto.Multi` failure returns `{:error, failed_operation, failed_value, changes_so_far}` after rolling back the earlier writes. No transaction undoes an external API call.
+- Preload associations in the query when a template reads them.
+- When the project uses Phoenix 1.8 scopes, pass `current_scope` as the first argument of context functions and filter queries by it.
+- Authorize on the server in every `handle_event/3` as well as in `mount/3`; a hidden button is not a permission check.
+- `assign_async/3` and `start_async/3` run a task linked to the LiveView. The `assign_async/3` function returns `{:ok, %{key: value}}` or `{:error, reason}`. Bind what it needs before the closure; passing the socket copies it into the task.
+- Render large or growing collections with streams. The container needs an `id` and `phx-update="stream"`, and each child takes its `id` from the stream tuple. Streams cannot be counted or enumerated: keep counts in a separate assign.
+- Build forms with `to_form/2` and read `@form[:field]`; do not use `<.form let={f}>` or read a changeset in a template.
+- Use a LiveComponent only for a strong, specific need. On LiveView 1.1+ write client code as a colocated hook, not an inline `<script>`, and add `:key={item.id}` to a `:for` over a plain list.
+
+## Generated-code defaults to undo
+
+Phoenix (in the `AGENTS.md` of new projects) and `usage_rules` ship these corrections for coding agents.
+
+- `list[i]` does not work on lists. Use pattern matching or `Enum.at/2`.
+- A variable rebound inside `if`, `case` or `cond` keeps its old value outside the block. Bind the result of the block instead.
+- There is no `return` and no early exit. Use function clauses, `case` or `with`.
+- `%{}` in a pattern matches every map. Guard with `map_size(map) == 0` for an empty one.
+- Structs do not support `struct[:field]`. Use `struct.field`, and `Ecto.Changeset.get_field/2` for changesets.
+- Put one module in a file; nesting several can cause cyclic dependencies.
+- Add no dependency for date and time arithmetic; zone-aware work needs a time zone database.
+- Prepend with `[x | list]` instead of `list ++ [x]`.
+
+## Tests
+
+- Start processes with `start_supervised!/1`: the test supervisor stops them before the next test starts.
+- Do not call `Process.sleep/1` to wait. Monitor the process and `assert_receive {:DOWN, ^ref, :process, ^pid, _}`, or call `:sys.get_state/1` to wait until a server has handled earlier messages.
+- Set `async: true` only when the module changes no global state. On 1.18+, `group:` keeps modules that share a resource apart.
 
 ## Example
 
-Accept only known external values without creating atoms or disguising errors:
+Bounded fan-out with every default decided:
 
 ```elixir
-defmodule Visibility do
-  @spec parse(term()) :: {:ok, :public | :private} | {:error, :invalid_visibility}
-  def parse("public"), do: {:ok, :public}
-  def parse("private"), do: {:ok, :private}
-  def parse(_), do: {:error, :invalid_visibility}
+def sync_all(accounts) do
+  # Tasks copy what they capture: send ids, not account structs.
+  ids = Enum.map(accounts, & &1.id)
+
+  Billing.TaskSupervisor
+  |> Task.Supervisor.async_stream_nolink(ids, &sync_one/1,
+    max_concurrency: 4, # the billing API allows 4 parallel requests
+    timeout: to_timeout(second: 15), # Elixir 1.17+
+    on_timeout: :kill_task, # the default :exit would stop the caller
+    ordered: false,
+    zip_input_on_exit: true
+  )
+  |> Enum.reduce(%{ok: [], failed: []}, fn
+    {:ok, {:ok, id}}, acc -> %{acc | ok: [id | acc.ok]}
+    {:ok, {:error, reason}}, acc -> %{acc | failed: [reason | acc.failed]}
+    {:exit, {id, reason}}, acc -> %{acc | failed: [{id, reason} | acc.failed]}
+  end)
 end
 ```
 
-The final clause returns an explicit expected failure. Internal callers can pattern-match the result without rescuing exceptions or silently selecting a default.
+A crash or timeout arrives as `{:exit, {id, reason}}`, so every account ends in one of the two lists.
 
 ## Checklist
 
-- Verify Elixir/OTP compatibility and supported library APIs.
-- Keep process boundaries motivated by concurrency/lifecycle, not code organization.
-- Check expected failures, compiler warnings, atom handling, and boundary validation.
-- Check task links, bounded work, timeouts, duplicate effects, and transaction limits.
-- Use installed formatter, `mix compile --warnings-as-errors`, ExUnit, and existing analysis tools when authorized. Format checks alone do not prove compilation or behavior; use async tests only when their shared resources are isolated.
+- Minimum Elixir, OTP and locked library versions are read; nothing above them is used; no project setting changed.
+- Each process has a runtime reason and one owning module.
+- Each task has a decided link, concurrency bound and timeout action; results and exits are consumed.
+- Required keys are asserted; no atom comes from input.
+- Invariants have database constraints; every event is authorized on the server.
+- When you may run commands: `mix format --check-formatted`, `mix compile --warnings-as-errors`, `mix test`, plus Credo or Dialyzer if configured. No type warning remains.
 
 ## References
 
-- [Elixir stable documentation](https://elixir-lang.org/docs/) and [1.20 typing release](https://elixir-lang.org/blog/2026/06/03/elixir-v1-20-0-released/)
-- [Elixir 1.20 OTP requirements](https://elixir.hexdocs.pm/1.20.0/changelog.html)
-- [Official code anti-patterns](https://elixir.hexdocs.pm/code-anti-patterns.html)
-- [Task ownership and concurrency](https://elixir.hexdocs.pm/Task.html)
-- [GenServer call semantics](https://elixir.hexdocs.pm/GenServer.html) and [supervision policies](https://elixir.hexdocs.pm/Supervisor.html)
-- [Ecto changesets](https://ecto.hexdocs.pm/Ecto.Changeset.html) and [transactions with Multi](https://ecto.hexdocs.pm/Ecto.Multi.html)
-- [Phoenix scopes](https://hexdocs.pm/phoenix/scopes.html)
-- [LiveView async operations and streams](https://phoenix-live-view.hexdocs.pm/Phoenix.LiveView.html)
+- [Elixir 1.20 changelog](https://hexdocs.pm/elixir/changelog.html), [1.19](https://github.com/elixir-lang/elixir/blob/v1.19/CHANGELOG.md), [1.18](https://github.com/elixir-lang/elixir/blob/v1.18/CHANGELOG.md), [1.17](https://github.com/elixir-lang/elixir/blob/v1.17/CHANGELOG.md), [1.21.0-rc.0](https://github.com/elixir-lang/elixir/releases/tag/v1.21.0-rc.0)
+- [Compatibility and deprecations](https://hexdocs.pm/elixir/compatibility-and-deprecations.html) and [gradual set-theoretic types](https://hexdocs.pm/elixir/gradual-set-theoretic-types.html)
+- Anti-patterns: [code](https://hexdocs.pm/elixir/code-anti-patterns.html), [design](https://hexdocs.pm/elixir/design-anti-patterns.html), [process](https://hexdocs.pm/elixir/process-anti-patterns.html), [macro](https://hexdocs.pm/elixir/macro-anti-patterns.html)
+- [GenServer](https://hexdocs.pm/elixir/GenServer.html), [Supervisor](https://hexdocs.pm/elixir/Supervisor.html), [Task](https://hexdocs.pm/elixir/Task.html), [Task.Supervisor](https://hexdocs.pm/elixir/Task.Supervisor.html), [Application](https://hexdocs.pm/elixir/Application.html), [naming conventions](https://hexdocs.pm/elixir/naming-conventions.html)
+- [ExUnit.Case](https://hexdocs.pm/ex_unit/ExUnit.Case.html) and [ExUnit.Callbacks](https://hexdocs.pm/ex_unit/ExUnit.Callbacks.html)
+- [Phoenix changelog](https://hexdocs.pm/phoenix/changelog.html), [scopes](https://hexdocs.pm/phoenix/scopes.html), [1.8 release post](https://www.phoenixframework.org/blog/phoenix-1-8-released) and [usage rules](https://github.com/phoenixframework/phoenix/tree/v1.8/usage-rules)
+- [LiveView changelog](https://hexdocs.pm/phoenix_live_view/changelog.html), [1.1 changelog](https://hexdocs.pm/phoenix_live_view/1.1.0/changelog.html), [async operations](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html), [security model](https://hexdocs.pm/phoenix_live_view/security-model.html)
+- [Ecto changelog](https://hexdocs.pm/ecto/changelog.html), [Ecto.Repo](https://hexdocs.pm/ecto/Ecto.Repo.html), [Ecto.Changeset](https://hexdocs.pm/ecto/Ecto.Changeset.html), [Ecto.Multi](https://hexdocs.pm/ecto/Ecto.Multi.html)
+- [To spawn, or not to spawn?](https://www.theerlangelist.com/article/spawn_or_not) and [Good and Bad Elixir](https://keathley.io/blog/good-and-bad-elixir.html)
+- [usage_rules Elixir and OTP rules](https://github.com/ash-project/usage_rules/tree/main/usage-rules) and [Credo checks](https://hexdocs.pm/credo/Credo.Check.Warning.ApplicationConfigInModuleAttribute.html)
+- [Precision in type system design](https://dashbit.co/blog/precision-in-type-system-design)
