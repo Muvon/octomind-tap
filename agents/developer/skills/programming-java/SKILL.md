@@ -88,13 +88,11 @@ Studies of machine-written Java (Sonar, Veracode, ChatGPT) report these habits. 
 - APIs and cryptographic primitives remembered from older code: confirm each against the Javadoc of the project's release. Deprecated examples: `finalize()` (use try-with-resources, or `java.lang.ref.Cleaner` for long-lived resources), `new URL(...)` (parse with `URI`, call `toURL()`), `sun.misc.Unsafe` memory access (use `VarHandle`).
 - Superseded: JNI by the Foreign Function and Memory API where the minimum version allows it.
 - Hard-coded passwords, unchecked file paths and unencoded output: read secrets from configuration, validate paths, encode output.
-- More code than the task needs, with high cognitive complexity and elaborate concurrency: write the shortest structure that meets the contract.
-- Comments that restate the code (`// trim whitespace` above `trim()`): comment only what the code cannot say, such as a reason, a constraint or a non-obvious consequence.
 - Style: one variable per declaration, no reassigned parameters, for-each where the index is unused, no public fields, interface types such as `List` in declarations.
 
 ## Tooling and tests
 
-- Follow the repository's formatter, lint set and test stack. Do not add Error Prone, NullAway or a JUnit migration as a side effect. JUnit 6 (6.1.3 as of 2026-08) requires Java 17 and deprecates the Vintage engine for JUnit 4 tests.
+- Do not add Error Prone, NullAway or a JUnit migration as a side effect. JUnit 6 (6.1.3 as of 2026-08) requires Java 17 and deprecates the Vintage engine for JUnit 4 tests.
 - Benchmark with JMH: return the computed value so the JIT cannot eliminate the work, keep forking on, and run outside the IDE, where results are less reliable.
 - Test observable results, real database semantics, and cancellation where affected.
 
@@ -145,4 +143,4 @@ sealed interface Lookup {
 - Concurrency: [virtual threads](https://docs.oracle.com/en/java/javase/27/core/virtual-threads.html), [JEP 444](https://openjdk.org/jeps/444), [JEP 491](https://openjdk.org/jeps/491), [JEP 506](https://openjdk.org/jeps/506), [JEP 543](https://openjdk.org/jeps/543)
 - Retired APIs: [JEP 421](https://openjdk.org/jeps/421), [JEP 472](https://openjdk.org/jeps/472), [JEP 498](https://openjdk.org/jeps/498)
 - Checks: [Error Prone](https://errorprone.info/bugpatterns), [Google style](https://google.github.io/styleguide/javaguide.html), [JSpecify](https://jspecify.dev/docs/user-guide/), [Spring](https://docs.spring.io/spring-framework/reference/core/null-safety.html), [JUnit](https://docs.junit.org/current/release-notes/), [JMH](https://github.com/openjdk/jmh)
-- Generated code: [Sonar study](https://arxiv.org/html/2508.14727), [Sonar summary](https://www.sonarsource.com/blog/the-coding-personalities-of-leading-llms/), [ChatGPT study](https://arxiv.org/pdf/2307.12596), [Veracode](https://www.veracode.com/blog/genai-code-security-report/), [Google code review: comments](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
+- Generated code: [Sonar study](https://arxiv.org/html/2508.14727), [Sonar summary](https://www.sonarsource.com/blog/the-coding-personalities-of-leading-llms/), [ChatGPT study](https://arxiv.org/pdf/2307.12596), [Veracode](https://www.veracode.com/blog/genai-code-security-report/)

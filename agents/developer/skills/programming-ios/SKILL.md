@@ -86,7 +86,6 @@ Reviewers report these patterns in generated SwiftUI. In new code write the repl
 - Use Dynamic Type text styles instead of `.font(.system(size:))`, and `containerRelativeFrame` or `visualEffect` instead of `GeometryReader` with fixed frames.
 - Use `Text(value, format:)` instead of `String(format:)`; `Task.sleep(for:)` instead of `Task.sleep(nanoseconds:)`; do not patch an isolation error with `DispatchQueue.main.async`.
 - Filter text the person typed with `localizedStandardContains`, not `contains`, a lowercased comparison or `localizedCaseInsensitiveContains`.
-- Comment only what the code cannot say, such as a reason or a constraint. Do not add a comment that restates the line or view below it.
 - Generated code invents APIs: confirm unfamiliar symbols on their documentation page.
 
 ## Performance and tests

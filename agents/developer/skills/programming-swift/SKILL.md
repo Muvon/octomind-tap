@@ -88,8 +88,6 @@ Reviewers report these in machine-written Swift; replace each.
 - Many types in one file become one primary type per file; large files lengthen builds.
 - A test that sleeps to wait for async work awaits the work or uses `confirmation()`.
 - A hand-written memberwise `init`, `Equatable`, `Hashable` or `Codable` conformance, or a `CodingKeys` enum whose cases match the property names, becomes the compiler-synthesized one; write it by hand only when it must behave differently.
-- A comment that restates the code is deleted; comment only what the code cannot say: a reason, an invariant or a constraint.
-- When editing existing code, change only what the task needs and keep the file's naming, layout and idiom; do not reformat, rename, document or modernize the rest.
 
 ## Packages and tests
 
@@ -150,6 +148,5 @@ actor Downloads {
 - Paul Hudson: [What to fix in AI-generated Swift code](https://www.hackingwithswift.com/articles/281/what-to-fix-in-ai-generated-swift-code), [Swift Concurrency Agent Skill](https://github.com/twostraws/Swift-Concurrency-Agent-Skill)
 - Swift Server Workgroup: [incubation process](https://www.swift.org/sswg/incubation-process.html), [log levels](https://www.swift.org/documentation/server/guides/libraries/log-levels.html)
 - swift-format [UseSynthesizedInitializer](https://github.com/swiftlang/swift-format/blob/main/Documentation/RuleDocumentation.md#usesynthesizedinitializer)
-- Google engineering practices: [comments](https://google.github.io/eng-practices/review/reviewer/looking-for.html#comments), [small changes](https://google.github.io/eng-practices/review/developer/small-cls.html)
 - [Migrating a test from XCTest](https://github.com/swiftlang/swift-testing/blob/main/Sources/Testing/Testing.docc/MigratingFromXCTest.md)
 - SwiftLint [unhandled_throwing_task](https://realm.github.io/SwiftLint/unhandled_throwing_task.html)

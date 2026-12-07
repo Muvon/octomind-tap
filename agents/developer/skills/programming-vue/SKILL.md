@@ -100,7 +100,6 @@ Reviewers of machine-written Vue code report these defaults.
 
 - Options API (`data()`, `methods`) in a Composition API project. Match the neighbouring files.
 - `reactive` where separate refs are safer. Use `ref`.
-- Comments that label what the next line or block does (`// Define props`, `// Remaining characters`). Write a comment only where the reason is not evident from the code.
 - A whole feature in one component. Split it by responsibility and move stateful logic into composables.
 
 Separately, when the installed version has the replacement, do not write the older form: a `modelValue` prop with an `update:modelValue` emit, `withDefaults`, `next()` in guards, `build.rollupOptions`, or Vuex (in maintenance mode; new code uses Pinia).
@@ -155,6 +154,6 @@ const { user } = useUser(() => id) // a getter keeps the destructured prop react
 - Pinia: [stores](https://pinia.vuejs.org/core-concepts/), [testing](https://pinia.vuejs.org/cookbook/testing.html), author's [mistakes](https://masteringpinia.nuxt.dev/blog/top-5-mistakes-to-avoid-when-using-pinia) and [tips](https://masteringpinia.nuxt.dev/blog/my-top-5-tips-for-using-pinia)
 - Vue Router: [guards](https://router.vuejs.org/guide/advanced/navigation-guards.html), [lazy loading](https://router.vuejs.org/guide/advanced/lazy-loading.html), [version 5](https://router.vuejs.org/guide/migration/v4-to-v5.html)
 - [Vite 8 migration](https://vite.dev/guide/migration), [Vitest 5](https://github.com/vitest-dev/vitest/releases/tag/v5.0.0), [Nuxt data fetching](https://nuxt.com/docs/4.x/getting-started/data-fetching)
-- Style: [Vue essential rules](https://vuejs.org/style-guide/rules-essential.html), [Claude 4 prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices)
+- Style: [Vue essential rules](https://vuejs.org/style-guide/rules-essential.html)
 - Generated code: [Vue in the Age of AI](https://www.programwitherik.com/blog/vue-in-the-age-of-ai/), [Vue agent skills](https://vueschool.io/articles/vuejs-tutorials/vue-agent-skills-for-reliable-ai-development/), [vuejs-ai skills](https://github.com/vuejs-ai/skills)
 

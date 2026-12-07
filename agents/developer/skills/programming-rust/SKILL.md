@@ -107,7 +107,7 @@ Cancelling a future means dropping it: `select!` drops losing branches, `timeout
 
 - Remove unneeded `return`, `Box` around locals or `Vec`, redundant casts, and `unsafe` where safe code works.
 - When porting from C#, Java or C++, don't copy constructs one for one. After moving an item, leave no re-export at its old path.
-- Doc comments describe the code as it is, not how the change was designed. A comment says why, not what: write none that repeats the code next to it (for example, restating what `insert` returns beside `if seen.insert(x)`).
+- Doc comments describe the code as it is, not how the change was designed.
 - Confirm a crate exists before adding it.
 
 ## Example

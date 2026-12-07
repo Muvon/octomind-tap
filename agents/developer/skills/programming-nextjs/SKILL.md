@@ -109,9 +109,7 @@ Next.js and Vercel report these for machine-written code.
 - Page code written without first reading the project's `next.config`, so a required flag is missing. Check each flag the code depends on; report a missing one instead of enabling it silently.
 - Running `next build` only to check compilation. While editing, read compile errors from the running dev server instead.
 - Refactors that undo instant navigations, such as a `cookies()` read added to a shared header. Keep `instant()` Playwright tests and rerun them.
-- Edits that rewrite more than the task needs. In an existing file, change only what the task needs and keep its formatting, naming and structure.
-- `next.config` options the task does not need. Write only the options required; do not restate defaults such as `reactStrictMode: true`.
-- Extra code nobody asked for. Write what the task asks and nothing more: no added fields, handlers, helpers, types, headers or error branches.
+- Do not restate defaults such as `reactStrictMode: true` in `next.config`.
 
 ## Example
 
@@ -159,4 +157,4 @@ export async function removeItem(itemId: string) {
 - [Server Actions](https://nextjs.org/docs/app/guides/server-actions), [Data Security](https://nextjs.org/docs/app/guides/data-security), [Authentication](https://nextjs.org/docs/app/guides/authentication), [Authentication with Cache Components](https://nextjs.org/docs/app/guides/authentication-with-cache-components)
 - [proxy.js](https://nextjs.org/docs/app/api-reference/file-conventions/proxy), [after](https://nextjs.org/docs/app/api-reference/functions/after), [Self-Hosting](https://nextjs.org/docs/app/guides/self-hosting), [Production checklist](https://nextjs.org/docs/app/guides/production-checklist)
 - [AI Coding Agents](https://nextjs.org/docs/app/guides/ai-agents), [AGENTS.md agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), [16.3 AI improvements](https://nextjs.org/blog/next-16-3-ai-improvements), [v0 case study](https://nextjs.org/blog/making-v0-navigations-instant)
-- [Common App Router mistakes](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them), [Error handling](https://nextjs.org/docs/app/getting-started/error-handling), [reactStrictMode](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactStrictMode), [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), [What to look for in a review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
+- [Common App Router mistakes](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them), [Error handling](https://nextjs.org/docs/app/getting-started/error-handling), [reactStrictMode](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactStrictMode)

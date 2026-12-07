@@ -16,7 +16,7 @@ rules:
 
 ## Overview
 
-Use when writing or reviewing C# on .NET: libraries, services, workers and their tests. Follow the project's target framework, analyzers and conventions. Don't add architecture or replace working tools as incidental cleanup.
+Use when writing or reviewing C# on .NET: libraries, services, workers and their tests. Follow the project's target framework, analyzers and conventions.
 
 ## Mental model
 
@@ -112,8 +112,6 @@ Reviewers report these in generated .NET code. Do the opposite.
 - Obsolete APIs: `WebClient`, `BinaryFormatter`, `RNGCryptoServiceProvider`. Use `HttpClient`, System.Text.Json and `RandomNumberGenerator`.
 - Silencing trim, AOT or nullable warnings with `#pragma`, `NoWarn` or `!`. Fix the cause; for trimming, annotate with `DynamicallyAccessedMembers` or `RequiresUnreferencedCode`.
 - Skipping or commenting out a failing test.
-- Reformatting, renaming or modernizing lines the task does not need when changing existing code. Leave untouched lines exactly as written.
-- Comments that restate the next line. Write one only for what the code cannot say: a reason, a constraint, a trap.
 - Missing output encoding: in one study, 45% of generated C# samples failed security tests, and XSS defenses failed in 86% of relevant samples across four languages. Let Razor encode `@` values; never build HTML, script or SQL by concatenating untrusted input.
 
 ## Example

@@ -80,9 +80,7 @@ Reviewers report these in machine-written TypeScript.
 - A whole function wrapped in `try`/`catch` that logs and returns a generic failure. Catch only what this code can handle; let the rest reach the layer that tells failures apart.
 - Compatibility shims, fallback parsing, and two-format branches for code that has no consumers yet. Write the one current format.
 - Runtime validation of a value whose type is already known. Validate once at the boundary and rely on the type inside.
-- Comments that restate the code: a line above the statement it describes, or a `@param` that repeats the name and type. Write a comment only for what the code cannot say, such as a reason, a constraint, or a unit.
-- An options object, type parameter, callback hook, or extra mode for a need nobody stated, and unrequested logging or retry logic. Build what the task names.
-- An edit that renames, reformats, or restructures code the task did not touch. Change only what the task needs and keep the file's existing style.
+- A `@param` tag that repeats the name and type the signature already gives.
 - A hand-written job the platform already does. Deep-copy with `structuredClone`, not a JSON round trip or a field-by-field clone that rebuilds each `Map` and `Date`.
 - About 94% of the compilation errors in LLM-generated TypeScript are type errors, not syntax errors. Run the project's type check before reporting the work as done.
 

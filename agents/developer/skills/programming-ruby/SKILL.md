@@ -70,10 +70,9 @@ Linters and reviews of machine-written Ruby report these habits.
 - Defensive code around values that cannot be `nil` or calls that cannot fail: `rescue nil`, `&.` chains, `user && user.name`. Call the method and let a real error surface.
 - Silencing RuboCop with `# rubocop:disable`. Fix the offense.
 - Hoarding: commented-out code, `OldName = NewName` aliases and unused variables kept "for compatibility", a leftover `binding.pry`. Delete them.
-- Comments that restate the code, and emoji or typographic Unicode in code and log strings.
+- Emoji or typographic Unicode in code and log strings.
 - A new service object, concern, query layer or gem where the application already solves it another way. Match the neighboring code.
 - A hand-written loop with an accumulator where one method names the operation: use `tally`, `group_by`, `sum`, `max_by`, `partition` or `each_slice` first.
-- In an existing file, write new code in that file's style, and leave the lines the task does not touch unchanged.
 - Removing a callback, validation or authorization check because it looks redundant in the file being edited. Find what depends on it first.
 
 ## Rails persistence and jobs
@@ -118,7 +117,7 @@ end
 
 - Features used are within the project's declared Ruby, Bundler and Rails minimum; no version or configuration file changed without a request.
 - No `rescue nil`, rescue modifier, `rescue Exception`, `Timeout.timeout` used in place of the operation's own limits for I/O, `JSON.load` or `unsafe_load` on untrusted data.
-- No new gem, layer, callback, linter suppression, commented-out code or compatibility alias that the task did not need.
+- No new gem, callback or linter suppression that the task did not need.
 - Transaction failure, constraint, commit timing and duplicate job execution are covered.
 - Checks run through `bundle exec`, binstubs or `bin/ci` with the existing Minitest or RSpec setup.
 

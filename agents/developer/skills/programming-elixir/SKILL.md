@@ -89,7 +89,6 @@ Phoenix (in the `AGENTS.md` of new projects) and `usage_rules` ship these correc
 - Put one module in a file; nesting several can cause cyclic dependencies.
 - Add no dependency for date and time arithmetic; zone-aware work needs a time zone database.
 - Prepend with `[x | list]` instead of `list ++ [x]`.
-- Do not write a comment that restates the code (`# Remove duplicates` above `Enum.uniq/1`); comment only a reason the names and calls cannot show.
 
 ## Tests
 

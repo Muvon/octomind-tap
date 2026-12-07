@@ -101,8 +101,7 @@ Reported patterns in machine-generated PHP:
 - Deprecated framework methods or syntax. Check the installed version's documentation.
 - `catch (Throwable)` that hides a failure, a 200-line controller action, a query inside a loop. Rethrow, log or handle in every catch; move business logic out of the controller; query once.
 - Injection and upload flaws: in one study 26% of 2,500 GPT-4-generated PHP sites were exploitable and upload code was insecure 78% of the time. Bind, escape and validate uploads in every script, including throwaway ones.
-- A parameter, option or setting the task did not ask for (`slugify(string $title, string $fallback = 'post')`); a value that rarely changes is a constant.
-- Unused variables and nested `if` blocks left after rounds of fixes, comments that restate the next line, placeholder bodies. Remove them.
+- Unused variables and nested `if` blocks left after rounds of fixes, placeholder bodies. Remove them.
 
 ## Example
 

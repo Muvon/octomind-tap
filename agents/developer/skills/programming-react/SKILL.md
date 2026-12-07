@@ -87,8 +87,6 @@ Reported in generated React code:
 - `forwardRef` in new components, and ref callbacks without a cleanup function. With a React 19 minimum, take `ref` as a prop and return a cleanup function.
 - Refs that track state. Changing a ref does not re-render; keep what rendering depends on in state, and never read or write `ref.current` during render.
 - Business logic such as authentication inside components. Put it in a module outside React and connect it through a hook.
-- Comments that restate the code. Write a comment only for a reason the code cannot show.
-- Props, options and features the task did not ask for, such as a tooltip nobody requested. Add them when a second use needs them.
 
 ## Example
 
@@ -147,7 +145,6 @@ function RenameForm() {
 - API pages: [`use`](https://react.dev/reference/react/use), [`useEffectEvent`](https://react.dev/reference/react/useEffectEvent), [`useActionState`](https://react.dev/reference/react/useActionState), [`useOptimistic`](https://react.dev/reference/react/useOptimistic), [`useTransition`](https://react.dev/reference/react/useTransition), [`Activity`](https://react.dev/reference/react/Activity), [`ViewTransition`](https://react.dev/reference/react/ViewTransition), [`browser`](https://react.dev/reference/react-dom/browser)
 - [The Useless useCallback](https://tkdodo.eu/blog/the-useless-use-callback), [Why You Want React Query](https://tkdodo.eu/blog/why-you-want-react-query)
 - [Before You memo()](https://overreacted.io/before-you-memo/)
-- [Google TypeScript style guide](https://google.github.io/styleguide/tsguide.html), [AHA Programming](https://kentcdodds.com/blog/aha-programming)
 - [Application State Management with React](https://kentcdodds.com/blog/application-state-management-with-react)
 - [React rendering behavior](https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/)
 - [Cloudflare outage, 2025-09-12](https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/)

@@ -128,8 +128,6 @@ Reported in machine-written code:
 - Deprecated APIs: `url.parse()` (use `new URL()`), `module.register()`, `DatabaseSync` (use `Database` only when the floor is 26.11 or later). Run tests with `--throw-deprecation` so a deprecated call fails.
 - API migrations that pass typical inputs yet return wrong results. Test the edge case the release note or deprecation entry describes.
 - Rethrowing with a more specific message and dropping the original error. Pass it as `new Error(message, { cause: err })` instead of copying its message.
-- Extra code the request did not ask for: a class, options object, retry, logger or configuration parameter. Write the smallest code that does the task.
-- Comments that restate the line below them. Comment only what the code cannot say: a reason, a constraint, a consequence.
 - Weak randomness, code injection, cross-site scripting. Create tokens with `crypto.randomUUID()` or `crypto.randomBytes()`, not `Math.random()`; keep input out of `eval` and `new Function`; escape output for its context.
 
 ## Example
@@ -168,5 +166,5 @@ async function getUser(id, { signal }) {
 - [Nine Node Pillars](https://www.platformatichq.com/node-principles), [Broken Promises](https://www.nearform.com/blog/optimise-node-js-performance-avoiding-broken-promises/), [require(esm)](https://joyeecheung.github.io/blog/2025/12/30/require-esm-in-node-js-from-experiment-to-stability/)
 - [npm changelog](https://github.com/npm/cli/blob/latest/CHANGELOG.md), [config](https://docs.npmjs.com/cli/v11/using-npm/config), [approve-scripts](https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts)
 - [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n/tree/master/docs/rules), [no-return-await](https://eslint.org/docs/latest/rules/no-return-await), [require-atomic-updates](https://eslint.org/docs/latest/rules/require-atomic-updates), [TC39 finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md)
-- Code review: [what to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html), [Error cause](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause)
+- [Error cause](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause)
 - Generated code: [package hallucinations](https://arxiv.org/abs/2406.10279), [Copilot weaknesses](https://arxiv.org/abs/2310.02059), [migration repairs](https://arxiv.org/abs/2611.08269), [deprecated APIs](https://arxiv.org/abs/2406.09834), [Veracode](https://www.veracode.com/blog/genai-code-security-report/), [module mix-ups](https://dev.to/attilaalbert/ai-coding-tools-and-require-is-not-defined-in-es-module-scope-fix-nodes-esm-vs-commonjs-mix-ups-2k2c)
