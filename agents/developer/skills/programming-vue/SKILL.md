@@ -57,7 +57,6 @@ Use a feature only at or above its line.
 - Keep props passed to list children stable: pass `:active="item.id === activeId"`, not `:active-id="activeId"`, so that only the items whose state changed update.
 - Never mutate a prop, including nested fields of object props; emit an event.
 - Name every component with two or more words (`BaseTooltip`, not `Tooltip`), except the root `App`; the essential preset of eslint-plugin-vue rejects single-word names.
-- Prefer slots and composition to option-flag props: a card takes `header` and `footer` slots, not a `padded` or `flush` boolean that switches a layout variant.
 - With `provide` and `inject`, keep mutations inside the provider, wrap the value in `readonly()` to enforce that, and use `Symbol` keys in a large app or a library.
 - A `<script setup>` component exposes nothing to a parent's template ref; list what the parent may call in `defineExpose`.
 - Top-level `await` in `<script setup>` compiles to `async setup()`, which needs a `<Suspense>` ancestor, still an experimental feature. Do not add it to a project without Suspense.

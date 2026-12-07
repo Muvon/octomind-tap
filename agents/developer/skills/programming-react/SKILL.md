@@ -45,7 +45,6 @@ Use an API only at or above the listed version.
 
 - Name the external system an effect synchronizes with before writing it. With none, compute during render or do the work in the event handler that caused it.
 - List every reactive value the effect reads; never suppress `exhaustive-deps`. An object or function created during render is a new dependency each render: create it inside the effect or depend on primitive fields. A Cloudflare outage (2025-09-12) began with such an object repeating an API call.
-- Clean up every subscription, timer and connection. Strict Mode remounts components in development to expose missing cleanup; a run-once ref hides the bug.
 - A fetch in an effect needs an `ignore` flag set in cleanup so a slower earlier response cannot overwrite a later one, a `res.ok` check because `fetch` does not reject on HTTP errors, and a reset of stale data and error when the input changes.
 - `useEffectEvent` holds logic an effect triggers but whose inputs should not re-run it. Call it only from effects, never pass it to components or hooks, keep it out of dependency arrays, and never use it to quiet the dependency lint.
 - On 19.3, `use(browser())` in a Client Component inside `<Suspense>` marks browser-only UI and replaces `typeof window` checks and mounted flags set in effects.

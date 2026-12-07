@@ -74,7 +74,7 @@ The Go team reports that coding assistants write older idioms even when a newer 
 - Handle an error once: return or log it, not both. Only `main` calls `os.Exit` or `log.Fatal`.
 - Report a missing result with an `ok` or `error` return, not a special value such as -1.
 - Export an error value or type only for a caller decision.
-- Never turn invalid configuration, malformed input or failed I/O into a successful zero value. Check `Close` errors on files you wrote.
+- Check `Close` errors on files you wrote.
 
 ## Concurrency and lifecycle
 

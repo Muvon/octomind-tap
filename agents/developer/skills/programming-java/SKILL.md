@@ -43,7 +43,7 @@ Module imports and compact source files suit scripts and prototypes; Google Java
 
 ## Types and data
 
-- Use a record for a transparent value and an ordinary class for identity or a controlled lifecycle; do not turn an existing class into a record, or add a record beside it, when its `equals`, state or lifecycle would change.
+- Do not turn an existing class into a record, or add a record beside it, when its `equals`, state or lifecycle would change.
 - Records are shallowly immutable. Copy a mutable component in the compact constructor. `List.copyOf` takes a snapshot and rejects a null list and null elements. `Collections.unmodifiableList` is a live view of the list it wraps.
 - Record equality compares each reference component with `Objects.equals`, so an array component compares by identity. Use a `List` component, or write `equals` and `hashCode`.
 - In a compact constructor assign to and read the parameter. Assigning the field is a compile error, and the accessor reads a field that is not set yet.
