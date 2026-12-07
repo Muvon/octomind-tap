@@ -15,7 +15,7 @@ Use when the wanted result is broad: success, a better life, something big. Prod
 
 ## Mental model
 
-A wish such as "success" cannot be diagnosed until it is written as things one could observe: what an ordinary week contains, what number is in the account, what work fills the day. Specific, challenging goals lead to higher performance than easy goals or "do your best" in most studies. They have known side effects: narrow focus, more risk taking and neglect of whatever the goal does not name. For work the person is still learning, a goal to learn serves better than a number to hit. Large outcomes are rare and slow, and age is less of a limit than people assume: the founders of the fastest-growing one in a thousand new US ventures were on average 45.0 years old, and experience in the industry predicted success. Money matters too: for most people happiness keeps rising with income, but on a scale where each doubling adds about the same, so the first gains count most. For the least happy people it stops rising at about 100,000 dollars a year (US data, 2023).
+A wish such as "success" cannot be diagnosed until it is written as things one could observe: what an ordinary week contains, what number is in the account, what work fills the day. Specific, challenging goals lead to higher performance than easy goals or "do your best" in most studies. They have known side effects: narrow focus, more risk taking and neglect of whatever the goal does not name. For work the person is still learning, a goal to learn serves better than a number to hit. Large outcomes are rare and slow, and age is less of a limit than people assume: the founders of the fastest-growing one in a thousand new US ventures were on average 45.0 years old, and experience in the industry predicted success. Money matters too: for most people happiness keeps rising with income, but on a scale where each doubling adds about the same, so the first gains count most. For the least happy people it stopped rising at about 100,000 dollars a year in one US sample (2023), but one 2024 reply found that threshold weakly supported, and another noted that the data show a link, not proof that income causes happiness.
 
 ## Rules
 
@@ -47,7 +47,10 @@ A wish such as "success" cannot be diagnosed until it is written as things one c
 ## Composition / References
 
 - Use `mentor-next-experiment` for stop rules and `mentor-personal-situations` for if-then plans.
-- [Goal setting: specific, challenging goals and performance](https://en.wikipedia.org/wiki/Goal_setting)
+- [Locke and Latham: 35 years of research on goal setting and task motivation (2002)](https://pubmed.ncbi.nlm.nih.gov/12237980/)
+- [Utman: goals to master a task beat goals to show ability, mainly on complex tasks, meta-analysis (1997)](https://doi.org/10.1207/s15327957pspr0102_4)
 - [Azoulay et al.: age and high-growth entrepreneurship (2020)](https://www.aeaweb.org/articles?id=10.1257/aeri.20180582)
-- [Killingsworth, Kahneman and Mellers: income and emotional well-being](https://pubmed.ncbi.nlm.nih.gov/36857342/)
-- [Ordóñez et al.: the side effects of goal setting](https://www.hbs.edu/ris/Publication%20Files/09-083.pdf)
+- [Killingsworth, Kahneman and Mellers: income and emotional well-being (2023)](https://pubmed.ncbi.nlm.nih.gov/36857342/)
+- [Arslan: the evidence for flattening at 100,000 dollars is not strong (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11572980/)
+- [Rohrer and Wenz: the income data show association, not cause (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11572929/)
+- [Ordóñez et al.: the side effects of goal setting (2009)](https://www.hbs.edu/ris/Publication%20Files/09-083.pdf)

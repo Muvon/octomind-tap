@@ -16,7 +16,7 @@ Use when a product exists or is planned and nobody is asking for it. Produce a g
 
 ## Mental model
 
-People who can build tend to build first and look for buyers afterwards. In an analysis of 431 venture-backed startups that shut down since 2023, 43 percent named poor fit between product and market, the most common cause behind running out of money (2026). Opinions about an idea are cheap and kind. Only two things show demand: what people already did about the problem, and commitment, which means giving up something they value, such as money, time or reputation.
+People who can build tend to build first and look for buyers afterwards. In an analysis of 431 venture-backed startups that shut down since 2023, 43 percent named poor fit between product and market as a cause and 70 percent ran out of capital; most shutdowns had more than one cause (2026). Opinions about an idea are cheap and kind. Only two things show demand: what people already did about the problem, and commitment, which means giving up something they value, such as money, time or reputation.
 
 ## Rules
 
@@ -34,8 +34,8 @@ People who can build tend to build first and look for buyers afterwards. In an a
 | People use it, nobody pays | Value is below the price, or the user is not the buyer | Find who holds the budget and make a real priced offer. |
 | Few users, but they pay and stay | Demand is real; reach is the problem | Continue with `mentor-first-customers`. |
 
-7. When choosing between ideas, favour the field the person has worked in and the buyers they can reach this week. In US data on high-growth startups, prior experience in the specific industry predicted much higher rates of success.
-8. State how many people of the same kind were asked. In interview research, new themes stop appearing after about 9 to 17 interviews with one kind of person (2022 review). Three conversations show only a direction.
+7. When choosing between ideas, favour the field the person has worked in and the buyers they can reach this week. In US data on high-growth startups, prior experience in the specific industry predicted much higher rates of success (2020).
+8. State how many people of the same kind were asked. In interview research, new themes stop appearing after about 9 to 17 interviews with one kind of person (2022 review); a 2026 review of 58 studies on interviews in health research found no agreed number, and the lowest figures those studies recommend averaged 10 interviews. Three conversations show only a direction.
 
 ## Examples
 
@@ -56,4 +56,5 @@ People who can build tend to build first and look for buyers afterwards. In an a
 - [Fitzpatrick: the three rules of the Mom Test, summary](https://www.shortform.com/blog/what-is-the-mom-test/)
 - [Azoulay et al.: age, industry experience and high-growth entrepreneurship (2020)](https://www.aeaweb.org/articles?id=10.1257/aeri.20180582)
 - [Hennink and Kaiser: sample sizes for saturation in interviews (2022)](https://pubmed.ncbi.nlm.nih.gov/34785096/)
-- [Webb and Sheeran: how far changed intentions change behaviour](https://research.manchester.ac.uk/en/publications/does-changing-behavioral-intentions-engender-behavior-change-a-me/)
+- [Hampton et al.: systematic review of how many interviews qualitative health studies need (2026)](https://doi.org/10.1308/rcsbull.2026.135)
+- [Webb and Sheeran: how far changed intentions change behaviour (2006)](https://research.manchester.ac.uk/en/publications/does-changing-behavioral-intentions-engender-behavior-change-a-me/)

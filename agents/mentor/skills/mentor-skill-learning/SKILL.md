@@ -1,6 +1,6 @@
 ---
 name: mentor-skill-learning
-title: "Learning Plateau: Get Unstuck With the Next Drill"
+title: "Deliberate Practice: Get Unstuck With the Next Drill"
 description: "Finds why practice is not improving a skill and designs the next drill. Use when learning something new, feeling stuck or asking how to get better."
 license: Apache-2.0
 rules:
@@ -15,7 +15,7 @@ Use when a person puts in time on a skill and does not improve, or wants to lear
 
 ## Mental model
 
-Time spent doing is not practice. Improvement comes from activities designed to raise the current level: a task that stretches one weak part, a clear target, and feedback soon enough to correct the next attempt. Researchers call this deliberate practice. How much it explains depends on the field: in a 2014 meta-analysis it accounted for 26 percent of the differences in performance in games, 21 in music, 18 in sports, 4 in education and under 1 in professions. Use it to find what to fix, not to promise a result.
+Time spent doing is not practice. Improvement comes from activities designed to raise the current level: a task that stretches one weak part, a clear target, and feedback soon enough to correct the next attempt. Researchers call this deliberate practice. How much it explains depends on the field: in a 2014 meta-analysis, as corrected in 2018, it accounted for 24 percent of the differences in performance in games, 23 in music, 20 in sports, 5 in education and 1 in professions. Use it to find what to fix, not to promise a result.
 
 ## Rules
 
@@ -32,7 +32,7 @@ Time spent doing is not practice. Improvement comes from activities designed to 
 | Reads and watches a lot, produces little | Input without output | Produce first, then compare with a model answer. |
 | Improves, but slower than hoped | Expectation | Run `mentor-expectation-check` for learners with the same background and hours. |
 
-5. Judge whether the field rewards practice quickly. Regular rules and fast feedback do; fields with slow or noisy feedback improve slower, and progress there is hard to see.
+5. Judge whether the field rewards practice quickly. Regular rules and fast feedback do. Skilled judgement develops only in an environment regular enough to learn from, and feedback on long-term judgements is often delayed, sparse and ambiguous (2009 review of expertise research), so progress there is hard to see.
 6. Give one drill with a measure and a review date. Hand it to `mentor-next-experiment` for the stop rule.
 
 ## Examples
@@ -50,6 +50,7 @@ Time spent doing is not practice. Improvement comes from activities designed to 
 ## Composition / References
 
 - Pairs with `mentor-expectation-check` and `mentor-next-experiment`.
-- [Hambrick et al.: what deliberate practice is and how far the evidence supports it](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461852)
-- [Macnamara et al.: deliberate practice and performance by field, meta-analysis (2014)](https://scottbarrykaufman.com/wp-content/uploads/2014/07/Macnamara-et-al.-2014.pdf)
-- [Kahneman and Klein: when experience produces skill](https://pubmed.ncbi.nlm.nih.gov/19739881/)
+- [Hambrick et al.: what deliberate practice is and how far the evidence supports it (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461852)
+- [Macnamara et al.: deliberate practice and performance by field, meta-analysis (2014)](https://pubmed.ncbi.nlm.nih.gov/24986855/)
+- [Macnamara et al.: corrigendum to the 2014 meta-analysis (2018)](https://pubmed.ncbi.nlm.nih.gov/29733772/)
+- [Kahneman and Klein: when experience produces skill (2009)](https://pubmed.ncbi.nlm.nih.gov/19739881/)

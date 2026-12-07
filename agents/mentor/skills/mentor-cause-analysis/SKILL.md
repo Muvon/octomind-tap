@@ -18,7 +18,7 @@ Use when the facts of a case are confirmed and the result is below what similar 
 
 ## Mental model
 
-A result appears only when every step of a chain works, and the weakest step sets the output. This step is the constraint; improving any other step usually changes little. The first cause that comes to mind is often wrong. Doctors call stopping at it premature closure, and they counter it by asking what else it could be. These methods are aids for ordering thought. A 2020 review of root cause analysis in hospitals could not show that it prevents the same failure from recurring, so hold the diagnosis as a hypothesis until the next experiment tests it.
+A result appears only when every step of a chain works, and the weakest step sets the output. This step is the constraint; improving any other step usually changes little. The first cause that comes to mind is often wrong. Doctors call stopping at it premature closure, and they counter it by asking what else it could be. These methods are aids for ordering thought. A 2020 review of 21 studies, mostly from hospitals, could not show that root cause analysis prevents the same failure from recurring: only two showed any gain in safety. A 2022 review of ten studies at the US Veterans Affairs health system found gains after the recommended changes, but the studies measured them in different ways. So hold the diagnosis as a hypothesis until the next experiment tests it.
 
 ## Rules
 
@@ -45,9 +45,10 @@ A result appears only when every step of a chain works, and the weakest step set
 ## Composition / References
 
 - Run `mentor-expectation-check` first; hand the diagnosis to `mentor-next-experiment`.
-- [After-action review: comparing intended and actual outcome](https://en.wikipedia.org/wiki/After-action_review)
+- [Keiser and Arthur: meta-analysis of 61 studies of the after-action review, which improved training outcomes by 0.79 standard deviations (2021)](https://doi.org/10.1037/apl0000821)
 - [AHRQ: the Kepner-Tregoe is / is not matrix](https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/kepner-tregoe-matrix)
 - [Merck Manual: premature closure, anchoring and how to counter them](https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making/cognitive-errors-in-clinical-decision-making)
-- [Theory of constraints: the five focusing steps](https://www.splunk.com/en_us/blog/learn/theory-of-constraints.html)
-- [Double-loop learning: questioning the goal, not only the action](https://en.wikipedia.org/wiki/Double-loop_learning)
-- [Systematic review: does root cause analysis improve safety? (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7768139)
+- [Şimşit et al.: review of the theory of constraints, which aims to improve a system by focusing on its weakest link (2014)](https://doi.org/10.1016/j.sbspro.2014.09.104)
+- [Auqui-Caceres and Furlan: systematic review of 128 studies on double-loop learning, the second type of learning in Argyris and Schön's model (2023)](https://doi.org/10.1111/emre.12615)
+- [Martin-Delgado et al.: how much of root cause analysis translates into improved patient safety, a systematic review of 21 studies (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7768139)
+- [Shah et al.: does root cause analysis improve patient safety, a systematic review of ten Veterans Affairs studies (2022)](https://doi.org/10.1097/qmh.0000000000000344)

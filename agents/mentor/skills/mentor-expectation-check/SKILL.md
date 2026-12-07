@@ -16,7 +16,7 @@ Use before looking for a mistake. Many disappointing results are normal outcomes
 
 ## Mental model
 
-A person planning their own attempt reasons from its details and ends up optimistic. This is the inside view. The outcomes of similar attempts that already finished predict better. This is the outside view, and forecasting from it is called reference class forecasting. The method was built and tested on project costs and schedules; for personal goals it is a reasoned habit, not a tested one. No rule picks the right class, which is why rule 2 asks for two.
+A person planning their own attempt reasons from its details and ends up optimistic. This is the inside view. The outcomes of similar attempts that already finished predict better. This is the outside view, and forecasting from it is called reference class forecasting. The method was built and tested on project costs and schedules: in a study of 107 major infrastructure projects in the UK and the US, the average cost overrun in the UK fell from 38 to 5 percent after the UK began requiring it in 2003 (2021 before-and-after comparison). It also beat a few familiar analogies in private-equity investment decisions (2012). For personal goals it is a reasoned habit, not a tested one. A 2023 review of 41 papers found that its effectiveness depends on how the reference class is defined, and no rule picks the right class, which is why rule 2 asks for two.
 
 ## Rules
 
@@ -49,4 +49,7 @@ A person planning their own attempt reasons from its details and ends up optimis
 ## Composition / References
 
 - Continue with `mentor-cause-analysis` when the result is below the normal spread.
-- [Reference class forecasting: the three steps and the reference class problem](https://en.wikipedia.org/wiki/Reference_class_forecasting)
+- [Flyvbjerg: reference class forecasting in planning practice (2007)](https://doi.org/10.1080/09654310701747936)
+- [Park: before-and-after study of reference class forecasting on 107 infrastructure projects (2021)](https://doi.org/10.18757/ejtir.2021.21.2.5504)
+- [Lovallo et al.: a reference class of analogies against a few familiar ones in private-equity decisions (2012)](https://doi.org/10.1002/smj.962)
+- [Bärenbold: review of 41 papers on reference class forecasting (2023)](https://doi.org/10.1016/j.plas.2023.100103)

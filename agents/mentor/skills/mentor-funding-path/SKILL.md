@@ -15,7 +15,7 @@ Use when a person asks whether to raise money, where investors come from, or why
 
 ## Mental model
 
-Outside money is a tool with a price, not a sign of success. Most companies never use venture capital. The surveys that measure this are more than ten years old, so look up a current figure before quoting one. Outside money does not remove risk either: of 431 venture-backed startups that shut down since 2023, 70 percent ran out of capital (2026). Venture investors earn their return from a few very large wins, so they need a company that can grow very large and fast. A good small business does not fit them, and that is not a failure. Investors pay for evidence, so the search for investors starts with what the founder can show.
+Outside money is a tool with a price, not a sign of success. Few companies use venture capital: in US data on new businesses with employees, 0.5 percent received venture capital to start up (2017 data, published 2023), and in a 2025 Federal Reserve survey 2 percent of employer firms had received any equity investment in the previous 12 months. Look up the figure for the person's country before quoting one. Outside money does not remove risk either: of 431 venture-backed startups that shut down since 2023, 70 percent ran out of capital (2026). Venture investors earn their return from a few very large wins, so they need a company that can grow very large and fast. A good small business does not fit them, and that is not a failure. Investors pay for evidence, so the search for investors starts with what the founder can show.
 
 ## Rules
 
@@ -29,8 +29,8 @@ Outside money is a tool with a price, not a sign of success. Most companies neve
 | Very large market, fast growth, needs capital before revenue | Angels first, then a venture seed round. |
 | Research-heavy work or a public good | Grants. |
 
-3. Check readiness. Investors want to see a known customer and a product that is being adopted quickly. Y Combinator's guide, written around 2016, calls growth of ten percent a week for several weeks impressive; look up what investors in this field ask for now. A founder without that should work on the product and talk to users before pitching.
-4. Find investors in this order: people who already know the founder's work; founders an investor has backed, asked for an introduction after seeing progress; investors who have written about or funded this exact field. Research their posts and portfolio, then send a short email that is specific to them. Keep sending brief progress updates. Programmes with a demo day put many early investors in one room. A 2025 meta-analysis found the average effect of accelerators on startups positive but modest, and very different from one programme to another.
+3. Check readiness. Investors want to see a known customer and a product that is being adopted quickly. Y Combinator's guide, published in January 2016, calls growth of ten percent a week for several weeks impressive; look up what investors in this field ask for now. A founder without that should work on the product and talk to users before pitching.
+4. Find investors in this order: people who already know the founder's work; founders an investor has backed, asked for an introduction after seeing progress; investors who have written about or funded this exact field. Research their posts and portfolio, then send a short email that is specific to them. Keep sending brief progress updates. Programmes with a demo day put many early investors in one room. A 2025 meta-analysis of 21 studies found a statistically significant positive average effect of accelerators on startups, with the size depending on programme length, cohort size, sponsor and region. The same analysis reports selection bias in who is admitted, so part of the effect may come from the choice of startups.
 5. Run the search as one process over a few weeks with many investors in parallel, not one conversation at a time.
 6. Explain every term in plain words before the person decides: equity is a share of the company; a convertible note or SAFE is money now that becomes shares later; dilution is the founder's share shrinking; control rights are what investors may decide. Legal documents need a lawyer.
 7. State the cost. Fundraising takes weeks of the founder's time, and investors push for growth over profit. Say it when the person's own aims, such as control or a calm business, conflict with that.
@@ -53,7 +53,9 @@ Outside money is a tool with a price, not a sign of success. Most companies neve
 
 - Use `mentor-demand-validation` and `mentor-first-customers` to build the evidence investors ask for.
 - [CB Insights: why startups fail, analysis of shutdowns (2026)](https://www.cbinsights.com/research/report/startup-failure-reasons-top/)
-- [Meta-analysis of the effectiveness of startup accelerators (2025)](https://link.springer.com/article/10.1007/s10961-025-10218-6)
-- [Y Combinator: a guide to seed fundraising (about 2016)](https://www.ycombinator.com/blog/how-to-raise-a-seed-round/)
-- [Y Combinator: Aaron Harris on meeting investors](https://www.ycombinator.com/blog/aaron-harris-on-fundraising-and-meeting-with-investors)
-- [TinySeed: terms of a fund for small software companies](https://tinyseed.com/faq)
+- [Seitz et al.: meta-analysis of 21 studies on the effectiveness of startup accelerators (2025)](https://link.springer.com/article/10.1007/s10961-025-10218-6)
+- [Kauffman Foundation: sources of start-up capital for new businesses with employees, 0.5 percent venture capital (2023)](https://www.kauffman.org/wp-content/uploads/2023/06/Access-to-Capital-for-Entrepreneurs-Report-2-June-2023.pdf)
+- [Federal Reserve Banks: Small Business Credit Survey, 2026 report on employer firms, funding received (2026)](https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-report-on-employer-firms/2026-report-on-employer-firms.pdf)
+- [Y Combinator: a guide to seed fundraising (2016)](https://www.ycombinator.com/blog/how-to-raise-a-seed-round/)
+- [Y Combinator: Aaron Harris on meeting investors (2019)](https://www.ycombinator.com/blog/aaron-harris-on-fundraising-and-meeting-with-investors)
+- [TinySeed: terms of a fund for small software companies](https://tinyseed.com/program#program-faq)

@@ -21,7 +21,7 @@ Published experience is a filtered sample. Winners write and get written about; 
 
 1. Search for three kinds of account: people who got the result, people who tried the same and failed, and people who saw many attempts, such as surveys, datasets and reviewers.
 2. Prefer first-hand accounts with numbers, dates and a stated starting position. Prefer accounts from the last five years, and from the last two for anything that depends on a platform, an algorithm, a price or a law. State the year of every figure. Use an older source only when nothing newer exists, and say so. Look in forums, postmortems, practitioner write-ups and interviews. Search with the words people use after the fact: "postmortem", "why it failed", "what I learned", "results after six months".
-3. Grade every source on five points: first-hand or retold, has numbers or not, date, what the author sells, and how close the author's starting position is to this person's. Then leave the page and search what other sources say about the author and the outlet. In a classroom trial this habit, called lateral reading, improved students' judgment of online sources.
+3. Grade every source on five points: first-hand or retold, has numbers or not, date, what the author sells, and how close the author's starting position is to this person's. Then leave the page and search what other sources say about the author and the outlet. This habit is called lateral reading. In a 2021 college classroom study it improved students' judgment of online sources; in a 2026 randomised study of 2,666 adults the gain was small and, two weeks later, no longer distinguishable from the control group.
 4. For each practice the winners name, check whether the people who failed did it too. A practice both groups followed does not explain the success.
 5. Judge the field. Where feedback is fast and clear, experienced advice carries weight. Where feedback is slow or noisy, treat confident advice as opinion and say so.
 6. Keep the person's private details out of search queries. Search the situation, not the person.
@@ -45,4 +45,5 @@ Published experience is a filtered sample. Winners write and get written about; 
 - Feeds the chain and the candidate causes in `mentor-cause-analysis`.
 - [Denrell: undersampling of failure and false beliefs about what works](https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management)
 - [Kahneman and Klein: conditions for intuitive expertise](https://pubmed.ncbi.nlm.nih.gov/19739881/)
-- [Lateral reading instruction and the judgment of online sources (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8012470)
+- [Brodsky et al.: lateral reading instruction in a college civics course (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8012470)
+- [Oswald et al.: randomised study of lateral reading and online search training with 2,666 adults (2026)](https://doi.org/10.1177/09567976261453813)
