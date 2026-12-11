@@ -25,7 +25,11 @@ case "$OS" in
     fi
     ;;
   linux)
-    pkg_install ripgrep
+    if [[ $PKG_MANAGER != "unknown" ]] && is_root; then
+      pkg_install ripgrep
+    else
+      user_install ripgrep ripgrep -- rg
+    fi
     ;;
   windows)
     # Download pre-built binary from GitHub.

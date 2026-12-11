@@ -29,14 +29,6 @@ if pandoc_ok; then
   exit 0
 fi
 
-sha256_of() {
-  if pkg_check sha256sum; then
-    sha256sum "$1" | cut -d' ' -f1
-  else
-    shasum -a 256 "$1" | cut -d' ' -f1
-  fi
-}
-
 install_release() {
   local arch sha tmp
   if [[ $IS_ARM64 == "1" ]]; then
@@ -83,7 +75,7 @@ case "$OS" in
         brew install pandoc
       fi
     else
-      die "brew not found. Install Homebrew (https://brew.sh) or pandoc from https://pandoc.org/installing.html"
+      user_install pandoc pandoc -- pandoc
     fi
     ;;
   linux)

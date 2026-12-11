@@ -19,17 +19,16 @@ def load(provider):
 
 
 class ProviderTests(unittest.TestCase):
-    def test_public_default_reuses_keyless_servers(self):
+    def test_public_default_brings_no_server_of_its_own(self):
+        # A second `search` server would collide with any websearch provider but
+        # duckduckgo; the agent's websearch and webfetch already cover the baseline.
         self.assertEqual((CAP / "default.toml").resolve(), CAP / "public.toml")
         self.assertIn('link "seo-data" "public.toml"',
                       (ROOT / "scripts/setup-symlinks.sh").read_text())
         public = load("public")
-        sources = ["websearch/duckduckgo", "webfetch/octobrain"]
-        expected = [tomllib.loads((ROOT / f"capabilities/{p}.toml").read_text())
-                    for p in sources]
-        self.assertEqual(public["mcp"]["servers"],
-                         [s for p in expected for s in p["mcp"]["servers"]])
-        self.assertNotIn("{{ENV:", (CAP / "public.toml").read_text())
+        self.assertNotIn("mcp", public)
+        self.assertNotIn("roles", public)
+        self.assertNotIn("deps", public)
 
     def test_each_provider_resolves_and_deduplicates_end_to_end(self):
         # Users pick a provider by overriding default.toml, so swap that link in a
@@ -47,8 +46,8 @@ class ProviderTests(unittest.TestCase):
             for path in CAP.glob("*.toml"):
                 if path.name != "default.toml":
                     (seo / path.name).symlink_to(path)
-            (root / "agents/seo").mkdir(parents=True)
-            (root / "agents/seo/test.toml").write_text(
+            (root / "agents/seo-test").mkdir(parents=True)
+            (root / "agents/seo-test/default.toml").write_text(
                 'capabilities = ["core", "websearch", "webfetch", "seo-data"]\n'
                 '[[roles]]\nsystem = "fixture"\nwelcome = "fixture"\n')
             for provider in sorted(PROVIDERS):
@@ -56,27 +55,28 @@ class ProviderTests(unittest.TestCase):
                     default = seo / "default.toml"
                     default.unlink(missing_ok=True)
                     default.symlink_to(f"{provider}.toml")
-                    p = subprocess.run(["python3", str(root / "bin/load"), "seo:test"],
+                    p = subprocess.run(["python3", str(root / "bin/load"), "seo-test"],
                                        capture_output=True, text=True, check=True)
                     merged = tomllib.loads(p.stdout)
                     refs = merged["roles"][0]["mcp"]["server_refs"]
-                    for ref in load(provider)["roles"]["mcp"]["server_refs"]:
+                    for ref in load(provider).get("roles", {}).get("mcp", {}).get("server_refs", []):
                         self.assertIn(ref, refs)
                     names = [s["name"] for s in merged["mcp"]["servers"]]
                     self.assertEqual(len(names), len(set(names)))
-                    for server in load(provider)["mcp"]["servers"]:
+                    for server in load(provider).get("mcp", {}).get("servers", []):
                         self.assertIn(server, merged["mcp"]["servers"])
 
     def test_default_resolution(self):
         resolver = runpy.run_path(str(ROOT / "bin/load"))["load_capability"]
         self.assertEqual(resolver("seo-data", str(ROOT))["server_refs"],
-                         load("public")["roles"]["mcp"]["server_refs"])
+                         [])
 
     def test_hosted_auth_headers_are_exact(self):
         specs = {
             "ahrefs": ("https://api.ahrefs.com/mcp/mcp", "Authorization", "Bearer {{ENV:AHREFS_MCP_TOKEN}}"),
             "semrush": ("https://mcp.semrush.com/v2/mcp", "Authorization", "Apikey {{ENV:SEMRUSH_API_KEY}}"),
             "seranking": ("https://api.seranking.com/mcp", "X-Api-Key", "{{ENV:SERANKING_API_KEY}}"),
+            "dataforseo": ("https://mcp.dataforseo.com/v3/mcp", "Authorization", "Basic {{ENV:DATAFORSEO_AUTH}}"),
         }
         for provider, (url, key, value) in specs.items():
             with self.subTest(provider=provider):
@@ -122,7 +122,7 @@ class ProviderTests(unittest.TestCase):
             for dep in data.get("deps", {}).get("require", []):
                 for ext in ("sh", "md"):
                     self.assertTrue((ROOT / f"deps/{dep}.{ext}").is_file())
-            for server in data["mcp"]["servers"]:
+            for server in data.get("mcp", {}).get("servers", []):
                 self.assertNotRegex(" ".join(server.get("args", [])), r"\{\{(?:ENV|INPUT):")
                 for value in server.get("env", {}).values():
                     if "{{" in value:
