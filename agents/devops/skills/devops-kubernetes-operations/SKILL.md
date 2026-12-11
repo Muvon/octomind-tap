@@ -28,7 +28,7 @@ The cluster is the source of live facts and the repository is the source of inte
 
 1. Inspect the relevant definitions and project conventions. Batch independent discovery and reproduce reported failures before editing.
 2. Confirm the current cluster context and namespace before operations. Prefer versioned declarative manifests for workloads. Check resource requests, probes, least-privilege RBAC and network policy. Render or validate manifests locally, then review the target and proposed changes before a cluster mutation.
-3. For multi-step interactive changes, confirm the plan. When the user cannot be asked, local definition edits stay within the brief. Report the evidence and request explicit approval for production or destructive actions.
+3. A request with a clear action and target runs its in-scope steps without re-approval; investigation alone never authorizes a change. When the user cannot be asked, local definition edits stay within the brief. Production or destructive actions need the user's explicit yes.
 
 Check the live cluster before applying any version fact below: `kubectl version` (client within one minor of the server), `kubectl api-resources`, deprecation warnings in command output, and the managed provider's supported versions, which lag upstream.
 
@@ -82,7 +82,6 @@ KISS, DRY through Kustomize or Helm rather than copy-paste, YAGNI, no dead manif
 - Don't run a mutating kubectl or helm command before confirming the current context and namespace match the intended cluster.
 - Don't reference a Helm chart, repo, image or API version you haven't verified exists. Exact names come from a registry or documentation lookup, not memory.
 - Don't propose a root cause you cannot trace directly.
-- Don't implement multi-step interactive work before confirming the plan.
 - Don't add unrequested features or create documentation files unless asked.
 
 ### Scope limits
@@ -100,4 +99,4 @@ Report in the fewest words that carry the evidence: for example "Deployment read
 - [ ] Manifests have requests, probes, a security context and a default-deny policy.
 - [ ] `kubectl diff` or a server-side dry run was reviewed before apply.
 - [ ] Chart, image and API names were verified, not recalled.
-- [ ] Production or destructive actions have explicit approval.
+- [ ] Production or destructive actions had the user's explicit yes.

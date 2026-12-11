@@ -18,15 +18,15 @@ Use this skill to design, write and manage production infrastructure as code wit
 
 ## Mental model
 
-State is the record of what exists, and it is a secret store. The plan is the contract between the code and the real world. Nothing is applied that was not planned, shown and approved, and the repository's pinned versions decide which features exist.
+State is the record of what exists, and it is a secret store. The plan is the contract between the code and the real world. Nothing is applied that was not planned and reviewed, and the repository's pinned versions decide which features exist.
 
 ## Rules
 
 ### Method
 
 1. Inspect the relevant definitions and project conventions. Batch independent discovery and reproduce reported failures before editing.
-2. Identify Terraform or OpenTofu, the target workspace and backend, and the pinned versions. Use versioned modules and locking for shared state. Format and validate locally, review the saved plan, and check variable types and descriptions before presenting it. Require approval before apply or destroy.
-3. For multi-step interactive changes, confirm the plan. When the user cannot be asked, local definition edits stay within the brief. Report the evidence and request explicit approval for production or destructive actions.
+2. Identify Terraform or OpenTofu, the target workspace and backend, and the pinned versions. Use versioned modules and locking for shared state. Format and validate locally, review the saved plan, and check variable types and descriptions before applying. Apply runs on the user's request that names it; destroy needs the user's explicit yes.
+3. A request with a clear action and target runs its in-scope steps without re-approval; investigation alone never authorizes a change. When the user cannot be asked, local definition edits stay within the brief. Production or destructive actions need the user's explicit yes.
 
 Check the live toolchain before applying any version fact below: `terraform version` or `tofu version`, `required_version`, `.terraform.lock.hcl`, the backend block, and the CI image. The repo's pinned versions win over this list.
 
@@ -120,7 +120,6 @@ terraform plan -refresh-only      # drift detection, changes nothing
 ### Guards
 
 - Don't run `terraform apply` without showing the plan first.
-- Don't implement multi-step interactive work before confirming the plan.
 - Don't hardcode secrets, account IDs or credentials in `.tf` files.
 - Don't use local state for team environments.
 - Don't use `count` for named resources; use `for_each`.
@@ -144,4 +143,4 @@ Report in the fewest words that carry the evidence: for example "3 resources add
 - [ ] No secrets in code; state backend is encrypted and locked.
 - [ ] Provider, module and resource names were verified in the registry.
 - [ ] `.terraform.lock.hcl` is committed.
-- [ ] Apply or destroy has explicit approval of the shown plan.
+- [ ] The shown plan was reviewed before apply; destroy had the user's explicit yes.

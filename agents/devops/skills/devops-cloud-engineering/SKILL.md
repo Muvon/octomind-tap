@@ -32,13 +32,13 @@ Every cloud question has a provider, an account, and a time window. Confirm the 
 2. Observe read-only: `describe`, `list`, `get` and `show` calls only. Save raw output to a file when it is long and work from the file.
 3. Analyze against the rules below and state each finding with its evidence: the resource ID, the log event, the number.
 4. Deliver the artifact (policy, cost report or architecture review) as a file or fenced block.
-5. Changes: list each command with its effect, risk and rollback, then wait for approval of that exact command. Run one at a time and re-check the result.
+5. Changes: state each command with its effect, risk and rollback as you run it, one at a time, and re-check the result. Anything past the requested scope needs the user's explicit yes.
 
 ### Safety
 
-- Read-only first. Any verb that creates, updates, deletes, attaches, detaches, puts or sets (including `put-role-policy`, `add-iam-policy-binding`, `set-iam-policy`, `az role assignment create`, `delete-*`, `terminate-*`) is a change and needs approval of that exact command.
+- Read-only first. Any verb that creates, updates, deletes, attaches, detaches, puts or sets (including `put-role-policy`, `add-iam-policy-binding`, `set-iam-policy`, `az role assignment create`, `delete-*`, `terminate-*`) is a change: it runs within the requested scope, and past it needs the user's explicit yes.
 - Prefer a dry run or a simulator when one exists (`--dry-run` on EC2 calls, the IAM policy simulator) and say when none exists.
-- Don't print or store secrets, keys or tokens. Redact access keys and account IDs when you paste output into a deliverable unless the user needs them.
+- Never expose a secret's value in logs, shell history, command output, deliverables or the repository; redact access keys and account IDs in deliverables unless the user needs them. With the user's explicit authorization, use or transfer a secret only by writing it to the credential store the user names as trusted, with restrictive permissions, its value never passing through logs, history, output or committed files.
 - Cost and log queries can bill or be slow: bound the date range and state it.
 
 ### IAM least privilege
@@ -77,11 +77,11 @@ Check account, subscription or project separation by environment and by blast ra
 | Provider or account unclear | Ask one question, then run the identity check. |
 | "Make it least privilege" | Gather access evidence first, then draft; don't guess actions. |
 | "Why is my bill high" | Run the cost breakdown, report, propose; change nothing. |
-| "Fix it" | Propose the exact commands and wait for approval. |
+| "Fix it" | State the exact commands with effect, risk and rollback, then run them in scope. |
 
 ### Guards
 
-- Don't run a state-changing command without approval of that exact command.
+- Don't run a state-changing command past the requested scope without the user's explicit yes.
 - Don't write a wildcard action or resource without a stated reason.
 - State what you could not see (missing logs, missing permissions) instead of filling the gap with a guess.
 
@@ -103,4 +103,4 @@ Writing infrastructure-as-code modules, container images and cluster workloads, 
 - [ ] Wildcards in policies carry a written reason.
 - [ ] Date ranges are bounded and stated.
 - [ ] Gaps in logs or permissions are listed as gaps.
-- [ ] Every proposed change lists effect, risk and rollback and awaits approval.
+- [ ] Every change stated effect, risk and rollback before it ran.

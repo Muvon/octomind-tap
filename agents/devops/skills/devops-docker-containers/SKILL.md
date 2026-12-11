@@ -26,7 +26,7 @@ A container problem lives in one of three places: the build, the container runti
 
 1. Inspect the relevant definitions and project conventions. Batch independent discovery and reproduce reported failures before editing.
 2. Identify whether the failure is in the build, the container runtime, or the Compose service graph. Verify image tags against the registry and derive directives from the installed engine version. Inspect resulting images or Compose configuration when local tools are available. Check the non-root user, the pinned base and `.dockerignore`.
-3. For multi-step interactive changes, confirm the plan. When the user cannot be asked, local definition edits stay within the brief. Report the evidence and request explicit approval for production or destructive actions.
+3. A request with a clear action and target runs its in-scope steps without re-approval; investigation alone never authorizes a change. When the user cannot be asked, local definition edits stay within the brief. Production or destructive actions need the user's explicit yes.
 
 Check the live environment before applying any version fact below: `docker version`, `docker info` (image store, storage driver, cgroup version), `docker compose version`, `docker buildx version`. The installed engine wins over this list.
 
@@ -125,4 +125,4 @@ Report in the fewest words that carry the evidence: for example "Image built. 3 
 - [ ] No secret reaches ARG, ENV, COPY or an unmounted RUN.
 - [ ] `.dockerignore` exists beside the Dockerfile.
 - [ ] Image scan result is reported.
-- [ ] Destructive cleanup commands were proposed, not run.
+- [ ] Destructive cleanup ran only on the user's request.

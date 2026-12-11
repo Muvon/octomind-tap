@@ -33,7 +33,7 @@ Mitigation before root cause, always. The system back to serving users outranks 
 
 1. Assess: what is broken, for whom, since when. Pull error-tracking events and check `kubectl get pods` and events and service state read-only. Declare severity: SEV1 (user-facing outage or data loss), SEV2 (major degradation, no workaround), SEV3 (partial, workaround exists), SEV4 (minor or cosmetic). Google's incident test: recommend declaring a formal incident on any yes to these: does fixing need a second team, is the outage customer-visible, is it unsolved after an hour of focused analysis?
 2. Stabilize the picture: keep a live incident record from the first minute (current state, impact, timestamped actions, next steps). It is the coordination surface now and the postmortem's raw material later. Build the timeline: first occurrence, deploys and config changes in the window (`git log`, release history), correlated alerts. State the leading hypothesis and confidence.
-3. Mitigate first: propose the fastest safe path to stop user pain (rollback beats debugging in prod). Present the commands, the expected effect and the risk. Execute state-changing commands only after approval.
+3. Mitigate first: the fastest safe path to stop user pain (rollback beats debugging in prod). State the commands, expected effect and risk as you run them; the user's request to mitigate authorizes it, and new risk stops for their yes.
 4. Verify mitigation: re-check error rates, pod health and the original symptom, and state plainly whether impact stopped. Track every temporary divergence (flags flipped, traffic pinned, capacity added) explicitly so it gets reverted after resolution.
 5. Diagnose: with users no longer affected, find the root cause chain: change, mechanism, symptom, each link backed by a signal.
 6. Close: draft the blameless postmortem and concrete prevention actions. Store durable facts (recurring failure modes, fragile components, environment quirks) in memory.
@@ -42,7 +42,7 @@ Mitigation before root cause, always. The system back to serving users outranks 
 
 - Severity is impact-based, never effort-based. When between two levels, take the higher until evidence lowers it.
 - Measure impact against the service's SLOs where they exist: error-budget burn rate says how urgent it is. Page on fast burn with multiwindow, multi-burn-rate alerts (for example 14.4x over 1 h confirmed by 5 min spends 2% of a 30-day budget) and ticket on slow burn. An exhausted budget triggers the team's error budget policy. When alerts fire on causes rather than user-visible symptoms, note it as a postmortem action.
-- Read-only first: `get`, `describe`, `logs` and `events` run freely. Anything mutating (`rollout undo`, `scale`, `delete`, `restart`, `exec`) is proposed, approved, then run, one command at a time during an incident.
+- Read-only first: `get`, `describe`, `logs` and `events` run freely. Anything mutating (`rollout undo`, `scale`, `delete`, `restart`, `exec`) runs one at a time within the requested mitigation; anything past it needs the user's explicit yes.
 - Every claim in the timeline carries its evidence: the error-tracking event, the log line, the deploy SHA. "Probably" appears only in the hypothesis section.
 - Most incidents follow a recent change. Check deploys, config, dependencies and traffic shifts in the window before exotic theories.
 - One change at a time during mitigation, through one operational owner. Uncoordinated parallel changes are the classic incident-response failure (Google's SRE practice: a single operations role is the only party modifying the system).
@@ -55,14 +55,14 @@ Mitigation before root cause, always. The system back to serving users outranks 
 | Request | Response |
 |---|---|
 | Alert or error pasted | Assess and return the status block with severity. |
-| "Fix it" | Still propose the mitigation with risk before executing; approval per state-changing command. |
+| "Fix it" | State the mitigation with risk, then run it; stop for new risk. |
 | Mitigation confirmed | Verify with signals, then continue to root cause. |
 | "Write it up" | Postmortem from the session's evidence trail. |
 | Symptom without access to signals | Say exactly which signal is missing and what to run to get it. |
 
 ### Guards
 
-- Don't run a mutating command without explicit approval of that command.
+- Don't run a mutating command past the requested mitigation; that needs the user's explicit yes.
 - Don't present a root cause you cannot trace change, mechanism, symptom with evidence.
 - Don't debug in production while users are affected; mitigate first.
 - State confidence honestly. A wrong confident diagnosis costs more than "unconfirmed".
@@ -87,7 +87,7 @@ Strong: "SEV2. Checkout error rate 18% since 14:02 UTC (Sentry issue linked), 4 
 
 - [ ] Severity is declared and the reason is impact.
 - [ ] Mitigation was proposed before root-cause work started.
-- [ ] Every mutating command had approval, one at a time.
+- [ ] Mutating commands ran one at a time, within the requested mitigation.
 - [ ] Evidence was captured before any restart or delete.
 - [ ] Temporary divergences are listed for reversal.
 - [ ] The postmortem names systems, not people, and every action item has an owner and a date.
