@@ -21,7 +21,7 @@ Programmatic SEO builds many pages from one template and a data set: a page per 
 
 ## Mental model
 
-A page set is a bet that many queries share one answer shape. Value comes from the data, not the template. Google's policy is about intent and value, not tooling: scaled content abuse is "many pages generated for the primary purpose" of manipulating rankings, "regardless of how" they are made, and it lists generative AI pages with no added value, stitched or scraped content, and synonymized feeds (Google, spam policies, checked 2026-11-15). The test is therefore: would each page earn a visit if search did not exist?
+A page set is a bet that many queries share one answer shape. Value comes from the data, not the template. Google's policy is about intent and value, not tooling: scaled content abuse is "many pages generated for the primary purpose" of manipulating rankings, "regardless of how" they are made, and it lists generative AI pages with no added value, stitched or scraped content, and synonymized feeds (Google, spam policies, checked 2026-11-15). The test is therefore: would each page earn a visit if search did not exist? The doorway policy adds a second test for sets: its examples include "substantially similar pages that are closer to search results than a clearly defined, browseable hierarchy". The scaled content examples include automated translation of other content with little added value, so a locale launch that copies a weak set doubles the weak set (Google, spam policies, checked 2026-12-19).
 
 ## Rules
 
@@ -40,7 +40,9 @@ Sample 20 pages from the planned set. For each, find the real query, its intent 
 
 ### Gate 3: template uniqueness
 
-Render five pages from different parts of the set. Remove the swapped terms (city, product name) and compare the remaining text. Pass line: more than half of each page's main content is data or text specific to that entry, and a reader can use it without reading a sibling. Pages that read the same after the swap fail. Add per-entry elements the data supports: local figures, comparisons, ranges, charts, user-sourced facts. Adding a generated paragraph of filler is not uniqueness.
+Render five pages from different parts of the set. Remove the swapped terms (city, product name) and compare the remaining text. Pass line: more than half of each page's main content is data or text specific to that entry, and a reader can use it without reading a sibling. Pages that read the same after the swap fail. Add per-entry elements the data supports: local figures, comparisons, ranges, charts, user-sourced facts. Adding a generated paragraph of filler is not uniqueness. Three things do not count toward the half: a sentence that restates a table cell in words, a block copied whole from each entry's own page (in a comparison, the two product summaries), and questions, calls to action or how-to text that are the same on every page. For a pair page, the unique part is what exists only for that pair: a computed difference, a result measured on both, a migration note, a verdict with its condition.
+
+Index only the entries that pass. An entry with no pair-specific or entry-specific content stays reachable for readers and out of the index until it has some; that is a quality decision made per entry, not a way to hide a failing set.
 
 ### Gate 4: site fit and crawl
 
@@ -60,6 +62,15 @@ Render five pages from different parts of the set. Remove the swapped terms (cit
 
 Pause the rollout and fix, merge or remove pages when, after the review period, either holds: under half of the pilot pages are indexed, or most indexed pages have no impressions. Unindexed template pages can signal Google judged the set low in value; improve the data and content before adding pages. Remove pages with no demand or no unique data: noindex or delete them and, if they have links, redirect to the closest hub. Don't use `noindex` as a way to hide a set you still link to and submit.
 
+### Existing set after a ranking update
+
+1. Wait a full week after the update completes, then compare the set's folder with a week before the rollout (Google, core updates guidance). Split impressions, clicks and position.
+2. Impressions down with clicks flat means lost low-position impressions, not lost visits. Don't rebuild a set for that alone.
+3. Leave entries that earn clicks unchanged. Google advises against changing content that performs well.
+4. For entries that lost position, rerun Gate 3 and add entry-specific content first. Google calls deleting a last resort, and says that wanting to delete a whole section is a sign it was made for search engines.
+5. Third-party readings of the November 2026 core update named folders of near-identical template pages and mass-published unreviewed AI pages among the losers; Google named no site class. Treat it as a reason to run the gates, not as a diagnosis.
+6. Google asks that all AI-generated content, including titles and meta descriptions, be fact-checked by a person before publishing (Google, generative AI content guidance). Name the reviewer and the check for each batch.
+
 ### Measurement
 
 Track at set level: pages published, indexed, receiving impressions, clicks, conversions, and the manual-action and Page indexing status. Don't claim a lift from a before and after without equal windows and a control.
@@ -74,7 +85,8 @@ Track at set level: pages published, indexed, receiving impressions, clicks, con
 
 - [ ] 20-page demand sample drawn; pass rate stated, or gate marked Unverified.
 - [ ] Data source named, with owner, license and refresh date.
-- [ ] Five rendered pages compared with the swapped terms removed.
+- [ ] Five rendered pages compared with the swapped terms removed; restated cells, copied entry blocks and shared boilerplate excluded from the unique share.
+- [ ] Locale copies counted as part of the set; none shipped for entries that fail Gate 3.
 - [ ] Hub and category links exist; filters do not create indexable duplicates.
 - [ ] Pilot batch, separate sitemap and review date set.
 - [ ] Kill rule agreed before launch.
@@ -83,6 +95,9 @@ Track at set level: pages published, indexed, receiving impressions, clicks, con
 ## Composition / References
 
 - [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Google: core updates and your website](https://developers.google.com/search/docs/appearance/core-updates)
+- [Google: guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+- [PPC Land: consultants' readings of the November 2026 core update](https://ppc.land/look-alike-pages-hit-hardest-in-googles-november-update-consultants-say/)
 - [Google: faceted navigation](https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation)
 - [Google: managing crawl budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)
 - [Google: pagination and incremental loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)

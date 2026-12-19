@@ -43,7 +43,7 @@ Compare equal periods, and the same period last year for seasonal topics. Check 
 | Country and device | One market or one device only? |
 | Impressions versus clicks versus position | Impressions and clicks both down, or only clicks? |
 
-Impressions held and clicks fell: the snippet, the title or a SERP feature changed; it is not a ranking loss. Search Console AI reports count impressions only, so don't attribute click loss to AI features without a dated live capture (Google Search Central, Search Generative AI performance reports).
+Impressions held and clicks fell: the snippet, the title or a SERP feature changed; it is not a ranking loss. Impressions fell and clicks held: the site lost impressions that earned no clicks, usually low positions or links inside AI answers, which are counted at the answer's position. Report it as lost visibility, not lost traffic, and find the page group before proposing a change. The Search Console Generative AI report was reported to show clicks and click-through rate from December 2026; check its current fields, and without them don't attribute click loss to AI features without a dated live capture (Google Search Central, Search Generative AI performance reports).
 
 ### Step 3: match the pattern to a cause
 
@@ -63,7 +63,7 @@ The position examples come from Google's debugging guide. A manual action shows 
 
 ### Step 4: align with updates, carefully
 
-Compare the drop's start date with the actual rollout start and end timestamps in the Google Search Status Dashboard. An overlap alone is a hypothesis: also rule out the technical and site-change rows above. Google says changes can take a few days to several months to show and to wait a few weeks after a fix before re-analyzing; helpful-content improvements can take months to register (Google, debugging traffic drops). Google gives no recovery timetable and no "recovery update" trigger, so don't promise one.
+Compare the drop's start date with the actual rollout start and end timestamps in the Google Search Status Dashboard. An overlap alone is a hypothesis: also rule out the technical and site-change rows above. Three traps in reading the dashboard: an incident can open with a preannouncement, so its begin time is not the release; a release can be logged after the fact (the December 2026 core update was released December 2 and logged December 16), so recheck the dashboard before ruling an update out; and a spam update can run inside a core rollout, where dates cannot tell the two apart. After a core update completes, wait at least a full week, then compare that week with a week before the rollout started (Google, core updates guidance); say so when either week holds a holiday. Google says changes can take a few days to several months to show and to wait a few weeks after a fix before re-analyzing; helpful-content improvements can take months to register (Google, debugging traffic drops). Google gives no recovery timetable and no "recovery update" trigger, so don't promise one.
 
 ### Step 5: decide
 
@@ -74,7 +74,7 @@ Compare the drop's start date with the actual rollout start and end timestamps i
 | Site move fault | Repair redirects and canonicals | Code owner; verify mapping and canonicals after repair |
 | Seasonal or demand | No fix; set expectation with the prior-year line | Owner |
 | Manual action | Fix the cause, submit a reconsideration request | Site owner |
-| Algorithmic, page group | Review page quality first; brief only the affected pages with evidence, fix directions and what to preserve | Content owner |
+| Algorithmic, page group | Review page quality first; brief only the affected pages with evidence, fix directions and what to preserve. Leave pages that still perform unchanged; when the group is a template set, apply the `seo-programmatic` gates before any removal | Content owner |
 | Cause unknown | State what is missing and name the next data to pull | Requester |
 
 ## Examples
@@ -89,7 +89,8 @@ Compare the drop's start date with the actual rollout start and end timestamps i
 - [ ] Drop segmented by type, page group, query group, country, device.
 - [ ] Manual Actions and Security Issues reports read, or marked Unverified.
 - [ ] Technical and site-change causes ruled out before an update is named.
-- [ ] Update overlap stated as a hypothesis with its dates.
+- [ ] Update overlap stated as a hypothesis with its dates; release date taken from the entry text, not the incident begin time.
+- [ ] Comparison made a full week after the update completed, or the finding marked provisional.
 - [ ] One cause, evidence, owner and next action per segment.
 - [ ] No recovery timetable promised.
 
@@ -97,4 +98,5 @@ Compare the drop's start date with the actual rollout start and end timestamps i
 
 - [Google: debugging drops in Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
 - [Google: Search Status Dashboard](https://status.search.google.com/)
+- [Google: core updates and your website](https://developers.google.com/search/docs/appearance/core-updates)
 - [Google: Manual actions report](https://support.google.com/webmasters/answer/9044175)

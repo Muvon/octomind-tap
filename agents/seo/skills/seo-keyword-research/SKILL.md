@@ -43,7 +43,7 @@ Long-tail wins on four compounding axes that head-term chasing loses:
 
 | Reality | Implication for keyword selection |
 |---|---|
-| Core updates: verify 2026 dates and statements against the Google Search Status Dashboard; Helpful Content signals in core ranking since March 2024 | Google gave no specifics; outside readings saw aggregation-model sites (comparison, directory, job board) lose. Pick keywords where your unique angle, data, or experience fills a gap. |
+| Core updates: verify 2026 dates and statements against the Google Search Status Dashboard; Helpful Content signals in core ranking since March 2024 | Google named no site class; outside readings saw aggregation-model sites (comparison, directory, job board) lose. Pick keywords where your unique angle, data, or experience fills a gap. |
 | Site reputation policy (enforced since May 2024; check Google's dated Search Central update for the EEA manual-action scope) | "Best [X] [year]" third-party sections on big publishers still rank in some markets. Score these SERPs conservatively unless DR ≥ 50 or a niche-brand-page play. |
 | AI Overviews / AI Mode can change informational search journeys; published CTR studies describe their own samples, not this site's expected change | Search Console's Generative AI report counts impressions, not clicks (Google Search Central, Search Generative AI performance reports); verify live dimensions before claiming query-level presence. Keep actual engine captures and scoped vendor samples separate from search totals. |
 | Branded web mentions correlate with AI Overview visibility more than backlinks (Ahrefs 2025; correlation, not cause) | Long-term, brand + modifier keywords become a defensive cluster. Short-term, long-tails still convert. |

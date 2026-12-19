@@ -37,7 +37,7 @@ Use it AFTER niche and audience are clear and BEFORE any outreach email. Deliver
 
 ### Core Rules
 
-- Topical fit beats authority. DR/DA is an obsolete primary filter: a DR-30 site with 5 years in your exact vertical beats a DR-80 generalist link farm, so check vertical history first. A 1 on topical fit is an automatic strike; off-topic high-DR links draw Google's reasonable-surfer discount and mixed-niche cluster signals. Third-party readings of the 2026 core updates saw aggregation-model sites lose (Google gave no specifics; verify rollout dates in the Search Status Dashboard): discount "list of Y for Z" pages with no primary value.
+- Topical fit beats authority. DR/DA is an obsolete primary filter: a DR-30 site with 5 years in your exact vertical beats a DR-80 generalist link farm, so check vertical history first. A 1 on topical fit is an automatic strike; off-topic high-DR links draw Google's reasonable-surfer discount and mixed-niche cluster signals. Third-party readings of the 2026 core updates saw aggregation-model sites lose (Google named no site class; verify rollout dates in the Search Status Dashboard): discount "list of Y for Z" pages with no primary value.
 - Manual qualification, every prospect. No batch submission or automated discovery-to-outreach pipelines; mass-submit directory tools are the fastest path to a manual action.
 - Intent test: would this link exist if SEO didn't? If not, it's a violation in waiting; Google's policy treats intent as the natural/unnatural line.
 - Toxic neighborhood is permanent. A site linking to spam (casino/pharma/foreign-language farms) is contaminated even if your page looks clean; penalty contagion is real.

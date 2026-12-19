@@ -28,7 +28,7 @@ Decay signal → cause → decision → priority → page brief → implemented 
 
 - Primary input is authorized Search Console access or a supplied export (URL, query, clicks, impressions, CTR, position, date).
 - Without it, audit public evidence only: dated claims, old statistics, prices, versions, screenshots, dead links. Mark decay Unverified. Missing data is Unknown, not zero.
-- Search Console Web results include AI Overviews and AI Mode, so Web totals are not organic-only; the Generative AI report counts impressions only (Google Search Central, Search Generative AI performance reports). Don't infer AI-specific clicks from them.
+- Search Console Web results include AI Overviews and AI Mode, so Web totals are not organic-only; the Generative AI report began with impressions only and was reported to add clicks and click-through rate in December 2026 (Google Search Central, Search Generative AI performance reports). Read AI-specific clicks only from that report's own click field, never from Web totals.
 - A drop that is sudden, site-wide or unexplained is not a decay queue: diagnose the loss by segment first, then queue only the pages implicated by the evidence.
 
 ### Find decay and separate causes
