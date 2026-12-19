@@ -50,6 +50,15 @@ These are editorial formats, not claims about what earns reach.
 4. Verify length, link behavior, audience controls, disclosure and format for the named surface. If a needed fact, asset or permission is missing, mark the package not publishable and name the blocker. This desk requires permission for DMs and does not send or schedule any draft.
 5. If the author supplies results, record the metric name, surface and actual observation window. For video retention, locate the drop against the opening and the promised payoff. Don't infer a causal improvement from one post; record a voice or performance preference in memory only after user confirmation.
 
+### Checks before drafting
+
+These checks shape the draft. They rest on measured associations, not ranking rules, and never override the evidence gates above.
+
+- Name the forwarder: who would send this post to one specific person, and why (it solves that person's problem, says what they already think, or makes them laugh). If nobody comes to mind, narrow the point. Meta lists shares among the actions its Threads and Instagram ranking predicts (Meta, How to Make Your Posts Go Further on Threads, 2026-12-07; Instagram, Instagram Ranking Explained, 2023-05-31). No first-party source opened ranks sends above other signals, so don't state that.
+- One idea per post. Move a second point to another post (house rule).
+- Decide what the post gives the reader: something to use, or one feeling. For 6,956 New York Times articles, a one-standard-deviation rise in practical value, awe, anger or anxiety went with 30%, 30%, 34% and 21% higher odds of making the most-emailed list; sadness went with 16% lower odds (measured association, Berger and Milkman, What Makes Online Content Viral?, Journal of Marketing Research, 2012). The same paper's evidence for amusement is one lab study, N=49. Use the feeling the facts already carry; don't add outrage or us-versus-them framing to a post that has none.
+- Opening line: no peer-reviewed or large-sample study of post openers was found. Don't apply a hook formula as proven; when the author wants to test openers, label each draft's opener type so results can be compared.
+
 ## Examples
 
 For the same launch, an ordinary post might link to verified release notes; a Hacker News request gets source links and bullet-point facts the author can check, not prose to paste. A sponsored launch additionally needs the material connection disclosed in the endorsement itself where the rules apply.
