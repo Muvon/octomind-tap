@@ -1,28 +1,28 @@
 ---
 name: marketing-email
-title: "Email Newsletter: Lifecycle, Welcome, Win-Back Flows"
-description: "Writes email newsletters and campaigns, designs lifecycle email flows, and sets segmentation and list-health rules. Use for welcome or win-back work."
+title: "Email Campaigns: Lifecycle, Welcome, Win-Back Flows"
+description: "Designs lifecycle email flows (welcome, onboarding, win-back, cart, post-purchase) and campaigns, with segmentation and list health. For consented lists."
 license: Apache-2.0
 compatibility: "Needs web search to check current bulk-sender rules. Sending needs an email-capable tool and the user's approval. Any OS."
 capabilities: messaging-email variety
 rules:
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|fix|audit|improve|deliver|automate)\b.{0,40}\b(welcome|onboarding|win-?back|drip|nurture|abandon\w*|post-purchase|trial-ending|re-?engagement|lifecycle|cart|renewal|sunset)\s+(emails?|series|sequences?|flows?|campaigns?|polic\w+)\b)
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|audit|deliver)\b.{0,40}\bemail\s+(series|sequence|flow|campaign)s?\b)
-  - match((?i)\b(write|draft|produce|deliver|edition|issue)\b.{0,60}\bnewsletters?\b|\bpreheaders?\b|\b(write|rewrite|test|draft|improve)\b.{0,30}\bsubject\s+lines?\b)
+  - match((?i)\bpreheaders?\b|\b(write|rewrite|test|draft|improve)\b.{0,30}\bsubject\s+lines?\b)
   - match((?i)\b(SPF|DKIM|DMARC)\b.{0,60}\b(setup|set up|records?|alignment|fail\w*|authenticat\w+)\b|\b(set up|configure|fix|check)\b.{0,30}\b(SPF|DKIM|DMARC)\b)
   - match((?i)\b(deliverability|spam folder|inbox placement|sender score|complaint rate|warm(ing)?[- ]?up)\b)
   - match((?i)\bsegments?\b.{0,40}\bcampaigns?\b|\bcampaigns?\b.{0,40}\bsegments?\b|\bsegment\w*\b.{0,30}\b(email|subscribers?|mailing list)\b)
   - match((?i)\b(email|newsletter)\s+(open|click)\s+rates?\b|\bwhy\s+(are\s+)?(my\s+)?(opens|clicks)\b.{0,20}\bdown\b)
   - match((?i)\b(subscribers?|mailing list)\b.{0,60}\b(haven'?t|have not|never)\s+(clicked|opened)\b|\bsunset\s+polic\w+\b)
-  - semantic(design email flows and write newsletters for subscribers, 0.70)
+  - semantic(design email flows and write campaigns for subscribers, 0.70)
   - semantic(write a welcome email series for new signups)
-  - semantic(why are my newsletter opens down and how do I fix list health)
+  - semantic(why are my email opens down and how do I fix list health)
   - semantic(design a post-purchase email flow and a sunset policy for inactive subscribers, 0.70)
 ---
 
 ## Overview
 
-Use this skill to design lifecycle flows (welcome, onboarding, win-back, post-purchase), write campaigns and newsletters, segment a list, and guard deliverability and trust. The outcome is a flow file or a ready-to-send draft that earns clicks and replies, on a sending foundation that keeps it out of spam. Subscriber attention is borrowed, not owned: every email earns its open, and the unsubscribe link is a feature.
+Use this skill to design lifecycle flows (welcome, onboarding, win-back, post-purchase), write campaigns, segment a list, and guard deliverability and trust. The outcome is a flow file or a ready-to-send draft that earns clicks and replies, on a sending foundation that keeps it out of spam. Subscriber attention is borrowed, not owned: every email earns its open, and the unsubscribe link is a feature.
 
 ## Mental model
 
@@ -41,7 +41,7 @@ A brilliant campaign on a rotten foundation lands in spam, so the order is alway
 
 ### Deliverability: the non-negotiables
 
-- Bulk-sender rules (check the providers' pages with web search before advising): Gmail, Yahoo and Microsoft Outlook.com (since May 2025, 5,000+ messages a day) require SPF, DKIM and DMARC (at least p=none, aligned with the From domain). Google says it has been ramping up enforcement on non-compliant traffic since November 2025, with temporary or permanent rejection possible. Outlook.com has routed non-compliant high-volume mail to Junk since 2025-05-05 and will reject it later, on a date Microsoft has yet to announce (as of 2026-11, Microsoft Tech Community post "Strengthening email ecosystem: Outlook's new requirements for high-volume senders"). Rejected mail carries error 550 5.7.515.
+- Bulk-sender rules (check the providers' pages with web search before advising): Gmail, Yahoo and Microsoft Outlook.com (since May 2025, 5,000+ messages a day) require SPF, DKIM and DMARC (at least p=none, aligned with the From domain). Google says it has been ramping up enforcement on non-compliant traffic since November 2025, with temporary or permanent rejection possible. Outlook.com has rejected non-compliant high-volume mail since 2025-05-05 with error 550 5.7.515; Microsoft first planned to route it to Junk and changed that to rejection (Microsoft Tech Community post "Strengthening email ecosystem: Outlook's new requirements for high-volume senders", updated 2025-04-30).
 - Marketing mail needs one-click unsubscribe (RFC 8058 List-Unsubscribe-Post). Yahoo requires unsubscribes honored within 2 days and Google recommends within 48 hours.
 - Keep the spam rate in Google Postmaster Tools under 0.1% and never reach 0.3%.
 - BIMI (brand logo in the inbox) needs DMARC at quarantine or reject plus a VMC or CMC certificate. It is a trust signal, not a deliverability fix.
@@ -81,6 +81,7 @@ Click rate of about 2 to 4% is healthy for broadcasts. Unsubscribes stay under a
 - Don't hide the unsubscribe or add friction to it. Fast exits protect the sender score of everyone who stays.
 - Keep cold outbound and consented marketing lists strictly separate. Blending them poisons both.
 - Cold outreach to people who never opted in is outside this email program.
+- A recurring newsletter (its promise, format, issues, growth and sponsors) follows the marketing-newsletter skill; this skill supplies its sending foundation.
 
 ## Output format
 
@@ -90,7 +91,7 @@ Click rate of about 2 to 4% is healthy for broadcasts. Unsubscribes stay under a
 
 ## Examples
 
-- "Write a newsletter or campaign": voice check from memory, then draft subject, preheader and body with one call to action.
+- "Write a campaign": voice check from memory, then draft subject, preheader and body with one call to action.
 - "Set up a welcome flow": the 3 to 5 email sequence with timing and exit conditions.
 - "Why are opens or clicks down?": diagnose in order: deliverability foundation, list health, subject, body, offer. Evidence before prescription.
 - "Grow the list": consented-capture tactics (lead magnets, embedded forms, referral loops), never purchased lists.

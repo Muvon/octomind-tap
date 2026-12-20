@@ -1,7 +1,7 @@
 ---
 name: outreach-compliance
-title: "Outreach Compliance – Email, Calls and Recording Laws"
-description: "Outreach law checks by region: email consent, opt-out, calls, texts, call recording. Use before contacting leads in the US, EU, UK, Canada or APAC."
+title: "Email Compliance: CAN-SPAM, GDPR, TCPA, Call Laws"
+description: "Cold email and call rules by region: CAN-SPAM, GDPR, PECR, CASL, TCPA, do-not-call, recording consent. Use before contacting leads in a new country."
 license: Apache-2.0
 compatibility: "Environment-independent. Any OS."
 rules:
@@ -20,97 +20,101 @@ rules:
 
 ## Overview
 
-Outreach law depends on the recipient's location and on whether the message is commercial. This skill gives drafts the correct flags and tells the writer when to stop and send the question to counsel. It is a checklist for guardrails, not legal advice, and it never certifies a campaign as lawful.
+Outreach law depends on the recipient's location and whether the message is commercial. This skill gives drafts the right flags and says when to ask counsel. It is a guardrail checklist, not legal advice, and never certifies a campaign as lawful.
 
-Laws and enforcement change. State the recipient jurisdiction in the plan and confirm with counsel before scaling.
+Laws change. State the recipient jurisdiction in the plan; confirm with counsel before scaling.
 
 ## Mental model
 
-Four questions decide the guardrails: where is the recipient, is the address a corporate or personal one, is there consent or a recognised basis, and can the recipient opt out easily. Answer them per recipient group, not per campaign.
+Four questions decide the guardrails: where is the recipient, is the address corporate or personal, is there consent or a recognised basis, and can the recipient opt out easily. Answer per recipient group.
 
 ## Rules
 
 ### Jurisdiction flags
 
-Rules as of 2026-11. Each row names the main rule and the flag for the draft; confirm the current text before scaling.
+As of 2026-12. (practitioner) marks a fact from law-firm or vendor summaries, not the statute page.
 
 | Region | Commonly applicable position for B2B cold email | Flag |
 |--------|-----------------------------------------------|------|
-| US (CAN-SPAM) | Permitted without prior consent if truthful | Accurate sender and subject, clear identification as an ad or solicitation unless the recipient gave prior affirmative consent, physical postal address, working opt-out honoured within 10 business days |
-| US states (privacy laws) | California's privacy act (CCPA) covers business contact data: its B2B exemption ended on 2022-12-31. It applies to firms meeting a threshold, for example annual gross revenue over USD 26,625,000 (as adjusted from 2025-01-01; re-adjusted every odd year) or data on 100,000 or more residents | Privacy notice at or before collection, honour opt-outs of sale or sharing. California residents can ask all registered data brokers to delete their data through one request (the Delete Act deletion platform, DROP), so re-check lists bought or enriched from a broker before each send |
-| Canada (CASL) | Consent required. Implied consent covers a conspicuously published address, or one the person gave you, when the message relates to their business role and no refusal statement is attached | Identification, working unsubscribe honoured within 10 business days, unsubscribe address valid for 60 days after the send |
-| Germany | Prior consent generally needed even for B2B email | Do not cold-email without counsel sign-off |
-| France | Prior consent is not always required for B2B email when the message relates to the person's professional role (the regulator, CNIL, says so) | Tell the person who you are and why you have the address, give an opt-out, keep a tracking pixel out of the first touch as a precaution (the CNIL page on prospecting rules, as of 2026-11, does not address pixels; ask counsel) |
-| EU other | Consent rules for emailing companies are set by each member state under the ePrivacy Directive (Article 13(5)); GDPR applies to every named person | Record the lawful basis and the data source; counsel confirms the country rule |
-| UK (PECR/UK GDPR) | Corporate subscribers (companies, LLPs, government bodies) may be emailed with identification and an opt-out; sole traders and some partnerships are treated as individuals and need consent or a soft opt-in | PECR fines up to GBP 17.5 million or 4% of worldwide turnover since the Data (Use and Access) Act 2025 took effect |
-| Switzerland | Opt-in for automated mass email advertising; a sender who got the address in a sale may mail similar products if an opt-out was offered then | Identify the sender, free and easy opt-out in every message |
-| Australia | The Spam Act needs consent (express, or inferred from a relationship), sender identification and an unsubscribe facility. A published address gives inferred consent only when it is conspicuously published for a role (employee, director, officer, partner), publication was reasonably with that person's agreement, no "no unsolicited messages" statement accompanies it, and the message relates to that role | Withdrawal of consent takes effect after 5 business days (Schedule 2 clause 6); address harvesting is banned |
+| US (CAN-SPAM) | Allowed without prior consent if truthful; B2B email is not exempt (FTC guide) | Accurate sender and subject, clear and conspicuous ad disclosure (unless prior affirmative consent), valid postal address, opt-out honoured within 10 business days. Up to USD 53,088 per violating email (no 2026 FTC adjustment) |
+| US states (privacy laws) | California's privacy act (CCPA) covers business contact data (B2B exemption ended 2022-12-31). It applies above a threshold, for example revenue over USD 26,625,000 (next adjusted January 2027) or data on 100,000 or more residents | Privacy notice at or before collection; honour opt-outs of sale or sharing. California residents can have all registered brokers delete their data in one request (DROP), so re-check bought or enriched lists before each send |
+| Canada (CASL) | Consent required. Implied consent covers a conspicuously published address, or one the person gave you, when the message relates to their business role and no refusal statement is attached | Identification, working unsubscribe honoured within 10 business days, unsubscribe address valid for 60 days after the send (unchecked; confirm with counsel). Private right of action (sections 47 to 51): never in force; check its current status with counsel |
+| Germany | UWG 7(2) no. 2: email ads without prior express consent are an unacceptable nuisance, B2B included. 7(3) exception: address from a sale, own similar goods only, no objection, opt-out notice at collection and every use | Do not cold-email without counsel sign-off |
+| France | Prior consent is not always required for B2B email related to the person's professional role (CNIL) | Say who you are and why you have the address, give an opt-out, keep tracking pixels out of the first touch (CNIL is silent on pixels; ask counsel) |
+| Netherlands, Spain, Italy | Netherlands (Tw 11.7): consent; B2B exception for contact details the recipient designated and published for such messages; narrow further exceptions exist (own similar products to customers; recipients outside the EEA). Spain (LSSI article 21): banned unless requested or expressly authorised; exception only for a prior contract and similar own products. Italy (Codice privacy article 130): the Garante applies the consent rules to companies too | Consent-first; counsel sign-off |
+| EU other | Member states set consent rules for emailing companies (ePrivacy Directive Article 13(5)); GDPR applies to every named person | Record lawful basis and data source; counsel confirms the country rule |
+| UK (PECR/UK GDPR) | Corporate subscribers (companies, LLPs, government bodies) may be emailed with identification and an opt-out; sole traders and some partnerships count as individuals: consent or soft opt-in | PECR fines up to GBP 17.5 million or 4% of worldwide turnover for conduct from 2026-02-05 (Data (Use and Access) Act 2025); earlier conduct is enforced under the old rules |
+| Switzerland | Opt-in for automated mass email advertising; a seller may mail similar products to buyers offered an opt-out at sale | Identify the sender, free easy opt-out in every message |
+| Australia | The Spam Act needs consent (express or inferred), sender identification and an unsubscribe facility. A published address gives inferred consent only if conspicuously published for a role, with that person's agreement, no "no unsolicited messages" statement, and a message relating to that role | Withdrawal of consent takes effect after 5 business days (Schedule 2 clause 6); address harvesting is banned |
 | New Zealand | The Unsolicited Electronic Messages Act needs consent, accurate sender details and a working unsubscribe | No address-harvesting software |
-| Singapore | The Spam Control Act sets unsubscribe and labelling duties for bulk messages | Remove the address within 10 business days of an unsubscribe; B2B marketing calls and texts are outside the Do Not Call Registry |
-| Japan | Opt-in for advertising email under the Act on Regulation of Transmission of Specified Electronic Mail, with exceptions for existing business relationships | Hold until counsel confirms the exception |
-| India | The Digital Personal Data Protection Rules were notified in November 2025; most duties, including notice and consent, start about 18 months later (around May 2027) | Plan notices now; check the current start date |
+| Singapore | The Spam Control Act sets unsubscribe and labelling duties | Remove the address within 10 business days of an unsubscribe; the Do Not Call Registry excludes marketing messages sent to an organisation for its own purposes, but covers a call or text to the same person in a personal capacity; confirm with counsel |
+| Japan | Opt-in for advertising email under the Act on Regulation of Transmission of Specified Electronic Mail, with exceptions for existing relationships | Hold until counsel confirms the exception |
+| Brazil | (practitioner) Legitimate interest (LGPD article 7, IX) is the usual B2B basis, with a documented balancing test; bought lists fit poorly | Document the test, opt out in every message, record the source |
+| India | DPDP Rules notified November 2025; most duties, including notice and consent, start about 18 months later (around 2027-05-13; sources differ on some dates) | Plan notices now; check the Gazette notice |
 
-The Singapore (10 business days) and Australia (5 business days) time limits are in Spam Control Act 2007 Second Schedule paragraph 2(7) (sso.agc.gov.sg/Act/SCA2007) and Spam Act 2003 Schedule 2 clause 6 (legislation.gov.au/C2004A01214/latest/text), as of 2026-11; read the current text before relying on them.
+Limits come from Spam Control Act 2007 Second Schedule 2(7) and Spam Act 2003 Schedule 2 clause 6; read the current text.
 
-For any region not in the table, or when the row says counsel, send the question to counsel in that country.
+For any other region, or when a row says counsel, ask counsel in that country.
 
 When the contact's data was not collected from them, GDPR Article 14 requires telling them who you are, why you hold the data and where it came from: at the first contact if you use it to contact them, and within one month at the latest.
 
 ### Calls and texts
 
-Calls and texts follow separate rules from email. Check the registry before drafting any call list or automated text.
+Calls and texts follow separate rules from email. Check the registry before any call list or automated text.
 
-United States (as of 2026-11):
+United States:
 
-- Calls and texts to US numbers fall under the Telephone Consumer Protection Act (TCPA) and the National Do Not Call Registry. Screen every list against the registry and your own opt-out list. Federal rules bar telephone solicitations to residential lines before 8 a.m. or after 9 p.m. at the called party's location (47 CFR 64.1200(c)(1)); some states set narrower hours.
-- A voice generated by artificial intelligence counts as an artificial voice (FCC ruling of 2024-02-08), so AI calls need the same prior consent as prerecorded calls.
-- The FCC's one-to-one consent rule (consent naming one seller) was vacated by the Eleventh Circuit on 2025-01-24 and never took effect.
-- A person may revoke consent by any reasonable means and the sender must honour it promptly. In September 2026 the FCC narrowed the revoke-all rule: a stop request for informational messages can be limited to that category, a stop request for telemarketing still ends all telemarketing from that caller, and for informational messages, callers may designate exclusive opt-out methods (a stop-word reply, a key-press, a named website or number) if they disclose them clearly; the opt-out methods already required for marketing calls and texts do not change. The order (FCC 26-67) was published in the Federal Register on 2026-10-26 and takes effect 30 days later, so 2026-11-25 as of 2026-11.
-- Since McLaughlin Chiropractic v. McKesson (Supreme Court, 2025-06-20), courts are not bound by FCC readings of the TCPA, so case law differs by circuit.
-- Several states (for example Texas, Oklahoma, Florida, Maryland, Oregon, Utah, Pennsylvania, as named in a 2026 law-firm review; read each state's statute) have telemarketing and text laws stricter than the federal ones, with their own hours, frequency caps and consent forms. Apply the strictest rule that covers the recipient's state.
+- US calls and texts fall under the Telephone Consumer Protection Act (TCPA) and the National Do Not Call Registry. Screen every list against the registry and your opt-out list. Federal rules bar residential solicitations before 8 a.m. or after 9 p.m. at the called party's location (47 CFR 64.1200(c)(1)); some states are narrower.
+- A generated voice counts as an artificial voice (FCC ruling of 2024-02-08), so AI calls need the prior consent prerecorded calls need. An FCC proposal to require an AI disclosure at call start (FCC 24-84): no final rule found; check the current status (practitioner).
+- The FCC's one-to-one consent rule (consent naming one seller) was vacated by the Eleventh Circuit on 2025-01-24; it never took effect.
+- Consent can be revoked by any reasonable means; honour it promptly. FCC order 26-67 took effect 2026-11-25: an informational opt-out can be limited to that category; a telemarketing opt-out still ends all telemarketing from that caller; a caller may name an exclusive revocation method (key-press, standardized reply words, or a named website or number) if it discloses the method on each call or text. A text may disclose only STOP, but honour any standardized word (stop, quit, end, revoke, opt out, cancel, unsubscribe). A pending proposal would shorten the 10-business-day deadline.
+- Since McLaughlin Chiropractic v. McKesson (Supreme Court, 2025-06-20; practitioner), courts are not bound by FCC readings of the TCPA, so case law differs by circuit.
+- State mini-TCPA laws can be stricter; apply the strictest rule covering the recipient's state. Florida (Stat. 501.059): written consent, which a checked box can satisfy; for texts the person replies STOP and the sender has 15 days to stop; USD 500 or actual damages, up to triple if willful. Texas (SB 140, from 2025-09-01): texts and images count as telephone solicitations, enforceable under deceptive-trade-practices law, including private suits; the Attorney General says consent-based texting needs no registration (practitioner). Oklahoma (15 O.S. 775C): USD 500 or actual damages, trebled if willful; three calls in 24 hours per subject (practitioner; confirm with counsel). Washington (RCW 19.190.070): a commercial text needs clear, affirmative advance consent. Maryland: three calls a day (practitioner; whether texts count is unsettled). Check the state's statute.
 
-United Kingdom: screen call lists against the Telephone Preference Service (TPS) for individuals and the Corporate TPS (CTPS) for companies. Calling a registered number needs the person's explicit consent. Show the caller's number; do not withhold it.
+United Kingdom: screen call lists against the Telephone Preference Service (TPS) for individuals and the Corporate TPS (CTPS) for companies. Calling a registered number needs explicit consent. Show the caller's number.
 
-Elsewhere: separate regimes exist; send call and text plans to counsel in that country.
+Elsewhere: send call and text plans to counsel in that country.
+
+### AI voices, AI agents and AI-written outreach
+
+- EU AI Act Article 50 applies from 2026-08-02 (Regulation 2026/1744); systems already on the market get a four-month transition for machine-readable output marking only, so check the current text for its end date. A chatbot or voice agent talking to a prospect must be designed so people are told it is AI, unless that is obvious to a reasonably well-informed person, and a deployer labels a deep fake such as a cloned voice. Text needs a label only when published to inform the public, and not under human editorial control, so a one-to-one email needs none under Article 50; check national rules. Say when a bot writes or speaks.
 
 ### Recording calls and using AI notetakers
 
 Recording is a separate consent question from calling.
 
-- Federal law and most US states need consent from one party. About a dozen states need every participant to consent: California, Florida, Illinois, Maryland, Massachusetts, Montana, New Hampshire, Pennsylvania and Washington are named in a January 2026 law-firm survey. As of 2026-11 the state statutes confirm: California (Penal Code 632: consent of all parties to a confidential communication; section 637.2 civil damages are the greater of USD 5,000 per violation or three times actual damages), Florida (Stat. 934.03: lawful when all parties give prior consent), Maryland (Cts. & Jud. Proc. 10-402: all parties give prior consent) and Washington (RCW 9.73.030: consent of all participants; an announcement that is itself recorded counts as consent). Montana (45-8-213) bars recording a conversation with a hidden device without the knowledge of all parties. Illinois, Massachusetts, New Hampshire and Pennsylvania were not checked against their statutes. Read each state's statute before relying on the list.
-- An AI notetaker bot that joins a meeting is a recording. A class action over such a tool (In re Otter.AI Privacy Litigation, Northern District of California) is pending as of 2026-11 and has no ruling on the merits.
-- Rule: at the start of every call or meeting, say that it will be recorded or transcribed, and get a spoken yes from each person before the recorder or bot starts. If anyone declines, stop recording.
-- For calls across borders, apply the strictest rule among the participants' locations.
+- Federal law and most US states need one party's consent, but about a dozen states need every participant, including others beyond this list. A January 2026 law-firm survey names California, Florida, Illinois, Maryland, Massachusetts, Montana, New Hampshire, Pennsylvania and Washington as every-party states; check the state. Statutes checked: California Penal Code 632 (all parties to a confidential communication; section 637.2 damages of USD 5,000 or triple actual damages, not re-checked), Florida 934.03 and Maryland 10-402 (all parties give prior consent), Washington RCW 9.73.030 (a recorded announcement counts), Montana 45-8-213 (no hidden-device recording without all parties' knowledge). Illinois, Massachusetts, New Hampshire and Pennsylvania are unchecked.
+- An AI notetaker bot that joins a meeting is a recording. In In re Otter.AI Privacy Litigation (Northern District of California, 2026) the court let wiretap claims go on and dismissed other claims, many with leave to amend; the case is not decided.
+- Rule: at the start of every call or meeting, say it will be recorded or transcribed and get a spoken yes from each person before the recorder or bot starts. If anyone declines, stop recording.
+- Across borders, apply the strictest rule among the participants' locations.
 - For recipients in the EU or UK, record the lawful basis and give a privacy notice for the recording as well.
 
 ### Always in every commercial message
 
-- Truthful sender identity and subject.
-- A working, free opt-out and a promise to honour it.
-- A postal address where required.
+- Truthful sender identity and subject, a working free opt-out that is honoured, a postal address where required.
 - Suppression: opted-out addresses never re-enter any list or sequence.
 
 ### Personal data
 
-Record the source of each contact and the reason you are contacting them. Collect only what the message needs. Do not scrape private data. Handle access and deletion requests promptly. Where EU or UK data is processed, note the lawful basis for the plan and send the Article 14 notice described above.
+Record each contact's source and your reason for contacting them. Collect only what the message needs. Do not scrape private data. Handle access and deletion requests promptly. For EU or UK data, note the lawful basis and send the Article 14 notice.
 
 ### Platform rules
 
-LinkedIn's User Agreement bans automation of invites and messages; keep those touches manual. Respect each platform's terms before drafting any scripted flow.
+LinkedIn's User Agreement bans automation of invites and messages; keep those touches manual. Respect each platform's terms in any scripted flow.
 
 ### Sector flags
 
-Securities communications such as investor outreach, health, finance, and political messages carry extra rules. Send these to counsel before use. For paid creator relationships, check the rules in the applicable jurisdiction and require a clear disclosure with the endorsement.
+Investor outreach, health, finance and political messages carry extra rules; counsel first. For paid creator relationships, require a clear disclosure with the endorsement.
 
 ### When to stop and escalate
 
-Escalate to counsel when the recipient group includes Germany, Canada without clear implied consent, Switzerland, Japan, India, personal addresses, a regulated sector, any list of unclear origin, or a call plan that uses automated dialling, AI voices or recording.
+Escalate to counsel for Germany, the Netherlands, Spain, Italy, Canada without clear implied consent, Switzerland, Japan, India, personal addresses, a regulated sector, any list of unclear origin, or a plan that uses automated dialling, AI voices, AI chat or voice agents, or recording.
 
 ## Examples
 
-Bad: "It's B2B so rules don't apply, send to the whole list."
+Bad: "It's B2B, so send to the whole list."
 
-Good: "List split by country. US and UK corporate addresses use identification and opt-out. Canada limited to published addresses with a relevant role. Germany held pending counsel."
+Good: "List split by country. US and UK corporate addresses: identification and opt-out. Canada: published addresses with a relevant role only. Germany held for counsel."
 
 ## Checklist
 
@@ -120,3 +124,4 @@ Good: "List split by country. US and UK corporate addresses use identification a
 - [ ] Contact source and reason recorded?
 - [ ] Platform terms respected, no LinkedIn automation?
 - [ ] Regulated or uncertain groups sent to counsel?
+- [ ] AI voice, AI agent or recorder disclosed, with consent where needed?

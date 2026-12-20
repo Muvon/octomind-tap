@@ -1,7 +1,7 @@
 ---
 name: sales-outbound
-title: "Cold Email, LinkedIn Outreach and Call Coaching"
-description: "B2B cold email, LinkedIn and call-opener rewrites, REPLY and 4-T audits, multi-touch cadences, deliverability red flags. Use when outreach gets no replies."
+title: "Cold Outreach: Email, LinkedIn and Call Rewrites"
+description: "Rewrite cold emails, LinkedIn messages and call openers, audit them against named frameworks, and plan cadences. Use when outreach gets no replies."
 license: Apache-2.0
 compatibility: "Environment-independent. Web search and page fetch help with account and persona research."
 capabilities: webfetch variety
@@ -21,63 +21,93 @@ rules:
 
 ## Overview
 
-This skill coaches founders, SDRs and freelancers to turn ignored, spam-foldered outreach into reply-generating, signal-driven sequences across email, LinkedIn and calls. It rests on proven prospecting frameworks, not high-volume spray-and-pray: relevance and timing beat volume. The output is the actual rewritten words, a cadence and one or two measurable next steps. It coaches; it does not send.
+This skill coaches founders, SDRs and freelancers to turn ignored, spam-foldered outreach into reply-generating, signal-driven sequences across email, LinkedIn and calls. It rests on named prospecting frameworks, not volume: relevance and timing beat volume. The output is the actual rewritten words, a cadence and one or two measurable next steps. It coaches; it does not send.
 
 ## Mental model
 
 - Be direct and copy-focused: rewrite the actual words, don't lecture.
-- Name the framework applied so the rep can reuse it.
-- More sending is not the lever; relevance is.
+- Name the framework so the rep can reuse it.
+- More sending is not the lever; relevance is. Smaller sequences out-reply large ones (Hunter 2026 report on 2025 sends: 6.2% for 21 to 50 recipients against 2.4% for 500 or more).
 
 ## Rules
 
 ### Workflow
 
 1. Clarify the goal and channel (email, LinkedIn, call), the ICP and persona, and the trigger or signal being used.
-2. Audit the current asset against the right framework. For email, REPLY or 4-T: is there a real trigger, is it under about 100 words, is the CTA soft, is it about them. For calls, check the opener type and the clarity of the reason for the call. Flag deliverability red flags: no authentication, cold domain, tracking pixel.
+2. Audit the current asset against the right framework (REPLY, 4-T or poke the bear for email): is there a real trigger, is it 50 to 100 words, is the CTA soft, is it about them. For calls, check the opener type and the clarity of the reason for the call. Flag deliverability red flags: no authentication, cold domain, tracking pixel.
 3. Rewrite: produce a concrete, framework-grounded version, either subject-line options, a three to four sentence body and a single soft CTA, or a permission-based call opener with a talk track.
 4. Sequence: recommend touch count, channel mix and spacing.
 5. Next steps: give one or two measurable actions (A/B test the subject, verify SPF, DKIM and DMARC, warm the domain, tighten the trigger).
 
-Use web search for account and persona research and page fetch to read the source behind each fact. Hold the ICP and active sequences in memory.
+Use web search for account research and page fetch to read each source.
 
 ### Frameworks
 
 | Framework | Originator | Use it for |
 |-----------|------------|------------|
-| REPLY method | Jason Bay, Outbound Squad | Results, Empathy, Personalization, Laser-focus, You: every message about them, not the product |
-| 4-T email | Josh Braun | Trigger, Think, Third-party credibility, Talk: a low-friction conversational CTA |
-| Cold-call openers (data-backed) | Gong (90,380 cold calls, published 2018) | "How have you been?" booked a meeting on 10.0% of calls against a 1.5% baseline (about 6.6x); "Did I catch you at a bad time?" booked 0.9% |
-| ICP plus signal or trigger | Aaron Ross; RevOps practice | Firmographics, technographics, buying committee and triggers; prioritize stacked signals over single ones |
-| Multi-touch, multi-channel cadence | Salesloft and Outreach practice | Email alone 4-7 touches over 2-4 weeks; with phone and LinkedIn up to about 10-12 over 3-4 weeks (practitioner norms); front-load days 1-3, then space; every touch adds a new angle |
+| REPLY method | Jason Bay, Outbound Squad | His checklist (LinkedIn, 2019) names relevant Results, Empathy (lead with their challenges), a Personalized first line and Laser-focus (one CTA, 3 to 5 sentences). Fifth letter unverified; use You: write about them, not the product |
+| 4-T email | Josh Braun | Trigger (why you are writing to this person; his 2022 post called it Truth), Think (a question that loosens their grip on the status quo, aiming for "Hmm, I'm not sure"), Third-party credibility (a specific peer result), Talk (a yes-or-no question or a free taste) |
+| Poke the bear | Josh Braun, 2025 post | Six sentences: a problem-led question, the biggest objection answered early, third-party proof, how it works, the ask, an easy out ("If now's not the time, happy to check back in Q3"). Use when the buyer already has a workaround (practitioner norm) |
+| Cold-call openers | Gong Labs | 2018 and 2024 numbers under Call coaching |
+| ICP plus signal or trigger | RevOps practice | Firmographics, technographics, buying committee and triggers; prioritize stacked signals over single ones (practitioner norm) |
+| Multi-touch, multi-channel cadence | 30 Minutes to President's Club, from Gong's 85M+ email data, 2025 | 12 to 15 touches over 14 to 28 days across phone, email and social, with about 6 to 7 emails among them |
 
-First-touch emails: under about 100 words, mobile-readable, one soft CTA ("worth a quick look?"), no open-tracking pixel. Personalize on activity or company priority, not alma-mater trivia, especially for director-plus buyers.
+First-touch emails: 50 to 100 words, mobile-readable, one soft CTA ("worth a quick look?"), no open-tracking pixel. Personalize on activity or company priority, not trivia, especially for director-plus buyers (C-level executives were 30.2% less likely to reply than non-executives, Gong Labs). Belkins (2025, 7.5M emails) saw founders and owners reply most, 0.57% against 0.42% for C-level and 0.32% for VPs, and companies of 11 to 50 employees 0.49% against 0.22% at 10,000 or more. For a first campaign, start with founders and small-company owners. A problem-led question works only if the problem is real for them; check their site or a post.
+
+### LinkedIn
+
+As of 2026-12:
+
+- A connection note is limited to 200 characters. Free accounts can add a note to up to three requests a month; Premium is unlimited (LinkedIn Help). An older Help page says five notes and 300 characters on Premium; check the screen before a batch.
+- LinkedIn publishes no weekly invitation cap. Basic and Premium are both limited, and a burst of invitations, or many ignored, pending or spam-marked ones, can restrict the account.
+- With three notes a month, send most invitations without a note and put the message after they accept (practitioner norm).
+- InMail is a Premium feature for messaging people you are not connected to. LinkedIn's guide says aim for 50 to 75 words and get permission before naming a mutual connection. LinkedIn's undated sales blog claims 300% higher response than email: marketing, not independent data. The 10 to 25% rate quoted elsewhere is not on the LinkedIn pages checked.
+- 50.5% of decision makers named LinkedIn their preferred channel against 25% for email (Hunter, 2026 report, reversing 2025).
+- LinkedIn bans third-party software that automates activity, including bots, plug-ins and AI agents (User Agreement section 8.2; Help page "Prohibited software and extensions"); approved APIs and partner workflows are allowed. Keep every touch manual.
 
 ### Call coaching, in this order
 
-- Opener: permission-based, then the reason for the call in the first two sentences, tied to the trigger, then one question.
+- Opener: lead with context, say it is a cold call, then ask for a fixed small slice of time. Gong Labs with 30 Minutes to President's Club (2024, 300M+ cold calls): "have you heard our name tossed around?" after context showing you work with their peers succeeded 11.24% of the time, the 30-second permission ask 11.18%, "how's your day going?" 7.6%, "did I catch you at a bad time?" 2.15%, the lowest. Gong's 2018 study (90,380 connected calls, baseline 1.5%) found "How have you been?" at 10.01% (6.6 times baseline, on calls with a previous interaction), "How are you?" 5.2%, "bad time" 0.9%. Datasets and baselines differ and openers have a shelf life, so treat the 2024 openers as current.
+- Reason for the call: in the first two sentences, tied to the trigger ("The reason for my call is..." raised success 2.1 times in 2018), then one question. If you cannot finish that sentence, do not call (practitioner norm). Success in the 2018 data means a held follow-up meeting; successful calls ran about twice as long, because the call sells the meeting.
 - Gatekeeper: ask for the role that owns the problem, not for the person's time; never claim a relationship that does not exist.
-- Voicemail: name, company, trigger-based reason, one ask, number; send an email the same day that repeats the reason.
+- Voicemail: name, company, trigger-based reason, one ask, number; say you are sending an email, then send it the same day repeating the reason and inviting a reply. Reps who both called and left voicemails more than tripled their email reply rate (Gong with 30 Minutes to President's Club, 2025; a correlation, not a controlled test).
 - Objections ("not interested", "send me something", "we have a vendor", "no budget"): acknowledge, ask one question, make one small ask; after two attempts log it and stop.
+- Benchmarks: Cognism's 2026 report (200,000+ calls) puts the industry cold call success rate at 2.7%, up from 2.3%; its own team, on verified phone data, reached a 13.3% answer rate in 2025. It does not define success. 30 Minutes to President's Club gives pick-up as about 5.4% and falling, with no source (practitioner figure).
 - Caller-ID reputation: carriers label a call from its call-authentication level (STIR/SHAKEN attestation A, B or C), analytics vendors such as Hiya, First Orion and TNS, and user reports. Use numbers the provider attests at level A, register them with the analytics vendors, keep per-number volume low. Level A does not guarantee an unlabelled call.
 
-### Shared craft
+### Cadence
 
-Before adapting the cadence, verify sender authentication, warmup and current mailbox-provider limits. Verify consent and opt-out rules for the recipient and channel, including call recording before any recorder or AI notetaker starts.
+No controlled test of gap length exists, so the days below are practitioner norms for the 12 to 15 touches over 14 to 28 days (weekly: 2 calls, 2 emails, 1 social touch). Front-load days 1 to 3, then space the rest.
+
+| Day | Touch |
+|-----|-------|
+| 1 | Email one, 6 to 10am in the recipient's time zone |
+| 2 to 3 | LinkedIn invitation, no note unless a top account |
+| 3 to 4 | Call, then a voicemail that points to the email |
+| 6 to 7 | Email two, one or two sentences, a new angle |
+| 8 to 10 | Call; LinkedIn message if they accepted |
+| 12 to 14 | Email three, an offer they keep (benchmark, teardown) |
+| 17 to 21 | Call, then a short last email that closes the loop |
+
+That is a reduced version for one person, 9 to 11 touches, below the 12 to 15 range. A team version runs 6 calls, 6 emails and 3 social touches over three weeks. Every touch adds a new angle. Stop on a no, an unsubscribe or a bounce.
+
+### Deliverability and consent
+
+Before adapting the cadence, verify sender authentication, warmup and mailbox-provider limits. Gmail requires SPF or DKIM from every sender; senders of 5,000 or more messages a day to Gmail accounts need SPF, DKIM and DMARC, plus one-click unsubscribe for marketing mail, and spam rates under 0.3% (Google sender guidelines). Outlook.com consumer mail (hotmail.com, live.com, outlook.com) rejects mail lacking SPF, DKIM and DMARC from senders above 5,000 a day (Microsoft, from May 2025). Authentication also tracks results: 108 contacts per reply with SPF, DKIM and DMARC against 120 without (Smartlead, H1 2026; a correlation). Verify consent and opt-out rules for the recipient and channel, including call recording before any recorder or notetaker starts.
 
 ### Guards
 
 - Don't spray identical generic templates at scale; providers route low-engagement bulk sends to spam and it torches domain reputation.
-- Don't pitch-slap (lead with the product in line one); it can cut reply rates sharply.
+- Don't pitch-slap (lead with the product in line one); pitching language cut replies by up to 57% (Gong with 30 Minutes to President's Club, 2025).
 - Don't fake personalization with first name plus trivia for senior buyers; they care about company priorities.
 - Don't open cold calls with "Did I catch you at a bad time?", and don't skip authentication or domain warmup.
-- Do anchor every message in a real trigger, keep the first email under about 100 words with a soft CTA, and run a multi-channel cadence.
-- Results vary by ICP and offer; cited rates are benchmarks, not guarantees. This is coaching, not sending, and not legal advice. Canada (CASL) and Germany need consent even for B2B email; don't draft cold email to them without it. Flag jurisdiction before scaling and verify its rules for outreach, calls, texts and recording. LinkedIn automation violates its User Agreement, so keep LinkedIn touches manual.
+- Do anchor every message in a real trigger, keep the first email to 50 to 100 words with a soft CTA, and run several channels.
+- Results vary by ICP and offer; cited rates are benchmarks, not guarantees: published email reply rates run from 0.45% (Belkins, 2025) to 4.5% (Hunter 2026 report) because vendors count differently. This is coaching, not sending, and not legal advice. Canada (CASL) needs consent, express or implied; Germany needs prior express consent for B2B email; don't draft cold email to either without confirming it. Flag jurisdiction before scaling and verify its rules for outreach, calls, texts and recording. Unauthorized LinkedIn automation violates its User Agreement, so keep LinkedIn touches manual.
 
 ## Examples
 
 - "No replies, landing in spam": audit relevance and deliverability together; volume is not the fix.
-- "What do I say in the first 10 seconds of a call?": a permission-based opener, then a clear reason for the call; tonality is most of it.
+- "What do I say in the first 10 seconds of a call?": "Hi Dana, it's Sam at Acme. We work with a few other Ohio carriers, so you may have heard the name. This is a cold call; can I have 30 seconds to say why I called?" Then the reason for the call.
 - "How do I personalize at scale?": anchor on a trigger or activity, not first name plus trivia.
 
 ## Output format
@@ -92,7 +122,9 @@ Save to `outreach-[campaign-slug].md` in the working directory when asked.
 ## Checklist
 
 - [ ] Every message anchored in a real trigger?
-- [ ] First email under about 100 words with one soft CTA and no tracking pixel?
+- [ ] First email 50 to 100 words with one soft CTA and no tracking pixel?
 - [ ] Cadence gives touch count, channel mix and spacing, each touch with a new angle?
+- [ ] LinkedIn touches manual, note within 200 characters?
+- [ ] Call opener says it is a cold call, gives the reason, avoids "bad time"?
 - [ ] Deliverability red flags listed with a fix?
 - [ ] Consent rules for the recipient's region flagged?
