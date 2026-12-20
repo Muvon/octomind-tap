@@ -6,8 +6,9 @@ license: Apache-2.0
 compatibility: "Environment-independent. Web search and page fetch help with account and persona research."
 capabilities: webfetch variety
 rules:
-  - match((?i)\b(rewrite|improve|write|review|audit|fix|tighten)\b.{0,30}\b(cold (email|call|outreach|message)s?|subject lines?|icp|targeting)\b)
-  - match((?i)\bcold (emails?|calls?|messages?)\b|\bcold outreach\b.{0,40}\b(sequence|emails?|messages?|script)\b|\bsubject line (variants|options)\b)
+  - match((?i)\b(rewrite|improve|write|review|audit|fix|tighten)\b.{0,30}\b(cold (email|call|outreach|message)s?|icp|targeting)\b)
+  - match((?i)\bcold (emails?|calls?|messages?)\b|\bcold outreach\b.{0,40}\b(sequence|emails?|messages?|script)\b)
+  - match((?i)\bsubject\s+lines?\b) match((?i)\b(cold|outbound|prospecting|first[- ]touch)\b)
   - match((?i)\b(follow-?up|touch|touches)\b.{0,40}\b(sequence|cadence)\b|\b\d+-touch\b|\b(cold|outbound)\b.{0,15}\b(sequence|cadence|call opener|script)s?\b)
   - match((?i)\blinkedin\b.{0,40}\b(message|outreach|connect\w*|note|pitch|script)s?\b)
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(fix|stop|diagnose|figure out|why)\b.{0,40}\b(landing in spam|going to spam|hitting spam)\b|\b(no replies|low reply rate|open rates? (dropped|fell)|nobody replies)\b|\b(emails?|messages?)\b.{0,30}\b(landing in spam|going to spam|hitting spam)\b)
@@ -70,8 +71,8 @@ As of 2026-12:
 - Opener: lead with context, say it is a cold call, then ask for a fixed small slice of time. Gong Labs with 30 Minutes to President's Club (2024, 300M+ cold calls): "have you heard our name tossed around?" after context showing you work with their peers succeeded 11.24% of the time, the 30-second permission ask 11.18%, "how's your day going?" 7.6%, "did I catch you at a bad time?" 2.15%, the lowest. Gong's 2018 study (90,380 connected calls, baseline 1.5%) found "How have you been?" at 10.01% (6.6 times baseline, on calls with a previous interaction), "How are you?" 5.2%, "bad time" 0.9%. Datasets and baselines differ and openers have a shelf life, so treat the 2024 openers as current.
 - Reason for the call: in the first two sentences, tied to the trigger ("The reason for my call is..." raised success 2.1 times in 2018), then one question. If you cannot finish that sentence, do not call (practitioner norm). Success in the 2018 data means a held follow-up meeting; successful calls ran about twice as long, because the call sells the meeting.
 - Gatekeeper: ask for the role that owns the problem, not for the person's time; never claim a relationship that does not exist.
-- Voicemail: name, company, trigger-based reason, one ask, number; say you are sending an email, then send it the same day repeating the reason and inviting a reply. Reps who both called and left voicemails more than tripled their email reply rate (Gong with 30 Minutes to President's Club, 2025; a correlation, not a controlled test).
-- Objections ("not interested", "send me something", "we have a vendor", "no budget"): acknowledge, ask one question, make one small ask; after two attempts log it and stop.
+- Voicemail: name, company, trigger-based reason, one ask, number; mention an email follow-up only if that channel is independently permitted; if eligible and approved, repeat the reason and invite a reply. Reps who both called and left voicemails more than tripled their email reply rate (Gong with 30 Minutes to President's Club, 2025; a correlation, not a controlled test).
+- An explicit decline ("no", "not interested") or opt-out stops the whole sequence immediately; remove pending touches. If the person raises a concern and invites discussion, answer it or ask one relevant question without restarting the sequence.
 - Benchmarks: Cognism's 2026 report (200,000+ calls) puts the industry cold call success rate at 2.7%, up from 2.3%; its own team, on verified phone data, reached a 13.3% answer rate in 2025. It does not define success. 30 Minutes to President's Club gives pick-up as about 5.4% and falling, with no source (practitioner figure).
 - Caller-ID reputation: carriers label a call from its call-authentication level (STIR/SHAKEN attestation A, B or C), analytics vendors such as Hiya, First Orion and TNS, and user reports. Use numbers the provider attests at level A, register them with the analytics vendors, keep per-number volume low. Level A does not guarantee an unlabelled call.
 

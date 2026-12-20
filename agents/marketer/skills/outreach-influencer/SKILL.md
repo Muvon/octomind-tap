@@ -87,7 +87,7 @@ Disclose every material connection: payment, free product, discounts, commission
 
 United States (FTC Disclosures 101, November 2019; Endorsement Guides revised June 2023, 16 CFR Part 255):
 
-- Put the disclosure with the endorsement, at the start, "hard to miss": not on a profile page, behind a "more" link, or among hashtags. In video, put it in the video, not only the description; repeat it in live streams; keep it on an image long enough to read. 
+- Put the disclosure with the endorsement, at the start, "hard to miss": not on a profile page, behind a "more" link, or among hashtags. In video, put it in the video, not only the description; repeat it in live streams; keep it on an image long enough to read.
 - In the US, use plain words such as "ad" or "thanks to [brand] for the free product", not "sp", "spon", "collab", or "thanks" or "ambassador" alone. A platform's disclosure tool may not be adequate alone; add your own words.
 - The brand answers for what others do for it and needs a programme to train and monitor creators.
 - Fake reviews rule (16 CFR Part 465, from 2024-10-21): a business may not write or buy reviews or testimonials that misrepresent that the reviewer exists or had the experience, such as an invented customer or AI avatar, or buy fake followers or views it knew or should have known were fake and that materially misrepresent their influence or importance for a commercial purpose. Insiders such as managers and employees need a clear disclosure. The FTC can seek civil penalties for knowing violations.

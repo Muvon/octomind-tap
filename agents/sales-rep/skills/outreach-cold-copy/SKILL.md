@@ -6,7 +6,8 @@ license: Apache-2.0
 compatibility: "Environment-independent; web search helps personalization research. Any OS."
 rules:
   - match((?i)\b(write|draft|rewrite|improve|shorten|personali[sz]e)\b.{0,30}\bcold\s+(emails?|messages?|outreach|DMs?|pitch(es)?)\b)
-  - match((?i)\b(cold|outreach|prospecting|first-touch)\b.{0,40}\b(templates?|subject\s+lines?|openers?|opening\s+lines?)\b|\bfollow-?up\s+templates?\b|\bsubject\s+line\s+variants?\b)
+  - match((?i)\b(cold|outreach|prospecting|first-touch)\b.{0,40}\b(templates?|subject\s+lines?|openers?|opening\s+lines?)\b)
+  - match((?i)\b(?:follow-?up\s+templates?|subject\s+line\s+variants?)\b) match((?i)\b(cold|outreach|outbound|prospects?|prospecting)\b)
   - match((?i)\bfollow-?ups?\b.{0,40}\b(cold|outreach|prospects?|no\s+repl\w+|no\s+response|unanswered)\b|\b(cold|outreach|prospects?|no\s+repl\w+|no\s+response)\b.{0,40}\bfollow-?ups?\b)
   - match((?i)\b(reply|respond|write\s+back)\b.{0,40}\b(prospects?|cold\s+emails?|outreach|not\s+interested)\b|\bprospects?\b.{0,30}\b(replied|replies|responded|wrote\s+back)\b)
 ---
@@ -82,9 +83,10 @@ Send the first email between 6 and 10am in the recipient's time zone: 7am earned
 | Reply | Do |
 |-------|----|
 | Positive ("tell me more", "sure") | Answer the same day with one answer and one next step, such as two time options. |
-| Objection ("we have a vendor", "no budget") | Ask one question to understand ("How are you handling that today?"), make one small ask, then log it and stop after a second no. |
-| Referral ("talk to Sam") | Thank them, ask permission to use their name, then send Sam a short note that says who pointed you there. |
-| Not now | Ask for a month to check back, set the reminder, send nothing until then. |
+| Explicit decline ("no", "not interested") | Stop the sequence immediately, cancel pending touches on every channel, and record the decline. |
+| Concern raised with an invitation to discuss | Reply to the concern or ask one clarifying question; do not treat it as permission to restart a sequence. |
+| Referral ("talk to Sam") | Thank them, ask permission to use their name, draft a short note naming the referrer only with permission; check that contacting Sam is independently permitted. |
+| Not now | Pause. Set a reminder only if they invite a follow-up and agree to a time; otherwise close the sequence. |
 | Out of office | Not a reply. Pause that contact and resend on the return date. Count only human replies (Sales.co reports auto-replies were 53.7% of replies in one study; check the current page). |
 | Unsubscribe or "remove me" | Stop at once, add the address to a suppression list that every sequence checks, confirm in one line, never ask why. |
 | "How did you get my email?" | Answer plainly with the source and offer removal. |

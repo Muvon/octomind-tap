@@ -6,10 +6,11 @@ license: Apache-2.0
 compatibility: "Needs web search and page fetch to gather and check items. Sending needs an email-capable tool and the user's approval. Any OS."
 capabilities: messaging-email variety
 rules:
-  - match((?im)\b(?:(?:write|draft|plan|launch|start|create|make|build|produce|prepare|set\s+up|send(?:\s+out)?|grow|improve|audit|outline|edit|revamp|redesign|restructure)|(?:need|want)\s+(?:a|an|our|my|another))\s+(?:[\w'-]+\s+){0,4}newsletters?(?:\s*$|\s*[.,;:!?)]|\s+(?:for|about|on|that|to|with|and|or|in|from|this|next|so|because|every|each)\b))
+  - match((?im)\b(?:(?:write|draft|plan|launch|start|create|make|build|produce|prepare|set\s+up|send(?:\s+out)?|grow|improve|audit|outline|edit|revamp|redesign|restructure)|(?:need|want)\s+(?:a|an|our|my|another))\s+(?:(?:a|an|the|my|our|this|next|first|weekly|monthly|daily|quarterly|marketing|email|subscriber|customer|curated|b2b|internal|company|product|editorial|opt[- ]in)\s+){0,4}newsletters?(?:\s*$|\s*[.,;:!?)]|\s+(?:for|about|on|that|to|with|and|or|in|from|this|next|so|because|every|each)\b))
   - match((?i)\bnewsletter\s+(?:issues?|editions?)\b|\b(?:issue|edition)\s+of\s+(?:the|my|our|this|a)\s+newsletter\b|\binto\s+(?:[\w'-]+\s+){0,3}newsletters?\b)
-  - match((?i)\bnewsletter\s+(?:sponsorships?|referral\s+programs?|growth|sign-?up\s+pages?|landing\s+pages?|welcome\s+(?:email|issue)|cadence|strategy|format|curation|monetization|monetisation|paid\s+tiers?)\b|\bnewsletter\s+(?:open|click|unsubscribe)\s+rates?\b|\bnewsletter\s+(?:metrics|performance|engagement|benchmarks?)\b)
-  - match((?i)\bgrow\w*\b.{0,20}\bnewsletter\s+(?:list|audience|subscribers?|readership)\b|\bcurated\s+newsletters?\b)
+  - match((?im)^[ \t]*(?:marketing\s+)?newsletter\s+(?:brief|sponsorships?|growth|cadence|strategy|format|curation|monetization|monetisation|metrics|performance)[ \t]*(?::|[.!?]?[ \t]*$))
+  - match((?i)\b(?:plan|design|grow|improve|audit|review|set\s+up|choose|diagnose|analy[sz]e|fix)\s+(?:(?:my|our|the|a|weekly|marketing)\s+){0,4}newsletter\s+(?:sponsorships?|referral\s+programs?|growth|sign-?up\s+pages?|landing\s+pages?|welcome\s+(?:email|issue)|cadence|strategy|format|curation|monetization|monetisation|paid\s+tiers?|metrics|performance|engagement|benchmarks?|(?:open|click|unsubscribe)\s+rates?)\b)
+  - match((?i)\bgrow\w*\b.{0,20}\bnewsletter\s+(?:list|audience|subscribers?|readership)\b)
   - match((?i)\b(?:write|draft|rewrite|improve|test)\b.{0,25}\bsubject\s+lines?\b.{0,30}\bnewsletters?\b|\bnewsletter\s+subject\s+lines?\b)
   - match((?i)\b(?:sponsors?|sponsorships?|ads?|advertis\w+|referral\s+programs?)\b.{0,30}\b(?:in|for)\s+(?:my|our|the|a)\s+newsletter\b)
   - semantic(plan and write an issue of a marketing newsletter, 0.70)
@@ -54,7 +55,7 @@ Dated facts below are as of 2026-12 and come from the sources named. Disagreeing
 4. Write for one reader in short sentences, paragraphs and sections. Handley: "Don't make 1,000 words feel like 1,000 words." Choose the information to entertainment ratio: Morning Brew's daily ran about 60/40, its industry newsletters 75/25 (HubSpot, 2025).
 5. Write five subject and preheader pairs and pick one by clarity.
 6. Links: one primary call to action; other links say where they go. Each tracked link adds hundreds of characters to the HTML (HubSpot documentation), so cut weak links.
-7. QA: size under the Gmail clipping limit, every link opens, alt text, plain-text part, dark mode, test sends to Gmail, Apple Mail and Outlook inboxes, footer with unsubscribe and postal address.
+7. QA in two passes. On the draft, verify links, accessible text and footer copy. In the final email-platform render, preview mobile and desktop, light and dark modes, actual segment fields and fallbacks, tracked destinations, the plain-text part and the unsubscribe link. Measure the generated HTML after tracking is applied (Mailchimp documents Gmail clipping above 102 KB). Send tests to designated inboxes only with approval. If the platform or approval is unavailable, report the checks as pending; do not mark the draft send-ready.
 8. Approval: show the exact subject, preheader, From name, segment, send time and body, and wait for an explicit yes.
 9. After-send review (see Measurement): which item drew clicks and replies, what to change; store it in memory.
 
@@ -83,7 +84,7 @@ B2B: a named sender, topics tied to the reader's job, judged on replies and qual
 
 ### Subject lines and preheaders
 
-- Attentive (platform data, 91B+ subject lines, 2025; shopper emails): under 25 characters did best for opens and clicks, 25 to 35 for conversions, and campaign subjects without emojis beat those with. Klaviyo (sample not stated) found a first name alone did little for opens, and average subjects run about 7 words. Judge subject tests on clicks, since opens are inflated (see Measurement).
+- Attentive (platform data, 91B+ subject lines, 2025; shopper emails): under 25 characters did best for opens and clicks, 25 to 35 for conversions, and campaign subjects without emojis beat those with. Klaviyo (sample not stated) found a first name alone did little for opens, and average subjects run about 7 words. For a subject test, hold the rest fixed and choose the success measure before sending (see Measurement).
 - Evidence for editorial newsletters is thin. Keep subjects under about 50 characters (practitioner norm), name the topic, and make the preheader add a fact.
 
 ### Rendering and inbox facts
@@ -107,7 +108,7 @@ B2B: a named sender, topics tied to the reader's job, judged on replies and qual
 
 ### Measurement
 
-- Opens are unreliable: Mail Privacy Protection stops senders knowing when mail is opened (Apple, 2021) and studies cited by Litmus put it at roughly 55 to 60% of opens (Litmus, Oct 2026). Judge by clicks and replies.
+- Opens are unreliable: Mail Privacy Protection stops senders knowing when mail is opened (Apple, 2021) and studies cited by Litmus put it at roughly 55 to 60% of opens (Litmus, Oct 2026). Judge by replies, conversions, or unique clicks with bot filtering (Mailchimp, About Bot Activity). Report the denominator and whether filters were available.
 
 MailerLite benchmark (Dec 2024 to Nov 2025, 3.6M campaigns, 181,000 accounts):
 
@@ -153,7 +154,7 @@ CAN-SPAM (FTC guide): a valid physical postal address, opt-outs honored within 1
 - [ ] The promise is one sentence and the format fits it.
 - [ ] Every curated item was read at its source, dated and credited.
 - [ ] One lead item, one primary call to action, one reply prompt.
-- [ ] Size under 102 KB, alt text, plain-text part, dark-mode check done.
+- [ ] Final platform render checked after personalization and tracking, or outstanding checks marked pending; HTML kept below Gmail's clipping threshold, alt text and plain-text part confirmed.
 - [ ] Sponsor blocks labelled "Ad" or "Sponsored Advertising Content".
 - [ ] Footer has unsubscribe and postal address; region rules flagged.
 - [ ] Benchmarks cite source and year; opens are not a result.

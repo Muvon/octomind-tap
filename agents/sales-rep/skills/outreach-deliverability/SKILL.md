@@ -100,24 +100,23 @@ When mail is not landing, check in this order and change one thing at a time:
 5. Copy: spam words, links, tracking, length.
 6. Complaints and blocklists.
 
-### Recovery when a domain is burned
+### Recovery after a sending restriction
 
-1. Stop cold sending from it and wait for recovery (Google's guidance).
+1. Pause the affected campaign across domains, accounts, and mailboxes. Keep all suppression records active.
 2. Find the cause with the diagnostic order: bounce codes, spam rate, blocklist lookups.
 3. Fix the cause first: list, authentication, volume, any warmup pool.
 4. Request removal where listed. A Heatwave warming listing is not removed by stopping; Validity reviews only claims of misattribution, 2 to 5 business days.
-5. Rest or replace (practitioner norm): rest a mildly degraded domain, recheck placement after a few weeks (Smartlead), then ramp slowly; replace one on a major blocklist, in spam persistently, or still bouncing. Smartlead's replacement triggers: 4% bounces or under 0.3% replies over 14 days; a domain lasts 3 to 6 months of sustained sending.
-6. A replacement domain follows the same ramp.
+5. Do not resume while the restriction or its underlying cause remains. Recheck the provider's status and policies, the recipient eligibility and suppression records, and the bounce and complaint evidence before resuming permitted mail. Do not switch domains or accounts to bypass a restriction.
 
 ### Shared rules
 
-Check consent, opt-out and sender-identity rules before sending. Deliverability checks do not establish permission. M3AAWG also says consent given for phone marketing does not carry over to cold email.
+Before any send, verify that the sending service permits the proposed use and that each recipient is eligible under the applicable consent, opt-out and sender-identity rules. Gmail's Program Policies prohibit using Gmail to distribute unsolicited commercial mail. A working address or successful delivery check does not establish permission. Permission for phone marketing does not carry over to email.
 
 ## Examples
 
 Bad: "Send 500 a day from our main domain tomorrow, with a warmup pool."
 
-Good: "Two new domains, 3 mailboxes each, SPF/DKIM/DMARC live, 2 weeks of one-to-one mail, then 15 cold sends per mailbox per day on a verified list, stopping if complaints pass 0.1% or bounces pass 2%."
+Good: "The provider flagged the campaign, so pause it, keep opt-outs suppressed, and request review after fixing the cause. A verified address does not override the sending policy or the recipient's eligibility."
 
 ## Checklist
 
@@ -128,7 +127,7 @@ Good: "Two new domains, 3 mailboxes each, SPF/DKIM/DMARC live, 2 weeks of one-to
 - [ ] Lists verified, bounces under 2%, catch-alls limited, opt-outs suppressed permanently?
 - [ ] One-click unsubscribe headers and 48-hour opt-out handling in place?
 - [ ] Complaint and bounce kill rules defined?
-- [ ] Current provider pages re-checked?
+- [ ] Sending-service policy and recipient eligibility confirmed? Restrictions resolved, not bypassed?
 
 ## Scope
 

@@ -7,12 +7,12 @@ compatibility: "Needs web search to check current bulk-sender rules. Sending nee
 capabilities: messaging-email variety
 rules:
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|fix|audit|improve|deliver|automate)\b.{0,40}\b(welcome|onboarding|win-?back|drip|nurture|abandon\w*|post-purchase|trial-ending|re-?engagement|lifecycle|cart|renewal|sunset)\s+(emails?|series|sequences?|flows?|campaigns?|polic\w+)\b)
-  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|audit|deliver)\b.{0,40}\bemail\s+(series|sequence|flow|campaign)s?\b)
-  - match((?i)\bpreheaders?\b|\b(write|rewrite|test|draft|improve)\b.{0,30}\bsubject\s+lines?\b)
+  - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(write|draft|build|design|create|set up|plan|produce|rewrite|audit|deliver)\b.{0,40}\bemail\s+(series|sequence|flow|campaign)s?\b) match((?i)\b(opt[- ]?in|opted[- ]in|consented|subscribers?|mailing list|lifecycle)\b)
+  - match((?i)\b(preheaders?|subject\s+lines?)\b) match((?i)\b(welcome|onboarding|win-?back|lifecycle)\b)
   - match((?i)\b(SPF|DKIM|DMARC)\b.{0,60}\b(setup|set up|records?|alignment|fail\w*|authenticat\w+)\b|\b(set up|configure|fix|check)\b.{0,30}\b(SPF|DKIM|DMARC)\b)
   - match((?i)\b(deliverability|spam folder|inbox placement|sender score|complaint rate|warm(ing)?[- ]?up)\b)
   - match((?i)\bsegments?\b.{0,40}\bcampaigns?\b|\bcampaigns?\b.{0,40}\bsegments?\b|\bsegment\w*\b.{0,30}\b(email|subscribers?|mailing list)\b)
-  - match((?i)\b(email|newsletter)\s+(open|click)\s+rates?\b|\bwhy\s+(are\s+)?(my\s+)?(opens|clicks)\b.{0,20}\bdown\b)
+  - match((?i)\bemail\s+(open|click)\s+rates?\b|\bwhy\s+(are\s+)?(my\s+)?(opens|clicks)\b.{0,20}\bdown\b)
   - match((?i)\b(subscribers?|mailing list)\b.{0,60}\b(haven'?t|have not|never)\s+(clicked|opened)\b|\bsunset\s+polic\w+\b)
   - semantic(design email flows and write campaigns for subscribers, 0.70)
   - semantic(write a welcome email series for new signups)
@@ -80,7 +80,7 @@ Click rate of about 2 to 4% is healthy for broadcasts. Unsubscribes stay under a
 - Never send without explicit approval of the exact draft and segment. Never import or mail an unconsented list.
 - Don't hide the unsubscribe or add friction to it. Fast exits protect the sender score of everyone who stays.
 - Keep cold outbound and consented marketing lists strictly separate. Blending them poisons both.
-- Cold outreach to people who never opted in is outside this email program.
+- Cold outreach to people who never opted in is outside this email program. A request to draft one is not permission to send or import contacts.
 - A recurring newsletter (its promise, format, issues, growth and sponsors) follows the marketing-newsletter skill; this skill supplies its sending foundation.
 
 ## Output format

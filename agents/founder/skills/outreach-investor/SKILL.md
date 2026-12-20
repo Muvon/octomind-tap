@@ -28,7 +28,7 @@ Fundraising outreach is a sales motion with a small, researched list. It produce
 
 An investor reads for three things in about thirty seconds: is this in my lane, is there evidence it is working, and is the ask clear and small. Every message answers those three and nothing else. A typical VC is introduced to about 1,000 companies a year, meets about 200 and invests in about 4 (NFX).
 
-Investors disagree on cold against warm: NFX says a warm intro is 100x more effective than a cold email. YC's Michael Seibel (2016) says a short, researched cold email with real progress works, and that founders lose a lot of time chasing warm intros. Practitioner rule: take a warm path if one exists within days; otherwise send the cold email now.
+Investors disagree on cold against warm: NFX says a warm intro is 100x more effective than a cold email. YC's Michael Seibel (2016) says a short, researched cold email with real progress works, and that founders lose a lot of time chasing warm intros. Practitioner rule: take a warm path if one exists within days; otherwise consider a cold draft only after the securities check below.
 
 ## Rules
 
@@ -37,7 +37,7 @@ Investors disagree on cold against warm: NFX says a warm intro is 100x more effe
 1. Intake: stage, round size and instrument if decided, sector, geography, traction numbers, the one-line pitch and existing connections. Missing traction is a finding to report, not a gap to fill.
 2. Research each candidate with web search and page fetch: recent deals at your stage, stated check size and thesis, their own writing, portfolio conflicts and a path in. Record a source URL next to every fact.
 3. Score and tier with the fit checks below. Drop direct portfolio conflicts.
-4. Draft a warm-intro note plus forwardable blurb where a connector exists, a cold email otherwise, each citing one sourced signal about that investor.
+4. Before drafting any proposed offer or pitch that could be an offer, confirm with the founder's counsel which exemption and solicitation restrictions apply, including to one-to-one pitches and forwardable blurbs. If unknown, stop at research and list the questions for counsel. Once cleared, draft a warm-intro note and blurb where a connector exists, or a cold email where allowed, each citing one sourced signal.
 5. Plan the cadence (three unanswered touches at most), run a parallel process, and keep the tracking sheet and update list.
 
 Memory: before starting, search memory for earlier fundraising, investor list, traction and round details. After completing, store list decisions, outcomes, the traction numbers used and what worked.
@@ -102,9 +102,9 @@ Traction line (practitioner norms): lead with the strongest founder-supplied num
 
 ### Follow-up cadence
 
-Practitioner norm (no named source gives day counts). Touch 1: day 0, initial email or intro. Touch 2: day 5-7, short bump with one new proof point. Touch 3: day 14, new milestone or a useful artifact. After touch 3, close the loop politely and add the investor to the update list.
+Practitioner norm (no named source gives day counts). Touch 1: day 0, initial email or intro. Touch 2: day 5-7, short bump with one new proof point. Touch 3: day 14, new milestone or a useful artifact. After touch 3, close the loop politely without a further send.
 
-Every touch carries something new; Seibel warns against quick successive follow-ups. After a meeting, thank them the next day with agreed actions, then send real news after one to two weeks (Suster). "Not now" moves the investor to the update list. A clear "no" ends outreach. Never send more than three unanswered touches.
+Every touch carries something new; Seibel warns against quick successive follow-ups. After a meeting, thank them the next day with agreed actions, then send real news after one to two weeks (Suster). "Not now" pauses outreach. Add someone to recurring updates only if they separately agree and the applicable basis has been verified. A clear "no" ends outreach. Never send more than three unanswered touches.
 
 ### Investor update email
 
@@ -127,13 +127,13 @@ Monthly early on, quarterly later, weekly or bi-weekly while raising, plus a not
 
 Fundraising messages are securities communications. Don't promise or imply returns, don't use guarantee language, don't claim a round is oversubscribed unless it is, and keep forward-looking statements clearly labelled as plans. Terms, instruments, and the way offers are made vary by jurisdiction; send them to the founder's counsel for review. This is drafting help, not legal or investment advice.
 
-Flag for counsel (US): Rule 506(b) bars general solicitation; Rule 506(c) allows it if every purchaser is accredited and the issuer takes reasonable steps to verify. An offer to someone with a pre-existing, substantive relationship is not general solicitation; it must predate the offering and the issuer must have evaluated the person. Whether cold messages to strangers cross the line is counsel's call before any mass campaign. A no-action letter from SEC staff dated 2025-03-12 says 506(c) verification can be met by a minimum investment of USD 200,000 (individual) or USD 1,000,000 (entity accredited by assets; other entity routes differ), written confirmation that the purchaser is accredited and not third-party financed for this investment, and no actual knowledge to the contrary. It is staff's view, not a rule. A 2026-09-30 SEC proposal on accredited-investor credentials is not law.
+Flag for counsel (US): Rule 506(b) bars general solicitation; Rule 506(c) allows it if every purchaser is accredited and the issuer takes reasonable steps to verify. An offer to someone with a pre-existing, substantive relationship is not general solicitation; it must predate the offering and the issuer must have evaluated the person. A warm introduction alone does not establish that relationship. Ask counsel to assess the actual offer and audience before drafting for any channel or audience size. A no-action letter from SEC staff dated 2025-03-12 says 506(c) verification can be met by a minimum investment of USD 200,000 (individual) or USD 1,000,000 (entity accredited by assets; other entity routes differ), written confirmation that the purchaser is accredited and not third-party financed for this investment, and no actual knowledge to the contrary. It is staff's view, not a rule. A 2026-09-30 SEC proposal on accredited-investor credentials is not law.
 
 ### Ask or assume
 
 - "Find investors for X": ask stage, sector and geography if missing, then deliver a tiered list.
 - "Intro me to Y": a connector note plus a forwardable blurb.
-- "Write a cold email to Z": research Z first, then one draft with the cited signal.
+- "Write a cold email to Z": research Z first, apply the securities check, and only then draft with the cited signal.
 - "Investor update": ask for metrics and misses, then draft.
 - Vague request: ask one question, "What stage, how much, and what is your best traction number?"
 
