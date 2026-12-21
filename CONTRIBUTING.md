@@ -28,7 +28,7 @@ Each agent is a directory `agents/<name>/` whose `default.toml` defines:
 
 ### 1. Decide: Skill, Variant or Agent
 
-The tap has one agent per field of work (`developer`, `doctor`, `lawyer`, `devops`, and so on). Each agent has a namespace, the directory `agents/<ns>/`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace: put it at `agents/<ns>/skills/<skill>/SKILL.md`. If another field needs the result, delegate the work to the specialist rather than reusing that skill. Skills are the default; this tap has 34 base agents and no variants.
+The tap has one agent per field of work (`developer`, `doctor`, `lawyer`, `devops`, and so on). Each agent has a namespace, the directory `agents/<ns>/`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace: put it at `agents/<ns>/skills/<skill>/SKILL.md`. If another field needs the result, delegate the work to the specialist rather than reusing that skill. Skills are the default; this tap has 36 base agents and no variants.
 
 - **A specialty of an existing field** (for example blood test interpretation for `doctor`) is a skill. See [Contributing a Skill](#contributing-a-skill).
 - **A new field of work** with its own deliverables is a new base agent. Its name is the directory name and its tag: lowercase letters, digits and hyphens. Examples: `developer`, `devops`, `financial-planner`.

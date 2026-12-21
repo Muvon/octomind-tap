@@ -2,7 +2,7 @@
 
 > Run a fully-configured AI agent with one command — no setup, no config files, no API plumbing.
 
-The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **35 agents**, 347 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
+The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **36 agents**, 347 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
 
 ```bash
 octomind run                   # the global assistant
@@ -82,7 +82,7 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 
 | Directory | What it holds | Count |
 |-----------|---------------|-------|
-| `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 34 |
+| `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 36 |
 | `capabilities/<name>/` | Capability definitions — the tools an agent needs, decoupled from how they're provided | 70+ |
 | `agents/<ns>/skills/<skill>/SKILL.md` | Skills — instruction packs (AgentSkills spec), each owned by one namespace | 347 |
 | `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 33 |
@@ -90,7 +90,7 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 | `model/` | Embedding model fine-tune powering capability auto-activation | — |
 | `bin/load` | The resolver: merges capabilities into the final manifest (stdout) | — |
 
-The 35 agents:
+The 36 agents:
 
 | Agent | Title | What it does |
 |-------|-------|--------------|
@@ -115,6 +115,7 @@ The 35 agents:
 | `mechanic` | AI Mechanic – Car Warning Lights, Quotes, Used Cars | Triages car symptoms and warning lights, calls DIY versus mechanic, checks repair quotes, plans maintenance and builds used-car checklists. Safety first. |
 | `mentor` | AI Mentor – Find What Went Wrong and What to Try Next | Business and personal mentor that finds why an effort missed the result you wanted, then proposes one grounded next step with a stop rule. |
 | `merchant` | AI Ecommerce Assistant – Listings, Pricing, Orders | Handles seller-side ecommerce: product listings, pricing and margins, orders, refunds, marketplace accounts and store policies. Asks before any change. |
+| `modeler` | AI 3D Modeling Agent – CAD, Blender, 3D Printing | AI 3D modeling agent: text to CAD parts, Blender scenes, image to 3D model, STL repair, printable designs. Delivers STEP, STL, 3MF or GLB with checks. |
 | `octomind` | Octomind Assistant – Config, Taps & Workflows | Answers Octomind CLI, config, runtime and Besydr questions, edits config.toml, builds tap agents, skills, capabilities, deps and workflow pipelines. |
 | `operator` | AI Web Scraper & UI Automation – Browser, Desktop, Mobile | Drives web pages, desktop and mobile apps for browser automation: scrapes data, fills forms, runs flows, posts approved copy, returns files and step logs. |
 | `plain` | Plain Assistant – System Prompt Baseline | Simple AI assistant with a one-line system prompt and no persona. Use it to chat with AI, run prompt testing, and compare models against a baseline. |
@@ -134,7 +135,7 @@ The 35 agents:
 
 ## Agent Names
 
-An agent tag is `<ns>` or `<ns>:<variant>`. A namespace is the directory `agents/<ns>/`; its base agent `agents/<ns>/default.toml` is started with `octomind run <ns>`, and `<ns>:default` names the same agent. A variant `agents/<ns>/<variant>.toml` is started with `octomind run <ns>:<variant>`. Names are lowercase letters, digits and hyphens. This tap keeps one agent per field of work, so it has 34 base agents and no variants; variants are for private taps.
+An agent tag is `<ns>` or `<ns>:<variant>`. A namespace is the directory `agents/<ns>/`; its base agent `agents/<ns>/default.toml` is started with `octomind run <ns>`, and `<ns>:default` names the same agent. A variant `agents/<ns>/<variant>.toml` is started with `octomind run <ns>:<variant>`. Names are lowercase letters, digits and hyphens. This tap keeps one agent per field of work, so it has 36 base agents and no variants; variants are for private taps.
 
 ```
 developer    → agents/developer/default.toml

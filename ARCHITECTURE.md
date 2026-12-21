@@ -188,7 +188,7 @@ These words mean the same thing in every document of this tap.
 How the tap is built:
 
 1. An agent covers a whole field of work and does the work itself. Its tag is `<ns>` and its file is `agents/<ns>/default.toml`.
-2. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace. For work belonging to another field, delegate to its specialist through `tap(action="run")` where authorized, or run that agent directly. Skills are the default: this tap has 34 base agents and no variants.
+2. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace. For work belonging to another field, delegate to its specialist through `tap(action="run")` where authorized, or run that agent directly. Skills are the default: this tap has 36 base agents and no variants.
 3. A variant is the exception. Octomind supports variants. This tap's lint rejects them (`AGENT_VARIANT`); a private tap may use them.
 4. A base agent that declares `orchestration` reaches the variants of its own namespace without a header. The `# Uses:` header exists only on a base agent. In this tap `assistant` hands tasks across all fields; other agents with the header list only the agents that take over part of their own work.
 

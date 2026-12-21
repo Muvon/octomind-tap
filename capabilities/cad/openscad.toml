@@ -1,0 +1,23 @@
+# capabilities/cad/openscad.toml
+# Capability: cad
+# Provider: openscad — OpenSCAD source rendered to PNG previews and STL by an npm server with OpenSCAD built in as WebAssembly
+# Title: CAD Modeling (OpenSCAD)
+# Description: Render OpenSCAD source to PNG previews and export STL through an npm server that bundles OpenSCAD as WebAssembly, so no OpenSCAD install is needed.
+# https://github.com/fboldo/openscad-mcp-server
+# Beta server. WebAssembly rendering is slow on complex models and the text() module is not supported yet.
+# Runs locally, no API key. Opt in with cad = "openscad" under [capabilities].
+
+[deps]
+require = ["nodejs/node"]
+
+[roles.mcp]
+server_refs = ["openscad"]
+allowed_tools = ["render_scad_png", "export_scad_stl"]
+
+[[mcp.servers]]
+name = "openscad"
+type = "stdio"
+command = "npx"
+args = ["-y", "openscad-mcp-server@1.0.6"]
+timeout_seconds = 300
+tools = []
