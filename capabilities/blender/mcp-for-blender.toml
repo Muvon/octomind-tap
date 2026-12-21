@@ -1,8 +1,8 @@
 # capabilities/blender/mcp-for-blender.toml
 # Capability: blender
 # Provider: MCP for Blender — live session in a running Blender window
-# Title: Blender (live session)
-# Description: Control a running Blender window: run Python in the open scene, look at the viewport from several angles, read scene info, and import Poly Haven assets.
+# Title: Blender MCP (live session)
+# Description: Control a running Blender window via Blender MCP: run Python in the open scene, view it from several angles, read scene info, import Poly Haven assets.
 # https://github.com/ahujasid/mcp-for-blender
 # Needs Blender 3.0+ already running with the "MCP for Blender" add-on enabled (install it once with: uvx mcp-for-blender install-addon).
 # Community software, not made by the Blender Foundation; licensed GPL-3.0-or-later since 2.4.0.

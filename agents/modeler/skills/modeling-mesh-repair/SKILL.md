@@ -1,7 +1,7 @@
 ---
 name: modeling-mesh-repair
 title: "STL Repair, Mesh Conversion and Lithophane STL"
-description: "Repairs STL files, converts STEP to STL and OBJ, 3MF or PLY, decimates meshes, makes lithophane STL from images. Use for broken or wrong-scale meshes."
+description: "Repairs STL files, converts STEP to STL, OBJ, 3MF or PLY, decimates meshes, makes lithophane and image to STL files. Use for broken or wrong-scale meshes."
 license: Apache-2.0
 compatibility: "Requires: uv with Python 3.12 (trimesh, manifold3d, pymeshlab, Pillow). Optional: assimp and admesh from Homebrew or apt, FreeCAD. macOS/Linux."
 rules:
