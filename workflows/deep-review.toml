@@ -199,7 +199,7 @@ If none, output exactly: NO FINDINGS. No meta-commentary.
   timeout = 1800
   readonly = true
   prompt  = """
-Review ONLY through the design, maintainability and tests lens:
+Review ONLY through the design, maintainability and tests lens. Inspect actual callers and flag needless indirection, especially wrappers around small one-use logic. Call-site count alone doesn't justify extraction. Also consider:
 SOLID and coupling, leaky or missing abstractions, API
 and contract clarity, over-engineering (speculative flexibility) as well as
 under-engineering, dead code, misleading naming, and whether the change is

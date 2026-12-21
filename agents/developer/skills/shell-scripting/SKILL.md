@@ -65,7 +65,7 @@ trap cleanup EXIT
 
 ### Structure
 
-- Put logic in functions with `local` variables; one `main "$@"` at the bottom.
+- Keep small one-use logic inline. When extracting for reuse, require substantial shared logic at two or more actual call sites; otherwise name the independent need. Use `local` variables in functions and put the `main "$@"` call at the bottom when the script needs a `main` function.
 - Parse options with `getopts` (POSIX) or a `case` loop with `--` handling; print usage to stderr and exit 2 on bad input.
 - Send diagnostics to stderr, results to stdout. Return distinct exit codes for distinct failures and document them.
 - Make destructive scripts support a `--dry-run` that prints the commands, and confirm before deleting.

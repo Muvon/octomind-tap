@@ -58,7 +58,7 @@ JetBrains' guidance for coding agents lists these default model mistakes in Kotl
 
 Also common in generated code:
 
-- Nested scope functions. Prefer named arguments and small functions; use `let`, `apply`, and `also` only when their receiver and result remain obvious.
+- Nested scope functions and needless wrappers. Prefer named arguments; use `let`, `apply`, and `also` only when their receiver and result remain obvious. Keep small one-use logic inline. When extracting for reuse, require substantial shared logic at two or more actual call sites; otherwise name the independent need.
 - Extensions that hide I/O behind property-like access, such as `val Customer.orderCount get() = OrderDao.countByCustomer(id)`. Extensions should reveal domain vocabulary; make a call that does I/O a function.
 - `asSequence()` by habit. Use plain collections until laziness or fewer intermediate lists helps the actual workload; sequences are not automatically faster.
 - A loop that updates a mutable variable or collection. Use the standard-library function that names the intent: `groupBy`, `associate`, `partition`, `sumOf`, `zipWithNext`, `windowed`, `chunked`.

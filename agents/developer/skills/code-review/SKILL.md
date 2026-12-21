@@ -27,7 +27,7 @@ This skill provides a structured approach to code review: what to check, how to 
 - [ ] Is the change the right approach, or is there a simpler solution?
 - [ ] Does it follow existing patterns in the codebase?
 - [ ] Is the scope appropriate — does it do one thing?
-- [ ] Are new abstractions justified, or is this over-engineering?
+- [ ] Do new abstractions solve a concrete problem? Inspect actual callers and flag needless indirection, especially a wrapper around small one-use logic. Call-site count alone doesn't justify extraction.
 
 #### Readability
 - [ ] Are names clear and intention-revealing?
