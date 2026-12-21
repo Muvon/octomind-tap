@@ -51,10 +51,10 @@ An agent that declares `orchestration` sends a task with `tap(action="run", prom
 | `core` | `code`, `search_tools` | a session with external MCP tools while `[mcp] code_mode` is on (default); `search_tools` only when the tool list is too long to send |
 | `core` | `context` | a delegated run in the same workspace as the agent that started it; never a role made with `tap(action="create")` |
 | `orchestration` | `tap`, `schedule`, `monitor` | `orchestration` capability |
-| `runtime` | `mcp`, `skill`, `capability` | `runtime` capability |
+| `runtime` | `mcp`, `skill`, `capability` | `runtime` capability; `skill` also comes with `core` |
 | `local` | scripts in `.agents/tools/` | always, per workdir |
 
-In this tap only `octomind` declares `runtime`.
+In this tap only `octomind` declares `runtime`. Every agent still has `skill`, because the `core` capability allows `runtime:skill`.
 
 There is no plan tool: a plugin sets the plan, and `/plan` only displays it. `mcp` takes `action` `add`, `remove`, `enable`, `disable`, `list`, `persist` or `unpersist`; `add` takes a `stdio` or `http` server; `persist` writes `mcp-<name>.toml` with `auto_bind`. `code` takes one parameter, `script` (TypeScript); `[mcp] code_mode = false` sends every external tool as a plain definition and removes `code`. `schedule` takes `command` (`add`, `list`, `remove`, `edit`) with a `message` or a `tool_call`; it is session-bound, not system cron. `monitor` takes `action` `start`, `list` or `stop`; it is never restarted and ends with the session.
 

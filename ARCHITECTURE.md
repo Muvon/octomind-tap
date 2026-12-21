@@ -62,9 +62,9 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 
 | Capability     | Providers              | What it provides                                      |
 |----------------|------------------------|-------------------------------------------------------|
-| `core`         | default (built-in)     | `recall` (folded-context recall; offered while `[compression.attention]` or its governance is enabled, and governance is on by default); planning is not a tool: a plugin sets the plan — every agent declares it |
+| `core`         | default (built-in)     | `recall` (folded-context recall; offered while `[compression.attention]` or its governance is enabled, and governance is on by default); planning is not a tool: a plugin sets the plan; `skill` (list, load or remove skills by hand; served by the built-in `runtime` server) — every agent declares it |
 | `orchestration`| default (built-in)     | `tap` (run copies, delegate to other agents, create session variants, or persist them with explicit user approval) + `schedule` (defer/recur loops) + `monitor` — **deliberate grant** |
-| `runtime`      | octomind (built-in)    | `mcp` · `skill` · `capability` — runtime tool-surface config (**high-trust**; only `octomind` declares it) |
+| `runtime`      | octomind (built-in)    | `mcp` · `capability` — runtime tool-surface config (**high-trust**; only `octomind` declares it); also `skill`, which `core` already gives every agent |
 | `filesystem-read`  | octofs                 | read files, list directories, search file contents (read-only) |
 | `filesystem-write` | octofs                 | create, edit and delete files; several changes to one file in one call; copy line ranges |
 | `shell`            | octofs                 | run shell commands                        |
@@ -91,16 +91,16 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 
 ## Capability Access Tiers (least privilege)
 
-Capabilities are grouped by **who needs the tool**. Each tier is its own built-in server with its own code module, so capability ⟷ server ⟷ module map 1:1 — `core` (`recall`), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (the tool-surface controls). An agent only gets the tiers its role declares.
+Capabilities are grouped by **who needs the tool**. Each tier is its own built-in server with its own code module, so capability ⟷ server ⟷ module map 1:1 — `core` (`recall`), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (the tool-surface controls). The one exception is `skill`: the `runtime` server serves it, and the `core` capability allows that single tool for every agent. An agent only gets the tiers its role declares.
 
 | Tier | Capability | Tools | Who declares it |
 |------|-----------|-------|-----------------|
-| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear only under runtime conditions; a plugin sets the plan) | **every** agent |
+| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear only under runtime conditions; a plugin sets the plan); `skill` (list, load or remove skills by hand; served by the `runtime` server) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `websearch`, `codesearch-*`, `legal-*`, … | per agent |
 | **orchestration** | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves; agents with a `# Uses:` header, which also hand tasks to other agents |
-| runtime config | `runtime` | `mcp`, `skill`, `capability` | **high-trust only**; `octomind` |
+| runtime config | `runtime` | `mcp`, `capability` (and `skill`, which `core` also grants) | **high-trust only**; `octomind` |
 
-**The rule — orchestration is for agents that intend to delegate.** An agent declares `core` + the tools its field needs. It declares `orchestration` only to start copies of itself (to scout or review read-only, or to split independent parts) or, with a `# Uses:` header, to hand tasks to other agents. Consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. This is enforced **structurally** — an undeclared tool is physically absent from the agent's context, not merely discouraged in the prompt. `tap`, `schedule` and `monitor` live on a separate built-in **`orchestration` server**, so an agent that declares `core` + `orchestration` resolves to `core:*` (`recall`) + `orchestration:*` (`tap`, `schedule`, `monitor`), while an agent that declares only `core` resolves to `core:*` (`recall`) alone — the orchestration server never enters its tool surface.
+**The rule — orchestration is for agents that intend to delegate.** An agent declares `core` + the tools its field needs. It declares `orchestration` only to start copies of itself (to scout or review read-only, or to split independent parts) or, with a `# Uses:` header, to hand tasks to other agents. Consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. This is enforced **structurally** — an undeclared tool is physically absent from the agent's context, not merely discouraged in the prompt. `tap`, `schedule` and `monitor` live on a separate built-in **`orchestration` server**, so an agent that declares `core` + `orchestration` resolves to `core:*` (`recall`) + `runtime:skill` + `orchestration:*` (`tap`, `schedule`, `monitor`), while an agent that declares only `core` resolves to `core:*` (`recall`) + `runtime:skill` alone — the orchestration server never enters its tool surface.
 
 Agents that carry `orchestration` are listed by `grep -l orchestration agents/*/default.toml`. `grep '^# Uses' agents/*/default.toml` lists the agents that carry a `# Uses:` header (see [Agents, Skills, and Delegation](#agents-skills-and-delegation)).
 

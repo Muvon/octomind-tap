@@ -214,7 +214,7 @@ The dependency system will:
 
 | server_ref | Provides |
 |------------|----------|
-| `core` | `recall` — folded-context recall, offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear under runtime conditions; planning is not a tool: a plugin sets the plan |
+| `core` | `recall` — folded-context recall, offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear under runtime conditions; planning is not a tool: a plugin sets the plan; `skill` — list, load or remove skills by hand (served by the `runtime` server) |
 | `orchestration` | `tap` for delegation and session variants, `schedule`, `monitor` |
 
 ### Adding Custom MCP Servers

@@ -2,15 +2,22 @@
 # Capability: core
 # Provider: Octomind built-in core server
 # Title: Core Built-ins
-# Description: Recall folded context blocks with the recall tool of Octomind's built-in core server; active only when compression attention is enabled.
-# Provides tools: recall — only when [compression.attention] or its governance is enabled
+# Description: Recall text that context compression folded away, and list, load or remove agent skills by hand, with Octomind's built-in tools for every agent.
+# Provides tools: recall — only when [compression.attention] or its governance is enabled; skill — list, load or remove skills by hand.
+# skill is served by the built-in runtime server; core allows that one tool, so mcp and capability stay with the runtime capability.
 
 [roles.mcp]
-server_refs = ["core"]
-allowed_tools = ["core:*"]
+server_refs = ["core", "runtime"]
+allowed_tools = ["core:*", "runtime:skill"]
 
 [[mcp.servers]]
 name = "core"
+type = "builtin"
+timeout_seconds = 30
+tools = []
+
+[[mcp.servers]]
+name = "runtime"
 type = "builtin"
 timeout_seconds = 30
 tools = []

@@ -67,7 +67,7 @@ The `# Title:` and `# Description:` lines are what `tap` compares a task brief a
 - `core` — every agent.
 - Domain capabilities (`shell`, `filesystem-*`, `codesearch-*`, `websearch`, ...) — what the role actually needs, nothing speculative.
 - `orchestration` (`tap`, `schedule`, `monitor`) — agents that start copies of themselves or hand tasks to other agents; see Delegation.
-- `runtime` (`mcp`, `skill`, `capability`) — reconfigures the tool surface; only `octomind` declares it.
+- `runtime` (`mcp`, `capability`) — reconfigures the tool surface; only `octomind` declares it. Its `skill` tool comes with `core`, so every agent has it.
 
 An agent that has no delegation job does not declare `orchestration` or `runtime`; the unwanted server is then absent from its context. Capabilities beyond the manifest can still load at runtime: on intent, or through a skill's `capabilities:`.
 

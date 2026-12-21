@@ -203,12 +203,12 @@ Full authoring spec, rationale, anti-patterns: `agents/octomind/skills/tap-agent
 
 | Tier | Capability | Tools | Who declares it |
 |------|-----------|-------|-----------------|
-| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code` and `search_tools` appear when external MCP tools exist and code mode is on; `context` only in delegated runs; planning is not a tool: a plugin sets the plan) | **every** agent |
+| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code` and `search_tools` appear when external MCP tools exist and code mode is on; `context` only in delegated runs; planning is not a tool: a plugin sets the plan); `skill` (list, load or remove skills by hand; served by the `runtime` server) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `codesearch-*`, `legal-*`, … | per agent |
 | orchestration | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves (for example `developer`); agents that also hand tasks to other agents through `# Uses:` (for example `assistant`, `developer`, `writer`) |
-| runtime config | `runtime` | `mcp`, `skill`, `capability` | high-trust only; declared by `octomind` |
+| runtime config | `runtime` | `mcp`, `capability` (and `skill`, which `core` also grants) | high-trust only; declared by `octomind` |
 
-An agent declares `core` + the capabilities its field needs. `orchestration` is declared only by agents that start copies of themselves, and by the agents with a `# Uses:` header, which also hand tasks to other agents; consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. Each server enters the tool surface only when declared. `orchestration`/`runtime` may also auto-activate on intent via their `config.toml` triggers; that is temporary, never a standing grant.
+An agent declares `core` + the capabilities its field needs. `orchestration` is declared only by agents that start copies of themselves, and by the agents with a `# Uses:` header, which also hand tasks to other agents; consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. Each server enters the tool surface only when declared; `core` also allows the `skill` tool of the `runtime` server, and nothing else from it. `orchestration`/`runtime` may also auto-activate on intent via their `config.toml` triggers; that is temporary, never a standing grant.
 
 ### Running and delegating
 
