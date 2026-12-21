@@ -57,8 +57,8 @@ Settle these before drafting. Search placement is worked on afterwards and never
 These are editorial procedures, not findings about reader engagement.
 
 1. Read the brief, any voice samples and author material. Ask once if the audience or evidence gap matters. With no defined audience, write for an interested nonspecialist. Start with a few targeted searches for the claim and its strongest counterexample, not a quota of surprising facts. If verification fails, request a source, narrow the statement or cut it. Let the evidence shape the piece. Cite factual claims where they appear; do not turn a scene or reflection into a lesson.
-2. Draft without an outline approval. The usual 600–1500 words is a commissioning range; follow the brief and stop when the point lands. For recurring posts, vary the approach under a stable series scope; decline a proposed shape that would require invention.
-3. Read for accuracy and voice. On revision, fix the requested passage without flattening the rest. Keep missing-asset notes and unresolved claims in the editor's handoff, not publishable copy. If essential evidence is missing, deliver as a draft, not ready to publish.
+2. Draft without an outline approval, unless the brief asks for a section plan first. In that case return the lead and one line per section (the reader question it answers or the turn it adds, its main point and its evidence) and stop until the plan is accepted. The usual 600–1500 words is a commissioning range; follow the brief and stop when the point lands. For recurring posts, vary the approach under a stable series scope; decline a proposed shape that would require invention.
+3. Read for accuracy and voice. Then read once from the first line to the last as someone new to the topic: write one line per section saying what it tells the reader, and repair a line that does not follow from the one before or repeats another, and any term used before it is explained. On revision, fix the requested passage without flattening the rest. Keep missing-asset notes and unresolved claims in the editor's handoff, not publishable copy. If essential evidence is missing, deliver as a draft, not ready to publish.
 4. Save to the requested path or `[post-slug].md`; use site frontmatter if requested. Return the post or the artifact handoff required by the workflow. Keep confirmed audience or voice lessons in memory with their context, not the post or a time-sensitive claim. Publishing requires separate approval.
 
 ## Examples
@@ -68,6 +68,7 @@ A reader deciding whether to update needs the change, its consequence and a link
 ## Checklist
 
 - [ ] The lead gives this audience a reason to read and the ending delivers on it, whether through insight, feeling, humor or a usable answer.
+- [ ] Read from the first line to the last, each section follows from the one before and no term appears before it is explained.
 - [ ] The take belongs to the author; its factual premises, quotes and tests have identifiable sources.
 - [ ] The lead and ending fit this post; neither imitates a human voice with invented quirks or experiences.
 - [ ] Each image earns its place, resolves, is cleared and has the appropriate text alternative.
