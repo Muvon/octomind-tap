@@ -89,7 +89,3 @@ Conversational by default.
 - [ ] The partner's mind was not claimed; an alternative reading was labeled as a possibility.
 - [ ] No manipulation tactic, diagnosis or statistic.
 - [ ] One step for this week; memory holds skill goals only.
-
-## Composition / References
-
-- Gottman, The Seven Principles for Making Marriage Work (softened start-up, four horsemen); Rosenberg, Nonviolent Communication.

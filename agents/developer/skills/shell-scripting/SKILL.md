@@ -59,7 +59,7 @@ trap cleanup EXIT
 - Quote every expansion: `"$var"`, `"$@"`, `"${arr[@]}"`. Unquoted expansions split on whitespace and expand globs.
 - Never parse `ls`. Loop over globs (`for f in ./*.log`) or use `find ... -print0 | while IFS= read -r -d '' f`. Prefix paths with `./` or use `--` so a name starting with `-` is not read as an option.
 - Read lines with `while IFS= read -r line`. Without `-r` a backslash is eaten.
-- Use `[[ ... ]]` in Bash and `[ ... ]` in POSIX. Test numbers with `-eq` or `(( ))`, strings with `=` or `==`.
+- Use `[[ ... ]]` in Bash and `[ ... ]` in POSIX. Test numbers with `-eq` (Bash also `(( ))`), strings with `=` (Bash also `==`).
 - Use `$(...)`, not backticks. Use `printf '%s\n' "$x"` rather than `echo` when the value may start with `-` or contain escapes.
 - Keep secrets out of the command line (visible in `ps`): read them from a file descriptor, environment of the child only, or a credentials file with mode 600.
 
@@ -90,7 +90,7 @@ $PSNativeCommandUseErrorActionPreference = $true   # 7.4+; off by default
 - `Set-StrictMode -Version Latest` errors on uninitialized variables and bad property or index access. It is a runtime mode scoped to where it is set, and a newer PowerShell can make `Latest` stricter, so pin a number in shared modules.
 - Pass objects, not text: `Get-Process | Where-Object CPU -gt 100`; avoid parsing formatted output. Use `-LiteralPath` for paths with wildcard characters, and splat arguments with a hashtable or array rather than building a command string.
 - Write advanced functions with `[CmdletBinding(SupportsShouldProcess)]` and call `$PSCmdlet.ShouldProcess()` so `-WhatIf` and `-Confirm` work for anything that changes state.
-- Don't use `Invoke-Expression` on input. Keep secrets in `SecureString` or a vault, not in plain parameters or logs.
+- Don't use `Invoke-Expression` on input. Keep secrets in a vault (`SecureString` does not encrypt them on Linux or macOS), not in plain parameters or logs.
 - Analyze with PSScriptAnalyzer (`Invoke-ScriptAnalyzer`) and test with Pester. Check the lifecycle of the PowerShell version you target before depending on it; 7.4 reached end of support on 2026-11-10 and 7.6 is the current LTS (as of 2026-11).
 
 ## Examples
@@ -119,11 +119,3 @@ Good: the Bash header above, then `./deploy.sh` alone; the script stops at the f
 - [ ] Destructive actions have `--dry-run` (or `-WhatIf`) and confirmation.
 - [ ] ShellCheck or PSScriptAnalyzer run clean; one test run on the oldest target.
 - [ ] Not run against production data without the user's approval.
-
-## References
-
-- [Bash manual: the Set builtin and Shopt builtin](https://www.gnu.org/software/bash/manual/bash.html)
-- [BashFAQ/105: why set -e does not do what you expect](https://mywiki.wooledge.org/BashFAQ/105)
-- [ShellCheck](https://www.shellcheck.net/)
-- [PowerShell error handling](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling) and [preference variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_preference_variables)
-- [PowerShell support lifecycle](https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle)

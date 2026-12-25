@@ -19,7 +19,7 @@ rules:
 
 ## Overview
 
-Write Node.js services and JavaScript that stay responsive under load, fail visibly and shut down cleanly: runtime, language features, modules, packages, async code and servers. As of 2026-12 the current release is Node.js 26.14.0 (LTS, 2026-11-30) with npm 11.21.3.
+Write Node.js services and JavaScript that stay responsive under load, fail visibly and shut down cleanly: runtime, language features, modules, packages, async code and servers. As of 2026-12 the current LTS release line is Node.js 26, with npm 11.
 
 Before changing anything, read the project's floor (`engines.node`, `.nvmrc` or `.node-version`, the CI matrix), `"type"` in the nearest `package.json`, the framework, the test runner and the package manager. Write for that floor. A newer Node.js or npm on the machine does not allow raising `engines`, changing `"type"`, switching the package manager or using an API the floor lacks. Propose such a change instead of making it.
 
@@ -157,14 +157,3 @@ async function getUser(id, { signal }) {
 - Server timeouts set; shutdown has a deadline; the container starts `node`.
 - Lockfile committed; install scripts reviewed; new packages confirmed to exist.
 - Tests were run, or the report says they were not.
-
-## References
-
-- [Node.js releases](https://nodejs.org/en/about/previous-releases), [schedule](https://github.com/nodejs/Release/blob/main/schedule.json), [version index](https://nodejs.org/dist/index.json), [26 changelog](https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V26.md), [24.0.0](https://nodejs.org/en/blog/release/v24.0.0), [22 announcement](https://nodejs.org/en/blog/announcements/v22-release-announce)
-- Node.js API: [TypeScript](https://nodejs.org/api/typescript.html), [permissions](https://nodejs.org/api/permissions.html), [test](https://nodejs.org/api/test.html), [modules](https://nodejs.org/api/modules.html), [esm](https://nodejs.org/api/esm.html), [packages](https://nodejs.org/api/packages.html), [http](https://nodejs.org/api/http.html), [events](https://nodejs.org/api/events.html), [stream](https://nodejs.org/api/stream.html), [process](https://nodejs.org/api/process.html), [cli](https://nodejs.org/api/cli.html), [deprecations](https://nodejs.org/api/deprecations.html)
-- [Security practices](https://nodejs.org/en/learn/getting-started/security-best-practices), [heap snapshots](https://nodejs.org/en/learn/diagnostics/memory/using-heap-snapshot), [Docker and Node.js](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md), [undici](https://github.com/nodejs/undici/blob/main/README.md)
-- [Nine Node Pillars](https://www.platformatichq.com/node-principles), [Broken Promises](https://www.nearform.com/blog/optimise-node-js-performance-avoiding-broken-promises/), [require(esm)](https://joyeecheung.github.io/blog/2025/12/30/require-esm-in-node-js-from-experiment-to-stability/)
-- [npm changelog](https://github.com/npm/cli/blob/latest/CHANGELOG.md), [config](https://docs.npmjs.com/cli/v11/using-npm/config), [approve-scripts](https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts)
-- [eslint-plugin-n](https://github.com/eslint-community/eslint-plugin-n/tree/master/docs/rules), [no-return-await](https://eslint.org/docs/latest/rules/no-return-await), [require-atomic-updates](https://eslint.org/docs/latest/rules/require-atomic-updates), [TC39 finished proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md)
-- [Error cause](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error/cause)
-- Generated code: [package hallucinations](https://arxiv.org/abs/2406.10279), [Copilot weaknesses](https://arxiv.org/abs/2310.02059), [migration repairs](https://arxiv.org/abs/2611.08269), [deprecated APIs](https://arxiv.org/abs/2406.09834), [Veracode](https://www.veracode.com/blog/genai-code-security-report/), [module mix-ups](https://dev.to/attilaalbert/ai-coding-tools-and-require-is-not-defined-in-es-module-scope-fix-nodes-esm-vs-commonjs-mix-ups-2k2c)

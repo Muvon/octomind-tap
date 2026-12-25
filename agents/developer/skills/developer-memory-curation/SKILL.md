@@ -97,6 +97,10 @@ After a grounding pass or a polish round, report briefly:
 
 No prose essays, no restating code.
 
+## Scope and resources
+
+- Store durable project knowledge, not a task-specific map of entry points.
+
 ## Checklist
 
 - [ ] Nothing stored that was not confirmed in code or heard from the user.
@@ -104,7 +108,3 @@ No prose essays, no restating code.
 - [ ] Contradicted entries superseded, or deleted when never true.
 - [ ] No transient state or line-by-line code restatements stored.
 - [ ] No source edited, no build run.
-
-## Composition / References
-
-- Store durable project knowledge, not a task-specific map of entry points.

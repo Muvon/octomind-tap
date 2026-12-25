@@ -129,6 +129,10 @@ Good follow-up: "One addition since I wrote Monday: [new chart or data point]. I
 
 One block per target: contact, tactic, subject, body, follow-up date with its new value, and the source behind any benchmark quoted. Mark each block as a draft.
 
+## Scope and resources
+
+- Start from a qualified prospect list and draft only the pitch. For guest posts, check editorial fit, proposed anchor and link placement; flag paid links and link networks before drafting. Prospect discovery and auditing existing links are separate jobs.
+
 ## Checklist
 
 - [ ] Each target researched from the live site with one specific recent piece cited?
@@ -139,7 +143,3 @@ One block per target: contact, tactic, subject, body, follow-up date with its ne
 - [ ] Contact route is one the site published itself?
 - [ ] Every benchmark quoted carries its source and year?
 - [ ] Nothing sent, published or paid for without the user's yes?
-
-## Composition / References
-
-- Start from a qualified prospect list and draft only the pitch. For guest posts, check editorial fit, proposed anchor and link placement; flag paid links and link networks before drafting. Prospect discovery and auditing existing links are separate jobs.

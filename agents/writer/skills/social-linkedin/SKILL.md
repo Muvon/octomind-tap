@@ -91,6 +91,10 @@ Package: booking link in the root post; staffed replies about eligible repairs.
 Why it works: the launch shape makes availability useful without a fabricated lesson.
 The service boundary replaces generic excitement and avoids promising every repair immediately.
 
+## Scope and resources
+
+- For feed and composer checks use reference/mechanics.md; for partner, customer and follow-up copy use reference/launch.md.
+
 ## Checklist
 
 - [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
@@ -98,7 +102,3 @@ The service boundary replaces generic excitement and avoids promising every repa
 - [ ] Required disclosure, permissions and accessible alternatives travel with the post.
 - [ ] Account, destination, format and visible controls checked or marked unverified.
 - [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
-
-## Composition / References
-
-For feed and composer checks use reference/mechanics.md; for partner, customer and follow-up copy use reference/launch.md.

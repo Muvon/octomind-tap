@@ -51,7 +51,7 @@ People do step 3 first because it feels like undoing the mistake. It does not re
 
 - Search the provider audit log (CloudTrail on AWS, audit logs in GitHub and Google Cloud, equivalents elsewhere) for the key ID inside the exposure window. Look for first-seen source IPs, regions you never use, and calls that list or create resources, users, keys, or compute.
 - No log source or no retention for the window: say "unknown", not "no misuse". Treat the secret's full permission set as the worst case.
-- Anything created with the secret (extra keys, users, servers, forwarding rules) is part of the incident: list it, remove it, then rotate again if the secret could mint new credentials.
+- Anything created with the secret (extra keys, users, servers, forwarding rules) is part of the incident: list it, remove it, then rotate again if the secret could mint new credentials. AWS temporary credentials made with a leaked key stay valid until they expire (up to 36 hours) even after the key is deactivated: deny them with an IAM policy on the user or role.
 - Confirmed misuse, personal data reachable by the secret, or customer data: escalate as a security incident. Breach-notification clocks belong to the compliance owner.
 
 ### Step 5: git history
@@ -95,11 +95,12 @@ Good: "Deactivated the key at 14:05 UTC. New key deployed 14:12. Exposure window
 - [ ] Prevention added and tested with a dummy secret
 - [ ] Incident entry written; escalation made if misuse or personal data is involved
 
-## Composition / References
+## Live pages
+
+Open the page for the leaked provider before you give revoke or history-rewrite steps.
 
 - [AWS IAM: update access keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html) (read 2026-11-15)
 - [GitHub: removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
-- [GitHub: about push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection)
-- [GitHub: supported secret scanning patterns](https://docs.github.com/en/code-security/secret-scanning/introduction/supported-secret-scanning-patterns)
+- [GitHub: about push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)
+- [GitHub: supported secret scanning patterns](https://docs.github.com/en/code-security/reference/secret-security/supported-secret-scanning-patterns)
 - [git-filter-repo](https://github.com/newren/git-filter-repo)
-- [GitHub: removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)

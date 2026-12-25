@@ -100,6 +100,10 @@ Asset brief: use a consented job photo with no identifying details; caption spee
 Why it works: the CTA rule delivers a named resource before further qualification.
 The voice rule answers a buying concern without inventing a successful treatment.
 
+## Scope and resources
+
+- For Reel insights, labels and API handoff use reference/mechanics.md; for the launch, Story and requested-message package use reference/launch.md.
+
 ## Checklist
 
 - [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
@@ -107,7 +111,3 @@ The voice rule answers a buying concern without inventing a successful treatment
 - [ ] Required disclosure, permissions and accessible alternatives travel with the post.
 - [ ] Account, destination, format and visible controls checked or marked unverified.
 - [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
-
-## Composition / References
-
-For Reel insights, labels and API handoff use reference/mechanics.md; for the launch, Story and requested-message package use reference/launch.md.

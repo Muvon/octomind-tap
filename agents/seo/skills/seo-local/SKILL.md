@@ -40,10 +40,10 @@ Business Profile Help, Tips to improve your local ranking on Google (7091) names
 - A mobile locksmith hides its home address and serves customers on site: don't recommend showing the address to match a directory.
 - A receipt offers a discount for any review: flag the incentive even if it doesn't require five stars. A jump in reviews with no evidence of such an offer calls for verification, not an accusation.
 
+## Scope and resources
+
+- Sources are attached to the individual audit families above. Diagnose technical issues separately and verify dated spam-policy claims with the current first-party notices.
+
 ## Checklist
 
 House reporting gate: mark each applicable family Observed or Unverified, cite the exact profile field, page, customer invitation or capture and its date, name the applicable policy and section, and order fixes by policy risk and customer impact. Distinguish an owner-only fact from a public observation.
-
-## References
-
-Sources are attached to the individual audit families above. Diagnose technical issues separately and verify dated spam-policy claims with the current first-party notices.

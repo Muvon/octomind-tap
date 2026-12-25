@@ -207,7 +207,6 @@ Response:
 >
 > If both pass, I'll write the brief. If either fails, we change the tool — not skip the questions."
 
-## References
+## Scope and resources
 
-- Original article framework: [How to build free tools with Claude Code for backlinks](https://www.madebyagents.com/blog/how-to-build-free-tools-with-claude-code-for-backlinks)
 - Eugene Schwartz, Breakthrough Advertising — for awareness-stage matching when picking the tool's positioning

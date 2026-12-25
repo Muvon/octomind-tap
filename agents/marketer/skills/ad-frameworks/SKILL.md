@@ -216,12 +216,10 @@ Product: A teeth-whitening pen. Audience: cold, scrolling.
 - [ ] Product and proposition on screen in the first 3–5 s, shown more than once, with USPs or features supporting the main message.
 - [ ] Explicit single CTA; no claim without proof; every line through the 4Us.
 
-## References
+## Live pages
 
-- Eugene Schwartz, Breakthrough Advertising (1966) — the awareness-level model.
-- David Ogilvy, Ogilvy on Advertising — the canonical book on long-form direct-response.
+Open the ad libraries when you need current examples; open the TikTok page before you quote its advice.
+
 - [Meta Ads Library](https://www.facebook.com/ads/library/) — to study current top-spending ads.
-- [TikTok Top Ads](https://ads.tiktok.com/business/creativecenter/topads) — by vertical and region.
+- [TikTok Top Ads](https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en) — by vertical and region.
 - [TikTok creative best practices](https://ads.tiktok.com/help/article/creative-best-practices) — proposition in the first 3 s (official, 2025-06).
-- [Meta: Reels creative strategies](https://www.facebook.com/business/news/reels-creative-strategies) — Meta x Toluna analysis of 100 short-form video ads, correlational: CTA 1.9× (direct-response), brand plus message in first 5 s 1.7× (brand ads), product shown more than once 2.7× (direct-response, top 20% purchase intent), "Tell your story" (USPs or features supporting the main message) 5.3× (direct-response) (official, measured, 2025-12-02).
-- [ppc.land write-up of the Meta/Toluna study](https://ppc.land/meta-and-toluna-study-finds-emojis-lift-reels-purchase-intent-2-5x/) — secondary coverage (reported, 2026-05-18).

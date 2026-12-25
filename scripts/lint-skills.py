@@ -224,6 +224,30 @@ if hr_matches:
     print(f"BODY_HAS_HR: {len(hr_matches)} '---' horizontal-rule separator(s) in body — strip them (## headers already mark sections; HR is pure decoration)", file=sys.stderr)
     sys.exit(1)
 
+# No source lists: the whole body is sent to the model with every request, and the model
+# never opens the papers and guides a skill was written from
+source_list = re.search(r'^##\s+(?:Composition\s*/\s*)?(?:References?|Sources?|Bibliography|Further reading)\s*$', no_fences, re.MULTILINE | re.IGNORECASE)
+if source_list:
+    print(f"BODY_HAS_SOURCE_LIST: '{source_list[0].strip()}' — put sources in the commit message or pull request; keep only pages the agent opens during the task, under '## Live pages'", file=sys.stderr)
+    sys.exit(1)
+
+# Live pages must open with a sentence that says when to open them
+live_pages = re.search(r'^## Live pages[ \t]*\n(.*?)(?=^## |\Z)', no_fences, re.MULTILINE | re.DOTALL)
+if live_pages:
+    intro = re.split(r'^[ \t]*[-*|][ \t]', live_pages[1], maxsplit=1, flags=re.MULTILINE)[0]
+    if not re.search(r'\b(?:when|before|after|if)\b', intro, re.IGNORECASE):
+        print("LIVE_PAGES_NO_TRIGGER: start '## Live pages' with a sentence that says when to open the pages", file=sys.stderr)
+        sys.exit(1)
+    # Agencies publish yearly figures as news pages, so government sites are exempt
+    articles = [
+        url
+        for url in re.findall(r"https?://(?:(?:blog|newsroom)\.|[^\s)/]+\.blog/|[^\s)]+/(?:blog|news|newsroom|press)/)[^\s)]*", live_pages[1])
+        if not re.match(r"https?://[^/]*(?:\.gov|europa\.eu)/", url)
+    ]
+    if articles:
+        print(f"LIVE_PAGES_ARTICLE: {articles[0]} is a dated article or announcement; link the page that always shows the current state, or remove it", file=sys.stderr)
+        sys.exit(1)
+
 # No leading # H1 — frontmatter `title:` is the canonical title; H1 in body duplicates it
 body_stripped = body.lstrip()
 if body_stripped.startswith('# '):

@@ -143,12 +143,12 @@ Scale it to feed size (`ffmpeg -i thumb.jpg -vf scale=168:-2 thumb-168.png`, and
 - [ ] Nothing misleading, sexual, gory, or impersonating; sponsored images carry a visual disclosure.
 - [ ] Files saved under `./video-out/<slug>/thumbs/` (variants, previews, the chosen frame, the cut-out).
 
-## Composition / References
+## Live pages
+
+Open the matching page before you state a size limit, run a comparison or judge a risky image.
 
 - [YouTube: add video thumbnails](https://support.google.com/youtube/answer/72431)
 - [YouTube: Test & Compare](https://support.google.com/youtube/answer/13861714)
 - [YouTube: thumbnail best practices](https://support.google.com/youtube/answer/12340300)
 - [YouTube thumbnail policy](https://support.google.com/youtube/answer/9229980)
-- [YouTube Studio custom thumbnail updates, 2026-07-24](https://blog.youtube/news-and-events/youtube-studio-custom-thumbnail-updates/)
-- [vidIQ thumbnail study, 2026](https://vidiq.com/research/youtube-thumbnail-study/)
 - [rembg](https://github.com/danielgatis/rembg)

@@ -156,10 +156,12 @@ Cleanup: "Decimate the generated GLB and ship it" becomes check, clean, check, t
 - [ ] Four-view render opened and looked at.
 - [ ] Licence terms for the plan and region read, or marked unread.
 
-## References
+## Live pages
 
-- Meshy API: https://docs.meshy.ai/en/api/text-to-3d , https://docs.meshy.ai/en/api/pricing , https://docs.meshy.ai/en/api/v2/asset-retention
-- Meshy licence: https://help.meshy.ai/en/articles/9992001-can-i-use-my-generated-assets-for-commercial-projects
+Open the matching page before you quote credits, call the API or sell a generated model.
+
+- Meshy API: https://docs.meshy.ai/en/api/v2/text-to-3d , https://docs.meshy.ai/en/api/pricing , https://docs.meshy.ai/en/api/v2/asset-retention
+- Meshy licence: https://help.meshy.ai/en/articles/16102098-can-i-use-meshy-assets-commercially
 - Tripo API: https://developers.tripo3d.ai/en/docs/generation-text-to-model/standard
 - Hunyuan3D 2.1 licence: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1/blob/main/LICENSE
 - TRELLIS.2: https://github.com/microsoft/TRELLIS.2

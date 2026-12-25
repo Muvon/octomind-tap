@@ -71,9 +71,3 @@ Same candidate, Polish role: 1–2 page CV in the posting's language, the RODO c
 - [ ] Dates and spelling in the local convention, consistent throughout.
 - [ ] Work authorization stated where it is a likely knockout.
 - [ ] No personal data the market discourages or the candidate did not provide.
-
-## References
-
-- GDPR Art. 6(1)(b) (pre-contract processing); Germany: Allgemeines Gleichbehandlungsgesetz (AGG, 2006) and § 26 BDSG; CJEU, 30 March 2023, C-34/21 (Hauptpersonalrat der Lehrerinnen und Lehrer)
-- [Careers in Poland: the consent clause on a Polish CV](https://www.careersinpoland.com/article/work/the-one-thing-you-should-never-leave-off-your-polish-cv)
-- [Europass CV](https://europass.europa.eu/en/create-europass-cv)

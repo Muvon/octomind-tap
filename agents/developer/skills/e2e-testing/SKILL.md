@@ -16,7 +16,7 @@ rules:
 
 ## Overview
 
-Use this skill to write, repair or review tests that drive the real UI of a web or mobile app. The deliverable is a suite that fails when a user flow breaks, passes when it does not, and tells the next reader why it failed. Keep the project's framework (Playwright, Cypress, Maestro or other); the mechanics below are written for Playwright because its current documentation was checked, and the principles carry over. As of 2026-11, Playwright is at 1.65 and no longer supports Node.js 20; read the installed version and its release notes before using an API.
+Use this skill to write, repair or review tests that drive the real UI of a web or mobile app. The deliverable is a suite that fails when a user flow breaks, passes when it does not, and tells the next reader why it failed. Keep the project's framework (Playwright, Cypress, Maestro or other); the mechanics below are written for Playwright because its current documentation was checked, and the principles carry over. As of 2026-12, Playwright is at 1.66, and it is no longer tested on Node.js 20; read the installed version and its release notes before using an API.
 
 ## Mental model
 
@@ -112,10 +112,3 @@ test('checkout shows the order total', async ({ page, request }) => {
 - Traces are collected on first retry; every flaky test has an owner and a root cause, or is quarantined.
 - Visual baselines were generated in the CI environment and reviewed.
 - The suite was run (and sharded runs merged) or the report says it was not.
-
-## References
-
-- [Playwright best practices](https://playwright.dev/docs/best-practices), [locators](https://playwright.dev/docs/locators), [authentication](https://playwright.dev/docs/auth)
-- [Retries](https://playwright.dev/docs/test-retries), [visual comparisons](https://playwright.dev/docs/test-snapshots), [sharding](https://playwright.dev/docs/test-sharding)
-- [Playwright release notes](https://playwright.dev/docs/release-notes)
-- [Maestro](https://maestro.dev/)

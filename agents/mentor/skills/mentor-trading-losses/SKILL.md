@@ -34,6 +34,10 @@ Short-term trading by individuals is a field where the usual outcome is known an
 - "My account is down by more than half after a year of leveraged trading. What is wrong with my strategy?" Start from the statement and the comparison with an index fund. If no edge can be stated and tested, the finding is the activity, not the strategy.
 - "I was ahead, then gave everything back in the weeks after one bad trade." The record shows bets growing after a loss. Name the pattern and move to the stop decision before any talk of method.
 
+## Scope and resources
+
+- Continue with `mentor-money-foundation`; use `mentor-next-experiment` for a bounded test.
+
 ## Checklist
 
 - [ ] Statement obtained, result after fees stated?
@@ -42,16 +46,3 @@ Short-term trading by individuals is a field where the usual outcome is known an
 - [ ] Gambling-like signs checked, and help named where present?
 - [ ] Next step protects money and has a stop rule on loss and date?
 - [ ] No buy or sell call and no forecast given?
-
-## Composition / References
-
-- Continue with `mentor-money-foundation`; use `mentor-next-experiment` for a bounded test.
-- [Chague, De-Losso and Giovannetti: day trading for a living? (2020 version; data 2013 to 2015)](https://ideas.repec.org/p/fgv/eesptd/525.html)
-- [SEBI: profits and losses of individual traders in equity derivatives, FY25 to FY26 (2026)](https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf)
-- [ASIC: Report 828, risky business in contracts for difference, retail client losses in FY24 (2026)](https://download.asic.gov.au/media/tq0he35c/rep828-published-20-january-2026.pdf)
-- [SEBI: losses of individual traders in equity derivatives, FY22 to FY24 (2024)](https://www.sebi.gov.in/sebi_data/attachdocs/sep-2024/1727086965496.pdf)
-- [Barber, Lee, Liu and Odean: learning, fast or slow (2020)](https://econpapers.repec.org/RePEc:oup:rasset:v:10:y:2020:i:1:p:61-93.)
-- [Barber, Huang, Odean and Schwarz: attention-induced trading and returns (2022)](https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:6:p:3141-3190)
-- [Welch: the wisdom of the Robinhood crowd (2022)](https://ideas.repec.org/a/bla/jfinan/v77y2022i3p1489-1527.html)
-- [Roza et al.: problematic trading, gambling-like behaviour in day trading, editorial (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11815345/)
-- [Brief Biosocial Gambling Screen: the three questions](https://portal.ct.gov/-/media/dmhas/pgs/biosocialscreenpdf.pdf)

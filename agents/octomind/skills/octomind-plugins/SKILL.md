@@ -150,6 +150,8 @@ Bad: log with `print("ready")` and answer `tool.before` with `replace`. Good: lo
 - [ ] Declared `timeouts` cover the slow events?
 - [ ] Debug log checked for ignored effects, failures and stderr lines?
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/integration/05-plugins.md` (wire types, five-step tutorial in Python, security notes) and `doc/integration/04-tap-system.md`; the same pages are served at https://octomind.run/docs/.

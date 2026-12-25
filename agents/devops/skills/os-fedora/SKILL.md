@@ -12,7 +12,7 @@ rules:
 
 ## Overview
 
-Research baseline: 2026-11-15. Fedora Linux 45 was released on 2026-11-03 (Fedora Magazine announcement); Fedora 44 is the previous release. A release is supported until four weeks after the release of the version two newer (Fedora docs, release lifecycle), so Fedora 43 ends four weeks after Fedora 45's release. The Fedora 45 schedule (fedorapeople.org/groups/schedule/f-45/f-45-key-tasks.html, as of 2026-11) lists "Fedora Linux 43 EOL auto closure" on 2026-12-16, and the docs end-of-life page did not yet list Fedora 43; read the exact end-of-life date from the Fedora docs. Recheck release status before upgrades. Apply the [Linux baseline](../os-linux/SKILL.md) for shared host/container, systemd, and resource diagnostics.
+Research baseline: 2026-11-15. Fedora Linux 45 was released on 2026-11-03 (Fedora Magazine announcement); Fedora 44 is the previous release. A release is supported until four weeks after the release of the version two newer (Fedora docs, release lifecycle), and Fedora 43 reached end of life on 2026-12-02 (Fedora Release Engineering announcement): it gets no more updates, including security updates. Recheck release status before upgrades. Apply the [Linux baseline](../os-linux/SKILL.md) for shared host/container, systemd, and resource diagnostics.
 
 ## Mental model
 
@@ -68,13 +68,12 @@ An absent package is evidence, not an instruction to install it. Inspect deploym
 - Diagnose security, network, and rootless permissions without blanket bypasses.
 - State what was observed, what changed, and whether reboot, rollback, and application behavior were verified.
 
-## References
+## Live pages
 
-- [Fedora 44 release](https://fedoramagazine.org/announcing-fedora-linux-44/) and [release support duration](https://fedoraproject.org/workstation/)
-- [Fedora 45 release announcement](https://fedoramagazine.org/announcing-fedora-linux-45/), [Fedora 45 Beta announcement](https://discussion.fedoraproject.org/t/fedora-linux-45-beta-released/202136), and [signature enforcement change](https://fedoraproject.org/wiki/Changes/Enforcing_signature_checking_by_default)
+Open the matching page before you decide on a release or an upgrade.
+
+- [release support duration](https://fedoraproject.org/workstation/)
+- [signature enforcement change](https://fedoraproject.org/wiki/Changes/Enforcing_signature_checking_by_default)
 - [Fedora's DNF5 transition](https://fedoraproject.org/wiki/Changes/SwitchToDnf5)
 - [DNF5 reference](https://dnf5.readthedocs.io/en/latest/dnf5.8.html) and [check-upgrade exit status](https://dnf5.readthedocs.io/en/latest/commands/check-upgrade.8.html)
-- [Atomic Desktop 44 deployment status](https://fedoramagazine.org/whats-new-fedora-atomic-desktops-in-fedora-linux-44/)
-- [bootc deployment detection](https://bootc.dev/bootc/man/bootc-status.8.html) and [persistent filesystem semantics](https://bootc.dev/bootc/filesystem.html)
 - [NetworkManager](https://networkmanager.dev/docs/api/latest/nmcli.html) and [rootless Podman](https://docs.podman.io/en/latest/markdown/podman.1.html)
-- [Toolbx host integration](https://containertoolbx.org/)

@@ -234,6 +234,11 @@ SPEC STATUS: READY
 - FR and acceptance numbers, function names, paths other than spec.md, test commands and internal mechanics stay in the file.
 - The reconfirm line already asks the user; do not ask again.
 
+## Scope and resources
+
+- `reference/spec-template.md` — output skeleton, section rules by task type, folder layout when saved.
+- The closing status line is a machine-checked handoff sentinel; keep its spelling and position exact so a workflow step can check it.
+
 ## Checklist
 
 - [ ] One review sitting = one spec = one verified outcome? Split rules applied (Done commands, shippability, risk, tasks.md size) — or deliberately not, because the parts share one behavior and one test suite?
@@ -249,12 +254,3 @@ SPEC STATUS: READY
 - [ ] Interactive: ≤5 grounded, multiple-choice questions per round? When the user could not be asked: every default recorded, no silent assumption?
 - [ ] No `[NEEDS CLARIFICATION]` marker remains while the spec claims to be ready?
 - [ ] Does every line change what gets built or how it is verified? Delete the lines that change neither.
-
-## Composition / References
-
-- `reference/spec-template.md` — output skeleton, section rules by task type, folder layout when saved.
-- EARS — Alistair Mavin, Rolls-Royce (2009): https://alistairmavin.com/ears/
-- ClarifyGPT — ask only where plausible readings diverge: https://arxiv.org/abs/2310.10996
-- Ambig-SWE — agents miss underspecification unless they probe for it: https://arxiv.org/abs/2502.13069
-- nl2postcond — postconditions written from intent catch real bugs: https://arxiv.org/abs/2310.01831
-- The closing status line is a machine-checked handoff sentinel; keep its spelling and position exact so a workflow step can check it.

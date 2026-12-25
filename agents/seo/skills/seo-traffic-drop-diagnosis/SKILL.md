@@ -94,9 +94,11 @@ Compare the drop's start date with the actual rollout start and end timestamps i
 - [ ] One cause, evidence, owner and next action per segment.
 - [ ] No recovery timetable promised.
 
-## Composition / References
+## Live pages
+
+Open the status dashboard first in every diagnosis; open the others when the drop matches an update or a manual action.
 
 - [Google: debugging drops in Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)
 - [Google: Search Status Dashboard](https://status.search.google.com/)
-- [Google: core updates and your website](https://developers.google.com/search/docs/appearance/core-updates)
+- [Google: core updates and your website](https://developers.google.com/search/docs/ranking/core-updates)
 - [Google: Manual actions report](https://support.google.com/webmasters/answer/9044175)

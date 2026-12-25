@@ -48,10 +48,10 @@ House capture protocol: identify intended canonical URL, market, device and expe
 - Source HTML lacks the product price, but the indexed mobile render contains the correct price: don't diagnose a rendering block from source alone.
 - A moved product redirects directly to the equivalent product; a second redirects in a loop. Report the loop with each status and destination, not an arbitrary hop penalty.
 
+## Scope and resources
+
+- Treat a site move, a template-wide issue and an observed traffic loss as distinct scopes. Consult the named source for the feature or crawler being audited rather than generalizing Google behavior to all engines.
+
 ## Checklist
 
 House report gate: mark each applicable family verified or Unverified, identify the exact header, URL, rendered passage, report field or measured metric, the expected state, consequence and smallest fix. Reserve Critical for a demonstrated blocker or material harm to an intended experience, not every optional warning. Name the missing access or next test. Group findings by severity and list strengths, unverified checks and structural details separately; save as `seo-audit-[slug]-[YYYY-MM-DD].md`.
-
-## References
-
-Treat a site move, a template-wide issue and an observed traffic loss as distinct scopes. Consult the named source for the feature or crawler being audited rather than generalizing Google behavior to all engines.

@@ -155,6 +155,12 @@ The site is a `Developer Tools` SaaS but the directory only offers `Software / O
 
 Form filled cleanly, "Submit" button reveals an hCaptcha challenge. Stop. Screenshot. Log `skipped:captcha`. Do not refresh and retry; do not attempt an OCR/solver. Move to the next target.
 
+## Scope and resources
+
+- Selector resilience, uploads, and waiting follow the snapshot-and-ref discipline of the browser session.
+- Runs only after an upstream prospect-vetting step has produced a qualified list — this skill does not discover or qualify prospects.
+- Copy generation (descriptions) is an upstream concern — do not author copy inside this skill.
+
 ## Checklist
 
 - [ ] Site profile JSON validated — all required fields present, anchors[] has ≥ 3 entries, logo file exists if any target needs it
@@ -167,10 +173,9 @@ Form filled cleanly, "Submit" button reveals an hCaptcha challenge. Stop. Screen
 - [ ] No credentials persisted to disk after the run
 - [ ] Final report summarizes: total attempted, submitted, pending verification, skipped (by reason), failed (by reason)
 
-## Composition / References
+## Live pages
 
-- Selector resilience, uploads, and waiting follow the snapshot-and-ref discipline of the browser session.
-- Runs only after an upstream prospect-vetting step has produced a qualified list — this skill does not discover or qualify prospects.
-- Copy generation (descriptions) is an upstream concern — do not author copy inside this skill.
+Open the matching page before you submit when a link could count as spam.
+
 - [Google Search Essentials — Spam policies: link spam](https://developers.google.com/search/docs/essentials/spam-policies#link-spam)
 - [Google: Qualify outbound links (nofollow, ugc, sponsored)](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)

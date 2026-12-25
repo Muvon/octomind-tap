@@ -105,13 +105,10 @@ Candidate: "A company asked me to record an AI video interview."
 - [ ] The answer says "snapshot, confirm on the state or EU source" when no web check was done.
 - [ ] Legal disputes were sent to an employment lawyer.
 
-## References
+## Live pages
 
-- [Cooley: new state pay transparency laws, 2026-07-06](https://www.cooley.com/news/insight/2026/2026-07-06-show-me-the-money-or-the-wage-range-new-state-pay-transparency-laws)
-- [Jackson Lewis: midyear pay transparency update, 2026-07-15](https://www.jacksonlewis.com/insights/midyear-pay-transparency-update-job-postings-lead-employer-responsibilities)
-- [sixfifty: pay transparency laws by state](https://www.sixfifty.com/resource-library/pay-transparency-laws-by-state/)
+Open the matching page before you say what a hiring or pay-transparency law requires.
+
 - [Directive (EU) 2023/970 on EUR-Lex](https://eur-lex.europa.eu/eli/dir/2023/970/oj)
 - [NYC DCWP: automated employment decision tools](https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page)
 - [Illinois AI Video Interview Act, 820 ILCS 42](https://www.ilga.gov/legislation/ilcs/documents/082000420K5.htm)
-- [Davis Polk on the Colorado repeal and replacement (2026)](https://www.davispolk.com/insights/client-update/colorado-repeals-and-replaces-landmark-ai-act-publishes-draft-rules-public)
-- [Digital Omnibus on AI in force (Lewis Silkin, 2026-07-27)](https://www.lewissilkin.com/en/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo)

@@ -82,6 +82,10 @@ Sound: workshop recording and explanation. End after the inspection limitation; 
 
 Why it works: before/after footage is anchored to the same check; placeholders enforce provenance and the bounded result avoids a durability promise.
 
+## Scope and resources
+
+- Use reference/evidence.md for native versus API constraints and measurement; use reference/launch-detail.md for creator briefs and launch handoff.
+
 ## Checklist
 
 - [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
@@ -89,7 +93,3 @@ Why it works: before/after footage is anchored to the same check; placeholders e
 - [ ] Required disclosure, permissions and accessible alternatives travel with the post.
 - [ ] Account, destination, format and visible controls checked or marked unverified.
 - [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
-
-## Composition / References
-
-Use reference/evidence.md for native versus API constraints and measurement; use reference/launch-detail.md for creator briefs and launch handoff.

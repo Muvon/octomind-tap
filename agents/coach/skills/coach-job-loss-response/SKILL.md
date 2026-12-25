@@ -55,7 +55,7 @@ Negotiating is normal: more weeks, a longer health-cover period, and an extensio
 | Clock | Rule | Source |
 |---|---|---|
 | Release | 21 days (45 in a group layoff) to decide, 7 days to revoke, for age 40 and over | EEOC |
-| Layoff notice | The federal WARN Act requires employers with 100 or more employees to give 60 calendar days' written notice before a plant closing or a mass layoff of 50 or more at one site. Some states have their own laws | US Department of Labor |
+| Layoff notice | The federal WARN Act requires employers with 100 or more employees to give 60 calendar days' written notice before a plant closing that affects 50 or more at one site, or a mass layoff at one site of 500 or more, or of 50 to 499 who are at least 33% of the employees there. Some states have their own laws | US Department of Labor |
 | COBRA election | 60 days, starting when job-based coverage ends or when the election notice is received, whichever is later; coverage usually lasts up to 18 months; the person pays the full premium, up to 102% of the plan cost; applies to group plans of employers with 20 or more employees | US Department of Labor |
 | Marketplace coverage | 60 days after losing job-based coverage to enroll. Outside open enrollment, dropping COBRA voluntarily does not open a new window | HealthCare.gov |
 | Stock options | The plan sets the exercise window. Incentive stock options generally keep that tax treatment only if exercised within three months of leaving; later exercise turns them into non-qualified options. Confirm the plan's number in writing | Plan documents; tax advisor |
@@ -98,11 +98,12 @@ Good: "Don't sign today. You are 52, so the law gives you at least 21 days to de
 - [ ] Contract or discrimination questions were pointed to an employment lawyer in plain words.
 - [ ] The first 30 days have an order with dates, not a list of ideas.
 
-## References
+## Live pages
+
+Open the matching page before you state a deadline, a notice period or a coverage option.
 
 - [EEOC: waivers of discrimination claims in employee severance agreements](https://www.eeoc.gov/laws/guidance/qa-understanding-waivers-discrimination-claims-employee-severance-agreements)
 - [US Department of Labor: plant closings and layoffs (WARN)](https://www.dol.gov/general/topic/termination/plantclosings)
 - [US Department of Labor: COBRA](https://www.dol.gov/agencies/ebsa/laws-and-regulations/laws/cobra)
 - [HealthCare.gov: coverage options after losing a job](https://www.healthcare.gov/unemployed/coverage/)
 - [HealthCare.gov: switching from COBRA to the Marketplace](https://www.healthcare.gov/unemployed/cobra-coverage/)
-- [Antitrust analysis: FTC drops its non-compete rule appeals, 2025-09-05 (Weil)](https://antitrust.weil.com/client-alert-ftc-walks-away-from-rulemaking-but-not-the-fight-on-non-competes)

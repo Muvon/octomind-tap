@@ -55,9 +55,9 @@ Cour de cassation (judicial supreme court)
 Cours d'appel (Courts of Appeal — 36)
     ↑
 Tribunaux judiciaires (civil/criminal — 164)
-Tribunaux de commerce (commercial) — 12 renamed tribunaux des activités économiques (TAE) on trial 2025–2028, handling insolvency for all professionals
+Tribunaux de commerce (commercial) — 12 renamed tribunaux des activités économiques (TAE) on trial 2025–2028, handling insolvency for all professionals except the regulated legal professions
 Conseils de prud'hommes (employment)
-Tribunaux administratifs (administrative)
+Tribunaux administratifs (administrative; appeals go to the cours administratives d'appel, not the cours d'appel)
     ↑
 Tribunaux de proximité (chambres détachées) / Tribunaux correctionnels et de police (chambres du tribunal judiciaire)
 ```
@@ -75,7 +75,7 @@ Tribunaux de proximité (chambres détachées) / Tribunaux correctionnels et de 
 
 - CDI/CDD: contrat à durée indéterminée/déterminée.
 - Licenciement: cause réelle et sérieuse; procédure obligatoire; contest within 12 months of notification (Art. L1471-1); damages capped by the barème (Art. L1235-3) except for null dismissals.
-- SMIC: 2026: €12.02 brut/heure (décret n° 2025-1228); revalued at least every 1 January.
+- SMIC: €12.51 brut/heure since 1 Dec 2026 (décret n° 2026-1082); it was €12.31 from 1 June 2026 and €12.02 from 1 Jan 2026; revalued at least every 1 January.
 - Durée du travail: 35h/semaine; heures supplémentaires majorées.
 - Congés payés: 5 semaines minimum.
 - Prud'hommes: specialised court for employment disputes.
@@ -96,7 +96,7 @@ Tribunaux de proximité (chambres détachées) / Tribunaux correctionnels et de 
 ### Droit immobilier
 
 - Vente immobilière: compromis → acte authentique (notaire obligatoire).
-- Bail d'habitation: loi du 6 juillet 1989; strong tenant protections. Encadrement des loyers applies in Paris, Lyon, Lille and other designated cities; the experiment ends on 23 Nov 2026 unless Parliament extends it (the Senate adopted a two-year extension at first reading on 21 Oct 2026 and the bill awaits first reading in the Assemblée nationale, as of 2026-11-15). Check Légifrance for the outcome before stating whether caps apply.
+- Bail d'habitation: loi du 6 juillet 1989; strong tenant protections. Encadrement des loyers applies in Paris, Lyon, Lille and other designated cities; the law of 21 Nov 2026 extended the experiment by two years, to November 2028, for the same communes; a commune may ask to leave it earlier.
 - Bail commercial: statut des baux commerciaux; 3-6-9 lease.
 - Copropriété: loi du 10 juillet 1965; syndic, assemblée générale.
 - DPE (Diagnostic de performance énergétique): G-rated homes are non décents and cannot be newly let or renewed since 1 Jan 2025, F from 2028, E from 2034 (metropolitan France); rents of F/G homes are frozen.

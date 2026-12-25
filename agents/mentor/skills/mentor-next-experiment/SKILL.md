@@ -35,18 +35,13 @@ The next step is a test of the diagnosis, not a larger copy of the last attempt.
 - Diagnosis: the ad reaches the wrong audience. Experiment: the same ad and page shown to one narrower audience, with a fixed budget, for one week. Stop rule: under a set number of sign-ups by day seven ends paid ads for this product for now.
 - Diagnosis: requests to a colleague arrive with no deadline. Experiment: the next three requests each name a date and ask for a yes or no. Stop rule: if all three still stall after two weeks, the cause is elsewhere and the diagnosis is reopened.
 
+## Scope and resources
+
+- Takes its diagnosis from `mentor-cause-analysis`.
+
 ## Checklist
 
 - [ ] One change, aimed at the diagnosed constraint, not tried before?
 - [ ] Prediction and disproving result written before the start?
 - [ ] Cap, stop rule with state and date, and review date present?
 - [ ] Each outcome mapped to what happens next?
-
-## Composition / References
-
-- Takes its diagnosis from `mentor-cause-analysis`.
-- [Klein: performing a project premortem](https://comprobo24.github.io/assignments/performing_a_project_premortem.pdf)
-- [Annie Duke: kill criteria and scheduled goal reviews (Wharton Nano Tool, 2023)](https://executiveeducation.wharton.upenn.edu/wp-content/uploads/2023/05/NanoTool-2023-05.pdf)
-- [Roth et al.: meta-analysis of 98 effect sizes of the sunk-cost effect (2015)](https://link.springer.com/article/10.1007/s40685-014-0014-8)
-- [Beknazar-Yuzbashev et al.: pre-registered experiments on the sunk-cost effect (2025)](https://doi.org/10.1016/j.jebo.2025.107352)
-- [Bacci di Capaci and Sanderson: systematic review of debiasing strategies in occupational safety, including premortem analysis (2025)](https://doi.org/10.4236/ojsst.2025.153013)

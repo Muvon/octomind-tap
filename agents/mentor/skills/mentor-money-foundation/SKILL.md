@@ -33,6 +33,10 @@ For most people wealth comes from the gap between income and spending, kept for 
 - "I am starting late: my savings cover two months of spending and my side projects earn little." Numbers first. If runway is under three months, the next step is income, not another launch: a contract that covers spending and funds the buffer, with projects moved to fixed weekly hours.
 - "How much can I put into my startup or into trading?" Only what remains after the buffer and the monthly long-term saving, as a fixed share written down in advance.
 
+## Scope and resources
+
+- Use with `mentor-trading-losses` when speculation is the leak and `mentor-life-direction` for what the money is for.
+
 ## Checklist
 
 - [ ] Income, spending, debts, savings and runway collected?
@@ -40,9 +44,3 @@ For most people wealth comes from the gap between income and spending, kept for 
 - [ ] Income options compared with the likely result of current projects?
 - [ ] Arithmetic shown with assumptions, no promise made?
 - [ ] No single security, leverage or catch-up bet recommended; adviser named for local rules?
-
-## Composition / References
-
-- Use with `mentor-trading-losses` when speculation is the leak and `mentor-life-direction` for what the money is for.
-- [Federal Reserve: economic well-being of US households in 2025, savings (2026)](https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm)
-- [S&P SPIVA US scorecard, mid-year 2026](https://www.spglobal.com/spdji/en/documents/spiva/spiva-us-mid-year-2026.pdf)

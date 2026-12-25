@@ -145,9 +145,8 @@ For standalone text-only scripts, deliver the complete script even if the hook i
 - [ ] Claims, reuse permissions, disclosures and any optional next step are verified or flagged.
 - [ ] Script saved at the agreed output path; if the standalone hook is provisional, the runner-up is noted and no approval is implied.
 
-## References
+## Live pages
 
-- [Voices: Words-to-Time Conversion](https://www.voices.com/tools/words_to_time_conversion) — estimate from the speaker's measured reading speed; time the intended read rather than treating the house rates as standards.
-- [W3C WAI: Audio Content and Video Content](https://www.w3.org/WAI/media/av/av-content/) — plan integrated visual description and time to process at scripting and recording.
-- [YouTube: Five tips to master Shorts](https://blog.youtube/creator-and-artist-stories/five-tips-to-master-shorts/) — creator advice on drawing on your own story and experience, not platform policy or a performance guarantee.
-- US FTC: [16 CFR § 255.0(f): clear and conspicuous disclosures](https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/xhtml/CFR-2026-title16-vol1-sec255-0.html) and [fake reviews and testimonials rule](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials); [YouTube's GenAI disclosure examples](https://support.google.com/youtube/answer/14328491?hl=en) apply to YouTube.
+Open the matching page before you decide on a disclosure for a paid, reviewed or AI-generated video.
+
+- US FTC: [16 CFR § 255.0(f): clear and conspicuous disclosures](https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/xhtml/CFR-2026-title16-vol1-sec255-0.html); [YouTube's GenAI disclosure examples](https://support.google.com/youtube/answer/14328491?hl=en) apply to YouTube.

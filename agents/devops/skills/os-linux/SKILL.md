@@ -78,16 +78,13 @@ cat /proc/self/cgroup
 
 This identifies context; it does not prove the target is the host or a service is healthy. Missing tools, denied access, and absent procfs data remain explicit evidence gaps.
 
+## Scope and resources
+
+- Distribution-specific operations: [Alpine](../os-alpine/SKILL.md), [RHEL](../os-rhel/SKILL.md), [Fedora](../os-fedora/SKILL.md), [Debian](../os-debian/SKILL.md), [Ubuntu](../os-ubuntu/SKILL.md).
+
 ## Checklist
 
 - [ ] Target, userspace, ABI, manager, and host/container boundary are established.
 - [ ] Diagnosis cites actual evidence and distinguishes uncertainty from absence.
 - [ ] Proposed changes preserve package trust, security controls, data, and remote access.
 - [ ] Verification checks the original behavior; unexecuted checks are stated.
-
-## References
-
-- [OS identity format](https://manpages.debian.org/trixie/systemd/os-release.5.en.html), [systemctl semantics](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html).
-- [Kernel cgroup v2](https://docs.kernel.org/admin-guide/cgroup-v2.html), [systemd delegation](https://systemd.io/CGROUP_DELEGATION/), [pressure-stall information](https://docs.kernel.org/accounting/psi.html).
-- [Container resource limits](https://docs.docker.com/engine/containers/resource_constraints/).
-- Distribution-specific operations: [Alpine](../os-alpine/SKILL.md), [RHEL](../os-rhel/SKILL.md), [Fedora](../os-fedora/SKILL.md), [Debian](../os-debian/SKILL.md), [Ubuntu](../os-ubuntu/SKILL.md).

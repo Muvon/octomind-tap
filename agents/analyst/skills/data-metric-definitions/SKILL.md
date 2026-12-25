@@ -112,6 +112,10 @@ Average of ratios to ratio of sums. Bad: the dashboard averages each store's ref
 
 Lone target to guarded target. Bad: "Reduce average handle time." Good: reduce average handle time, with first-contact resolution held at or above its current level and a satisfaction score that must not fall by more than the agreed margin.
 
+## Scope and resources
+
+- Scope limits: the statistics of an experiment, the layout of a dashboard, the warehouse model behind the metric and the review pack that reports it are separate jobs.
+
 ## Checklist
 
 - [ ] Every field of the specification is filled for each metric, including owner and refresh.
@@ -121,12 +125,3 @@ Lone target to guarded target. Bad: "Reduce average handle time." Good: reduce a
 - [ ] Each goal metric has a guardrail with a threshold and an action.
 - [ ] The version, the date, the reason and the treatment of history are recorded.
 - [ ] A dbt metric file, when one was written, was validated with the project's own tooling; otherwise say it was not run.
-
-## Composition / References
-
-Scope limits: the statistics of an experiment, the layout of a dashboard, the warehouse model behind the metric and the review pack that reports it are separate jobs.
-
-- dbt, "Metrics": https://docs.getdbt.com/docs/build/metrics-overview , "Ratio metrics": https://docs.getdbt.com/docs/build/ratio , "Semantic models": https://docs.getdbt.com/docs/build/semantic-models
-- Kohavi, Tang and Xu, "Trustworthy Online Controlled Experiments", Cambridge University Press, 2020 (chapters 7 and 21; summary at https://www.cambridge.org/core/books/trustworthy-online-controlled-experiments/D97B26382EB0EB2DC2019A7A7B518F59/listing )
-- Cedric Chin, "The Amazon Weekly Business Review": https://commoncog.com/the-amazon-weekly-business-review/
-- Amplitude, "The North Star Playbook": https://amplitude.com/books/north-star

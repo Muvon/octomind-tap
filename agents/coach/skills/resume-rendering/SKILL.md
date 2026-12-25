@@ -132,7 +132,3 @@ Read the text output: name and contact first, then sections in order, each job's
 - [ ] `doc-export check` clean: within the page count, no private-use glyphs, text in reading order.
 - [ ] DOCX twin when a portal or recruiter wants Word; cover letter PDF in the same style.
 - [ ] Files named `<First>_<Last>_Resume.pdf` / `.docx` / `_Cover_Letter.pdf` and saved next to the YAML source.
-
-## Composition / References
-
-- [RenderCV documentation](https://docs.rendercv.com)

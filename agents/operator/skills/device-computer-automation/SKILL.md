@@ -154,7 +154,3 @@ Refuse and route when:
 - [ ] Soft-stop actions had explicit user confirmation this turn
 - [ ] Credentials redacted in `run.json`
 - [ ] Run directory path echoed in the final response
-
-## References
-
-- [RobotJS](https://github.com/octalmage/robotjs)

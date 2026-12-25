@@ -27,7 +27,7 @@ Use an API only at or above the listed version.
 - 19.0 (2024-12-05): `ref` as a prop of function components (`forwardRef` still works); `<Context value>` as provider; cleanup functions returned from ref callbacks; `use`; `useActionState` (was `useFormState`), `useOptimistic`, `useFormStatus`, a function as `<form action>`. Removed: `propTypes` and `defaultProps` on function components, string refs, legacy context, `ReactDOM.render`, `ReactDOM.hydrate`, `findDOMNode`, `react-test-renderer/shallow`. `act` comes from `react`.
 - 19.2 (2025-10-01): `<Activity>`, `useEffectEvent`, `cacheSignal` (Server Components only); `useId` values start with `_r_`.
 - 19.3 (2026-09-09): `<ViewTransition>`, `addTransitionType`; `ref` on `<Fragment>`; `browser()` from `react-dom`; Server Components render a `<Context>` imported from a `'use client'` module; Strict Mode double-invokes effects during hydration.
-- Security: the `react-server-dom-*` packages below 19.0.4, 19.1.5 or 19.2.4 allow remote code execution or denial of service. Report such a lockfile entry; the fix is a same-minor patch.
+- Security: the `react-server-dom-*` packages below 19.0.9, 19.1.10, 19.2.9 or 19.3.1 allow remote code execution or denial of service. Report such a lockfile entry; the fix is a same-minor patch.
 - Tooling: React Compiler 1.0 shipped 2025-10-07. `eslint-plugin-react-hooks` 6 made flat config the `recommended` preset; 7 adds the compiler-based rules to it (`set-state-in-effect`, `refs`, `purity`, `static-components` and others). They run without the compiler and replace `eslint-plugin-react-compiler`. Create React App is deprecated (2025-02-14).
 
 ## State and component boundaries
@@ -133,18 +133,3 @@ function RenameForm() {
 - Pending, failure and empty states are visible; stale responses are ignored; labels and keyboard interaction work.
 - Server Functions validate arguments and authorize the user.
 - Run the project's lint, type-check and tests when authorized; report what was run and what was only read.
-
-## References
-
-- [Versions](https://react.dev/versions), [changelog](https://github.com/facebook/react/blob/main/CHANGELOG.md), [releases](https://github.com/facebook/react/releases)
-- Release posts: [19.3](https://react.dev/blog/2026/09/09/react-19-3), [19.2](https://react.dev/blog/2025/10/01/react-19-2), [19](https://react.dev/blog/2024/12/05/react-19), [19 upgrade guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide), [Compiler 1.0](https://react.dev/blog/2025/10/07/react-compiler-1)
-- [Lint rules](https://react.dev/reference/eslint-plugin-react-hooks), [lint changelog](https://github.com/facebook/react/blob/main/packages/eslint-plugin-react-hooks/CHANGELOG.md)
-- [Server Components advisories](https://react.dev/blog/2025/12/11/denial-of-service-and-source-code-exposure-in-react-server-components), [`'use server'`](https://react.dev/reference/rsc/use-server), [`'use client'`](https://react.dev/reference/rsc/use-client)
-- [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect), [Synchronizing with Effects](https://react.dev/learn/synchronizing-with-effects)
-- API pages: [`use`](https://react.dev/reference/react/use), [`useEffectEvent`](https://react.dev/reference/react/useEffectEvent), [`useActionState`](https://react.dev/reference/react/useActionState), [`useOptimistic`](https://react.dev/reference/react/useOptimistic), [`useTransition`](https://react.dev/reference/react/useTransition), [`Activity`](https://react.dev/reference/react/Activity), [`ViewTransition`](https://react.dev/reference/react/ViewTransition), [`browser`](https://react.dev/reference/react-dom/browser)
-- [The Useless useCallback](https://tkdodo.eu/blog/the-useless-use-callback), [Why You Want React Query](https://tkdodo.eu/blog/why-you-want-react-query)
-- [Before You memo()](https://overreacted.io/before-you-memo/)
-- [Application State Management with React](https://kentcdodds.com/blog/application-state-management-with-react)
-- [React rendering behavior](https://blog.isquaredsoftware.com/2020/05/blogged-answers-a-mostly-complete-guide-to-react-rendering-behavior/)
-- [Cloudflare outage, 2025-09-12](https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/)
-- Generated code: [pavi2410](https://pavi2410.com/blog/post-react-compiler-coding-guide), [The New Stack](https://thenewstack.io/why-ai-is-generating-lowest-common-denominator-react-code/), [DEV](https://dev.to/avery_code/github-copilot-stores-derived-state-in-useeffect-this-is-why-that-breaks-your-app-4agd)

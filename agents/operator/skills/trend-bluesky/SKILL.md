@@ -179,18 +179,10 @@ Why it works: a booking link isn't necessarily an answer, and an inaccessible su
 - [ ] Any recommended angle is tied to observed evidence, without copied post text presented as original writing.
 - [ ] Only tabs opened for this task are closed; no account interactions or messages were sent.
 
-## References
+## Live pages
 
-- [Visibility declaration](https://bsky.network/blog/content-visibility-declaration/), 2026-09-01.
-- [Repost controls](https://bsky.app/profile/bsky.app/post/3msqpuobiwk2t), 2026-08-10.
-- [Search rollout](https://bsky.app/profile/bsky.app/post/3mqafridzgk2e), 2026-07-09; [Search migration](https://github.com/bluesky-social/social-app/releases/tag/1.128.0), 2026-07-16.
-- [Thread numbering](https://bsky.app/profile/bsky.app/post/3msqpusnigc2t), 2026-08-10; [App releases](https://github.com/bluesky-social/social-app/releases), 2026-09-03.
-- [Post lexicon](https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/feed/post.json), undated; reviewed 2026-09.
-- [Photos release](https://bsky.app/profile/bsky.app/post/3mnslrkd6ok2g), 2026-06-08; [Video release](https://bsky.app/profile/bsky.app/post/3mtwf7gxkwc2r), 2026-08-25.
-- [Bluesky outlook](https://bsky.social/about/blog/01-28-2026-bluesky-2026-predictions), 2026-01-28; [Community Guidelines](https://bsky.social/about/support/community-guidelines), 2025-09-19.
-- [Buffer engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/), 2026-03-05; [Buffer timing](https://buffer.com/resources/best-time-to-post-on-bluesky/), 2026-08-05.
-- [Starter-pack study abstract](https://arxiv.org/abs/2608.17489), 2026-08-18; [Custom-feed study abstract](https://arxiv.org/abs/2608.13874), 2026-08-14.
+Open the matching page before you rely on a post format or a community rule. Facts here were last checked in 2026-09.
 
-Re-validate when: navigation or feed names change; ranking code changes; search migrations occur; policy updates or new vendor reports appear.
-
-Validated: 2026-09
+- [App releases](https://github.com/bluesky-social/social-app/releases).
+- [Post lexicon](https://raw.githubusercontent.com/bluesky-social/atproto/main/packages/api/lexicons/app/bsky/feed/post.json).
+- [Community Guidelines](https://bsky.social/about/support/community-guidelines).

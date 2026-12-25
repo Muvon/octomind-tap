@@ -11,7 +11,7 @@ rules:
 
 ## Overview
 
-Write Go a reviewer can verify by reading: small packages, concrete types, inspectable errors, goroutines with an owner. As of 2026-12: Go 1.27 is the current stable release (1.27.4, released 2026-11-10) and 1.26 is the other supported line (1.26.11). Go 1.28 is a draft expected in February 2027; do not write for it.
+Write Go a reviewer can verify by reading: small packages, concrete types, inspectable errors, goroutines with an owner. As of 2026-12: Go 1.27 is the current stable release and 1.26 is the other supported line. Go 1.28 is a draft expected in February 2027; do not write for it.
 
 The `go` line in `go.mod` or `go.work` is the contract: it is the module's minimum Go version, the compiler rejects language features newer than it, and it selects runtime defaults. A newer installed toolchain does not authorize raising it, adding a `toolchain` line, or changing build tags, `GODEBUG` settings or CI. Change those only when the task asks for an upgrade; read them before using the version table.
 
@@ -137,12 +137,3 @@ func fetchAll(ctx context.Context, urls []string, limit int,
 - [ ] Each `%w` exposes its cause on purpose; each error is handled once; success returns a literal `nil`.
 - [ ] Every goroutine has a waiter, a stop signal and a bound. Servers and clients have timeouts.
 - [ ] When allowed to run commands: `gofmt`, `go vet ./...`, focused tests, `go test -race`. Report skips.
-
-## References
-
-- Versions: [releases](https://go.dev/doc/devel/release), [1.27](https://go.dev/doc/go1.27), [1.26](https://go.dev/doc/go1.26), [1.25](https://go.dev/doc/go1.25), [1.24](https://go.dev/doc/go1.24), [1.23](https://go.dev/doc/go1.23), [1.22](https://go.dev/doc/go1.22), [1.21](https://go.dev/doc/go1.21), [1.20](https://go.dev/doc/go1.20), [1.28 draft](https://go.dev/doc/go1.28), [go.mod](https://go.dev/doc/modules/gomod-ref).
-- Tooling: [go fix](https://go.dev/blog/gofix), [its analyzers](https://pkg.go.dev/golang.org/x/tools/go/analysis/passes/modernize), [staticcheck](https://staticcheck.dev/docs/checks/), [race detector](https://go.dev/doc/articles/race_detector).
-- Style: [Code Review Comments](https://go.dev/wiki/CodeReviewComments), Google [guide](https://google.github.io/styleguide/go/guide), [decisions](https://google.github.io/styleguide/go/decisions), [best practices](https://google.github.io/styleguide/go/best-practices), [Uber guide](https://github.com/uber-go/guide/blob/master/style.md), [Practical Go](https://dave.cheney.net/practical-go/presentations/qcon-china.html), [FAQ](https://go.dev/doc/faq).
-- Errors, types, context: [Errors in Go 1.13](https://go.dev/blog/go1.13-errors), [errors](https://pkg.go.dev/errors), [When To Use Generics](https://go.dev/blog/when-generics), [Contexts and structs](https://go.dev/blog/context-and-structs), [context](https://pkg.go.dev/context).
-- Concurrency, tests: [Rethinking Classical Concurrency Patterns](https://drive.google.com/file/d/1nPdvhB0PutEJzdCq5ms6UI58dp50fcAN/view), [errgroup](https://pkg.go.dev/golang.org/x/sync/errgroup), [sync](https://pkg.go.dev/sync), [time](https://pkg.go.dev/time), [synctest](https://pkg.go.dev/testing/synctest), [Go Testing By Example](https://research.swtch.com/testing).
-- HTTP, files, data: [Exposing Go on the Internet](https://blog.cloudflare.com/exposing-go-on-the-internet/), [net/http timeouts](https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/), [net/http](https://pkg.go.dev/net/http), [os.Root](https://go.dev/blog/osroot), [netip](https://pkg.go.dev/net/netip), [netaddr](https://tailscale.com/blog/netaddr-new-ip-type-for-go), [slog](https://pkg.go.dev/log/slog), [JSON v2](https://pkg.go.dev/encoding/json/v2).

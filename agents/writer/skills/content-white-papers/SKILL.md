@@ -157,6 +157,10 @@ Unanchored result. Bad: "Acme saved 40% on costs." Good: "Acme's errors fell fro
 
 Deliver the Markdown source, the template, the PDF, and release notes: page count, fonts embedded, approval on file or not needed.
 
+## Scope and resources
+
+- Blog-format case studies, plain Markdown to PDF or DOCX for submission rules, slide decks, chart design and SEO are separate jobs.
+
 ## Checklist
 
 - [ ] Type chosen; white paper at 12 pages or fewer, or split.
@@ -167,19 +171,3 @@ Deliver the Markdown source, the template, the PDF, and release notes: page coun
 - [ ] Line length 45 to 90 characters, line spacing 120% to 145%, margins per the table.
 - [ ] Cover, running head and page numbers as specified; every figure has a caption and alternative text.
 - [ ] pdfinfo shows title, author, Tagged yes; pdffonts shows all fonts embedded; bookmarks present.
-
-## Composition / References
-
-Blog-format case studies, plain Markdown to PDF or DOCX for submission rules, slide decks, chart design and SEO are separate jobs.
-
-- Purdue OWL, "White Papers".
-- Michael Stelzner, "A White Paper on White Papers".
-- Gordon Graham's three white paper types, as summarised in Copy Engineer's "Hybrid White Paper Dos and Don'ts for Mixing the Three Archetypes".
-- Nielsen Norman Group, "How Users Read on the Web".
-- FTC Endorsement Guides, 16 CFR §§ 255.1, 255.2 and 255.5.
-- Butterick's Practical Typography, "Line Length", "Point Size", "Line Spacing" and "Page Margins".
-- Media Shower, "Best Practices for B2B Case Studies".
-- GitLab handbook, Customer Advocacy, customer references.
-- Typst reference, "Document", "PDF" and "Page".
-- Pandoc User's Guide.
-- W3C WCAG techniques PDF1 and PDF18.

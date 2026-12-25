@@ -72,6 +72,10 @@ Return, in this order:
 4. A checkbox walk-through ordered by visit stage. Each check names the action, the evidence to record, the red flag and the next decision.
 5. The professional inspection brief, the unresolved risks, and the reasoning for proceed to inspection, pause or walk away. It is not a purchase or roadworthiness guarantee.
 
+## Scope and resources
+
+- Compare seller records with the manufacturer’s service schedule; flag missing records for the independent inspection.
+
 ## Checklist
 
 - [ ] The checklist is tailored to this listing and country, not generic.
@@ -80,7 +84,3 @@ Return, in this order:
 - [ ] Every cited standard carries its source and date.
 - [ ] No physical check requires work under a jacked car or near high-voltage parts.
 - [ ] The report states observation limits and leaves legal, title, insurance and roadworthiness to qualified local professionals.
-
-## Composition / References
-
-- Compare seller records with the manufacturer’s service schedule; flag missing records for the independent inspection.

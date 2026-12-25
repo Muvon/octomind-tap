@@ -99,8 +99,3 @@ Save to `talk-[topic-slug].md` in the working directory only if asked.
 - [ ] Rehearsal is out loud, timed and recorded.
 - [ ] No power-posing or "just relax" advice.
 - [ ] Clinical-level fear is referred out.
-
-## Composition / References
-
-- Minto, The Pyramid Principle; Duarte, Resonate; Reynolds, Presentation Zen; Anderson, TED Talks.
-- Brooks (2014), Get Excited: Reappraising Pre-Performance Anxiety as Excitement.

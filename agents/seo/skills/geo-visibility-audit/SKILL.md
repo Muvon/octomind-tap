@@ -89,10 +89,10 @@ If the decision is whether a rollout increased referrals, use first-party engine
 - Three captured answers omit the product. The existing page documents the buyer's constraint correctly. Record the omission and unknown cause; don't prescribe another article.
 - The brand is cited but the linked page describes a discontinued plan. Record the citation and the outdated claim separately rather than counting this as a successful recommendation.
 
+## Scope and resources
+
+- Use `reference/audit-contract.md` for discovery, audit, planning, monitoring and retest records. For a follow-up plan, tie each proposed action to a finding, a responsible owner and a success check. Broaden into a content or technical audit only for a substantiated issue. The named sources in each family supply its factual basis; sampling, priorities, taxonomy and report fields are house procedure.
+
 ## Checklist
 
 House reporting gate: select the requested mode; link findings to dated captures, inspected passages and their coverage. Mark missing or unscorable evidence; separate measured conditions, hypotheses and authorized next actions. Report comparable cohorts and raw counts, including missing trials; never promise visibility or acquisition uplift.
-
-## Composition / References
-
-Use `reference/audit-contract.md` for discovery, audit, planning, monitoring and retest records. For a follow-up plan, tie each proposed action to a finding, a responsible owner and a success check. Broaden into a content or technical audit only for a substantiated issue. The named sources in each family supply its factual basis; sampling, priorities, taxonomy and report fields are house procedure.

@@ -230,6 +230,13 @@ server_refs = ["octofs"]
 
 The system prompt is cacheable again and lint passes.
 
+## Scope and resources
+
+- `templates/agent.toml` — canonical agent template
+- `agents/developer/default.toml` — execution-protocol reference
+- `bin/load <name>` — print the merged manifest
+- `agents/assistant/skills/prompt-engineering/SKILL.md` — prompt theory across agents and skills
+
 ## Checklist
 
 - [ ] Header comments present with valid lengths; path matches the `# Agent:` name?
@@ -243,10 +250,3 @@ The system prompt is cacheable again and lint passes.
 - [ ] Reference material moved to skills; every named skill exists?
 - [ ] Deprecated sampling fields absent?
 - [ ] `bash scripts/lint-manifests.sh agents/<name>/default.toml` passes and `bin/load <name>` resolves?
-
-## References
-
-- `templates/agent.toml` — canonical agent template
-- `agents/developer/default.toml` — execution-protocol reference
-- `bin/load <name>` — print the merged manifest
-- `agents/assistant/skills/prompt-engineering/SKILL.md` — prompt theory across agents and skills

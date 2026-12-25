@@ -141,6 +141,10 @@ Keep generation loss low: intermediates at `-crf 16 -preset veryfast`, one final
 
 `./video-out/<slug>/`: `edit.md`, `raw/`, `work/` (intermediates), `broll/`, `sfx/`, `music/`, `captions/` (`vo.json`, `captions.ass`, `captions.srt`), `cuts/` (`master-9x16.mp4`, `feed-4x5.mp4`, `feed-1x1.mp4`, variants), `thumbs/` (`cover-reels.jpg`, previews), `meta/` (`variants.md`, `publish-checklist.md` with music source and any disclosure).
 
+## Scope and resources
+
+- `references/ffmpeg-recipes.md` — tested commands for every step above.
+
 ## Checklist
 
 - [ ] `edit.md` written before cutting: hook, payoff, keep ranges, cuts with reasons.
@@ -154,15 +158,3 @@ Keep generation loss low: intermediates at `-crf 16 -preset veryfast`, one final
 - [ ] Length chosen for the platform and goal; organic delivers the payoff without padding and can loop where it suits the ending.
 - [ ] Variants include distinct concepts, not only hook swaps.
 - [ ] After posting: retention drop-off second found and re-cut or re-hook done.
-
-## Composition / References
-
-- `references/ffmpeg-recipes.md` — tested commands for every step above.
-- [auto-editor options](https://auto-editor.com/ref/options)
-- [TikTok creative best practices](https://ads.tiktok.com/help/article/creative-best-practices)
-- [ffmpeg filters](https://ffmpeg.org/ffmpeg-filters.html)
-- [Buffer: longer TikToks get more views](https://buffer.com/resources/longer-tiktoks-get-more-views-data) — 1.1M videos, over 60 s +43.2% reach (measured, 2025-03).
-- [quso.ai video retention benchmarks](https://quso.ai/research/video-retention-benchmarks) — 508k posts in the full dataset (Shorts subset size unstated), Shorts 11–20 s highest median views (measured, 2026-06).
-- [TikTok Creator Rewards program terms (US)](https://www.tiktok.com/legal/page/global/creator-rewards-program-us/en) — US eligibility needs videos of at least 1 min (official, 2026-07-20).
-- [Instagram Reels length (Instagram Help via Socialinsider)](https://www.socialinsider.io/blog/instagram-reels-length/) — non-follower reach for videos up to 3 min (reported, 2026-07).
-- [Jon Loomer: Meta Andromeda creative diversification](https://www.jonloomer.com/meta-andromeda-creative-diversification/) — variations should differ significantly, not subtly (directional, 2025-10-20).

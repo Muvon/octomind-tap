@@ -309,6 +309,14 @@ source "$DEPS_LIB/platform.sh"
 brew_install something
 ```
 
+## Scope and resources
+
+- `templates/dep.sh` — canonical dep script template (copy to start)
+- `templates/dep-mcp.md` — companion doc template for MCP servers
+- `templates/dep-tool.md` — companion doc template for plain deps
+- `deps/lib/platform.sh` — platform detection library (source in all dep scripts)
+- `bash scripts/lint-deps.sh` — validates dep scripts
+
 ## Checklist
 
 - [ ] No sudo and no password prompt: system packages only behind `is_root`, a per-user install for every other user?
@@ -320,11 +328,3 @@ brew_install something
 - [ ] Post-install `pkg_check` verify with `die` on failure
 - [ ] Companion `deps/<org>/<tool>.md` exists, its H1 is `<org>/<tool>`, and it has the sections for its type
 - [ ] `bash scripts/lint-deps.sh deps/<org>/<tool>.sh` passes clean
-
-## References
-
-- `templates/dep.sh` — canonical dep script template (copy to start)
-- `templates/dep-mcp.md` — companion doc template for MCP servers
-- `templates/dep-tool.md` — companion doc template for plain deps
-- `deps/lib/platform.sh` — platform detection library (source in all dep scripts)
-- `bash scripts/lint-deps.sh` — validates dep scripts

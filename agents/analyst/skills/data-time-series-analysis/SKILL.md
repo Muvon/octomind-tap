@@ -121,6 +121,10 @@ Many flags. Bad: "Dozens of anomalies found." Good: "Dozens of points exceed the
 
 Intervention. Bad: "Signups rose 15% after launch, so the launch worked." Good: "The level rose by about 15 signups a week on the adjusted series from week 33; the comparison market did not move; it coincided with the launch."
 
+## Scope and resources
+
+- Scope limits: training and backtesting forecast models, charts of the series and warehouse pipelines are separate jobs.
+
 ## Checklist
 
 - [ ] Gaps listed; fill rule and limit stated; the partial last period removed.
@@ -132,13 +136,3 @@ Intervention. Bad: "Signups rose 15% after launch, so the launch worked." Good: 
 - [ ] Before-and-after claim worded as association unless a comparison series supports more.
 
 When the user cannot be asked, state the period and the fill rule you assumed.
-
-## Composition / References
-
-Scope limits: training and backtesting forecast models, charts of the series and warehouse pipelines are separate jobs.
-
-- Hyndman and Athanasopoulos, "Forecasting: Principles and Practice", 3rd ed., 2021: https://otexts.com/fpp3/ (chapters: time series patterns, transformations, STL decomposition, autocorrelation, missing values and outliers, regression)
-- statsmodels STL: https://www.statsmodels.org/stable/generated/statsmodels.tsa.seasonal.STL.html
-- statsmodels Ljung-Box: https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html
-- SciPy median_abs_deviation: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html
-- ruptures, Pelt: https://centre-borelli.github.io/ruptures-docs/user-guide/detection/pelt/ ; penalty example: https://centre-borelli.github.io/ruptures-docs/user-guide/detection/binseg/ ; l2 cost: https://centre-borelli.github.io/ruptures-docs/user-guide/costs/costl2/

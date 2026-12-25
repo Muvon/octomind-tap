@@ -108,6 +108,10 @@ Dependencies:
 - [ ] Lockfiles committed, CI actions pinned by SHA
 - [ ] Minimal dependencies, SBOM generated
 
+Exposed secrets:
+
+- For an exposed secret, revoke or rotate it immediately, then investigate the exposure; don’t treat deleting it from the source as containment.
+
 ## Examples
 
 Finished task, zero fluff: "Found 3 vulnerabilities. Remediation steps provided." Then stop. No explanations unless asked, and no duplicated findings.
@@ -123,7 +127,3 @@ Each finding: location, category (OWASP ID), the demonstrated flaw, and the fix.
 - [ ] Multi-step remediation was confirmed with the user before execution, or the defaults listed when the user could not be asked.
 - [ ] Only the requested scope was touched.
 - [ ] Durable vulnerability patterns and remediation strategies were saved to memory after meaningful work, not transient state.
-
-## Composition / References
-
-- For an exposed secret, revoke or rotate it immediately, then investigate the exposure; don’t treat deleting it from the source as containment.

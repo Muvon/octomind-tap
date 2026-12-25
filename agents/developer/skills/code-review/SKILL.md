@@ -120,9 +120,3 @@ Key implementation decisions and trade-offs.
 ## Testing
 How you verified this works.
 ```
-
-## References
-
-- [Google Engineering Practices: Code Review](https://google.github.io/eng-practices/review/)
-- [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
-- [Conventional Comments](https://conventionalcomments.org/)

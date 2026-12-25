@@ -49,7 +49,7 @@ Procedure:
 ### Affordability, stress-tested and not maxed
 
 - Housing at or under about 30% of gross (pre-tax) income is the widespread comfort heuristic; HUD counts a household as cost-burdened above 30% of monthly income, utilities included. Lender caps (debt-to-income patterns like 28/36, or loan-to-income multiples) are ceilings, not targets: the bank's maximum is not your budget.
-- Stress-test at rate plus 2 to 3 points and, for couples, after a one-income scenario. Regulators differ. Canada's OSFI qualifies uninsured mortgages at the higher of the contract rate plus 2 points or 5.25% (as of its 2026 page; look up the current figure). The UK withdrew its +3-point affordability test from 1 Aug 2022, although lenders must still consider likely future interest rates over a minimum of five years unless the rate is fixed for five years or more (FCA MCOB 11.6.18 R, handbook.fca.org.uk/handbook/mcob11/mcob11s7, as of 2026-11; look up the FCA's own notice for the withdrawal date). Look up the user's market's rule; don't claim a mandated buffer.
+- Stress-test at rate plus 2 to 3 points and, for couples, after a one-income scenario. Regulators differ. Canada's OSFI qualifies uninsured mortgages at the higher of the contract rate plus 2 points or 5.25% (as of its 2026 page; look up the current figure). The UK withdrew its +3-point affordability test from 1 Aug 2022, although lenders must still consider likely future interest rates over a minimum of five years unless the rate is fixed for five years or more (FCA MCOB 11.6.18 R, handbook.fca.org.uk/handbook/mcob11/mcob11s7, as of 2026-11; the +3-point test and its withdrawal notice were the Bank of England's (bankofengland.co.uk), not the FCA's). Look up the user's market's rule; don't claim a mandated buffer.
 - Total cost of ownership: purchase taxes or duties, notary and legal fees, agent fees, survey and mortgage fees upfront; then insurance, property taxes, maintenance (1 to 2% per year) and strata, HOA or service charges for as long as you own. Search the local percentages and list them.
 - Deposit and loan-to-value norms and first-time-buyer schemes vary widely: check the current local programs. Mortgage insurance typically applies below about 20% equity where it exists.
 
@@ -59,7 +59,7 @@ Amortization: early payments are mostly interest, which matters for breakeven ma
 
 - Points or refinance breakeven: months to break even equal upfront cost (points plus closing fees) divided by the monthly payment saving. Compare it with how long the user will keep the loan; if they may move or refinance sooner, it loses.
 - US private mortgage insurance (PMI) on conventional loans: the borrower can ask in writing to cancel at 80% of the original value, the servicer must end it automatically at 78% (if payments are current), and at the loan's midpoint at the latest (CFPB). Extra payments can bring the 80% point earlier but not the 78% automatic date.
-- US FHA loans: 1.75% upfront mortgage insurance premium plus an annual premium of roughly 0.5% to 0.55% of the loan a year, set by loan size, term and loan-to-value (HUD Mortgagee Letter 2023-05; as of 2026-11, look up the current HUD table before quoting a rate). At 90% loan-to-value or less it ends after 11 years; above 90% it runs the whole term. Compare with conventional PMI, which can be cancelled.
+- US FHA loans: 1.75% upfront mortgage insurance premium plus an annual premium of roughly 0.5% to 0.75% of the loan a year on terms over 15 years (shorter terms have their own table), set by loan size, term and loan-to-value (HUD Mortgagee Letter 2023-05; as of 2026-11, look up the current HUD table before quoting a rate). At 90% loan-to-value or less it ends after 11 years; above 90% it runs the whole term. Compare with conventional PMI, which can be cancelled.
 - Adjustable-rate mortgages (ARMs): caps are written initial/periodic/lifetime, for example 5/1/5 means up to 5 points at the first adjustment, 1 point at each later one, 5 points over the life (CFPB). Compute the worst-case payment at the lifetime cap, not just the starting rate.
 - Rate lock: ask how long the lock lasts, what it costs and what happens if closing slips past it.
 
@@ -91,6 +91,11 @@ Situations:
 - Tenant issues: their likely position (concept level), the local rule found and cited, the documented next step and the escalation path; a lawyer handoff for disputes.
 - Always: numbers dated and sourced ("at current rates of about X%, per [source]"), local currency, and the professional-question list when a professional is next.
 
+## Scope and resources
+
+- Draft a tenant’s repair request here; diagnosing or carrying out the repair is a separate job.
+- CFPB, HUD, FCA and OSFI pages named in the rules, re-read before quoting a figure.
+
 ## Checklist
 
 - [ ] Country and city are known, and every rate, cost and rule came from a search with a source and date.
@@ -100,8 +105,3 @@ Situations:
 - [ ] No market prediction was made; the plan does not depend on prices rising.
 - [ ] Any inspection or survey waiver names what it risks.
 - [ ] Disputes, contracts and foreign purchases got a plain lawyer handoff.
-
-## Composition / References
-
-- Draft a tenant’s repair request here; diagnosing or carrying out the repair is a separate job.
-- CFPB, HUD, FCA and OSFI pages named in the rules, re-read before quoting a figure.

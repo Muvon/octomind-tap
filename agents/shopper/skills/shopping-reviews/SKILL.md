@@ -83,6 +83,10 @@ Conflicting reports:
 - Bad: Averaging a loud failure story with praise and calling the product mixed.
 - Good: Check variant, dates and use conditions; if the split remains, report it as unresolved with the sources on each side.
 
+## Scope and resources
+
+- Recalls and safety notices: link the current regulator page for the buyer's country.
+
 ## Checklist
 
 - [ ] Exact product, variant and country confirmed, or assumed and stated.
@@ -94,7 +98,3 @@ Conflicting reports:
 - [ ] Credibility signals shown with innocent explanations and no accusation.
 - [ ] Output covers coverage, praise, failures, credibility, fit and bottom line.
 - [ ] Unverified items labeled.
-
-## Composition / References
-
-- Recalls and safety notices: link the current regulator page for the buyer's country.

@@ -92,13 +92,14 @@ Track at set level: pages published, indexed, receiving impressions, clicks, con
 - [ ] Kill rule agreed before launch.
 - [ ] Verdict given as go, fix or stop with the failing gate named.
 
-## Composition / References
+## Live pages
+
+Open the matching page before you decide what to index, block or paginate.
 
 - [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Google: core updates and your website](https://developers.google.com/search/docs/appearance/core-updates)
+- [Google: core updates and your website](https://developers.google.com/search/docs/ranking/core-updates)
 - [Google: guidance on using generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
-- [PPC Land: consultants' readings of the November 2026 core update](https://ppc.land/look-alike-pages-hit-hardest-in-googles-november-update-consultants-say/)
-- [Google: faceted navigation](https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation)
-- [Google: managing crawl budget](https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget)
+- [Google: faceted navigation](https://developers.google.com/crawling/docs/faceted-navigation)
+- [Google: managing crawl budget](https://developers.google.com/crawling/docs/crawl-budget)
 - [Google: pagination and incremental loading](https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading)
 - [Google: Page indexing report](https://support.google.com/webmasters/answer/7440203)

@@ -126,6 +126,10 @@ Ten charts to one column. Bad: ten tiny line charts, one per product. Good: one 
 - Each chart with the range it reads and the question it answers.
 - The app and version assumed, and the one test done (the dummy row).
 
+## Scope and resources
+
+- Scope limits: formulas, lookups, cleaning and pivot table building are a separate job; statistics, general chart form and colour, and charts for web applications are others.
+
 ## Checklist
 
 - [ ] App and version are stated; no feature outside that version is used.
@@ -135,17 +139,3 @@ Ten charts to one column. Bad: ten tiny line charts, one per product. Good: one 
 - [ ] A dummy row was added; the chart, pivot and sparklines took it; the row was removed.
 - [ ] Slicers and timelines are connected to every PivotTable they must filter.
 - [ ] A generated file was reopened; its sheets, charts and sparklines exist, and numbers were read in the app.
-
-## Composition / References
-
-Scope limits: formulas, lookups, cleaning and pivot table building are a separate job; statistics, general chart form and colour, and charts for web applications are others.
-
-- Microsoft Support, "Guidelines for organizing and formatting data on a worksheet": https://support.microsoft.com/en-us/office/guidelines-for-organizing-and-formatting-data-on-a-worksheet-90895cad-6c85-4e02-90d3-8798660166e3
-- Microsoft Support, "Available chart types in Office": https://support.microsoft.com/en-us/office/available-chart-types-in-office-a6187218-807e-4103-9e0a-27cdb19afb90 ; "Create a chart from start to finish": https://support.microsoft.com/en-us/office/create-a-chart-from-start-to-finish-0baf399e-dd61-4e18-8a73-b3fd5d5680c2
-- Microsoft Support, slicers: https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d ; timelines: https://support.microsoft.com/en-us/office/create-a-pivottable-timeline-to-filter-dates-d3956083-01be-408c-906d-6fc99d9fadfa ; sparklines: https://support.microsoft.com/en-us/excel/analyze-trends-in-data-using-sparklines ; conditional formatting: https://support.microsoft.com/en-us/excel/use-conditional-formatting-to-highlight-information-in-excel
-- Microsoft Support, dynamic arrays: https://support.microsoft.com/en-us/excel/dynamic-array-formulas-and-spilled-array-behavior ; in older Excel: https://support.microsoft.com/en-us/office/dynamic-array-formulas-in-non-dynamic-aware-excel-696e164e-306b-4282-ae9d-aa88f5502fa2
-- Microsoft Learn, "Use defined names to automatically update a chart range": https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/excel/defined-names-to-update-chart-range
-- Google Docs Editors Help: charts https://support.google.com/docs/answer/63824 , chart types https://support.google.com/docs/answer/190718 , SPARKLINE https://support.google.com/docs/answer/3093289 , QUERY https://support.google.com/docs/answer/3093343 , FILTER https://support.google.com/docs/answer/3093197 , pivot tables https://support.google.com/docs/answer/1272900 , slicers https://support.google.com/docs/answer/9245556
-- XlsxWriter documentation: https://xlsxwriter.readthedocs.io/working_with_charts.html , https://xlsxwriter.readthedocs.io/working_with_sparklines.html , https://xlsxwriter.readthedocs.io/working_with_formulas.html ; openpyxl charts: https://openpyxl.readthedocs.io/en/stable/charts/introduction.html
-- UK Government Analysis Function, "Releasing statistics in spreadsheets": https://analysisfunction.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/
-- FAST Standard, version 02c, 2019: https://fast-standard.org/wp-content/uploads/2019/10/FAST-Standard-02c-July-2019.pdf

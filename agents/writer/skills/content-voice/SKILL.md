@@ -106,6 +106,10 @@ Avoid:
 Use:
 > Imports 1M rows in 40 s on a laptop; Tool B takes 95 s on the same machine.
 
+## Scope and resources
+
+- For audience, medium and idiom, use Editors Canada’s Standards for Stylistic Editing and the Google developer style guide’s Write for a Global Audience. For US endorsements, use the FTC’s Disclosures 101. Editorial prompts about samples, calls to action and separating review notes are house choices.
+
 ## Checklist
 
 - [ ] The opening delivers a specific point for the intended reader.
@@ -115,7 +119,3 @@ Use:
 - [ ] Rhythm, formatting, and vocabulary serve comprehension without artificial quotas.
 - [ ] Platform participation, disclosure, accessibility, and publication conditions are satisfied.
 - [ ] The final copy is separate from internal source notes and unresolved questions.
-
-## References
-
-For audience, medium and idiom, use Editors Canada’s Standards for Stylistic Editing and the Google developer style guide’s Write for a Global Audience. For US endorsements, use the FTC’s Disclosures 101. Editorial prompts about samples, calls to action and separating review notes are house choices.

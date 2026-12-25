@@ -73,7 +73,3 @@ Create `discord-<community-slug>-server-template.md` with these sections: brief 
 - [ ] Onboarding and help sit outside age-restricted spaces.
 - [ ] Changeable claims carry a source and an access date, or are marked unverified.
 - [ ] Missing policy is listed as a dependency, and nothing was applied to a live server.
-
-## Composition / References
-
-- Discord developer documentation and the Discord moderation guide.

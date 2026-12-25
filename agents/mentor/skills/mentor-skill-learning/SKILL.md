@@ -40,17 +40,13 @@ Time spent doing is not practice. Improvement comes from activities designed to 
 - "I have studied a language for a year and still cannot hold a conversation." If the sessions are apps and videos, the break is input without output. Drill: ten minutes of speaking on one topic each day, recorded, then compared with a native answer to the same question.
 - "My writing does not get better." If nobody reads it, the break is missing feedback. Drill: one short piece a week to one reader who marks where they stopped understanding.
 
+## Scope and resources
+
+- Pairs with `mentor-expectation-check` and `mentor-next-experiment`.
+
 ## Checklist
 
 - [ ] Content of a real session collected?
 - [ ] Goal, stretch, feedback and error visibility each checked?
 - [ ] Weakest part found from evidence?
 - [ ] One drill with a measure and a review date?
-
-## Composition / References
-
-- Pairs with `mentor-expectation-check` and `mentor-next-experiment`.
-- [Hambrick et al.: what deliberate practice is and how far the evidence supports it (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7461852)
-- [Macnamara et al.: deliberate practice and performance by field, meta-analysis (2014)](https://pubmed.ncbi.nlm.nih.gov/24986855/)
-- [Macnamara et al.: corrigendum to the 2014 meta-analysis (2018)](https://pubmed.ncbi.nlm.nih.gov/29733772/)
-- [Kahneman and Klein: when experience produces skill (2009)](https://pubmed.ncbi.nlm.nih.gov/19739881/)

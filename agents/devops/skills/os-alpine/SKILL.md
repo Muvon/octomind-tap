@@ -19,7 +19,7 @@ Alpine combines musl libc, BusyBox utilities, apk packages, and normally OpenRC 
 
 ## Release and current changes
 
-- Verified 2026-11-15: Alpine 3.24 (3.24.4) is the current stable branch (3.23.8 and 3.22.8 are the older supported ones); `edge` is rolling development, and new stable branches are cut around May/June and November/December (3.23 on 2025-12-03, 3.24 on 2026-06-09). Branch 3.25 is not yet listed. Re-read the release table when a new branch is due, and before selecting a base image or upgrade path.
+- Verified 2026-12-22: Alpine 3.25 (3.25.1) is the current stable branch; 3.24, 3.23 and 3.22 (3.24.4, 3.23.8, 3.22.8) still receive `main` fixes but no longer `community` ones; `edge` is rolling development, and new stable branches are cut around May/June and November/December (3.24 on 2026-06-09, 3.25 on 2026-12-03). Re-read the release table when a new branch is due, and before selecting a base image or upgrade path.
 - Support differs by repository: `main` is typically supported for two years, while `community` is supported until the next stable release. An otherwise supported branch can contain community packages that no longer receive that coverage.
 - Alpine 3.23 introduced apk-tools v3. Check `apk --version` and local help before relying on newer commands, configuration, or parsed output; apk tool version and repository/package format version are different facts.
 - Alpine 3.24 deprecates `qemu-binfmt` in favor of user-mode QEMU `binfmt.d` configuration and the `binfmt` service. For emulation failures, check installed registration and host ownership rather than starting the obsolete service.
@@ -70,9 +70,11 @@ Policy reflects available local metadata; it is not evidence that repositories w
 - [ ] Package constraints, trust, runtime dependencies, and configuration are preserved.
 - [ ] Init and persistence match the deployment mode; verification limits are stated.
 
-## References
+## Live pages
 
-- [Release support](https://alpinelinux.org/releases/) and [3.24 release announcement](https://lists.alpinelinux.org/~alpine/announce/%3C20260609230455.2543c365%40ncopa-desktop.lan%3E).
+Open the matching page before you choose a release or when a package command behaves differently.
+
+- [Release support](https://alpinelinux.org/releases/).
 - [apk behavior](https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper), [package/repository model](https://docs.alpinelinux.org/user-handbook/0.1a/Working/apk.html).
 - [glibc compatibility](https://wiki.alpinelinux.org/wiki/Running_glibc_programs), [BusyBox](https://wiki.alpinelinux.org/wiki/BusyBox).
 - [OpenRC](https://wiki.alpinelinux.org/wiki/OpenRC) and [diskless persistence](https://wiki.alpinelinux.org/wiki/Alpine_local_backup).

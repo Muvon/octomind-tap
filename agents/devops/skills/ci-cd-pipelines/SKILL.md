@@ -26,7 +26,7 @@ A pipeline is code that runs with credentials on someone else's trigger. Three q
 
 ### Triggers and untrusted input (GitHub Actions)
 
-- `pull_request` from a fork runs with a read-only token and no secrets. `pull_request_target` and `workflow_run` run with the base repository's privileges: don't check out or build code from the pull request in them. Split privileged work into a separate `workflow_run` workflow and treat its artifacts as untrusted.
+- `pull_request` from a fork runs with a read-only token and no secrets. `pull_request_target` and `workflow_run` run with the base repository's privileges: don't check out or build code from the pull request in them. Since 2026-12-02 GitHub blocks `pull_request_target` by default in affected public repositories unless an Actions event policy allows it. Split privileged work into a separate `workflow_run` workflow and treat its artifacts as untrusted.
 - Expression values such as `github.event.pull_request.title`, branch names and issue bodies are attacker-controlled. Don't write `${{ ... }}` of such a value inside a `run:` script. Pass it through `env:` and use the quoted shell variable, or use an action that takes it as an input.
 - Self-hosted runners almost never belong on public repositories. Where they are used, make them ephemeral (one job per runner).
 
@@ -48,7 +48,7 @@ jobs:
 
 ### Cloud access without stored keys
 
-- Federate with OpenID Connect (OIDC) instead of long-lived keys. On GitHub, the job needs `id-token: write`; the cloud role trusts the issuer `token.actions.githubusercontent.com`, the audience (`sts.amazonaws.com` for AWS), and a `sub` condition that names the repository and one ref or environment, for example `repo:org/repo:environment:prod` or `repo:org/repo:ref:refs/heads/main`. A trust policy without a `sub` condition lets any workflow that reaches the issuer assume the role.
+- Federate with OpenID Connect (OIDC) instead of long-lived keys. On GitHub, the job needs `id-token: write`; the cloud role trusts the issuer `token.actions.githubusercontent.com`, the audience (`sts.amazonaws.com` for AWS), and a `sub` condition that names the repository and one ref or environment, for example `repo:org/repo:environment:prod` or `repo:org/repo:ref:refs/heads/main`. Repositories created, renamed or transferred after 2026-07-15 (or opted in) instead send immutable IDs, `repo:org@OWNER-ID/repo@REPO-ID:...` (not on GitHub Enterprise Server), so match the real claim. A trust policy without a `sub` condition lets any workflow that reaches the issuer assume the role.
 - On GitLab, declare `id_tokens:` with an `aud:` per target service; the token's claims include `ref_protected`, so the cloud side can require a protected ref. Use `id_tokens`, not the deprecated `CI_JOB_JWT` variables.
 - Apply to production through a protected environment with required reviewers.
 
@@ -68,7 +68,7 @@ jobs:
 
 ### Speed and correctness
 
-- GitHub concurrency: `concurrency: { group: ${{ github.workflow }}-${{ github.ref }}, cancel-in-progress: true }` for builds; for deploy jobs use a group without cancel so a deploy is never cut in half.
+- GitHub concurrency: `concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }` for builds; for deploy jobs use a group without cancel so a deploy is never cut in half.
 - GitLab: `workflow:rules` decides whether the pipeline exists; job `rules` decide each job. `interruptible: true` lets a newer commit cancel a job. `needs:` starts a job before earlier stages finish. `resource_group:` serializes deploys.
 - Cache keys come from the lockfile: GitHub `key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}`; GitLab `cache:key:files: [package-lock.json]`. A cache holds dependencies; an artifact holds build output passed between jobs. Set `retention-days` (GitHub) or `expire_in` (GitLab) on artifacts.
 - Matrix builds: set `fail-fast: false` when you need every result; keep the matrix to supported versions.
@@ -105,10 +105,10 @@ Good: `uses: some-org/deploy@<40-character commit SHA> # v3.1.0`, workflow-level
 - [ ] Caches key off lockfiles; artifacts have an expiry.
 - [ ] Anything not verified against the live platform documentation is marked unverified.
 
-## References
+## Live pages
+
+Open the matching page before you rely on a dated platform fact above.
 
 - [GitHub Actions secure use](https://docs.github.com/en/actions/reference/security/secure-use) and [OIDC in AWS](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
-- [Workflow lockfiles changelog, 2026-10-14](https://github.blog/changelog/2026-10-14-github-actions-workflow-lockfiles-in-public-preview/)
-- [Workflow lockfiles generally available, 2026-10-28](https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/)
-- [Dependabot cooldown](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)
+- [Dependabot cooldown](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
 - [GitLab ID token authentication](https://docs.gitlab.com/ci/secrets/id_token_authentication/) and [GitLab CI/CD YAML reference](https://docs.gitlab.com/ci/yaml/)

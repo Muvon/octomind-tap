@@ -166,6 +166,10 @@ Carousel from one file, each slide a `<section class="slide">` of 1080x1350:
 html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size 1080x1350 --each .slide
 ```
 
+## Scope and resources
+
+- `html-render --help` lists every option.
+
 ## Checklist
 
 - [ ] Each size was read from the platform's page, with the date noted.
@@ -181,12 +185,9 @@ html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size
 - [ ] The 2:1 crop was checked with `.crop-guide`; nothing readable sits outside it.
 - [ ] The placeholder mark and screenshot were replaced, or kept on purpose with their licence known.
 
-## Composition / References
+## Live pages
 
-- [WCAG contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html): the 4.5:1 and 3:1 thresholds.
-- [Playwright screenshots](https://playwright.dev/docs/screenshots): scale, animations and element capture.
-- [Open Graph protocol](https://ogp.me/): `og:image` tags for link previews.
+Open the matching page before a paid campaign, or when a link preview shows the wrong image.
+
 - [Facebook sharing images](https://developers.facebook.com/docs/sharing/webmasters/images): 1.91:1 and the minimum sizes.
-- [X Cards markup](https://developer.x.com/en/docs/x-for-websites/cards/overview/markup): card types and the 2:1 image.
 - [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/): re-scrape a cached card.
-- `html-render --help` lists every option.

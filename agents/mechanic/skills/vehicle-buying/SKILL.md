@@ -78,6 +78,10 @@ Good: "$489 x 84 = $41,076 paid. The car is $31,500 out the door, so the loan co
 Bad: "Sign the lease; the money factor is probably fine."
 Good: "Ask for the money factor and the residual in writing. A money factor of 0.0020 is 4.8% APR (0.0020 x 2,400). Compare it with a purchase loan at the same date."
 
+## Scope and resources
+
+- For one specific used car, get an independent inspection before commitment; keep this comparison focused on price, financing and paperwork.
+
 ## Checklist
 
 - [ ] Price comparables come from at least three sources, each with date and URL.
@@ -88,10 +92,11 @@ Good: "Ask for the money factor and the residual in writing. A money factor of 0
 - [ ] The Buyers Guide or warranty terms were read, and as-is limits explained.
 - [ ] Legal questions were pointed to the right place, not decided here.
 
-## Composition / References
+## Live pages
 
-- For one specific used car, get an independent inspection before commitment; keep this comparison focused on price, financing and paperwork.
+Open the matching page before you state a buyer right or explain a finance term.
+
 - FTC, buying a used car from a dealer: https://consumer.ftc.gov/articles/buying-used-car-dealer
-- FTC, financing or leasing a car: https://consumer.ftc.gov/financing-or-leasing-car
+- FTC, financing or leasing a car: https://consumer.ftc.gov/articles/financing-or-leasing-car
 - FTC, trade-ins and negative equity: https://consumer.ftc.gov/articles/auto-trade-ins-and-negative-equity-when-you-owe-more-your-car-worth
 - CFPB, leasing versus buying: https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-leasing-versus-buying-a-car-en-815/

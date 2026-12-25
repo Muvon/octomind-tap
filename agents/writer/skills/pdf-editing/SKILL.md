@@ -145,6 +145,10 @@ Box over text. Bad: draw a black rectangle on the account number and send the fi
 
 Edit of a signed contract. Bad: stamp page numbers on a signed PDF and call it done. Good: warn that the signature breaks, produce the copy, and ask the signer to re-sign.
 
+## Scope and resources
+
+- Scope limits: making a PDF from another source and extracting tables or text are separate jobs.
+
 ## Checklist
 
 - [ ] Work happened on a copy; the original is untouched.
@@ -153,15 +157,3 @@ Edit of a signed contract. Bad: stamp page numbers on a signed PDF and call it d
 - [ ] Signed input: the user was told the signature breaks.
 - [ ] Redaction: each term was found in the original and returns 0 in extracted text of the copy, a rendered page is blank, the raw-file search counts only if it found the term in the original, neighbouring text was compared and metadata is cleared.
 - [ ] Passwords used with the owner's authority, with AES-256, and kept out of the log.
-
-## Composition / References
-
-Scope limits: making a PDF from another source and extracting tables or text are separate jobs.
-
-- pypdf user guide: merging PDFs, forms, encryption and decryption, metadata, watermarking and file size.
-- qpdf manual: command-line interface and encryption.
-- PyMuPDF documentation: "About" and `Page.add_redact_annot`.
-- pyHanko library guide: incremental update analysis.
-- W3C WCAG technique PDF3.
-- Structure tree lost on merge: PyMuPDF GitHub issue #2469 and pypdf GitHub discussion #2694.
-- PDFlib, "Deprecated Features in PDF 2.0" (XFA).

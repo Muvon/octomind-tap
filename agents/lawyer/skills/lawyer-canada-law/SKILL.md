@@ -50,7 +50,7 @@ Verify against current official sources (laws-lois.justice.gc.ca); law changes.
 - Constitution Act, 1867: division of powers, federal (s. 91) versus provincial (s. 92).
 - Constitution Act, 1982: Canadian Charter of Rights and Freedoms.
 - Charter rights: fundamental freedoms, democratic rights, mobility, legal rights, equality.
-- Section 33, the notwithstanding clause: provinces can override some Charter rights.
+- Section 33, the notwithstanding clause: Parliament and provincial or territorial legislatures can override some Charter rights.
 - Federal powers: criminal law, trade and commerce, banking, immigration, POGG.
 - Provincial powers: property and civil rights, education, health, municipalities.
 
@@ -107,7 +107,7 @@ Courts: Supreme Court of Canada (9 justices) → provincial Courts of Appeal / F
 
 - Divorce Act: federal; divorce, parenting orders (formerly custody), support.
 - Provincial family law: property division, common-law relationships.
-- Best interests of the child is the primary consideration.
+- Parenting and contact orders consider only the best interests of the child, with primary consideration to the child's safety, security and well-being.
 - Quebec: Code civil du Québec; distinct rules for civil unions.
 
 ### Deadlines and small claims (provincial, verify)

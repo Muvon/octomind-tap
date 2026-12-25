@@ -65,13 +65,13 @@ For each placement, record the relationship (or none), affected text or media, a
 - AI-assisted public-interest article: a named byline alone does not establish that review or editorial control occurred. Verify both parts of the Article 50(4) exception or provide the required notice.
 - Sponsored YouTube video with a clearly cartoon mascot and no other AI trigger: use the paid promotion setting; the unrealistic cartoon alone does not trigger the realistic-content label. Don't transfer either conclusion to a different upload.
 
+## Scope and resources
+
+- The primary text or platform policy appears in each decision row. House records and hold decisions are workflow safeguards; they're not statutory duties or a guarantee of legal clearance.
+
 ## Checklist
 
 - Relationship and actual experience checked? Disclosure visible with the endorsement in the relevant medium?
 - Text, images, voice, footage and music considered separately against the applicable rule?
 - Is any claimed exception supported? Are required settings and reader-facing notices both accounted for?
 - Any unverified placement or jurisdiction identified rather than marked cleared?
-
-## References
-
-The primary text or platform policy appears in each decision row. House records and hold decisions are workflow safeguards; they're not statutory duties or a guarantee of legal clearance.

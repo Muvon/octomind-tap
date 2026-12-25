@@ -11,7 +11,7 @@ rules:
 
 ## Overview
 
-As of 2026-12: Ruby 4.0.10 is the current stable release and 3.4.13 is also in normal maintenance; 3.3 gets security and selected fixes until 2027-03-31 (expected); 3.2 reached end of life on 2026-04-01; 4.1.0-preview1 is a preview, not a target. Rails 8.1.4.1 is the latest Rails; 8.0 left security support on 2026-11-07 and 7.2.4 was the last 7.2 release, so treat both as upgrade candidates. Read `.ruby-version`, the Gemfile, the lockfile and any gemspec `required_ruby_version` before using a feature. A newer installed Ruby, Bundler or Rails does not authorize raising the project's minimum version or changing `.rubocop.yml` or other project settings.
+As of 2026-12: Ruby 4.0 is the current stable release and 3.4 is also in normal maintenance; 3.3 gets security and selected fixes until 2027-03-31 (expected); 3.2 reached end of life on 2026-04-01; 4.1 is a preview, not a target. Rails 8.1 is the latest Rails; 8.0 is supported until 2027-01-31 and 7.2 is no longer supported, so treat both as upgrade candidates. Read `.ruby-version`, the Gemfile, the lockfile and any gemspec `required_ruby_version` before using a feature. A newer installed Ruby, Bundler or Rails does not authorize raising the project's minimum version or changing `.rubocop.yml` or other project settings.
 
 ## Mental model
 
@@ -120,17 +120,3 @@ end
 - No new gem, callback or linter suppression that the task did not need.
 - Transaction failure, constraint, commit timing and duplicate job execution are covered.
 - Checks run through `bundle exec`, binstubs or `bin/ci` with the existing Minitest or RSpec setup.
-
-## References
-
-- Ruby [releases](https://www.ruby-lang.org/en/downloads/releases/) and [branches](https://www.ruby-lang.org/en/downloads/branches/)
-- Ruby release notes: [4.1.0-preview1](https://www.ruby-lang.org/en/news/2026/10/12/ruby-4-1-0-preview1-released/), [4.0.0](https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/), [3.4.0](https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/), [3.3.0](https://www.ruby-lang.org/en/news/2023/12/25/ruby-3-3-0-released/), [3.2.0](https://www.ruby-lang.org/en/news/2022/12/25/ruby-3-2-0-released/)
-- Ruby 4.0 docs: [Data](https://docs.ruby-lang.org/en/4.0/Data.html), [Kernel#Integer](https://docs.ruby-lang.org/en/4.0/Kernel.html), [Proc](https://docs.ruby-lang.org/en/4.0/Proc.html), [Hash](https://docs.ruby-lang.org/en/4.0/Hash.html), [Timeout](https://docs.ruby-lang.org/en/4.0/Timeout.html), [Net::HTTP](https://docs.ruby-lang.org/en/4.0/Net/HTTP.html), [JSON](https://docs.ruby-lang.org/en/4.0/JSON.html), [JSON::Coder](https://docs.ruby-lang.org/en/4.0/JSON/Coder.html), [Psych](https://docs.ruby-lang.org/en/4.0/Psych.html)
-- [Keyword argument delegation](https://www.ruby-lang.org/en/news/2019/12/12/separation-of-positional-and-keyword-arguments-in-ruby-3-0/)
-- [Upgrading to RubyGems/Bundler 4](https://blog.rubygems.org/2025/12/03/upgrade-to-rubygems-bundler-4.html)
-- [Ruby Style Guide](https://rubystyle.guide/); RuboCop [Style](https://docs.rubocop.org/rubocop/latest/cops_style.html), [Lint](https://docs.rubocop.org/rubocop/latest/cops_lint.html), [Security](https://docs.rubocop.org/rubocop/latest/cops_security.html)
-- Style guides: [Shopify](https://ruby-style-guide.shopify.dev/), [GitLab](https://docs.gitlab.com/development/backend/ruby_style_guide/), [37signals](https://github.com/basecamp/fizzy/blob/main/STYLE.md), [thoughtbot](https://raw.githubusercontent.com/thoughtbot/guides/main/general/README.md)
-- Jean Boussier: [thread safety](https://byroot.github.io/ruby/performance/2025/01/29/so-you-want-to-remove-the-gvl.html), [I/O-bound apps](https://byroot.github.io/ruby/performance/2025/01/23/the-mythical-io-bound-rails-app.html), [JSON API](https://byroot.github.io/ruby/json/2025/08/02/whats-wrong-with-the-json-gem-api.html)
-- Sandi Metz, [The Wrong Abstraction](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction)
-- [rubocop-claude](https://www.ruby-toolbox.com/projects/rubocop-claude) and [Planet Argon on agentic coding](https://blog.planetargon.com/blog/entries/when-agentic-coding-goes-off-the-rails)
-- Rails: [releases](https://rubyonrails.org/category/releases), [maintenance policy](https://rubyonrails.org/maintenance), [8.1 release](https://rubyonrails.org/2025/10/22/rails-8-1), [Parameters](https://api.rubyonrails.org/classes/ActionController/Parameters.html), [transactions](https://api.rubyonrails.org/classes/ActiveRecord/Transactions/ClassMethods.html), [Active Job](https://guides.rubyonrails.org/active_job_basics.html)

@@ -92,7 +92,3 @@ Save a workload plan to `productivity-plan.md` only on request.
 - [ ] One starting mechanism, not a multi-tool system.
 - [ ] A check-in cadence exists.
 - [ ] Clinical signals were referred out, not coached.
-
-## Composition / References
-
-- Allen, Getting Things Done; Newport, Deep Work; Steel, The Nature of Procrastination (2007).

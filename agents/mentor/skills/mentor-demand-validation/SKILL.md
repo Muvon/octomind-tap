@@ -42,19 +42,13 @@ People who can build tend to build first and look for buyers afterwards. In an a
 - "I launched a tool, got a few hundred sign-ups and only two active users." Sign-ups came from curiosity. Next step: talk to the two active users about what they did before, then find ten more people in that exact situation.
 - "Everyone I showed it to said it is a great idea." Nobody was asked to give anything up. Next step: ask five of them for a paid pre-order or a fixed hour of their time next week.
 
+## Scope and resources
+
+- Use `mentor-cause-analysis` for the chain and `mentor-next-experiment` for the stop rule.
+
 ## Checklist
 
 - [ ] Evidence graded as opinion, past behaviour or commitment?
 - [ ] Buyer narrowed to one kind of person and situation?
 - [ ] Current workaround and its cost established, or its absence noted?
 - [ ] Next test asks for a commitment, not an opinion?
-
-## Composition / References
-
-- Use `mentor-cause-analysis` for the chain and `mentor-next-experiment` for the stop rule.
-- [CB Insights: why startups fail, analysis of shutdowns (2026)](https://www.cbinsights.com/research/report/startup-failure-reasons-top/)
-- [Fitzpatrick: the three rules of the Mom Test, summary](https://www.shortform.com/blog/what-is-the-mom-test/)
-- [Azoulay et al.: age, industry experience and high-growth entrepreneurship (2020)](https://www.aeaweb.org/articles?id=10.1257/aeri.20180582)
-- [Hennink and Kaiser: sample sizes for saturation in interviews (2022)](https://pubmed.ncbi.nlm.nih.gov/34785096/)
-- [Hampton et al.: systematic review of how many interviews qualitative health studies need (2026)](https://doi.org/10.1308/rcsbull.2026.135)
-- [Webb and Sheeran: how far changed intentions change behaviour (2006)](https://research.manchester.ac.uk/en/publications/does-changing-behavioral-intentions-engender-behavior-change-a-me/)

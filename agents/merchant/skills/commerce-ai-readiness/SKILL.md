@@ -93,6 +93,10 @@ Return a report; save it as `ai-readiness-[store]-[YYYY-MM-DD].md` only when ask
 - Wrong: "Price looks fine." Right: "SKU 4471: feed $179, schema $179, rendered page $199 after a promotion ended on 3 May. The feed and schema are stale."
 - Wrong: "Best-rated jacket for any weather." Right: "Rated 4.6 from 812 verified buyers. Seam-sealed. 180-day returns." Every value comes from the seller's data.
 
+## Scope and resources
+
+- The sampling approach is a convention, not a published rule.
+
 ## Checklist
 
 - [ ] Channels named, with each feed specification read and dated.
@@ -103,13 +107,13 @@ Return a report; save it as `ai-readiness-[store]-[YYYY-MM-DD].md` only when ask
 - [ ] No placement promised; failed checks marked Unverified.
 - [ ] Fixes given as exact before and after; nothing changed without approval.
 
-## Composition / References
+## Live pages
 
-- [Microsoft Advertising: From discovery to influence, a guide to AEO and GEO](https://aka.ms/ads/AeoGeo), PDF, 16 pages, summary post dated 2026-01-06: [blog](https://about.ads.microsoft.com/en/blog/post/january-2026/from-discovery-to-influence-a-guide-to-geo).
+Open the matching page before you state what a shopping agent or checkout program requires.
+
+-
 - [Google: optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 - [Google: review snippet structured data](https://developers.google.com/search/docs/appearance/structured-data/review-snippet).
-- [Google Merchant Center: UCP-powered checkout](https://support.google.com/merchants/answer/16837055), read 2026-11-15.
-- [OpenAI: Agentic Commerce Protocol developer docs](https://developers.openai.com/commerce), checked through search results 2026-11-15; the page itself did not load.
-- [Microsoft Advertising: agentic commerce and Copilot Checkout requirements](https://about.ads.microsoft.com/en/solutions/technology/agentic-commerce), read 2026-11-15.
-
-Read in full 2026-11-09. The sampling approach is a convention, not a published rule.
+- [Google Merchant Center: UCP-powered checkout](https://support.google.com/merchants/answer/16837055).
+- [OpenAI: Agentic Commerce Protocol developer docs](https://developers.openai.com/commerce).
+- [Microsoft Advertising: agentic commerce and Copilot Checkout requirements](https://about.ads.microsoft.com/en/solutions/technology/agentic-commerce).

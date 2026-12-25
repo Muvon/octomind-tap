@@ -99,6 +99,10 @@ Confidence: HIGH/MEDIUM/LOW — <one line: what was evidenced vs inferred>
 
 The task prompt and clarified spec must stand alone: no references to the diff, the commits or the other sections. A reader given only those two sections can implement the task from scratch. Evidence and Implementer Discretion carry all pointers into the actual change.
 
+## Scope and resources
+
+- Derive the specification from behavior that exists today; don’t describe a proposed implementation or substitute a change summary.
+
 ## Checklist
 
 - [ ] The output reconstructs what preceded the change; it does not describe the diff.
@@ -106,7 +110,3 @@ The task prompt and clarified spec must stand alone: no references to the diff, 
 - [ ] Every hunk bucketed; no stretched task to cover a drive-by.
 - [ ] No internal symbol named in the prompt or spec unless user-visible.
 - [ ] Inferences marked (inferred) and reflected in the confidence line.
-
-## Composition / References
-
-- Derive the specification from behavior that exists today; don’t describe a proposed implementation or substitute a change summary.

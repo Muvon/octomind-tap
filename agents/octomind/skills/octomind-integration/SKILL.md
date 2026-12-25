@@ -130,6 +130,8 @@ octomind run --name ci --daemon --format jsonl --hook github-push
 - [ ] Hook scripts are executable, print the message, and check the sender.
 - [ ] `schedule` uses `command`, `monitor` uses `action`.
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs, served at https://octomind.run/docs/: the pages Editor Integration, WebSocket Server, ACP Protocol, Daemon and Hooks, CLI Reference (server, acp, run, send, exit codes) and Environment Variables.

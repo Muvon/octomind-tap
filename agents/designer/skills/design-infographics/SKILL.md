@@ -113,6 +113,10 @@ Enlarged icons. Bad: one bike icon three times taller for three times the trips,
 
 `graphics-out/<slug>/src/` holds the HTML and its assets; the PNG sits in `graphics-out/<slug>/`; a short text file or the page itself carries the long description. Name the sources, the data dates and the size sources in the final message.
 
+## Scope and resources
+
+- Scope limits: single-slide social cards, ad creatives and carousels, charts alone, dashboards, slide decks, diagrams and logos are separate jobs.
+
 ## Checklist
 
 - [ ] An infographic is the right form; the message is one sentence stating the point.
@@ -124,15 +128,3 @@ Enlarged icons. Bad: one bike icon three times taller for three times the trips,
 - [ ] Sizes were looked up for each medium and noted with the date.
 - [ ] Rendered with no ERROR, every WARN judged, the image opened and viewed at reading size.
 - [ ] Every printed value and mark ratio was checked against the data.
-
-## Composition / References
-
-Scope limits: single-slide social cards, ad creatives and carousels, charts alone, dashboards, slide decks, diagrams and logos are separate jobs.
-
-- UK Government Analysis Function: https://analysisfunction.civilservice.gov.uk/policy-store/infographics/ , https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/ , https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/
-- Isotype Revisited: https://isotyperevisited.org/ ; the first rule of Isotype: https://en.wikipedia.org/wiki/Isotype_(picture_language)
-- Wilke, Fundamentals of Data Visualization, 2019: https://clauswilke.com/dataviz/visualizing-amounts.html , https://clauswilke.com/dataviz/proportional-ink.html , https://clauswilke.com/dataviz/telling-a-story.html , https://clauswilke.com/dataviz/figure-titles-captions.html
-- Datawrapper, bars start at zero: https://www.datawrapper.de/academy/why-our-column-and-bar-charts-start-at-zero
-- Axis Maps, proportional symbols: https://www.axismaps.com/guide/proportional-symbols
-- WCAG 1.4.5 images of text: https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html
-- W3C, complex images: https://www.w3.org/WAI/tutorials/images/complex/

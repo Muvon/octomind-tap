@@ -115,6 +115,10 @@ Dual axis to two panels. Bad: signups on the left axis and revenue on the right,
 
 Pie to bars. Bad: a pie with nine slices and a legend. Good: horizontal bars sorted by size, the four smallest grouped as "Other", the share printed at each bar's tip.
 
+## Scope and resources
+
+- Scope limits: the statistics behind the numbers, the written report around the chart, and dashboards or interactive chart interfaces are separate jobs.
+
 ## Checklist
 
 - [ ] A chart is the right answer: not one number, not a look-up table.
@@ -125,19 +129,3 @@ Pie to bars. Bad: a pie with nine slices and a legend. Good: horizontal bars sor
 - [ ] Nothing depends on colour alone; marks have 3:1 contrast or visible labels and values.
 - [ ] A text alternative and, where values matter, a data table exist.
 - [ ] The rendered file was opened and checked for overlap and clipping.
-
-## Composition / References
-
-Scope limits: the statistics behind the numbers, the written report around the chart, and dashboards or interactive chart interfaces are separate jobs.
-
-- Heer and Bostock, "Crowdsourcing Graphical Perception", CHI 2010: https://vis.stanford.edu/files/2010-MTurk-CHI.pdf
-- Few, "Show Me the Numbers", 2nd ed. 2012, ch. 3 (tables versus graphs); "Save the Pies for Dessert", 2007: https://www.perceptualedge.com/articles/visual_business_intelligence/save_the_pies_for_dessert.pdf ; "Dual-Scaled Axes in Graphs", 2008: https://www.perceptualedge.com/articles/visual_business_intelligence/dual-scaled_axes.pdf
-- Wilke, "Fundamentals of Data Visualization", 2019: https://clauswilke.com/dataviz/color-pitfalls.html , https://clauswilke.com/dataviz/redundant-coding.html , https://clauswilke.com/dataviz/multi-panel-figures.html
-- UK Government Analysis Function, "Data visualisation: charts": https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/
-- Datawrapper: https://www.datawrapper.de/academy/what-to-consider-when-creating-a-pie-chart , https://www.datawrapper.de/academy/why-our-column-and-bar-charts-start-at-zero , https://www.datawrapper.de/blog/dualaxis/ , https://www.datawrapper.de/blog/stacked-column-charts , https://www.datawrapper.de/blog/divergingbars , https://www.datawrapper.de/blog/emphasize-with-color-in-data-visualizations , https://www.datawrapper.de/academy/how-to-create-a-dot-plot
-- Heiberger and Robbins, "Design of Diverging Stacked Bar Charts for Likert Scales", 2014: https://www.jstatsoft.org/article/view/v057i05
-- Okabe and Ito, "Color Universal Design", 2008: https://jfly.uni-koeln.de/color/ ; ColorBrewer: https://colorbrewer2.org/
-- Crameri, Shephard and Heron, "The misuse of colour in science communication", 2020: https://www.nature.com/articles/s41467-020-19160-7
-- Machado, Oliveira and Fernandes, colour vision deficiency simulation, 2009: https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
-- WCAG 2.2: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html , https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html , https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
-- W3C complex images tutorial: https://www.w3.org/WAI/tutorials/images/complex/ ; Cesal, "Writing Alt Text for Data Visualization": https://nightingaledvs.com/writing-alt-text-for-data-visualization

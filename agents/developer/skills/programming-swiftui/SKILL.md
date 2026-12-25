@@ -95,9 +95,3 @@ For a schema migration, suppose V1 tags can share a name and V2 requires uniquen
 - [ ] Accessible names, focus, large text and reduced effects work; performance claims have a before/after trace.
 - [ ] Every supported on-disk schema upgrades and reopens; a failing store is reported and preserved.
 - [ ] Run model/route tests, then focused XCTest/XCUI journeys on applicable minimum and current runtimes. Name untested OS versions and migration fixtures.
-
-## References
-
-- Apple: [WWDC26 SwiftUI](https://developer.apple.com/videos/play/wwdc2026/269/), [WWDC26 SwiftData](https://developer.apple.com/videos/play/wwdc2026/274/), [WWDC26 Instruments](https://developer.apple.com/videos/play/wwdc2026/268/), [Demystify SwiftUI](https://developer.apple.com/videos/play/wwdc2021/10022/), [Demystify SwiftUI performance](https://developer.apple.com/videos/play/wwdc2023/10160/).
-- Apple: [Migrating navigation](https://developer.apple.com/documentation/swiftui/migrating-to-new-navigation-types), [Observation migration](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro), [modeling and migration](https://developer.apple.com/videos/play/wwdc2023/10195/), [CloudKit-backed stores](https://developer.apple.com/documentation/swiftdata/syncing-model-data-across-a-persons-devices), [accessibility audits](https://developer.apple.com/documentation/xcuiautomation/xcuiapplication/performaccessibilityaudit(for:_:)).
-- Field guidance: [Matt Massicotte on ModelActor](https://www.massicotte.org/model-actor/), [Paul Hudson's SwiftUI review checklist](https://github.com/twostraws/SwiftUI-Agent-Skill), [Airbnb’s measured SwiftUI rendering patterns](https://airbnb.tech/uncategorized/understanding-and-improving-swiftui-performance/).

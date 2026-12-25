@@ -122,7 +122,9 @@ Most likely the completion check found gaps, or it passed and sent the work back
 - [ ] For `/learning` or `/plan` problems: checked that the plugin is connected?
 - [ ] Old `[supervisor]` settings: pointed to `besydr-carry/supervisor.toml` and Besydr's file?
 
-## Composition / References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/usage/14-supervisor.md`, `doc/usage/13-learning.md`, `doc/integration/05-plugins.md`, `doc/troubleshooting/02-migration-guide.md`; the same pages are served at https://octomind.run/docs/.
 - Besydr docs: `https://besydr.com/docs` (mechanics, learning, configuration).

@@ -45,7 +45,7 @@ Selectors that survive topology changes
 
 Fillet and chamfer
 - A fillet cannot be wider than the material next to the edge. build123d: `part.max_fillet(edges, max_iterations=30)` returns the largest working radius (19.95 mm for the four top edges of a 60 x 40 x 20 box, checked on 0.15.0). CadQuery gives only `BRep_API: command not done`, with no edge or radius named.
-- Fillet one edge group at a time and check `is_valid` after each. On failure reduce the radius below the limit, or switch to a chamfer. Check wall thickness against the radius first: two R3 fillets do not fit in a 4 mm wall, and the error names neither edge nor radius (ModelRift comparison, linked under References).
+- Fillet one edge group at a time and check `is_valid` after each. On failure reduce the radius below the limit, or switch to a chamfer. Check wall thickness against the radius first: two R3 fillets do not fit in a 4 mm wall, and the error names neither edge nor radius (ModelRift comparison).
 
 Silent wrong geometry
 - A fuse of disjoint parts, or parts touching at one point, returns two solids with no error (build123d 0.15.0, checked). Assert `len(part.solids()) == 1`.
@@ -102,6 +102,10 @@ expected = (length * width * height
             - 4 * corner_r**2 * (1 - math.pi / 4) * height)  # 46840.2 mm3; kernel 46840.18, STL 46840.37
 ```
 
+## Scope and resources
+
+- references/verify-recipes.md: a full build123d part script, CadQuery and OpenSCAD equivalents. The mesh check and render scripts are listed under Skill Resources.
+
 ## Checklist
 
 - [ ] Parameters in one block, millimetres, constraints asserted.
@@ -113,12 +117,3 @@ expected = (length * width * height
 - [ ] Four-view render opened and compared with the request.
 - [ ] Script, exports, check output and render saved under ./model-out/<slug>/.
 - [ ] Anything not verified (for example no OpenSCAD binary available) is said so.
-
-## References
-
-- references/verify-recipes.md: a full build123d part script, CadQuery and OpenSCAD equivalents. The mesh check and render scripts are listed under Skill Resources.
-- build123d FAQ (fillets, selection, export): https://build123d.readthedocs.io/en/v0.15.0/how_to/faq.html
-- ModelRift, CadQuery vs OpenSCAD for AI-generated parts (fillet, tangent union and Manifold findings): https://modelrift.com/blog/cadquery-vs-openscad/
-- Metric tap drill and ISO 273 clearance chart: https://cncfirst.com/metric-thread-chart/
-- CadQuery selectors and import/export: https://cadquery.readthedocs.io/en/latest/selectors.html, https://cadquery.readthedocs.io/en/latest/importexport.html
-- OpenSCAD command line: https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Using_OpenSCAD_in_a_command_line_environment; tips and epsilon overlap: https://en.wikibooks.org/wiki/OpenSCAD_User_Manual/Tips_and_Tricks; Manifold and STL: https://github.com/openscad/openscad/issues/6165

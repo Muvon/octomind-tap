@@ -42,6 +42,10 @@ An ad buys attention at a price. It pays only when the steps after the click tur
 - "I spent a small budget and got 40 clicks and no sales." When one or two visitors in a hundred buy, 40 clicks imply one sale or none. Nothing was tested. Either fund a test large enough to read, or use a channel that needs no budget.
 - "Lots of clicks, nobody signs up." The break is after the click. Compare the ad's promise with the first screen of the page before touching the audience.
 
+## Scope and resources
+
+- Run `mentor-expectation-check` for typical rates and `mentor-next-experiment` for the cap and stop rule.
+
 ## Checklist
 
 - [ ] Allowed and expected cost per customer computed?
@@ -50,8 +54,9 @@ An ad buys attention at a price. It pays only when the steps after the click tur
 - [ ] First broken step named from the numbers?
 - [ ] Next test changes one thing and has a cap?
 
-## Composition / References
+## Live pages
 
-- Run `mentor-expectation-check` for typical rates and `mentor-next-experiment` for the cap and stop rule.
+Open the matching page before you say how long bidding needs to learn or when to judge it.
+
 - [Google Ads Help: about Target CPA bidding and how to evaluate it](https://support.google.com/google-ads/answer/6268632?hl=en)
 - [Google Ads Help: about Smart Bidding learning](https://support.google.com/google-ads/answer/13020501?hl=en)

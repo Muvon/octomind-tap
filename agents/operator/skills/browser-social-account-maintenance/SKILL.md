@@ -195,6 +195,11 @@ LinkedIn's treatment of links (in the body or the first comment) is unconfirmed 
 
 User says "unfollow all bots, do it now." Skill still runs `dry_run: true` first, returns: "Found 117 candidates by your rules. Sample: @x, @y, @z. Confirm to execute (will action max 50 this session, ~3 s spacing)." Only after explicit confirmation does the skill execute.
 
+## Scope and resources
+
+- Selector resilience, uploads, and waiting follow the snapshot-and-ref discipline of the browser session.
+- New copy (post bodies, replies, comments, DMs) and follower or growth analysis are upstream concerns: this skill ships copy and returns data, it does not author or analyze.
+
 ## Checklist
 
 - [ ] Inputs validated — `profile.json` / `post.json` / `cleanup-rules.json` / `triage-rules.json` / `archive-rules.json` exists and required fields are present
@@ -208,12 +213,12 @@ User says "unfollow all bots, do it now." Skill still runs `dry_run: true` first
 - [ ] No credentials, cookies, or tokens persisted to disk after the run
 - [ ] Final report: per platform, what changed, what was skipped (with reason), what failed (with reason), artifact paths
 
-## Composition / References
+## Live pages
 
-- Selector resilience, uploads, and waiting follow the snapshot-and-ref discipline of the browser session.
-- New copy (post bodies, replies, comments, DMs) and follower or growth analysis are upstream concerns: this skill ships copy and returns data, it does not author or analyze.
+Open the matching page before you automate an action or when a post is rejected for its length.
+
 - [LinkedIn Help — Prohibited software and extensions](https://www.linkedin.com/help/linkedin/answer/a1341387)
 - [X Help — About following (abusive and automated following)](https://help.x.com/en/using-x/x-follow-limit)
 - [X Help — Tweet length](https://help.x.com/en/using-x/x-tweet-character-counter)
-- [LinkedIn Help — Post length](https://www.linkedin.com/help/linkedin/answer/a522537)
+- [LinkedIn Help — Post length](https://www.linkedin.com/help/linkedin/answer/a528176)
 - [Bluesky — Post length](https://bsky.social/about)

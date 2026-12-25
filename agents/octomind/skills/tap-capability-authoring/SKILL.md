@@ -164,6 +164,12 @@ require = ["astral-sh/uv"]
 
 ✅ `env = { SOME_API_KEY = "{{ENV:SOME_API_KEY}}" }` — delivered to the child, and auto-activation waits until the key exists.
 
+## Scope and resources
+
+- `templates/capability.toml`, `templates/capability-config.toml` — canonical templates
+- `scripts/setup-symlinks.sh` — default provider links
+- `scripts/mcp-versions.sh` — pin drift, updates, smoke tests
+
 ## Checklist
 
 - [ ] `config.toml` has 5–15 concrete, capability-specific triggers?
@@ -172,9 +178,3 @@ require = ["astral-sh/uv"]
 - [ ] npx/uvx servers pinned to an exact version?
 - [ ] Secrets passed via `env`/`headers` with `{{ENV:KEY}}` using the server's exact variable name?
 - [ ] `link` and `DECLARED` updated; `setup-symlinks.sh`, `lint-capabilities.sh`, `lint-deps.sh`, `validate-capabilities.sh` all pass?
-
-## References
-
-- `templates/capability.toml`, `templates/capability-config.toml` — canonical templates
-- `scripts/setup-symlinks.sh` — default provider links
-- `scripts/mcp-versions.sh` — pin drift, updates, smoke tests

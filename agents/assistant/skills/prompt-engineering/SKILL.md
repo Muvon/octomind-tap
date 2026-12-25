@@ -238,6 +238,12 @@ Find quotes from the contract that govern termination. Place them in <quotes> ta
 
 Why: data first and query last improves quality by up to 30% on complex multi-document inputs (Anthropic); quote-first cuts through document noise.
 
+## Scope and resources
+
+- For a content-authoring prompt, define the speaker and audience and give examples of the approved register; don't substitute a generic human-sounding style rule.
+- When drafting an agent system prompt rather than a task brief, follow the tap’s canonical XML block order and keep per-run values out of the stable prompt prefix.
+- `reference/claude-4-emphasis-and-tools.md` — Claude 4.6+ and Claude 5 family tone calibration, parallel-tool-calls block, message-history rules, dial-back recipes.
+
 ## Checklist
 
 Before shipping a prompt, verify:
@@ -258,26 +264,3 @@ Before shipping a prompt, verify:
 - [ ] For agents: stopping condition stated; tool descriptions explicit.
 - [ ] Effort chosen deliberately and swept per model (level names don't map across models); no "don't think" rules on always-thinking models; no prefill or forced tool choice where the model rejects them.
 - [ ] Re-tested after every change against the eval set.
-
-## Composition / References
-
-Requirements by prompt type:
-- For a content-authoring prompt, define the speaker and audience and give examples of the approved register; don't substitute a generic human-sounding style rule.
-- When drafting an agent system prompt rather than a task brief, follow the tap’s canonical XML block order and keep per-run values out of the stable prompt prefix.
-
-In-skill references:
-- `reference/claude-4-emphasis-and-tools.md` — Claude 4.6+ and Claude 5 family tone calibration, parallel-tool-calls block, message-history rules, dial-back recipes.
-
-External authoritative sources:
-- [Anthropic — Prompt engineering best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-- [Anthropic — Use XML tags to structure prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/use-xml-tags)
-- [Anthropic — Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
-- [Anthropic — Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
-- [Anthropic — Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) and [effort](https://platform.claude.com/docs/en/build-with-claude/effort)
-- [Anthropic — Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) and [Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)
-- [Anthropic — Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-- [Prompting Guide — CoT](https://www.promptingguide.ai/techniques/cot), [ToT](https://www.promptingguide.ai/techniques/tot), [ReAct](https://www.promptingguide.ai/techniques/react), [Self-Consistency](https://www.promptingguide.ai/techniques/consistency)
-- [Lost in the Middle (Liu et al., TACL 2024)](https://aclanthology.org/2024.tacl-1.9/) — U-shape attention foundation
-- [DSPy — Stanford NLP](https://dspy.ai/) — programmatic prompt optimisation
-- [Lakera — 2026 prompt-engineering guide](https://www.lakera.ai/blog/prompt-engineering-guide)
-- [Anthropic Interactive Prompt Engineering Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial)

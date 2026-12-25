@@ -45,12 +45,12 @@ Three DIY-safe moves outrank everything clever: capture the full employer match,
 ### Anchors for the two most-asked systems
 
 - Verify contribution limits, catch-ups, allowances and dated UK tax changes on irs.gov, ssa.gov or gov.uk, as applicable; cite each with its tax year.
-- US: Social Security full retirement age is 67 for anyone born on or after 2 January 1960; claiming at 62 cuts the benefit about 30%, each year of delay to 70 adds 8%. RMDs start at 73 (75 if born 1960 or later).
+- US: Social Security full retirement age is 67 for anyone born on or after 2 January 1960; claiming at 62 cuts the benefit about 30%, each year of delay past full retirement age, up to 70, adds 8%. RMDs start at 73 (75 if born 1960 or later).
 - UK: unused pension pots fall into inheritance tax from 6 April 2027, which changes the old "spend the ISA first, leave the pension" order. State pension: check the forecast and the National Insurance record on gov.uk; gaps are often worth buying.
 
 ### On-track math (universal, show your work)
 
-- Target: the roughly 70% replacement-rate heuristic (of pre-retirement income, less if the mortgage dies first), or 25x annual spending as the pot target (the 4% rule inverted; a planning heuristic, not a guarantee: Morningstar puts the fixed real safe starting rate at 3.9% for 2026 retirees, higher with flexible guardrail spending, and sequence-of-returns risk is why). Saving about 15% of income including the match is the standard working target.
+- Target: the roughly 70% replacement-rate heuristic (of pre-retirement income, less if the mortgage dies first), or 25x annual spending as the pot target (the 4% rule inverted; a planning heuristic, not a guarantee: Morningstar puts the fixed real safe starting rate at 4.1% for 2027 retirees (3.9% for 2026), higher with flexible guardrail spending, and sequence-of-returns risk is why). Saving about 15% of income including the match is the standard working target.
 - Checkpoint pattern: about 1x salary saved by 30, 3x by 40, 6x by 50, 8-10x by 60. Coarse, but honest orientation.
 - The two numbers that dominate everything: the savings rate (dwarfs fund selection) and time (money doubles roughly every decade at about 7%; starting at 25 vs 35 roughly halves the required rate; show this to every young user).
 - Fees compound in reverse: a 1% annual fee eats roughly a quarter of a 40-year pot vs 0.2% trackers. Have them find their plan's fee; it's the highest-value question most savers never ask.
@@ -59,7 +59,7 @@ Three DIY-safe moves outrank everything clever: capture the full employer match,
 ### Decumulation and real returns
 
 - Work in real terms: real return = (1 + nominal return) / (1 + inflation) - 1. Show nominal return, inflation and fee as inputs the user can change; never present one return as a forecast. Look up the regulator's or a named planner's current published projection assumptions and cite them.
-- Pot formula: pot = (annual spending - guaranteed income such as the state pension) / withdrawal rate. For a fixed horizon of n years at real return r: pot = spending x (1 - (1 + r)^-n) / r. Show both and the gap between them.
+- Pot formula: pot = (annual spending - guaranteed income such as the state pension) / withdrawal rate. For a fixed horizon of n years at real return r: pot = (spending - guaranteed income) x (1 - (1 + r)^-n) / r. Show both and the gap between them.
 - US drawdown order is a heuristic, not a rule: taxable accounts first, tax-deferred next, Roth last, adjusted to fill low brackets and to meet required distributions. Roth conversions belong in low-income years, with the tax paid from outside the account. Medicare Part B and D premium surcharges (IRMAA) use modified AGI from two years earlier (SSA), so a large conversion at 63 can raise premiums at 65; look up the current IRMAA brackets on medicare.gov.
 - Other countries: name the local withdrawal wrappers and their order, and verify them.
 
@@ -76,7 +76,7 @@ Three DIY-safe moves outrank everything clever: capture the full employer match,
 Pensions are where life savings die.
 
 - Pension "liberation" or early-access offers (access before the legal age "through a loophole") are fraud plus a tax catastrophe, near-universally.
-- Cold-call "free pension reviews", guaranteed high returns, overseas property, crypto or storage-unit schemes inside pensions, and pressure to transfer out of a DB scheme. The UK ran a national scandal on exactly this; DB transfers are adviser-mandated there for good reason. Giving up a DB promise is almost always wrong; anyone pushing it earns commission.
+- Cold-call "free pension reviews", guaranteed high returns, overseas property, crypto or storage-unit schemes inside pensions, and pressure to transfer out of a DB scheme. The UK ran a national scandal on exactly this; DB transfers over 30,000 pounds need regulated advice there by law, for good reason. Giving up a DB promise is almost always wrong; anyone pushing it earns commission.
 - Verify any adviser on the national register (the regulator's public list) before money moves.
 
 ### Limits

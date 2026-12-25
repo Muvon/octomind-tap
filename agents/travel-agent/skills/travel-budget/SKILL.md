@@ -69,6 +69,11 @@ Good: change the largest flexible category first, quantify the saving, and don't
 Bad: "Hotel: 600" with no nights, currency, date or source.
 Good: "6 nights x 100 EUR = 600 EUR, live quote, taxes excluded (flagged), source URL, checked on the stated date."
 
+## Scope and resources
+
+- Start from the itinerary; include checked-bag costs and fuel, charging or tolls where the route calls for them.
+- Sources are direct operator and accommodation pages, current menus, official attraction and government fee schedules, and a cited exchange-rate source.
+
 ## Checklist
 
 - [ ] One currency code is used throughout, with original-currency figures and the conversion date kept.
@@ -80,8 +85,3 @@ Good: "6 nights x 100 EUR = 600 EUR, live quote, taxes excluded (flagged), sourc
 - [ ] Fees, taxes and baggage or transfer costs are included or flagged, not set to zero.
 - [ ] Gap or headroom against the ceiling is stated, with cuts if over.
 - [ ] Unresolved quotes are listed under Before booking.
-
-## Composition / References
-
-- Start from the itinerary; include checked-bag costs and fuel, charging or tolls where the route calls for them.
-- Sources are direct operator and accommodation pages, current menus, official attraction and government fee schedules, and a cited exchange-rate source.

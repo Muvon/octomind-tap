@@ -28,10 +28,10 @@ Federal figures (look up the current year at irs.gov before stating them)
 | Item | Fact | Source |
 |------|------|--------|
 | Estate tax exclusion for deaths in 2026 | $15,000,000 per person (basic exclusion amount, as of 2026-11); look up the current figure | IRS, Form 706 instructions (Rev. July 2026) |
-| Estate tax return (Form 706) due | Nine months after the date of death; Form 4768 gives a six-month extension to file (15 months in total) | IRS |
+| Estate tax return (Form 706) due | Nine months after the date of death; Form 4768 gives a six-month extension to file (15 months in total), which does not extend the time to pay: tax is still due at nine months unless an extension of time to pay is granted | IRS |
 | Who must file Form 706 | Gross estate plus adjusted taxable gifts above $15,000,000 for 2026 deaths, or an executor electing to transfer the unused exclusion of a deceased spouse to the surviving spouse (portability), whatever the estate size | IRS |
-| Final personal income tax return (Form 1040) | The personal representative files it for income earned up to the date of death; Form 1310 is needed to claim a refund unless a court-appointed representative attaches the court certificate | IRS, Publication 559 |
-| Estate income tax return (Form 1041) | Required when the estate has gross income of $600 or more; covers income earned after death | IRS, Publication 559 |
+| Final personal income tax return (Form 1040) | The personal representative files it for income earned up to the date of death; Form 1310 is needed to claim a refund, except for a surviving spouse filing a joint return, or a court-appointed representative who attaches the court certificate to the original return | IRS, Publication 559 |
+| Estate income tax return (Form 1041) | Required when the estate has gross income of $600 or more or has a nonresident alien beneficiary; covers income earned after death | IRS, Publication 559 |
 | Notice of the representative's role | Form 56 tells the IRS a fiduciary relationship exists or has ended | IRS |
 
 Some states have their own estate or inheritance tax with lower thresholds than the federal one; the state revenue department's page names it. Outside the US, use the country's tax authority.
@@ -54,7 +54,9 @@ Good: "For a death in 2026 the federal estate tax only applies above $15,000,000
 - [ ] State-level tax flagged for the user to check.
 - [ ] A named professional type and a written question handed over.
 
-## References
+## Live pages
+
+Open the matching page before you state an exemption amount, a filing threshold or a deadline.
 
 - Instructions for Form 706: https://www.irs.gov/instructions/i706
 - Estate tax: https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax

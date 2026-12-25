@@ -81,6 +81,10 @@ Brief: a tailor writes practical job notes; the customer approved a pocket repai
 
 Why it works: affiliation and job scope are explicit, and the remaining issue prevents a misleading before/after promise.
 
+## Scope and resources
+
+- For venue checks, measurement and worked edits use reference/examples.md; for authorship questions and corrections see reference/ai-tells.md and reference/imperfections.md.
+
 ## Checklist
 
 - [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
@@ -88,7 +92,3 @@ Why it works: affiliation and job scope are explicit, and the remaining issue pr
 - [ ] Required disclosure, permissions and accessible alternatives travel with the post.
 - [ ] Account, destination, format and visible controls checked or marked unverified.
 - [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
-
-## Composition / References
-
-For venue checks, measurement and worked edits use reference/examples.md; for authorship questions and corrections see reference/ai-tells.md and reference/imperfections.md.

@@ -99,8 +99,3 @@ Documents as markdown files in the working directory: `prd-<feature>.md`, `roadm
 - [ ] Every roadmap item carries its problem and metric.
 - [ ] AI features have an eval set and a human fallback defined before building.
 - [ ] Bulk tracker changes were confirmed by the user first.
-
-## Composition / References
-
-- [Intercom, RICE](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/): common units, confidence as a heuristic and overrides for dependencies or table stakes.
-- Google re:Work, "Set goals with OKRs": rework.withgoogle.com/intl/en/guides/set-goals-with-okrs

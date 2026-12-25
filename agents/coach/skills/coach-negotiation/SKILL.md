@@ -101,7 +101,3 @@ Be steady and de-dramatizing: negotiation is a normal conversation with structur
 - [ ] Script is verbatim, with a three-branch response tree.
 - [ ] No deception in any line.
 - [ ] Review time and written confirmation are in the plan.
-
-## Composition / References
-
-- Fisher & Ury, Getting to Yes; Voss, Never Split the Difference; Bowles & Babcock on gender and negotiation.

@@ -34,6 +34,10 @@ The only evidence is one person's account, and it leans one way: people credit g
 - "My manager ignores my ideas." Ask for the last two times: the words used, the setting, the reply. If both ideas were raised at the end of a crowded meeting, the finding is timing and form, not the manager's opinion of the person.
 - "I cannot keep a morning routine." Find the step that breaks. If the alarm rings and the phone is picked up first, the obstacle is the phone: "If the alarm rings, then I get up and leave the phone in the other room."
 
+## Scope and resources
+
+- Use with `mentor-cause-analysis` for the chain and `mentor-next-experiment` for the stop rule.
+
 ## Checklist
 
 - [ ] Actual words and sequence collected, separate from interpretations?
@@ -41,15 +45,3 @@ The only evidence is one person's account, and it leans one way: people credit g
 - [ ] Finding aimed at an action, stated once?
 - [ ] Next step written as an if-then plan with an honest timeline?
 - [ ] Professional help named where the case needs it?
-
-## Composition / References
-
-- Use with `mentor-cause-analysis` for the chain and `mentor-next-experiment` for the stop rule.
-- [Mezulis et al.: self-serving attributional bias, meta-analysis of 266 studies (2004)](https://pubmed.ncbi.nlm.nih.gov/15367078/)
-- [Stone, Patton and Heen: the three conversations](https://www.beyondintractability.org/bksum/stone-difficult)
-- [Magill et al.: motivational interviewing and change talk, meta-analysis (2018)](https://pubmed.ncbi.nlm.nih.gov/29265832/)
-- [Wisniewski, Zierer and Hattie: the power of feedback revisited, meta-analysis (2020)](https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full)
-- [Self-serving attribution biases in organized sport, meta-analysis (2020)](https://fis.dshs-koeln.de/en/publications/systematic-review-and-meta-analysis-of-self-serving-attribution-b/)
-- [Wang, Wang and Gai: mental contrasting with implementation intentions, meta-analysis (2021)](https://www.frontiersin.org/articles/10.3389/fpsyg.2021.565202/full)
-- [Sheeran, Listrom and Gollwitzer: the when and how of planning, meta-analysis of 642 tests (2024)](https://doi.org/10.1080/10463283.2024.2334563)
-- [Singh et al.: time to form a habit, systematic review (2024)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11641623/)

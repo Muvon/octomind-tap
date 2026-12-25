@@ -16,7 +16,7 @@ rules:
 
 Use this skill when you write moderation rules, an enforcement ladder or an AutoMod rule set, or when you set up the channels, roles and permissions of a Discord server. It gives one shared ladder, the Discord permission names that matter for moderation, the AutoMod limits, example rule sets, and the age rules, each with an as-of date.
 
-Platform figures change. Every number below is "as of 2026-11". Re-check it on the pages listed under References before you quote it to a user.
+Platform figures change. Every number below is "as of 2026-11". Re-check it on the pages listed under Live pages before you quote it to a user.
 
 ## Mental model
 
@@ -167,14 +167,12 @@ Good: AutoMod keyword rule on the exact scam phrases in the table above, plus al
 - [ ] Onboarding and help sit outside age-restricted channels.
 - [ ] Nothing was applied to a live server without the owner's approval.
 
-## Composition / References
+## Live pages
 
-Checked 2026-11-15:
+Open the matching page before you quote a Discord limit, permission or verification level.
 
 - Discord developer docs, AutoMod: https://docs.discord.com/developers/resources/auto-moderation
 - Discord developer docs, permissions: https://docs.discord.com/developers/topics/permissions
 - Discord developer docs, guild (verification levels, Community feature): https://docs.discord.com/developers/resources/guild
-- Discord moderation guide, Auto Moderation in Discord: https://discord.com/moderation/1500000178701-321-auto-moderation-in-discord
+- Discord moderation guide, Auto Moderation in Discord: https://discord.com/safety/auto-moderation-in-discord
 - Discord Safety News Hub: https://discord.com/safety-news
-- Discord blog, Getting Global Age Assurance Right (2026-02-24): https://discord.com/blog/getting-global-age-assurance-right-what-we-got-wrong-and-whats-changing
-- Discord announcement, age group update (2026-09-22): https://discord.com/announcements/889960284020699156/1552019390554312714

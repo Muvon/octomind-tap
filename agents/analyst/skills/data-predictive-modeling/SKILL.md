@@ -99,8 +99,3 @@ Every number in the report comes from a command you ran; show the command's outp
 - [ ] Metrics carry a confidence interval, and segments were sliced.
 - [ ] Probabilities in use were calibrated on disjoint data.
 - [ ] The model card and the report are saved next to the model.
-
-## Composition / References
-
-- Mitchell et al., 2019, "Model Cards for Model Reporting".
-- Hyndman and Koehler, 2006, "Another look at measures of forecast accuracy".

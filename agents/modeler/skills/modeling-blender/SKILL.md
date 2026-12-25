@@ -147,10 +147,9 @@ Bad: `bpy.ops.mesh.primitive_cube_add(); bpy.ops.object.modifier_apply(modifier=
 - [ ] Export re-imported and its extents compared; engine-specific naming, pivot and normal-map convention applied.
 - [ ] Unexecuted or unverified steps (live session, engine import) named in the report.
 
-## References
+## Live pages
 
-- Blender Python API gotchas: docs.blender.org/api/current/info_gotchas_operators.html and info_gotchas_meshes.html
-- Release notes per version: developer.blender.org/docs/release_notes/<version>/python_api/
-- Unreal FBX static mesh pipeline: dev.epicgames.com/documentation/en-us/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine
-- Godot node-type suffixes: docs.godotengine.org, "Importing 3D scenes"
+Open the matching page when a call fails or the installed Blender version differs from the one named above.
 
+- Python API gotchas: https://docs.blender.org/api/current/info_gotchas_operators.html and https://docs.blender.org/api/current/info_gotchas_meshes.html
+- API changes per version: https://developer.blender.org/docs/release_notes/<version>/python_api/

@@ -119,6 +119,8 @@ Work the chain in order: is the capability in the role's `capabilities` list or 
 - [ ] Skill has `rules:` for declarative activation, and is it under the session namespace (tap) or scoped by `domains:` (project/user)?
 - [ ] Local tool executable, extensionless, and carrying an `@description` header?
 
-## Composition / References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/usage/16-token-efficiency.md`, `doc/usage/15-skills.md`, `doc/usage/17-local-tools.md`, `doc/integration/04-tap-system.md`, `doc/usage/07-mcp-tools.md`; the same pages are served at https://octomind.run/docs/.

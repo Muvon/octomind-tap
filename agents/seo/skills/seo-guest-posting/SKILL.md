@@ -278,11 +278,9 @@ Response:
 >
 > Net: ~$1,500 spend, ~0 long-term link value. Real editorial costs more time but compounds — 2 earned tier-3 posts per month beat 10 paid network posts every quarter.
 
-## References
+## Live pages
+
+Open the matching page before you call a guest post safe or choose its link attribute.
 
 - [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies) — link spam definitions
-- [Backlinko — The Definitive Guide to Guest Blogging](https://backlinko.com/the-definitive-guide-to-guest-blogging) — Tier framework, qualification, pitch structure
-- [Search Engine Journal — Google penalties on guest post articles](https://www.searchenginejournal.com/guest-post-manual-actions/351692/)
-- [Search Engine Land — Guest post outreach 2026 process](https://searchengineland.com/guest-post-outreach-proven-scalable-process-473497)
-- [Hunter — 15 best-performing guest post email templates](https://hunter.io/templates/seo/guest-post) — pitch performance data
 - [Google — Optimizing for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — scaled content abuse, inauthentic mentions

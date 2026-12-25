@@ -18,7 +18,7 @@ rules:
 
 ## Overview
 
-This skill turns a part idea into a file that prints on the first try on an FDM printer (melted filament, built up in layers) or a resin printer (cured liquid, built up in layers). It ends at a print-ready file: no slicing, no printer control. Every number below is for a 0.4 mm nozzle or a 100 micron resin layer. A figure with a named source in References is published guidance. A figure marked "starting value" has no source here: confirm it with the coupon or a test print. Vendor guides disagree by 2x on several values, so a part with a tight fit gets a test print before the final one.
+This skill turns a part idea into a file that prints on the first try on an FDM printer (melted filament, built up in layers) or a resin printer (cured liquid, built up in layers). It ends at a print-ready file: no slicing, no printer control. Every number below is for a 0.4 mm nozzle or a 100 micron resin layer. A figure with a source named next to it (Prusa, Hubs, CNC Kitchen, Formlabs) is published guidance. A figure marked "starting value" has no source here: confirm it with the coupon or a test print. Vendor guides disagree by 2x on several values, so a part with a tight fit gets a test print before the final one.
 
 ## Mental model
 
@@ -123,12 +123,3 @@ Insert boss:
 - [ ] Resin cavities have drain holes of 0.75 mm or more.
 - [ ] 3MF (or STL in millimetres) saved, bounding box matches the stated size.
 - [ ] The check script printed PASS, or each failure is explained; images were opened and looked at.
-
-## References
-
-- Prusa: Modeling with 3D printing in mind (perimeters, 0.2 and 0.3 mm accuracy), help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135
-- Hubs: How to design parts for FDM (45 degrees, 5 mm bridge, 5 mm pin), hubs.com/knowledge-base/how-design-parts-fdm-3d-printing
-- CNC Kitchen: Are our heat-set insert datasheets wrong? (M3 hole 4.0 versus 4.2 mm), cnckitchen.com/blog/are-our-heat-set-insert-datasheets-wrong
-- Formlabs: Design specifications for 3D models, Form 4L, formlabs.com/global/support/Design-specifications-for-3D-models-Form-4L-generation
-- 3MF Consortium: 3mf.io/what-is-3mf
-- Scripts: `check_print.py` and `tolerance_coupon.py`, listed under Skill Resources

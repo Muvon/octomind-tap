@@ -72,7 +72,7 @@ Use a row only when the selected standard and every supported compiler and libra
 ## Build, diagnostics, and hardening
 
 - In CMake, attach features, include paths, and dependencies to targets, with `PRIVATE`, `PUBLIC`, and `INTERFACE` matching what consumers need. Keep the existing dependency manager and version policy.
-- `import std` through CMake needs CMake 4.5, a Ninja generator, and Clang 18.1.2, MSVC 14.36, or GCC 15. Don't move a header-based project to modules unasked.
+- `import std` through CMake needs CMake 4.5, a Ninja generator, and Clang 19.1, MSVC 14.36, or GCC 15 (GCC 16 on macOS). Don't move a header-based project to modules unasked.
 - Include the header for every name used. libc++ 23 removed many transitive includes, so code relying on them stops compiling.
 - Library hardening turns some undefined behavior into a trap, not into a recoverable error. libc++ fast mode (`-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST`) is intended for production; its debug mode is not. libstdc++ defines `_GLIBCXX_ASSERTIONS` by default only in unoptimized builds, and GCC's `-fhardened` adds it on GNU/Linux. Reported production overhead is about 0.3%; where the project has no hardening, propose it.
 - Run AddressSanitizer and UndefinedBehaviorSanitizer in tests. ThreadSanitizer cannot be combined with AddressSanitizer and needs all code compiled with `-fsanitize=thread`, so give it its own build. UndefinedBehaviorSanitizer reports and continues unless `-fno-sanitize-recover=all` is set, so a run can pass with reports in its log.
@@ -116,14 +116,10 @@ C++23: parse the whole input and return the failure, not a default.
 - [ ] No silent defaults, unchecked results, unsafe narrowing, parsing that accepts trailing input, missing includes, or APIs written from memory.
 - [ ] When authorized, use project formatting, warnings, focused tests, and applicable sanitizers. Check invalid input and lifetime boundaries; report checks skipped.
 
-## References
+## Live pages
 
-- Standard status: [published standard](https://isocpp.org/std/the-standard), WG21 trip reports for [November 2026](https://herbsutter.com/2026/11/) and [March 2026](https://herbsutter.com/2026/03/).
-- GCC: [releases](https://gcc.gnu.org/releases.html), [GCC 16 changes](https://gcc.gnu.org/gcc-16/changes.html), [C++ support](https://gcc.gnu.org/projects/cxx-status.html), [libstdc++ status](https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html), [libstdc++ macros](https://gcc.gnu.org/onlinedocs/libstdc++/manual/using_macros.html), [instrumentation options](https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html).
-- Clang and libc++: [Clang 23 release notes](https://releases.llvm.org/23.1.0/tools/clang/docs/ReleaseNotes.html), [Clang 22 release notes](https://releases.llvm.org/22.1.0/tools/clang/docs/ReleaseNotes.html), [C++ support](https://clang.llvm.org/cxx_status.html), [libc++ 23 release notes](https://releases.llvm.org/23.1.0/projects/libcxx/docs/ReleaseNotes.html), [libc++ hardening](https://libcxx.llvm.org/Hardening.html), [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), [clang-tidy checks](https://clang.llvm.org/extra/clang-tidy/checks/list.html).
-- [MSVC release notes](https://learn.microsoft.com/en-us/cpp/overview/what-s-new-for-msvc?view=msvc-180), [CMake C++ modules](https://cmake.org/cmake/help/latest/manual/cmake-cxxmodules.7.html), [CMake target model](https://cmake.org/cmake/help/latest/manual/cmake-buildsystem.7.html).
-- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines).
-- Abseil tips: [string_view](https://abseil.io/tips/1), [emplace](https://abseil.io/tips/112), [optional](https://abseil.io/tips/163), [dangling](https://abseil.io/tips/180), [reader locks](https://abseil.io/tips/197).
-- [Google C++ style guide](https://google.github.io/styleguide/cppguide.html), [Chromium C++ feature list](https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++-features.md), [LLVM coding standards](https://llvm.org/docs/CodingStandards.html), [const data members](https://quuxplusone.github.io/blog/2022/01/23/dont-const-all-the-things/).
-- Library contracts: [expected access](https://en.cppreference.com/w/cpp/utility/expected/operator*), [from_chars](https://en.cppreference.com/w/cpp/utility/from_chars), [stoi](https://en.cppreference.com/w/cpp/string/basic_string/stol), [moved-from library objects](https://eel.is/c++draft/lib.types.movedfrom), [jthread](https://eel.is/c++draft/thread.jthread.class).
-- Studies: [multi-language analysis](https://arxiv.org/html/2502.01853v2), [LLM-CSEC](https://arxiv.org/html/2511.18966v1), [AI vs. human C++ verification](https://arxiv.org/abs/2607.00107).
+Open the matching page when a feature may be missing from the installed compiler or library.
+
+- GCC language support: https://gcc.gnu.org/projects/cxx-status.html
+- GCC library support: https://gcc.gnu.org/onlinedocs/libstdc++/manual/status.html
+- Clang language support: https://clang.llvm.org/cxx_status.html

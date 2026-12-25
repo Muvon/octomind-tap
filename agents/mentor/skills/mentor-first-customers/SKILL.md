@@ -41,15 +41,13 @@ The first customers come from direct, manual work by the founder, not from a cha
 - "I launched on a product site, got a spike and then nothing." The launch was an event. Next step: find where the ten best users came from and what they have in common, then test direct outreach to fifty more like them.
 - "I write blog posts and nobody reads them." One channel, chosen by comfort, with no test of the others. Next step: three tests of two weeks each, one of them direct outreach.
 
+## Scope and resources
+
+- Hand each test to `mentor-next-experiment`; use `mentor-paid-ads` when a test is paid advertising.
+
 ## Checklist
 
 - [ ] Demand evidence present before channel work?
 - [ ] Manual recruiting of named people tried or planned?
 - [ ] Three channels, each with a test that answers cost, volume and fit?
 - [ ] Budget, duration and the rule for choosing one set in advance?
-
-## Composition / References
-
-- Hand each test to `mentor-next-experiment`; use `mentor-paid-ads` when a test is paid advertising.
-- [Graham: do things that don't scale](https://paulgraham.com/ds.html)
-- [Weinberg: the Bullseye framework for getting traction](https://medium.com/@yegg/the-bullseye-framework-for-getting-traction-ef49d05bfd7e)

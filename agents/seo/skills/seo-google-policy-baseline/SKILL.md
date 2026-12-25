@@ -3,7 +3,7 @@ name: seo-google-policy-baseline
 title: "Google Search Policy Fact Log"
 description: "Dated log of Google Search facts: core and spam updates, site reputation policy, FAQ and HowTo status, AI report, llms.txt. Cite it, don't recall."
 license: Apache-2.0
-compatibility: "Requires web fetch to re-check the sources below. Snapshot dated 2026-12-19."
+compatibility: "Requires web fetch to re-check the sources named in each row. Snapshot dated 2026-12-19."
 capabilities: websearch webfetch
 rules:
   - match((?i)\b(core|spam)\s+update\b)
@@ -48,10 +48,10 @@ House verification method: retrieve the named first-party document by title from
 - “Impressions fell from December 3 and the dashboard showed nothing, so it is not an update” → “The December release was logged 14 days late. Recheck the dashboard, then check whether clicks fell too: lost impressions with flat clicks are low-position or AI-feature impressions, not lost visits.”
 - “A November traffic dip proves a core-update penalty” → “The dates overlap. Check the site's affected pages, queries and other changes before proposing a cause.”
 
+## Scope and resources
+
+- Use the named incident, policy section or feature announcement in each row as the lookup key. Apply this log when auditing content, technical eligibility, links or a measured traffic drop; it is not an article-drafting procedure.
+
 ## Checklist
 
 House reporting gate: attach source name and date to each policy finding; preserve platform, region, feature and report scope. If the question is about the current rollout or current feature availability, refresh the live source or explicitly limit the answer to the dated snapshot.
-
-## Composition / References
-
-Use the named incident, policy section or feature announcement in each row as the lookup key. Apply this log when auditing content, technical eligibility, links or a measured traffic drop; it is not an article-drafting procedure.

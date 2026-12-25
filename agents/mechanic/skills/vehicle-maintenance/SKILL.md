@@ -78,6 +78,11 @@ Reset request:
 - Bad: "Reset the service light so it stops nagging."
 - Good: "Reset it after the service is done and logged, using the manual's reset procedure. Is there an invoice to add?"
 
+## Scope and resources
+
+- Works inside a session that already handles symptom triage, the DIY gate, recalls and car memory; this skill adds scheduling and tracking only.
+- Sources are the maker's owner manual, maintenance booklet and official service pages for the exact car.
+
 ## Checklist
 
 - [ ] Profile has make, model, year, engine, market, odometer with units and date, and conditions, or the gaps are stated.
@@ -88,8 +93,3 @@ Reset request:
 - [ ] Original units and any conversion both appear.
 - [ ] `car-maintenance.md` was read first, prior entries are intact, and the update log has a new line.
 - [ ] No item is marked completed without confirmation or a record.
-
-## Composition / References
-
-- Works inside a session that already handles symptom triage, the DIY gate, recalls and car memory; this skill adds scheduling and tracking only.
-- Sources are the maker's owner manual, maintenance booklet and official service pages for the exact car.

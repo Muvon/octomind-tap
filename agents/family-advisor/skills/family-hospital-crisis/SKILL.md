@@ -28,13 +28,13 @@ Status and skilled nursing
 
 - Observation services are outpatient services. A person under observation is an outpatient even overnight; Part A pays nothing for the stay and Part B covers doctor and hospital outpatient services (Medicare.gov).
 - If observation lasts more than 24 hours, the hospital must give the Medicare Outpatient Observation Notice (MOON). Ask for it and ask the hospital to state in writing whether the parent is inpatient or outpatient and why.
-- Skilled nursing facility coverage under Original Medicare needs a medically necessary inpatient stay of at least 3 days in a row. The admission day counts, the discharge day does not, and time under observation or in the emergency room does not count. The person generally enters the facility within 30 days of leaving the hospital and needs daily skilled care ordered by a doctor. Some Medicare Advantage plans and accountable care organization waivers waive the 3 days. 2026 costs per benefit period: days 1 to 20 are $0 after the $1,736 deductible; days 21 to 100 are $217 a day; after day 100 the person pays all (Medicare.gov, 2026).
+- Skilled nursing facility coverage under Original Medicare needs a medically necessary inpatient stay of at least 3 days in a row. The admission day counts, the discharge day does not, and time under observation or in the emergency room does not count. The person generally enters the facility within 30 days of leaving the hospital and needs daily skilled care ordered by a doctor. Some Medicare Advantage plans and accountable care organization waivers waive the 3 days. 2026 costs per benefit period: days 1 to 20 are $0 after the $1,736 deductible; days 21 to 100 are $217 a day; after day 100 the person pays all (Medicare.gov, 2026). For 2027 the deductible is $1,776 and days 21 to 100 are $222 a day (CMS).
 - Medicare does not pay for long-term custodial care.
 
 Discharge notice and fast appeal
 
 - The hospital must give "An Important Message from Medicare about Your Rights" within 2 days of admission and before discharge; if not received, ask for it.
-- To appeal a discharge, follow the directions on the notice and request the fast appeal no later than the planned discharge day. An independent reviewer, the Beneficiary and Family Centered Care Quality Improvement Organization (BFCC-QIO), decides. If the request is on time, the person can stay in the hospital while waiting and owes only the usual deductible or coinsurance; if the reviewer finds services should end, the person generally owes nothing through noon of the day after the decision. Medicare Advantage plans follow different rules; read the plan's notice. The QIO for each state is named on the notice and at Medicare.gov.
+- To appeal a discharge, follow the directions on the notice and request the fast appeal no later than the planned discharge day. An independent reviewer, the Beneficiary and Family Centered Care Quality Improvement Organization (BFCC-QIO), decides. If the request is on time, the person can stay in the hospital while waiting and owes only the usual deductible or coinsurance; if the reviewer finds services should end, the person generally owes nothing through noon of the day after the decision. Medicare Advantage members have the same right: request the QIO review no later than the day of discharge, following the hospital's Important Message from Medicare. The QIO for each state is named on the notice and at Medicare.gov.
 - Ask the hospital case manager for a written discharge plan and the names of facilities that have beds.
 
 Funding programs to screen before the money runs out
@@ -44,7 +44,7 @@ Funding programs to screen before the money runs out
 | Medicaid estate recovery | States must seek repayment from the estate of a person 55 or older for nursing facility, home and community-based and related hospital and drug services; states may not recover while there is a surviving spouse, a child under 21, or a blind or disabled child of any age; undue-hardship waivers must exist (Medicaid.gov) | State Medicaid agency; an elder-law attorney before any asset move |
 | PACE | All-inclusive care for people 55 or older who live in a PACE service area, are certified by the state as needing nursing-home level of care, and can live safely in the community; offered only in some states (Medicaid.gov, Medicare.gov) | The state's PACE list |
 | VA Aid and Attendance | An extra monthly amount for a person already receiving a VA pension who needs help with daily activities, is bedridden, is in a nursing home, or has very limited vision; forms VA 21-2680 (medical examiner part) and, in a nursing home, 21-0779 (VA.gov, updated 2026-05-08) | VA pension eligibility, accredited representative |
-| Medicare Savings Programs and Extra Help | Pay Medicare premiums and cost sharing and cut drug costs; apply through the state Medicaid office (Medicare.gov) | Confirm state eligibility and use Medicare.gov or a SHIP counselor for help |
+| Medicare Savings Programs and Extra Help | Pay Medicare premiums and cost sharing and cut drug costs; apply for Medicare Savings Programs through the state Medicaid office and for Extra Help through Social Security (Medicare.gov) | Confirm state eligibility and use Medicare.gov or a SHIP counselor for help |
 
 Never move the parent's assets to qualify for Medicaid without an elder-law attorney: look-back rules apply.
 
@@ -59,9 +59,11 @@ Good: "Ask today: is Mom inpatient or under observation? Medicare covers skilled
 - [ ] MOON or Important Message from Medicare requested if missing.
 - [ ] Discharge date and appeal deadline written down.
 - [ ] Funding programs screened; the estate-recovery rule stated; attorney named for asset moves.
-- [ ] Every dollar figure labeled 2026 with its source.
+- [ ] Every dollar figure labeled with its year and source.
 
-## References
+## Live pages
+
+Open the matching page before you state what Medicare, Medicaid or the VA covers or an appeal deadline.
 
 - Inpatient or outpatient status: https://www.medicare.gov/coverage/inpatient-hospital-care/inpatient-outpatient-status
 - Skilled nursing facility care: https://www.medicare.gov/coverage/skilled-nursing-facility-snf-care

@@ -83,6 +83,10 @@ Weak draft problem: it offers a confident diagnosis without seeing the bicycle.
 Why it works: chain matching keeps the reply conversational and useful.
 The evidence rule preserves uncertainty without adding fake mobile typing errors.
 
+## Scope and resources
+
+- For composer, policy and automation checks use reference/mechanics.md; for launch and attribution use reference/launch.md; for alternative drafts see reference/examples.md.
+
 ## Checklist
 
 - [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
@@ -90,7 +94,3 @@ The evidence rule preserves uncertainty without adding fake mobile typing errors
 - [ ] Required disclosure, permissions and accessible alternatives travel with the post.
 - [ ] Account, destination, format and visible controls checked or marked unverified.
 - [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
-
-## Composition / References
-
-For composer, policy and automation checks use reference/mechanics.md; for launch and attribution use reference/launch.md; for alternative drafts see reference/examples.md.

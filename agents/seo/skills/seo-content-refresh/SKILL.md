@@ -89,6 +89,10 @@ Respect the host role. In diagnostic mode, return a queue table (URL, evidence, 
 - Wrong: "Set `lastmod` to today on every page so Google sees fresh content." Right: "Change `lastmod` and the visible date only on the three pages whose main content changed."
 - Wrong: "No Search Console access, so decay is zero." Right: "Decay Unverified. Public evidence: the pricing table cites 2023 plans. Request a 16-month export to confirm."
 
+## Scope and resources
+
+- The 20 percent threshold, the 4 to 8 week wait and calendar checks are practitioner conventions, not published rules.
+
 ## Checklist
 
 - [ ] Data source named; absent data marked Unverified, not zero.
@@ -101,13 +105,11 @@ Respect the host role. In diagnostic mode, return a queue table (URL, evidence, 
 - [ ] Review dates and concurrent changes logged; no causal claim from before/after.
 - [ ] Output saved with the dated filename; no site files edited.
 
-## Composition / References
+## Live pages
 
-- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+Open the matching page before you change dates, structured data or a sitemap.
+
+- [Google: AI features and your website](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [Google: creating helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 - [Google: publication dates](https://developers.google.com/search/docs/appearance/publication-dates)
 - [Google: build a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
-- [Ahrefs: do AI assistants prefer to cite fresh content](https://ahrefs.com/blog/do-ai-assistants-prefer-to-cite-fresh-content/)
-- [Seer Interactive: content recency and AI visibility](https://www.seerinteractive.com/insights/study-content-recencys-impact-on-ai-visibility-in-2026)
-
-Sources reviewed 2026-11-09. The 20 percent threshold, the 4 to 8 week wait and calendar checks are practitioner conventions, not published rules.

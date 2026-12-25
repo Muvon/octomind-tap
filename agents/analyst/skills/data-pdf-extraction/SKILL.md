@@ -139,6 +139,10 @@ Files: `<source>_p<first>-<last>_t<n>.csv` for each table, UTF-8, one header row
 
 The log lists per table: pages, PDF class, method, tool version and settings, rows found against expected, each total with printed value and difference, flagged and sampled cells, every transformation (dropped headers, joins, fill-down, negatives, locale), and unresolved cells with reasons.
 
+## Scope and resources
+
+- Scope limits: analysis of the extracted data, charts, spreadsheet formulas, database loading, and changing or making PDFs are separate jobs.
+
 ## Checklist
 
 - [ ] Each page is classified; scans went through OCR at about 300 ppi.
@@ -148,18 +152,3 @@ The log lists per table: pages, PDF class, method, tool version and settings, ro
 - [ ] Row counts and column totals match the printed values, or the difference is reported.
 - [ ] Low-confidence and sampled cells were compared with the rendered page.
 - [ ] No cell was filled by guess; the log names every empty cell.
-
-## Composition / References
-
-Scope limits: analysis of the extracted data, charts, spreadsheet formulas, database loading, and changing or making PDFs are separate jobs.
-
-- poppler manual pages: https://manpages.debian.org/testing/poppler-utils/pdftotext.1.en.html , https://manpages.debian.org/testing/poppler-utils/pdffonts.1.en.html , https://manpages.debian.org/testing/poppler-utils/pdftoppm.1.en.html
-- pdfplumber: https://github.com/jsvine/pdfplumber
-- Camelot: https://github.com/camelot-dev/camelot
-- tabula-java: https://github.com/tabulapdf/tabula-java ; tabula-py: https://github.com/chezou/tabula-py
-- OCRmyPDF: https://ocrmypdf.readthedocs.io/en/latest/introduction.html , https://ocrmypdf.readthedocs.io/en/latest/cookbook.html
-- Package metadata (license, Python version): https://pypi.org/project/camelot-py/ , https://pypi.org/project/ocrmypdf/
-- RapidOCR: https://github.com/RapidAI/RapidOCR , https://pypi.org/project/rapidocr/
-- Tesseract: https://tesseract-ocr.github.io/tessdoc/ImproveQuality.html , https://tesseract-ocr.github.io/tessdoc/Command-Line-Usage.html
-- pypdf, extracting text: https://pypdf.readthedocs.io/en/stable/user/extract-text.html
-- Unicode CLDR, number patterns: https://unicode.org/reports/tr35/tr35-numbers.html

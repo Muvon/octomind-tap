@@ -64,10 +64,10 @@ Boundaries:
 
 | Class | Examples | Mechanism | Key considerations |
 |-------|----------|-----------|---------------------|
-| SSRIs | Sertraline, fluoxetine, escitalopram | Serotonin reuptake inhibition | Initial anxiety, sexual side effects |
+| SSRIs | Sertraline, fluoxetine, escitalopram | Serotonin reuptake inhibition | Boxed warning: suicidal thoughts and actions in children, teens and young adults, watch closely early on and after dose changes; initial anxiety, sexual side effects |
 | SNRIs | Venlafaxine, duloxetine | Serotonin + norepinephrine | Similar to SSRIs, withdrawal |
 | Benzodiazepines | Lorazepam, clonazepam | GABA enhancement | Boxed warning (FDA 2020): misuse, dependence, dangerous withdrawal; stopping needs a taper plan from the prescriber |
-| Antipsychotics | Risperidone, quetiapine | Dopamine antagonism | Metabolic effects, movement disorders |
+| Antipsychotics | Risperidone, quetiapine | Dopamine antagonism | Boxed warning: higher risk of death in older adults with dementia; metabolic effects, movement disorders |
 
 ### Diabetes
 
@@ -75,7 +75,7 @@ Boundaries:
 |-------|----------|-----------|---------------------|
 | Metformin | Metformin | Decreases liver glucose | GI side effects, B12 |
 | Sulfonylureas | Glipizide, glyburide | Insulin secretion | Hypoglycemia |
-| GLP-1 / GIP-GLP-1 agonists | Semaglutide (injection; oral Wegovy pill, Dec 2025), liraglutide, tirzepatide, orforglipron (oral, Apr 2026) | Incretin mimetic | GI effects, gallbladder disease, pancreatitis; semaglutide, liraglutide, and tirzepatide labels carry a thyroid C-cell tumor boxed warning (rodent data); NAION very rare with semaglutide (EMA 2025); tirzepatide lowers oral-contraceptive absorption: label advises a non-oral or backup method for 4 weeks after starting and after each dose increase; compounded copies are not FDA-approved products; January 2026: FDA asked makers to remove the suicidal-ideation warning from Saxenda, Wegovy and Zepbound labels |
+| GLP-1 / GIP-GLP-1 agonists | Semaglutide (injection; oral Wegovy pill, Dec 2025), liraglutide, tirzepatide, orforglipron (oral, Apr 2026) | Incretin mimetic | GI effects, gallbladder disease, pancreatitis; semaglutide, liraglutide, tirzepatide, and orforglipron labels carry a thyroid C-cell tumor boxed warning (rodent data); NAION very rare with semaglutide (EMA 2025); tirzepatide lowers oral-contraceptive absorption: label advises a non-oral or backup method for 4 weeks after starting and after each dose increase; the orforglipron label advises a non-oral or added barrier method for 30 days after starting and after each dose increase; compounded copies are not FDA-approved products; January 2026: FDA asked makers to remove the suicidal-ideation warning from Saxenda, Wegovy and Zepbound labels |
 | SGLT2 inhibitors | Empagliflozin, dapagliflozin | Kidney glucose excretion | Genital yeast infections, euglycemic DKA; label says stop ≥ 3 days before scheduled surgery (ertugliflozin 4) |
 
 ### Antibiotics

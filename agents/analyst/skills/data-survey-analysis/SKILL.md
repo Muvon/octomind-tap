@@ -103,6 +103,10 @@ Raw completes. Bad: "n = 800, margin 3.5". Good: "n = 800, design effect 1.2, ef
 
 Mean of a scale. Bad: "Satisfaction is 3.8 against 3.6, a significant improvement." Good: "Top-box satisfaction is 41% against 36% (n = 400 each); the interval on the difference spans zero."
 
+## Scope and resources
+
+- Scope limits: general hypothesis testing, experiments, charts of survey results and predictive models are separate jobs.
+
 ## Checklist
 
 - [ ] Faulty questions are listed with rewrites and flagged in the results.
@@ -115,17 +119,3 @@ Mean of a scale. Bad: "Satisfaction is 3.8 against 3.6, a significant improvemen
 - [ ] The AAPOR elements appear in the method note.
 
 When the user cannot be asked, state the response-rate definition and weighting targets you assumed.
-
-## Composition / References
-
-Scope limits: general hypothesis testing, experiments, charts of survey results and predictive models are separate jobs.
-
-- AAPOR disclosure standards: https://aapor.org/standards-and-ethics/disclosure-standards/
-- AAPOR Transparency Initiative: https://aapor.org/standards-and-ethics/transparency-initiative/
-- AAPOR Standard Definitions (disposition codes, outcome rates): https://aapor.org/standards-and-ethics/standard-definitions/
-- Pew Research Center, writing survey questions: https://www.pewresearch.org/writing-survey-questions/
-- Pew Research Center, margin of error in election polls: https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error-in-election-polls/
-- Pew Research Center, how weighting methods work: https://www.pewresearch.org/methods/2018/01/26/how-different-weighting-methods-work/
-- Pew Research Center, design effect and effective sample size: https://www.pewresearch.org/methods/2018/10/09/performance-of-the-samples/
-- statsmodels, proportion_confint and multipletests: https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html , https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html
-- scipy, mannwhitneyu: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html

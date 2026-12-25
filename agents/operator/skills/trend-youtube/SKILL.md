@@ -155,21 +155,9 @@ Original proof needed: the user's local site assessment, applicable seasonal con
 - [ ] No copied personal claims; examples and missing fields explicitly marked.
 - [ ] Permitted observations saved; research-created tabs closed.
 
-## References
+## Live pages
 
-Dates on undated Help pages denote validation month.
+Open the matching page before you compare view counts or explain a metric. Facts here were last checked in 2026-09.
 
-- [YouTube performance FAQ](https://support.google.com/youtube/answer/12220281?co=GENIE.Platform%3DDesktop&hl=en), undated; checked 2026-09.
-- [Qualified Shorts metrics](https://blog.youtube/news-and-events/youtube-monetization-qualified-watch-hours-shorts-views/), 2026-08-12.
-- [YouTube Shorts analytics](https://support.google.com/youtube/answer/12942217?co=YOUTUBE._YTVideoType%3Dshorts&hl=en), undated; checked 2026-09.
-- [Shorts player update](https://blog.youtube/news-and-events/youtube-shorts-experience-updates-features/), 2026-06-25.
-- [Metricool Shorts study](https://metricool.com/youtube-shorts-algorithm/), 2026-08-05; observational comparisons.
-- [Shorts originality announcement](https://support.google.com/youtube/thread/470890423/prioritizing-original-content-on-shorts?hl=en), 2026-10-01; [Social Media Today](https://www.socialmediatoday.com/news/youtube-updates-shorts-algorithm-to-put-more-focus-on-original-content/831976/), 2026-10-01.
-- [Engaged views explained](https://blog.youtube/inside-youtube/engaged-views-youtube-explained), 2026-08-19; [TechCrunch Shorts view counting](https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted/), 2025-03-26.
-
-Re-validate when:
-- Harvest surfaces, category coverage, URLs, account access or feature names change.
-- View definitions, player controls or monetization metrics change.
-- New reports revise comparative baselines or methodology.
-
-Validated: 2026-09
+- [YouTube performance FAQ](https://support.google.com/youtube/answer/12220281?co=GENIE.Platform%3DDesktop&hl=en).
+- [YouTube Shorts analytics](https://support.google.com/youtube/answer/12942217?co=YOUTUBE._YTVideoType%3Dshorts&hl=en).

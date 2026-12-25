@@ -32,7 +32,7 @@ Dates (check the official page; state-run marketplaces set their own)
 
 | Program | Window | Source |
 |---------|--------|--------|
-| HealthCare.gov, plan year 2027 | November 1, 2026 to January 15, 2027 | CMS, 2026-10-30 |
+| HealthCare.gov, plan year 2027 | November 1, 2026 to January 31, 2027 (extended in December 2026 from January 15; some HealthCare.gov pages still show the old date); enroll by December 22, 2026 for January 1 coverage | CMS, December 2026 |
 | State-run marketplaces | Dates vary by state; some end earlier or later than HealthCare.gov | The state exchange |
 | Medicare annual election (join, drop or switch Medicare Advantage or a drug plan) | October 15 to December 7; coverage starts January 1 | Medicare.gov |
 | Medicare Advantage open enrollment (already in a Medicare Advantage plan) | January 1 to March 31: switch Medicare Advantage plans or return to Original Medicare with a drug plan | Medicare.gov |
@@ -65,7 +65,7 @@ Medicare Savings Programs and Extra Help (2026 monthly income and resources; sta
 | SLMB | Part B premium | $1,616 / $9,950 | $2,184 / $14,910 |
 | QI | Part B premium | $1,816 / $9,950 | $2,455 / $14,910 |
 
-Apply through the state Medicaid office, even when the person thinks they may not qualify. QMB, SLMB and QI recipients also get Extra Help with prescription drug costs; QI must be reapplied for every year (Medicare.gov).
+Apply through the state Medicaid office, even when the person thinks they may not qualify. QMB, SLMB and QI recipients also get Extra Help with prescription drug costs; QI must be reapplied for every year (Medicare.gov). Extra Help has its own, higher 2026 limits (yearly income and resources: $23,940 and $18,090 for one person, $32,460 and $36,100 for a married couple); apply through Social Security even if the person is over the limits above.
 
 Medicaid changes with dates
 
@@ -79,7 +79,7 @@ Stable screening tests (check the current year)
 |------|--------|--------|
 | Medicaid expansion adults 19-64 | Income up to 138% of the federal poverty level, in states that expanded | HealthCare.gov |
 | SSI countable resources | $2,000 for one person, $3,000 for a couple (2026) | SSA |
-| SSDI cash wait | Five full consecutive calendar months of disability, counted from the first month in which the person is insured and disabled (as of 2026-11) | 20 CFR 404.315 |
+| SSDI cash wait | Five full consecutive calendar months of disability, counted from the first month in which the person is insured and disabled; no wait for ALS (applications approved on or after July 23, 2020) or after an earlier disability entitlement within the past 5 years (as of 2026-11) | 20 CFR 404.315 |
 | Medicare after SSDI | Medicare Part A starts with the 25th month of disability benefit entitlement, that is, after 24 months of benefits (as of 2026-11); ALS and end-stage kidney disease have their own Medicare rules, so look them up | 42 CFR 406.12 |
 
 ## Examples
@@ -96,12 +96,13 @@ Good: "Entered your 4 drugs and pharmacy in Plan Finder: Plan X totals about $A 
 - [ ] SHIP or a licensed broker named for the final choice.
 - [ ] Anything not verified is marked "verify with the agency".
 
-## References
+## Live pages
+
+Open the matching page before you state an enrollment date, an income limit or a premium.
 
 - Medicare enrollment periods: https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan
 - Medicare Savings Programs: https://www.medicare.gov/basics/costs/help/medicare-savings-programs
 - CMS plan year 2027 fact sheet (2026-10-30): https://www.cms.gov/newsroom/fact-sheets/plan-year-2027-marketplace-plans-prices-fact-sheet-0
-- KFF, 9 things to watch for 2027 (2026-11-06): https://kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/
 - Medicaid expansion: https://www.healthcare.gov/medicaid-chip/medicaid-expansion-and-you/
 - Medicaid work requirement rule: https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals
 - Retroactive coverage change (CMS summary of P.L. 119-21): https://www.medicaid.gov/medicaid/downloads/wftc-legsltn-overview-slide.pdf

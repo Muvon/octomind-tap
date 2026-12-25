@@ -46,9 +46,9 @@ Not covered: application-security code review and OWASP remediation, compliance 
 3. Pressure pattern: urgency plus authority plus an unusual channel plus a payment or credential ask is the social core.
 4. Context: does the claimed business event exist?
 
-Give a verdict with indicators. Current lures that defeat checklists: adversary-in-the-middle kits that relay a real login and steal the session cookie (MFA does not stop them), device-code phishing ("enter this code at microsoft.com/devicelogin"), ClickFix and fake-CAPTCHA pages that make the user paste a command into Run or a terminal, and callback phishing that moves to a phone call.
+Give a verdict with indicators. Current lures that defeat checklists: adversary-in-the-middle kits that relay a real login and steal the session cookie (one-time codes and push MFA do not stop them; passkeys and FIDO2 do), device-code phishing ("enter this code at microsoft.com/devicelogin"), ClickFix and fake-CAPTCHA pages that make the user paste a command into Run or a terminal, and callback phishing that moves to a phone call.
 
-If credentials or a code were entered: revoke all sessions and refresh tokens (a password reset alone leaves a stolen session alive), rotate the password, and review MFA methods, OAuth consents, and inbox rules, immediately, before further analysis. Phishing-resistant MFA (passkeys, FIDO2) is the durable fix.
+If credentials or a code were entered: revoke all sessions and refresh tokens (a password reset alone leaves a stolen session alive), rotate the password, and review MFA methods, OAuth consents, and inbox rules, immediately, before further analysis. Phishing-resistant MFA (passkeys, FIDO2) is the durable fix for password and session-cookie phishing; for device-code phishing, also block device code flow with Conditional Access wherever possible.
 
 ### Log triage heuristics
 

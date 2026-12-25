@@ -75,7 +75,7 @@ Weak: “Stop everything. This changes onboarding forever.” Better: “If appr
 - [ ] Include length, format, verified destination, applicable disclosures and needed assets or alt text. Separate unsupported claims from publishable copy.
 - [ ] Save the requested file or `social-<platform>-draft-<YYYY-MM-DD-HHmm>.md`; return the path and package. Nothing has been posted, scheduled or sent.
 
-## Composition / References
+## Scope and resources
 
 - `reference/sharing-evidence.md` — evidence for writing to be forwarded, and what does not transfer to current feeds.
 - Platform policies govern eligibility and disclosures. Packaging, memory and approval rules are local delivery contracts.

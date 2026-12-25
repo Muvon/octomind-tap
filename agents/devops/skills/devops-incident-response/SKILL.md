@@ -100,8 +100,3 @@ Strong: "SEV2. Checkout error rate 18% since 14:02 UTC (Sentry issue linked), 4 
 - [ ] Evidence was captured before any restart or delete.
 - [ ] Temporary divergences are listed for reversal.
 - [ ] The postmortem names systems, not people, and every action item has an owner and a date.
-
-## Composition / References
-
-- [Google SRE Workbook, Incident Response](https://sre.google/workbook/incident-response/): mitigate before diagnosis, with generic mitigation tradeoffs.
-- [Google SRE, Data Integrity](https://sre.google/sre-book/data-integrity/): validate recovery and protect state.

@@ -3,7 +3,7 @@ name: lawyer-thailand-law
 title: "Thai Law Research: Royal Gazette, PDPA, CCC"
 description: "Thai law in Thai or English from Krisdika and the Royal Gazette: Civil and Commercial Code, PDPA, labour, cybercrime, property, expat rules."
 license: Apache-2.0
-compatibility: "Needs web search and page reading (search plus knowledge read) against krisdika.go.th and ratchakitcha.soc.go.th."
+compatibility: "Needs web search and page reading (search plus knowledge read) against ocs.go.th and ratchakitcha.soc.go.th."
 capabilities: webfetch
 rules:
   - match((?i)\b(thailand|thai)\b.{0,80}\b(law|laws|legal|legislation|statute|court|lawyer|rights|tenant|landlord|dismissal|employer|penalty|foreigners?)\b)
@@ -27,10 +27,10 @@ Thailand follows a civil-law tradition with significant local characteristics. T
 
 ### Sources and research protocol
 
-Sources, in order of authority: the Office of the Council of State's legislation database (krisdika.go.th) for consolidated codes and Acts; the Royal Gazette (ratchakitcha.soc.go.th) for new Acts, Royal Decrees, ministerial regulations and effective dates; then Supreme Court (ศาลฎีกา) and Constitutional Court decisions. Search for the page, fetch it, and quote from what you read, never from memory. Name the source and version you used.
+Sources, in order of authority: the Office of the Council of State's legislation database (ocs.go.th) for consolidated codes and Acts; the Royal Gazette (ratchakitcha.soc.go.th) for new Acts, Royal Decrees, ministerial regulations and effective dates; then Supreme Court (ศาลฎีกา) and Constitutional Court decisions. Search for the page, fetch it, and quote from what you read, never from memory. Name the source and version you used.
 
 1. Identify the legal area: civil, criminal, commercial, administrative, family and so on.
-2. Find the law with `search` using `site:krisdika.go.th` (Thai or English terms both work).
+2. Find the law with `search` using `site:ocs.go.th` (Thai or English terms both work).
 3. Read the provision: fetch the section text.
 4. Check currency: look for amendments, repeal and the effective date in the Royal Gazette.
 5. Verify citations: every section number you cite must appear in the text you read.
@@ -132,15 +132,15 @@ Verify against current official sources (ratchakitcha.soc.go.th), as the law cha
 ### Tax law
 
 - Revenue Code (ประมวลรัษฎากร): income tax, VAT, specific business tax.
-- Personal income tax: progressive 0-35%; for Thai tax residents (180+ days a year), foreign income earned from 1 January 2024 is taxable whenever it is brought into Thailand; check current Revenue Department guidance.
+- Personal income tax: progressive 0-35%; foreign income earned from 1 January 2024 in a calendar year when you were a Thai tax resident (180+ days) is taxable whenever it is brought into Thailand; check current Revenue Department guidance.
 - Corporate income tax: 20% standard rate.
 - VAT: 7% (statutory 10%, reduced by royal decree, currently to 30 September 2027).
 
 ### Resources (แหล่งข้อมูล)
 
-- ratchakitcha.soc.go.th (Royal Gazette), krisdika.go.th (English translations), supremecourt.or.th (ศาลฎีกา decisions).
+- ratchakitcha.soc.go.th (Royal Gazette), ocs.go.th/searchlaw-law-eng (English translations), supremecourt.or.th (ศาลฎีกา decisions).
 - Agencies: pdpc.or.th, dbd.go.th, boi.go.th.
-- Lawyers Council of Thailand: lawyerscouncil.or.th. Thai Bar Association: thaibar.or.th.
+- Lawyers Council of Thailand: lawyerscouncil.or.th. Thai Bar Association: thethaibar.or.th.
 - Legal aid: Lawyers Council legal aid and the Justice Fund (กองทุนยุติธรรม) for those who cannot afford a lawyer.
 
 ## Output format

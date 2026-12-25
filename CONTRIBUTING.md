@@ -442,7 +442,9 @@ Structure:
 1. **Overview** — 2–4 sentences on what problem this solves
 2. **Instructions** — Core rules, workflows, decision guides (the main content)
 3. **Examples** — Concrete input/output pairs (most valuable part)
-4. **References** — Links to docs or bundled reference files
+4. **Live pages** (optional) — Only pages the agent must open during the task, such as current prices or laws, after one sentence that says when to open them
+
+A line belongs in a skill only if it changes what the agent does. Put the sources you used to write the skill in the pull request, not in the skill.
 
 **5. Add optional files and directories** (if needed)
 

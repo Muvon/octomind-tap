@@ -102,6 +102,10 @@ A clean disqualify is a valid exit. Write the reason in the CRM so the lead is n
 - CRM work: map each element to a CRM field and enforce the stage gates.
 - Pipeline review: diagnose the real stage of a deal.
 
+### Recorded calls
+
+- Before recording any discovery or demo call, disclose the recording (including any AI notetaker) and get every participant’s spoken consent. If anyone declines, do not record.
+
 ## Examples
 
 Bad: "Champion: Dana, loves us." Score 1: no costly action recorded.
@@ -120,10 +124,3 @@ Good stage move: deal stays in evaluation; next step is "ask Dana to put the CFO
 - [ ] BANT used as a quiet filter, never as a first-call interrogation?
 - [ ] Gaps written as questions for the next meeting?
 - [ ] Disqualified deals closed with a recorded reason?
-
-## Composition / References
-
-- Before recording any discovery or demo call, disclose the recording (including any AI notetaker) and get every participant’s spoken consent. If anyone declines, do not record.
-- MEDDPICC elements: https://www.exec.com/learn/meddpicc-the-complete-guide (checked 2026-11-15; vendor guide, no single authoritative standard exists).
-- SPICED: https://winningbydesign.com/the-spiced-framework/ (checked 2026-11-15).
-- SPIN: Rackham, "SPIN Selling", 1988.

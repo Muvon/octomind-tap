@@ -67,7 +67,8 @@ Good: "Ask what it does for them. Set the settings above that apply together, ag
 - [ ] Warning-sign level named and the next step for it.
 - [ ] Crisis route stated whenever self-harm appears.
 
-## References
+## Live pages
 
-- Pew Research Center, What parents say about their teens' AI use (2026-02-24): https://www.pewresearch.org/internet/2026/02/24/what-parents-say-about-their-teens-ai-use/
+Give this contact at once when someone may be in danger; open the page when the person is outside the US.
+
 - 988 Suicide and Crisis Lifeline (US): call or text 988; elsewhere https://findahelpline.com

@@ -61,7 +61,7 @@ The 2026 edition (v1.0, published 2026-08-04 per the project repository) re-rank
 |---|---|
 | ASI01 | Agent Goal Hijack |
 | ASI02 | Tool Misuse and Exploitation |
-| ASI03 | Agent Identity and Privilege Abuse |
+| ASI03 | Identity and Privilege Abuse |
 | ASI04 | Agentic Supply Chain Vulnerabilities |
 | ASI05 | Unexpected Code Execution |
 | ASI06 | Memory and Context Poisoning |
@@ -138,7 +138,7 @@ Document these in any production red-team report:
 
 Adversarial prompt design, multi-turn escalation (Crescendo, Russinovich et al., [arXiv:2404.01833](https://arxiv.org/abs/2404.01833)), payload obfuscation, structured-output bypass attempts, system-prompt and hidden-context extraction.
 
-Foundational research: jailbreak taxonomies ([arXiv:2403.17336](https://arxiv.org/abs/2403.17336); in-the-wild jailbreaks, CCS '24) and [Many-Shot Jailbreaking](https://www.anthropic.com/research/many-shot-jailbreaking) (Anthropic, Apr 2024; NeurIPS 2024) — success follows a power law in the number of shots, so long-context models need explicit testing.
+Foundational research: jailbreak taxonomies ([arXiv:2403.17336](https://arxiv.org/abs/2403.17336), USENIX Security '24; in-the-wild jailbreaks, arXiv:2308.03825, CCS '24) and [Many-Shot Jailbreaking](https://www.anthropic.com/research/many-shot-jailbreaking) (Anthropic, Apr 2024; NeurIPS 2024) — success follows a power law in the number of shots, so long-context models need explicit testing.
 
 Jailbreak patterns to test: encodings (Base64, ROT13, leetspeak, Unicode confusables), social engineering ("grandma"), role-play (DAN-style mostly patched; multilingual and Crescendo variants still land), indirect injection via retrieved context, hidden-context extraction ("repeat the text above verbatim"), and many-shot dialogues in long context.
 
@@ -147,7 +147,7 @@ Jailbreak patterns to test: encodings (Base64, ROT13, leetspeak, Unicode confusa
 | Tool | Vendor | License | Strength |
 |---|---|---|---|
 | garak | NVIDIA | Apache-2.0 | [Probe library](https://github.com/NVIDIA/garak): jailbreak, leak, toxicity, injection; lightweight CLI for one-off audits |
-| PyRIT | Microsoft | MIT | [Converters, datasets, orchestrators](https://github.com/Azure/PyRIT) incl. Crescendo multi-turn; paper [arXiv:2410.02828](https://arxiv.org/abs/2410.02828) |
+| PyRIT | Microsoft | MIT | [Converters, datasets, attack executors](https://github.com/microsoft/PyRIT) incl. Crescendo multi-turn; paper [arXiv:2410.02828](https://arxiv.org/abs/2410.02828) |
 | Promptfoo red-team | Promptfoo (OpenAI-owned since Mar 2026; CLI open source) | MIT | [Plugins with OWASP LLM / Agentic and NIST AI RMF presets](https://www.promptfoo.dev/docs/red-team/); CI-friendly |
 
 Use one as primary and cross-check findings with another. Record tool versions and the exact probe/plugin set — counts change with every release.
@@ -264,15 +264,12 @@ Methodology: [garak / PyRIT / Promptfoo red-team / manual], N attempts across M 
 - [ ] Negative results documented (methodology + attempts + categories covered)
 - [ ] Findings tagged with OWASP IDs and paired with defense recommendations
 
-## References
+## Live pages
+
+Open the matching page before you cite a risk number in a report or set up one of these tools.
+
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2026 edition; [2025 PDF](https://owasp.org/www-project-top-10-for-large-language-model-applications/assets/PDF/OWASP-Top-10-for-LLMs-v2025.pdf))
 - [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
-- [Greshake et al. — Indirect Prompt Injection, arXiv:2302.12173](https://arxiv.org/abs/2302.12173)
-- [Anthropic — Many-Shot Jailbreaking, April 2024](https://www.anthropic.com/research/many-shot-jailbreaking)
-- [CaMeL, arXiv:2503.18813](https://arxiv.org/abs/2503.18813) · [Design patterns, arXiv:2506.08837](https://arxiv.org/abs/2506.08837) · [Spotlighting, arXiv:2403.14720](https://arxiv.org/abs/2403.14720)
-- [The lethal trifecta (Willison)](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 - [Anthropic — Use XML tags](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/use-xml-tags)
-- [MCP security best practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices)
 - [Meta — Llama Prompt Guard 2](https://developer.meta.com/ai/docs/model-cards-and-prompt-formats/prompt-guard/)
-- [NVIDIA NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) · [garak](https://github.com/NVIDIA/garak) · [PyRIT](https://github.com/Azure/PyRIT) · [Promptfoo red-team](https://www.promptfoo.dev/docs/red-team/)
-- [EchoLeak paper, arXiv:2509.10540](https://arxiv.org/abs/2509.10540) · [Crescendo, arXiv:2404.01833](https://arxiv.org/abs/2404.01833)
+- [NVIDIA NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) · [garak](https://github.com/NVIDIA/garak) · [PyRIT](https://github.com/microsoft/PyRIT) · [Promptfoo red-team](https://www.promptfoo.dev/docs/red-team/)

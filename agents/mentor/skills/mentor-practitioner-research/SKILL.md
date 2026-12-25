@@ -32,6 +32,10 @@ Published experience is a filtered sample. Winners write and get written about; 
 - Ten founders credit a bold launch stunt. Before recommending it, look for launches that used a stunt and went nowhere. If they are easy to find, the stunt is not the cause.
 - An agency article says a channel "always works". The author sells that channel: record it as weak and look for a customer's own numbers.
 
+## Scope and resources
+
+- Feeds the chain and the candidate causes in `mentor-cause-analysis`.
+
 ## Checklist
 
 - [ ] At least one failure account read, or the absence stated?
@@ -39,11 +43,3 @@ Published experience is a filtered sample. Winners write and get written about; 
 - [ ] Each source graded, and seller sources marked weak?
 - [ ] Winners' practices checked against the failures?
 - [ ] Every claim carries a URL; no private details went into queries?
-
-## Composition / References
-
-- Feeds the chain and the candidate causes in `mentor-cause-analysis`.
-- [Denrell: undersampling of failure and false beliefs about what works](https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management)
-- [Kahneman and Klein: conditions for intuitive expertise](https://pubmed.ncbi.nlm.nih.gov/19739881/)
-- [Brodsky et al.: lateral reading instruction in a college civics course (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8012470)
-- [Oswald et al.: randomised study of lateral reading and online search training with 2,666 adults (2026)](https://doi.org/10.1177/09567976261453813)

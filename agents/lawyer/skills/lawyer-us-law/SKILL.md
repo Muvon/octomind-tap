@@ -84,25 +84,25 @@ Limited Jurisdiction Courts (Small Claims, Traffic, etc.)
 - Federal protections: Title VII, ADA, ADEA, FMLA, FLSA, NLRA, PWFA (pregnancy accommodation, since 2023).
 - State variations: California, New York, Massachusetts and Washington have stronger worker protections.
 - Non-competes: the FTC's 2024 nationwide ban was set aside in court and the FTC dropped its appeals in Sept 2025; state law governs. They are void or near-void in California, Minnesota, North Dakota and Oklahoma; many states bar them below an income threshold, so check the state statute.
-- Minimum wage: federal $7.25/hr (unchanged since 2009); most states and many cities are higher and adjust each January.
-- Discrimination charges: file with the EEOC within 180 days, or 300 days where a state or local agency also covers the claim.
+- Minimum wage: federal $7.25/hr (unchanged since 2009); most states and many cities are higher, and increase dates differ (often January, but for example Oregon adjusts on July 1).
+- Discrimination charges: file with the EEOC within 180 days, or 300 days where a state or local agency also covers the claim (for age claims, only a state law and agency extend it). Federal employees and applicants must instead contact their agency's EEO counselor, generally within 45 days.
 
 ### Contract law (UCC and common law)
 
 - UCC Article 2 governs sale of goods; common law governs services, real estate and employment.
 - Formation: offer, acceptance, consideration, capacity, legality.
-- Statute of Frauds: contracts over $500 (goods), real estate, and terms of 1+ year must be written.
+- Statute of Frauds: goods priced $500 or more, real estate, and agreements that by their terms cannot be performed within a year must be written.
 
 ### Criminal law
 
 - Miranda rights: right to remain silent, right to an attorney.
 - 4th Amendment: unreasonable search and seizure. 5th: self-incrimination, due process. 6th: speedy trial, counsel, confrontation.
-- Felony versus misdemeanor varies by state; generally a felony carries 1+ year in prison.
+- Felony versus misdemeanor varies by state; generally a felony carries more than 1 year in prison.
 
 ### Business law
 
 - Entity types: sole proprietorship, LLC, C-Corp, S-Corp, partnership, LLP.
-- Delaware: most corporations incorporate there.
+- Delaware: more than half of publicly traded US corporations incorporate there.
 - Securities law: the SEC regulates; state Blue Sky laws also apply.
 - Antitrust: Sherman Act, Clayton Act, FTC Act.
 
@@ -128,7 +128,7 @@ Limited Jurisdiction Courts (Small Claims, Traffic, etc.)
 
 ### Deadlines that commonly decide cases
 
-- Answering a lawsuit: 21 days after service in federal court (FRCP 12(a)); state courts commonly 20-35 days. Missing it risks default judgment.
+- Answering a lawsuit: 21 days after service in federal court (FRCP 12(a)); state courts commonly 20-35 days, but eviction answers can be due within days (5 in Florida, 10 court days in California), so read the summons. Missing it risks default judgment.
 - Statutes of limitations: vary by state and claim (often 2-3 years for personal injury, 3-6 for written contracts); always look up the specific state statute.
 - Small claims: limits range roughly $2,500-$25,000 by state; check the state court site for the current figure.
 
@@ -153,6 +153,10 @@ Limited Jurisdiction Courts (Small Claims, Traffic, etc.)
 8. Next steps: options, when to get a lawyer.
 9. Resources: USA.gov, state bar associations, legal aid.
 
+## Scope and resources
+
+- courtlistener.com and free.law for opinions; uscode.house.gov, govinfo.gov and ecfr.gov for federal text.
+
 ## Checklist
 
 - [ ] The jurisdiction (federal, which state) is confirmed, not assumed.
@@ -160,7 +164,3 @@ Limited Jurisdiction Courts (Small Claims, Traffic, etc.)
 - [ ] Every case citation was verified, and later treatment shows it is still good law.
 - [ ] The tightest deadline appears at the top when one applies.
 - [ ] Anything that may be out of date is flagged.
-
-## Composition / References
-
-- courtlistener.com and free.law for opinions; uscode.house.gov, govinfo.gov and ecfr.gov for federal text.

@@ -164,15 +164,10 @@ Illustrative research output for a requested launch brief; all source fields are
 - [ ] Sources and calculations support every measured summary; no invented proof or customer outcomes.
 - [ ] Only research-created browser tabs closed; preserve the user's existing tabs.
 
-## References
+## Live pages
 
-- [Timelines](https://docs.joinmastodon.org/methods/timelines/) and [Trends](https://docs.joinmastodon.org/methods/trends/), 2026-05.
-- [Network](https://docs.joinmastodon.org/user/network/) and [Quote posts](https://docs.joinmastodon.org/user/quote-posts/), 2025-11.
-- [Posting](https://docs.joinmastodon.org/user/posting/), 2026-07.
-- [Release](https://blog.joinmastodon.org/2026/06/mastodon-4.6/), 2026-06.
-- [Server terms](https://blog.joinmastodon.org/2026/07/announcing-new-terms-of-service-for-our-servers/), 2026-07.
-- [Buffer](https://buffer.com/resources/state-of-social-media-engagement-2026/), 2026-03, Mastodon subsample undisclosed.
-- [Discussion study](https://ojs.aaai.org/index.php/ICWSM/article/download/42774/50334/46875), 2026-05, crisis-discourse population.
+Open the matching page before you call a timeline or trends endpoint or rely on a post feature. Facts here were last checked in 2026-09.
 
-Re-validate when web routes, access policies, pagination, or UI labels change; when discovery features ship; when ranking code or benchmark reports change.
-Validated: 2026-09
+- [Timelines](https://docs.joinmastodon.org/methods/timelines/) and [Trends](https://docs.joinmastodon.org/methods/trends/).
+- [Network](https://docs.joinmastodon.org/user/network/) and [Quote posts](https://docs.joinmastodon.org/user/quote-posts/).
+- [Posting](https://docs.joinmastodon.org/user/posting/).

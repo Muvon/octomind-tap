@@ -64,7 +64,9 @@ Good: "The 2026-03-04 clinic note (page 2) records low back pain for 14 weeks an
 - [ ] Signature and attestation blank.
 - [ ] Missing list included; deadlines stated with their source.
 
-## References
+## Live pages
+
+Open the matching page before you state a patient right, a deadline or what a form must contain.
 
 - HHS, individuals' right to access health information: https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/access/index.html
 - Department of Labor, Fact Sheet 28G, medical certification under the FMLA: https://www.dol.gov/agencies/whd/fact-sheets/28g-fmla-serious-health-condition

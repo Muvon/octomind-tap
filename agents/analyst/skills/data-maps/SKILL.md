@@ -124,6 +124,10 @@ Mercator to equal-area. Bad: a world choropleth in Web Mercator that inflates th
 - Rate definition, classes and method, projection, boundary source and licence.
 - Unmatched and missing counts, and the caveat that applies.
 
+## Scope and resources
+
+- Scope limits: spatial statistics, geocoding, slippy web maps and chart form in general are separate jobs.
+
 ## Checklist
 
 - [ ] A map is the right form; the value is a rate for shaded areas.
@@ -135,15 +139,9 @@ Mercator to equal-area. Bad: a world choropleth in Web Mercator that inflates th
 - [ ] The legend has unit, period and class breaks; source and licence are on the map.
 - [ ] The rendered image was opened and looked at.
 
-## Composition / References
+## Live pages
 
-Scope limits: spatial statistics, geocoding, slippy web maps and chart form in general are separate jobs.
+Open the matching page when you download boundary data, need a color scheme or state a license.
 
-- Axis Maps, Cartography Guide: https://www.axismaps.com/guide/choropleth , https://www.axismaps.com/guide/map-projections , https://www.axismaps.com/guide/level-of-measurement , https://www.axismaps.com/guide/dot-density , https://www.axismaps.com/guide/proportional-symbols
-- Datawrapper Academy: https://www.datawrapper.de/academy/what-to-consider-when-creating-choropleth-maps , https://www.datawrapper.de/blog/choroplethmaps , https://www.datawrapper.de/academy/how-to-create-a-symbol-map , https://www.datawrapper.de/blog/chart-types-guide
 - ColorBrewer: https://colorbrewer2.org/ , https://colorbrewer2.org/learnmore/schemes_full.html , https://github.com/axismaps/colorbrewer (scheme data)
-- geopandas: https://geopandas.org/en/stable/docs/user_guide/mapping.html , https://geopandas.org/en/stable/docs/user_guide/projections.html , https://geopandas.org/en/stable/docs/user_guide/mergingdata.html
-- Plotly: https://plotly.com/python/choropleth-maps/
 - Natural Earth terms: https://www.naturalearthdata.com/about/terms-of-use/ ; Census: https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html ; GISCO: https://ec.europa.eu/eurostat/web/gisco/geodata/administrative-units ; geoBoundaries: https://www.geoboundaries.org/ ; GADM: https://gadm.org/license.html ; OpenStreetMap: https://www.openstreetmap.org/copyright
-- Robinson, "Ecological Correlations and the Behavior of Individuals", American Sociological Review, 1950
-- Openshaw, "The Modifiable Areal Unit Problem", CATMOG 38, Geo Books, 1984

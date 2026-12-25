@@ -130,6 +130,10 @@ A model chose A, saying one `ps` is not polling. Revision: "Do not poll it (`ps`
 
 Ledger line: `t1 i1 alibaba:glm-5.3 5/6 OMIT 2 a:A!=B`
 
+## Scope and resources
+
+- A quick pass/fail check on how wording is read is not a substitute for a statistical evaluation suite.
+
 ## Checklist
 
 - [ ] Texts copied from the source, not retyped; intended rule and model list confirmed?
@@ -139,7 +143,3 @@ Ledger line: `t1 i1 alibaba:glm-5.3 5/6 OMIT 2 a:A!=B`
 - [ ] Every edit traces to a scored miss and adds only a few words; related texts stay consistent?
 - [ ] Final wording equals the last tested text, or is labelled UNTESTED?
 - [ ] Report has the table, the misreadings, the verbatim wording, the commands and model ids?
-
-## Composition / References
-
-- A quick pass/fail check on how wording is read is not a substitute for a statistical evaluation suite.

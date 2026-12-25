@@ -139,6 +139,10 @@ Decision: “Retain as an objection-and-access sequence, not a demonstrated sale
 
 This keeps a usable sequence while withholding unsupported conversion conclusions.
 
+## Scope and resources
+
+- Platform facts here were last checked in 2026-09. Search Instagram's own help pages before you rely on a limit or a feature name.
+
 ## Checklist
 
 - [ ] Scope, capture context, timezone, and searched surfaces are recorded.
@@ -150,15 +154,3 @@ This keeps a usable sequence while withholding unsupported conversion conclusion
 - [ ] Recommended angles specify original contribution, buyer relevance, proof needs, and an observed or testable action path.
 - [ ] Runtime, Trial Reels, carousel, hashtag, and originality statements retain their scope and dates.
 - [ ] Only harvest-created tabs were closed; the brief doesn't imply publication occurred.
-
-## References
-
-- [Mosseri signals](https://www.socialmediatoday.com/news/instagram-shares-algorithm-insights-2025/738034/), 2025-01-22.
-- [Meta Reels Insights](https://about.fb.com/news/2023/04/instagram-reels-trending-audio-and-gifts-updates/), 2023-04-14.
-- [Metricool Trends](https://metricool.com/instagram-trends/), 2026-06-16.
-- [Socialinsider length](https://www.socialinsider.io/blog/instagram-reels-length/), 2026-07-14; [benchmark](https://www.socialinsider.io/social-media-benchmarks/instagram), 2026-02-20, Q2 update.
-- [Meta Creativity](https://about.fb.com/news/2025/06/inspiring-creativity-that-brings-people-together/), 2025-06-12.
-- [Instagram Creators: rewarding original creators](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram), 2026-04-30; [TechCrunch](https://techcrunch.com/2026/04/30/instagram-restricts-reach-of-content-aggregators-in-new-crackdown/), 2026-04-30; [Social Media Today originality reporting](https://www.socialmediatoday.com/news/instagram-updates-algorithm-to-benefit-original-creators/819016/), 2026-04-30.
-- [Skip Rate and retention](https://www.socialmediatoday.com/news/instagram-adds-retention-insights-reels/758464/), 2025-08-24; [Trial Reels](https://creators.instagram.com/blog/instagram-trial-reels), 2024-12-10.
-- Re-validate when: navigation paths or surface names change; feature eligibility or runtime limits change; ranking or originality guidance updates; new vendor reports arrive.
-Validated: 2026-09

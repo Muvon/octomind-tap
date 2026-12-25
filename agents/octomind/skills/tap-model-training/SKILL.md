@@ -163,6 +163,12 @@ Publishing and forgetting `--write-baseline` leaves the next publish gating agai
 
 `bin/publish` succeeded and the hub main moved, yet every install keeps routing on the previous weights: `MODEL_REVISION` still names the old sha, and octolib never re-checks a cached repo. Bump the pin in the same commit as the constants — publishing alone reaches only fresh installs of a build that has no pin.
 
+## Scope and resources
+
+- `model/README.md` — pipeline, dataset, loss stack, eval set, routing and skill evals
+- `model/configs/default.yaml` — base model, training, soup alphas, runtime-mirror constants
+- `model/bin/train`, `model/bin/publish` — entry points
+
 ## Checklist
 
 - [ ] Trigger, semantic-phrase or agent-description change → full rebuild with `--llm --resume`, not `--skip-build`?
@@ -175,9 +181,3 @@ Publishing and forgetting `--write-baseline` leaves the next publish gating agai
 - [ ] `MODEL_REVISION` in `octomind/src/embeddings/mod.rs` bumped to the new hub sha in the same commit as the constants?
 - [ ] Published `onnx/model_quantized.onnx` hash equals the gated checkpoint's?
 - [ ] Baseline rewritten from `muvon/octomind-embed` after the rollout was confirmed?
-
-## Composition / References
-
-- `model/README.md` — pipeline, dataset, loss stack, eval set, routing and skill evals
-- `model/configs/default.yaml` — base model, training, soup alphas, runtime-mirror constants
-- `model/bin/train`, `model/bin/publish` — entry points

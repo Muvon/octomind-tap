@@ -102,8 +102,3 @@ Save to `analysis-[topic-slug].md` (and any chart or script) in the working dire
 - [ ] Key segments were checked before a direction was stated.
 - [ ] Causal language is absent unless a design supports it.
 - [ ] The chart type fits the question, and the saved image was opened and checked.
-
-## References
-
-- [Lakens, Equivalence Tests](https://pmc.ncbi.nlm.nih.gov/articles/PMC5502906/): practical bounds and two one-sided tests.
-- [Microsoft Experimentation Platform, Post-Experiment Patterns](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-post-experiment-stage/): validity checks and guardrail tradeoffs.

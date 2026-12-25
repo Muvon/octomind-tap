@@ -272,12 +272,9 @@ Response (do not soften; the honest answer is the only useful one):
 >
 > Two honest paths. Slow (recommended for new domains): publish 3–5 substantial assets first (one a useful tool), spend 30 days on reclamation + community presence, earn 5–15 high-fit links in month 1, compound from there. Fast (only if newsworthy): with unique data or a genuine PR hook, run coordinated digital PR via SOS / Qwoted / #JournoRequest; 10–30 quality links in 30 days IS realistic, but it needs a real story, not a request. "100 links" as the goal is the problem; pick a path and run the funnel against it.
 
-## References
+## Live pages
+
+Open the matching page before you call a link tactic safe or forbidden.
 
 - [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies) — the authoritative kill-rules
 - [Google — Optimizing for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — inauthentic mentions, fan-out, no llms.txt
-- [Backlinko — high quality backlinks](https://backlinko.com/high-quality-backlinks)
-- [Ahrefs — turning unlinked mentions into links](https://ahrefs.com/blog/unlinked-mentions/)
-- [HARO/Connectively alternatives 2026](https://www.prezly.com/academy/the-best-haro-alternatives)
-- [Pew Research — Google users less likely to click links with an AI summary (2025)](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)
-- [Resource page link building — search operators](https://www.clickrank.ai/link-building-search-operators/)

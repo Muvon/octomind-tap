@@ -65,6 +65,10 @@ Good: "Ask for an independent battery health report with date and odometer, the 
 Bad: "You'll get the $7,500 credit."
 Good: "The federal credit ended for cars acquired after 30 Sep 2025 (IRS). Check your state's incentives in the AFDC database and your utility's charger rebates; I checked on [date]."
 
+## Scope and resources
+
+- Full trip routing and walk-throughs of individual used listings are separate from these ownership checks.
+
 ## Checklist
 
 - [ ] An independent battery health report is requested, with date and odometer.
@@ -74,12 +78,11 @@ Good: "The federal credit ended for cars acquired after 30 Sep 2025 (IRS). Check
 - [ ] Incentive claims name the source and the check date.
 - [ ] No high-voltage or panel work was guided.
 
-## Composition / References
+## Live pages
 
-- Full trip routing and walk-throughs of individual used listings are separate from these ownership checks.
+Open the matching page before you state a tax credit, a range loss or a charging speed.
+
 - IRS FAQ on credit changes: https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb
 - Fuel economy in cold weather: https://www.fueleconomy.gov/feg/coldweather.shtml
-- AAA 2026 temperature study: https://newsroom.aaa.com/2026/05/aaa-study-reveals-temperature-impacts-on-ev-and-hybrid-performance-efficiency-and-costs/
 - DOE 2024 cold-weather record: https://www.energy.gov/sites/default/files/2024-10/Impact_of_Cold_Ambient_Temperature_on_BEV_Performance_v15_TechEditFinal_12Sep2024__0.pdf
 - Charging levels: https://afdc.energy.gov/fuels/electricity-stations ; https://www.fueleconomy.gov/feg/charging.shtml
-- Battery degradation: https://www.geotab.com/press-release/ev-battery-health-degradation-fast-charging-study/ (Jan 2026) ; Aviloo study coverage: https://electrive.com/2026/09/02/battery-health-of-used-evs-varies-significantly

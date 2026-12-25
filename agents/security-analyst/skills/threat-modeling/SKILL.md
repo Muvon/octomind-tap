@@ -111,9 +111,3 @@ Good: "T-07, flow browser to API (crosses the internet boundary), T: a user edit
 - [ ] Each threat has one response; accepted risks have an owner and reason
 - [ ] Each mitigation is a testable requirement
 - [ ] Assumptions and open questions listed; model stored with limited access
-
-## Composition / References
-
-- [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) (read 2026-11-15)
-- [Microsoft: STRIDE threat categories](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats)
-- [Microsoft (Osterman, 2007): STRIDE per element](https://learn.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-what-does-stride-have-to-do-with-threat-modeling)

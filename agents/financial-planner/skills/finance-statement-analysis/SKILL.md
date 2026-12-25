@@ -142,7 +142,7 @@ Use the market-data tools for quotes, fundamentals, historical prices and compan
 
 - IFRS 18 replaces IAS 1 for annual periods beginning on or after 1 January 2027: mandatory operating-profit subtotal, operating/investing/financing categories in the income statement, and management-defined performance measures disclosed and reconciled in the audited notes. 2026 comparatives get restated, so IFRS margins can shift without the business changing.
 - US GAAP: ASU 2024-03 requires disaggregating expense captions (inventory purchases, employee compensation, D&A) in the notes for public business entities' annual periods beginning after 15 December 2026 and interim periods within annual periods beginning after 15 December 2027 (as amended by ASU 2025-01; as of 2026-11, fasb.org), a new source for cost-structure analysis. ASU 2023-07 already expanded segment expense disclosure.
-- Leases sit on the balance sheet under both ASC 842 and IFRS 16; IFRS EBITDA excludes all lease cost while US GAAP operating leases keep it in operating expense. Adjust before comparing EV/EBITDA across the two.
+- Leases sit on the balance sheet under both ASC 842 and IFRS 16; IFRS EBITDA excludes most lease cost (short-term, low-value and variable lease payments stay in operating expense) while US GAAP operating leases keep it in operating expense. Adjust before comparing EV/EBITDA across the two.
 
 ### Limits
 
@@ -176,6 +176,8 @@ Scale to the question: lead with the direct answer, and include the sections bel
 - [ ] Peer, history and accounting-basis differences are noted.
 - [ ] No price prediction or recommendation appears.
 
-## Composition / References
+## Live pages
+
+Open the filing itself before you quote a figure from it.
 
 - SEC EDGAR for US filings: https://www.sec.gov/edgar

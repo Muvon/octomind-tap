@@ -133,6 +133,11 @@ html-render shot graphics-out/own-words/src/art.html -o graphics-out/own-words/g
 
 Alt text for it: "A desk lamp with a small eye shines on an almost empty sheet of paper where a hand writes one line. The assistant gives the light; the words are the person's own."
 
+## Scope and resources
+
+- The seven-object limit, the one-third focal size, the advice on people and the grain file-size figure are working rules and one test of this skill, not findings.
+- `html-render --help` lists every option and check.
+
 ## Checklist
 
 - [ ] The idea is written in one sentence, and two other ideas were considered and reported.
@@ -146,12 +151,3 @@ Alt text for it: "A desk lamp with a small eye shines on an almost empty sheet o
 - [ ] The file is under the smallest size limit of the platforms named.
 - [ ] Alt text says what is shown and what it means.
 - [ ] A generated or supplied layer has its licence, consent and AI-label questions answered or reported as open.
-
-## Composition / References
-
-- Concept: Christoph Niemann, [interview](https://www.thisiscolossal.com/2023/03/interview-christoph-niemann/); Brian Rea, [interview](https://blog.thenounproject.com/spotlight-interview-with-artist-and-illustrator-brian-rea/); Cat O'Neil on [visual metaphor](https://www.moo.com/blog/interviews/cat-oneil-illustrator-the-art-of-visual-metaphor); James Majowski, [interview](https://editorialillustration.wordpress.com/2010/10/12/james-majowski/); Marian Bantjes, [visual cliches](https://www.underconsideration.com/speakup/archives/002342.html); [thumbnail sketches](https://artprof.org/learn/fundamentals/brainstorming/thumbnail-sketches/). These are working illustrators' accounts, not measurements.
-- Drawing: [rough.js](https://github.com/rough-stuff/rough); [perfect-freehand](https://github.com/steveruizok/perfect-freehand); [contained SVG grain](https://perfectvector.com/blog/svg-feturbulence-grain); [limited palettes](https://twotap.art/blog/limited-color-palettes-for-illustration/); [Open Peeps](https://www.openpeeps.com/).
-- Models drawing SVG: [arXiv 2604.20730](https://arxiv.org/html/2604.20730v1) and [arXiv 2608.28678](https://arxiv.org/html/2608.28678) on feedback loops; Simon Willison on [models drawing with code](https://simonwillison.net/2025/Jun/6/six-months-in-llms/).
-- Image models: prompting guides from [OpenAI](https://developers.openai.com/api/docs/guides/image-prompting), [Google](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana) and [Black Forest Labs](https://docs.bfl.ai/guides/prompting_summary); AI labels on Meta platforms, [TechCrunch, 2026-12-02](https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/).
-- The seven-object limit, the one-third focal size, the advice on people and the grain file-size figure are working rules and one test of this skill, not findings.
-- `html-render --help` lists every option and check.

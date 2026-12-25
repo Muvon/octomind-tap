@@ -48,9 +48,9 @@ Appellate Division of the High Court
 General Division of the High Court
     ↑
 State Courts:
-  - District Courts (civil up to $250K; offences with max. 10 years' imprisonment)
+  - District Courts (civil up to $250K, or $500K for road traffic and industrial accident injury claims; offences with max. 10 years' imprisonment)
   - Magistrates' Courts (civil up to $60K; offences with max. 5 years, sentence up to 3 years)
-  - Community Courts / Family Justice Courts / Employment Claims Tribunal
+  - Community Courts / Employment Claims Tribunal (the Family Justice Courts are separate from the State Courts)
     ↑
 Small Claims Tribunals (up to $20K, $30K by consent) / Community Disputes Resolution Tribunals (neighbour disputes)
 ```
@@ -84,7 +84,7 @@ Disputes hub: SICC (international commercial cases, foreign counsel can appear),
 - Criminal Procedure Code: procedure, arrest, bail, trial.
 - Misuse of Drugs Act: death penalty for trafficking above thresholds; life imprisonment and caning possible only for couriers who meet s. 33B conditions.
 - Public Order Act: demonstrations, assemblies. Maintenance of Religious Harmony Act: religious harmony.
-- Right to counsel upon arrest; the right to contact a lawyer.
+- Right to counsel (Constitution Art. 9(3)): not immediate; police may delay access to a lawyer for a reasonable time after arrest.
 - Bail: available for most offences; denied for capital offences.
 
 ### Company law

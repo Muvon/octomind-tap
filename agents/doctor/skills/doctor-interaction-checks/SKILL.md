@@ -42,14 +42,14 @@ Pairs sourced from FDA labels (read the current label before quoting; labels cha
 | Nirmatrelvir with ritonavir (Paxlovid) with other medicines | Contraindicated with drugs that depend heavily on CYP3A for clearance when high levels cause serious reactions, and with strong CYP3A inducers (for example carbamazepine, phenytoin, rifampin); cannot be started right after an inducer is stopped. Any medicine list needs a check against the current label |
 | Apixaban with a combined P-gp and strong CYP3A4 inhibitor (ketoconazole, itraconazole, ritonavir) | For people on 5 mg or 10 mg twice daily the label directs a 50% dose reduction; people already on 2.5 mg twice daily should avoid the combination; clarithromycin needs no adjustment |
 
-CYP450 enzyme reference (inhibitors raise the other drug's level, inducers lower it; examples from the FDA's clinical index table and the FDA labels in References, not a complete list)
+CYP450 enzyme reference (inhibitors raise the other drug's level, inducers lower it; examples from the FDA's clinical index table and the FDA labels under Live pages, not a complete list)
 
 | Enzyme | Inhibitors (reduce metabolism) | Inducers (increase metabolism) |
 |--------|-------------------------------|--------------------------------|
-| CYP3A4 | Ketoconazole, clarithromycin, itraconazole, erythromycin (moderate), grapefruit juice | Rifampin, carbamazepine, phenytoin, St. John's Wort |
+| CYP3A4 | Ketoconazole, clarithromycin, itraconazole, erythromycin (moderate in the FDA CYP table; the simvastatin label counts it as strong and contraindicated), grapefruit juice | Rifampin, carbamazepine, phenytoin, St. John's Wort |
 | CYP2D6 | Fluoxetine, paroxetine | None listed by the FDA |
 | CYP2C9 | Fluconazole (moderate) | Rifampin (moderate) |
-| CYP1A2 | Fluvoxamine | None listed by the FDA |
+| CYP1A2 | Fluvoxamine | Tobacco smoking (moderate), teriflunomide (moderate) |
 
 Common high-risk pairs (general reference; confirm in the current label)
 
@@ -80,7 +80,9 @@ Good: "The clopidogrel label says to avoid omeprazole and esomeprazole because t
 - [ ] Unchecked pairs named.
 - [ ] No instruction to stop or change a dose.
 
-## References
+## Live pages
+
+Open the drug's label before you state an interaction, a contraindication or a dose limit.
 
 - Plavix label: https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/020839s078lbl.pdf
 - Paxlovid label (2026 revision): https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217188s017lbl.pdf

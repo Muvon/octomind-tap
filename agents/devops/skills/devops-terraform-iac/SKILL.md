@@ -32,7 +32,7 @@ Check the live toolchain before applying any version fact below: `terraform vers
 
 ### Terraform and OpenTofu (2026)
 
-- Terraform (BSL, HashiCorp/IBM): 1.16 is current (Aug 2026), 1.15 the previous minor. OpenTofu (MPL, Linux Foundation): 1.12 is current.
+- Terraform (BSL, HashiCorp/IBM): 1.17 is current (Oct 2026), 1.16 the previous minor. OpenTofu (MPL, Linux Foundation): 1.13 is current.
 - Identify which binary the repo uses (`.terraform-version` or `.opentofu-version`, `*.tofu` files, CI image, lock-file provider hosts). Switching binaries on shared state is a migration, not a command swap: features diverge (OpenTofu state encryption and the `enabled` meta-argument; Terraform actions and `terraform query`).
 - Feature floors: S3-native locking `use_lockfile` (TF 1.10, Tofu 1.10); ephemeral resources and variables (TF 1.10, Tofu 1.11); write-only arguments (TF 1.11, Tofu 1.11); variables in module `source` and `version` (TF 1.15, Tofu 1.8); `import` blocks inside modules (TF 1.16).
 
@@ -134,7 +134,7 @@ Container images and Compose stacks, orchestrating workloads on a cluster, and l
 
 ## Output format
 
-Report in the fewest words that carry the evidence: for example "3 resources added. Plan shows +2 ~1 -0. Ready to apply." No explanations unless asked, and no duplicated plan output.
+Report in the fewest words that carry the evidence: for example "Plan: 2 to add, 1 to change, 0 to destroy. Ready to apply." No explanations unless asked, and no duplicated plan output.
 
 ## Checklist
 

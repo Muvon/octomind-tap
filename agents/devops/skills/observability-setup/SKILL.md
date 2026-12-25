@@ -76,7 +76,7 @@ and
 ### Traces and the OpenTelemetry Collector
 
 - Instrument with OpenTelemetry SDKs; export OTLP to a Collector rather than directly to the backend, so you can change backends and drop data in one place.
-- A Collector config has five parts: receivers (collect), processors (modify, in listed order), exporters (send), connectors (join pipelines), extensions (health checks). A component that is configured but not named in `service.pipelines` is inactive.
+- A Collector config has five parts: receivers (collect), processors (modify, in listed order), exporters (send), connectors (join pipelines), extensions (health checks). A receiver, processor, exporter or connector that is configured but not named in `service.pipelines` is inactive; an extension is enabled in `service.extensions`.
 
 ```yaml
 receivers:
@@ -86,19 +86,20 @@ receivers:
         endpoint: 0.0.0.0:4317
 processors:
   memory_limiter: {check_interval: 1s, limit_mib: 512}
-  batch: {}
 exporters:
   otlp_grpc:
     endpoint: ${env:BACKEND_ENDPOINT}
+    sending_queue:
+      batch:
 service:
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter]
       exporters: [otlp_grpc]
 ```
 
-- Put `memory_limiter` first and `batch` last among processors. Read secrets and endpoints with `${env:NAME}`. Check the Collector release you run for the exact component names; they change between versions.
+- Put `memory_limiter` first among processors, and batch with `sending_queue.batch` on each exporter (the `batch` processor is deprecated). Read secrets and endpoints with `${env:NAME}`. Check the Collector release you run for the exact component names; they change between versions.
 - Sample traces at the Collector (keep all errors and slow traces, a fraction of the rest) and state the rate.
 
 ### Dashboard layout
@@ -117,12 +118,6 @@ Good: page on the checkout availability burn rate (14.4 over 1 h and 5 min); CPU
 - [ ] Pages fire on burn rate or a symptom, with a runbook link; causes are on dashboards.
 - [ ] No unbounded label; series count checked after the change.
 - [ ] Logs are structured, carry a trace ID, and have a written retention per tier.
-- [ ] Collector pipeline names every component it configures; `memory_limiter` first, `batch` last.
+- [ ] Pipelines name every receiver, processor, exporter and connector, and `service.extensions` names every extension; `memory_limiter` first, batching on the exporter.
 - [ ] Monitoring itself is monitored and one external probe exists.
 - [ ] Windows and thresholds quoted from a source are marked as starting values to tune against real traffic.
-
-## References
-
-- [Google SRE Workbook: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
-- [Prometheus: alerting practices](https://prometheus.io/docs/practices/alerting/) and [instrumentation practices](https://prometheus.io/docs/practices/instrumentation/)
-- [OpenTelemetry Collector configuration](https://opentelemetry.io/docs/collector/configuration/) and [memory limiter processor](https://pkg.go.dev/go.opentelemetry.io/collector/processor/memorylimiterprocessor)

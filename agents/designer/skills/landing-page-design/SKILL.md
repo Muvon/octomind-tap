@@ -54,12 +54,12 @@ Open the bundled `assets/two-directions.html` to compare two editable first scre
 
 For an invoice tool, compare an annotated before/after invoice against an editorial narrative with a real customer's example, not “blue” against “purple.” If arrival intent is “show me the export,” choose the before/after. On a phone show one cropped total with a text caption, above “See sample invoice.” A user-controlled replay may explain the calculation; the final total and link remain present without motion.
 
+## Scope and resources
+
+- For implementation use the site's established stack. Keep keyword checks on changed public titles/descriptions and platform share previews separate from the page design verdict. See reference/evidence.md for expert sources, observed examples and the limits of each claim.
+
 ## Checklist
 
 - [ ] The chosen direction names the decision, available proof, rejected alternative and reason.
 - [ ] Handoff includes a narrow and wide layout, token roles, real copy/assets and interaction states.
 - [ ] Every effect has a purpose and a usable static path. Evidence distinguishes observation, hypothesis and untested behavior.
-
-## Composition / References
-
-For implementation use the site's established stack. Keep keyword checks on changed public titles/descriptions and platform share previews separate from the page design verdict. See reference/evidence.md for expert sources, observed examples and the limits of each claim.

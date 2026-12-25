@@ -143,10 +143,9 @@ All five are SIL Open Font License. For a brand font, put its `.ttf`/`.otf` in `
 - [ ] Essential information works muted; where used, narration makes sense when heard. Captions are readable at phone size, synchronized, and don't carry the hook alone.
 - [ ] Searchable topic keyword in the on-screen hook text when the claim allows it.
 
-## Composition / References
+## Live pages
 
-- [ASS override tags (Aegisub)](https://aegisub.org/docs/latest/ass_tags/)
-- [ffmpeg `ass` and `subtitles` filters](https://ffmpeg.org/ffmpeg-filters.html#ass)
+Open the matching page before you deliver captions for a TikTok ad.
+
 - [TikTok creative best practices](https://ads.tiktok.com/help/article/creative-best-practices)
-- [Remotion captions](https://www.remotion.dev/docs/captions/)
 - [TikTok Search Ads creative tips](https://ads.tiktok.com/help/article/search-ads-creative) — keywords as on-screen text or overlays; keywords in title and description (official, ads-scoped, 2026-01).

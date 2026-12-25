@@ -10,7 +10,7 @@ rules:
 
 ## Overview
 
-Operate Debian according to its installed release and package policy. Baseline checked 2026-10-12: Debian 13 “trixie” is stable (point release 13.7, September 2026); Debian 14 “forky” is testing with no release date. Recheck release and security notices before lifecycle decisions. Read `/etc/os-release`, package architecture, repository suites, and deployment configuration before choosing commands. Apply [shared Linux guidance](../os-linux/SKILL.md) for host/container boundaries and general service diagnostics.
+Operate Debian according to its installed release and package policy. Baseline checked 2026-12-22: Debian 13 “trixie” is stable (point release 13.8, November 2026); Debian 14 “forky” is testing with no release date. Recheck release and security notices before lifecycle decisions. Read `/etc/os-release`, package architecture, repository suites, and deployment configuration before choosing commands. Apply [shared Linux guidance](../os-linux/SKILL.md) for host/container boundaries and general service diagnostics.
 
 ## Mental model
 
@@ -68,10 +68,11 @@ Candidates reflect cached indexes; report their freshness separately.
 - [ ] Dependency changes, restarts, and persistent configuration match the task.
 - [ ] Report observed results, changes performed, and unverified runtime behavior separately.
 
-## References
+## Live pages
+
+Open the matching page before you decide on a release, an upgrade or a security fix.
 
 - [Debian releases](https://www.debian.org/releases/), [security tracker](https://security-tracker.debian.org/tracker/), and [LTS package coverage](https://wiki.debian.org/LTS/Using).
 - [Debian 13 ABI changes](https://www.debian.org/releases/trixie/release-notes/whats-new.html#bit-time-t-abi-transition) and [i386 restrictions](https://www.debian.org/releases/trixie/release-notes/issues.html#reduced-support-for-i386).
 - [APT sources](https://manpages.debian.org/trixie/apt/sources.list.5.en.html), [apt-get](https://manpages.debian.org/trixie/apt/apt-get.8.en.html), and [debconf](https://manpages.debian.org/trixie/debconf-doc/debconf.7.en.html).
 - [Debian 13 upgrade procedure](https://www.debian.org/releases/trixie/release-notes/upgrading.html) and [network configuration](https://www.debian.org/doc/manuals/debian-reference/ch05.en.html).
-- [Externally managed Python](https://packaging.python.org/en/latest/specifications/externally-managed-environments/).

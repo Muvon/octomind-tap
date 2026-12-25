@@ -102,7 +102,3 @@ Save as `a11y-audit-[product].md`:
 - [ ] Automated, manual, and needs-assistive-technology findings are separated
 - [ ] The statement draft claims no more than the evidence supports
 - [ ] A human assistive-technology pass is recommended before any public claim
-
-## Composition / References
-
-- Sources: WCAG 2.2, EN 301 549, WebAIM Million 2026, DOJ ADA web guidance.

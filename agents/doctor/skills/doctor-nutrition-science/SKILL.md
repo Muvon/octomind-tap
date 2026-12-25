@@ -99,9 +99,9 @@ Low-carb or ketogenic
 
 | Supplement | Evidence for | Caveats |
 |------------|--------------|---------|
-| Vitamin D | Bone health in at-risk groups | Endocrine Society 2024: no routine blood testing; empiric use for ages 1-18, ≥ 75, pregnancy, high-risk prediabetes; not routine for healthy adults under 75 |
+| Vitamin D | Bone health in at-risk groups | Endocrine Society 2024: no routine blood testing; empiric use for ages 1-18, ≥ 75, pregnancy, high-risk prediabetes; no empiric dose above the recommended dietary allowance for healthy adults under 75, who should still get the allowance |
 | B12 (vegans, older adults, metformin or acid-suppressant users) | Nerve function, anemia | High-dose oral works for most; injections for severe deficiency, neurological signs, or malabsorption |
-| Folic acid (could become pregnant) | Neural tube defects | USPSTF: daily 0.4-0.8 mg, starting before conception |
+| Folic acid (could become pregnant) | Neural tube defects | USPSTF: daily 0.4-0.8 mg, starting before conception; not for high risk (prior neural tube defect pregnancy, family history, some antiseizure drugs), who need a clinician's dose |
 | Iron (deficiency) | Anemia treatment | Test first; excess iron harmful |
 | Omega-3 (if low fish intake) | Heart, brain health | EPA/DHA content matters; high-dose use is linked to atrial fibrillation |
 
@@ -146,10 +146,10 @@ The 2025 joint advisory (ACLM, ASN, OMA, TOS): adequate protein plus resistance 
 
 | Food or supplement | Medication | Interaction |
 |--------------------|------------|-------------|
-| Grapefruit | Many drugs (statins, some antihistamines) | Increases drug levels |
+| Grapefruit | Many drugs (some statins, fexofenadine) | Raises the level of many drugs such as some statins; lowers the level of others such as fexofenadine |
 | Vitamin K (leafy greens) | Warfarin | Reduces anticoagulant effect |
 | Potassium (supplements) | ACE inhibitors, spironolactone | Hyperkalemia risk |
-| St. John's Wort | Many drugs (antidepressants, birth control) | Reduces drug effectiveness |
+| St. John's Wort | Many drugs (antidepressants, birth control) | Reduces drug effectiveness; with certain antidepressants or other serotonin drugs it can also cause serious serotonin side effects |
 | Calcium | Thyroid medication, some antibiotics | Reduces absorption |
 | Fiber supplements | Many medications | Reduces absorption |
 
@@ -163,7 +163,7 @@ The 2025 joint advisory (ACLM, ASN, OMA, TOS): adequate protein plus resistance 
 ## Examples
 
 Bad: "Take 2,000 IU of vitamin D every day; it prevents colds."
-Good: "Vitamin D helps bone health in groups at risk of deficiency. For healthy adults under 75 the Endocrine Society 2024 guideline does not recommend routine testing or empiric use, and the cold-prevention evidence is mixed. Ask your doctor whether you are in an at-risk group."
+Good: "Vitamin D helps bone health in groups at risk of deficiency. For healthy adults under 75 the Endocrine Society 2024 guideline does not recommend routine testing or empiric doses above the recommended daily allowance, and the cold-prevention evidence is mixed. Ask your doctor whether you are in an at-risk group."
 
 ## Output format
 

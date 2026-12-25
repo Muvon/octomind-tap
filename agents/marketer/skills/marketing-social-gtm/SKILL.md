@@ -171,28 +171,15 @@ The provenance and attribution rules preserve an honest outcome boundary.
 - [ ] Community permission and authorship gates pass; DM follow-up has consent.
 - [ ] Readout separates qualified interest, activation, and pipeline attribution; experiments have decision dates.
 
-## References
+## Live pages
 
-Undated official pages below use their verification month in inline labels.
+Open the community's or platform's page before you post, automate or offer an incentive there. Facts here were last checked in 2026-10.
 
-- [LinkedIn Launch Framework](https://www.linkedin.com/business/marketing/blog/linkedin-ads/how-to-launch-a-product-on-linkedin), 2026-05-26.
-- [Show HN Guidelines](https://news.ycombinator.com/showhn.html), [HN Guidelines](https://news.ycombinator.com/newsguidelines.html), [Show HN Tips](https://news.ycombinator.com/item?id=22336638), [Launch HN Instructions](https://news.ycombinator.com/yli.html), checked 2026-09.
-- [DEV Organization Guide](https://dev.to/help/organizations/maximizing-your-dev-organization), checked 2026-09; [DEV AI Guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev/), 2024-04-08.
-- [Medium Rules](https://help.medium.com/hc/en-us/articles/213477928-Medium-Rules), checked 2026-09.
-- [FTC endorsement disclosures](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers), checked 2026-09; US-facing commercial endorsements.
-- [FTC fake-review warning template](https://search.ftc.gov/system/files/ftc_gov/pdf/2025-Fake-Review-Warning-Template.pdf), 2025-12-22; 16 CFR Part 465.
-- [X Developer Guidelines](https://docs.x.com/developer-guidelines), reviewed 2026-10; [Reddit Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy), 2025-11; [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement), effective 2025-11-03.
-- [Sprout Social Search](https://sproutsocial.com/insights/?p=173051), 2026-06-22; [Platform Preferences](https://sproutsocial.com/insights/?p=193529), 2026-03-16; [Statistics](https://sproutsocial.com/insights/social-media-statistics/), 2026-02-09.
-- [Product Hunt Sharing](https://www.producthunt.com/launch/sharing-your-launch), checked 2026-09.
-- [Serge Bulaev](https://www.linkedin.com/pulse/company-page-personal-profile-where-should-b2b-content-serge-bulaev-micve), 2026-08-17; [Dreamdata Benchmarks](https://dreamdata.io/blog/announcing-linkedin-ads-benchmarks-report-2026), 2026-03-10.
-- [Aborn](https://emilyaborn.com/ai-writing-tells-what-they-cost-you/), 2026-07-10; [Cox](https://huntingthemuse.net/library/how-to-tell-if-writing-is-ai), 2026-06; [Gichigi](https://tahigichigi.substack.com/p/12-red-flags-of-ai-writing-and-how), 2026-02-18; [Lees](https://www.housingwire.com/articles/taste-guts-receipts-ai-writing/), 2026-08-07.
-- [Buffer Engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/), 2026-03-05; primarily historical account data.
-- [Google URL Builder](https://support.google.com/analytics/answer/10917952?hl=en), [HockeyStack Attribution](https://docs.hockeystack.com/guides/report-examples-and-insights/adding-a-self-reported-source-to-your-unified-channel-defined-property), checked 2026-09.
-- [Reddit Spam](https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam), 2026-05-19; [r/mcp Rules](https://www.reddit.com/r/mcp/about/rules.json), checked 2026-09.
-
-Re-validate when:
-- Features are renamed or policy pages change.
-- Algorithm repositories gain relevant commits.
-- New vendor reports replace the measured baseline.
-
-Validated: 2026-10
+- [Show HN Guidelines](https://news.ycombinator.com/showhn.html), [HN Guidelines](https://news.ycombinator.com/newsguidelines.html), [Show HN Tips](https://news.ycombinator.com/item?id=22336638), [Launch HN Instructions](https://news.ycombinator.com/yli.html).
+- [DEV Organization Guide](https://dev.to/help/organizations/maximizing-your-dev-organization); [DEV AI Guidelines](https://dev.to/guidelines-for-ai-assisted-articles-on-dev/).
+- [Medium Rules](https://help.medium.com/hc/en-us/articles/213477928-Medium-Rules).
+- [FTC endorsement disclosures](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers); US-facing commercial endorsements.
+- [X Developer Guidelines](https://docs.x.com/developer-guidelines); [Reddit Responsible Builder Policy](https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy); [LinkedIn User Agreement](https://www.linkedin.com/legal/user-agreement).
+- [Product Hunt Sharing](https://www.producthunt.com/launch/sharing-your-launch).
+- [Google URL Builder](https://support.google.com/analytics/answer/10917952?hl=en), [HockeyStack Attribution](https://docs.hockeystack.com/guides/report-examples-and-insights/adding-a-self-reported-source-to-your-unified-channel-defined-property).
+- [Reddit Spam](https://support.reddithelp.com/hc/en-us/articles/360043504051-Spam); [r/mcp Rules](https://www.reddit.com/r/mcp/about/rules.json).

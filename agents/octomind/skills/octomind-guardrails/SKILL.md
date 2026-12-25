@@ -202,6 +202,8 @@ exit 1
 - [ ] Hook and validator scripts exit non-zero and print to stdout only when feedback is wanted.
 - [ ] The rule was tried in a new session and its effect seen in the log, the tool error or the JSONL events.
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - `doc/usage/18-guardrails.md` in the Octomind docs, and `doc/integration/05-plugins.md` for the `register` reply. The docs are served at https://octomind.run/docs/.

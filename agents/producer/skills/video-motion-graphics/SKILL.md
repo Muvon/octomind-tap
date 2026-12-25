@@ -183,6 +183,10 @@ A 1080x1920, 8 s stat reveal with an end card. Rendered and checked with HyperFr
 </html>
 ```
 
+## Scope and resources
+
+- `references/commands.md` — render flags, transparent overlay onto footage, delivery re-encode, audio, 4K, tested command output.
+
 ## Checklist
 
 - [ ] Beat sheet written; each beat has a start, a duration and one thing to read.
@@ -199,9 +203,10 @@ A 1080x1920, 8 s stat reveal with an end card. Rendered and checked with HyperFr
 - [ ] Overlay checked over a contrasting background, not a player that shows black behind alpha.
 - [ ] Output paths and the pinned version reported to the user.
 
-## Composition / References
+## Live pages
 
-- `references/commands.md` — render flags, transparent overlay onto footage, delivery re-encode, audio, 4K, tested command output.
+Open the matching page when a render fails or before you choose upload settings.
+
 - [HyperFrames docs](https://hyperframes.heygen.com): `guides/rendering.md`, `concepts/determinism.md`, `guides/gsap-animation.md`, `help.md`
 - [HyperFrames repository](https://github.com/heygen-com/hyperframes) — its `skills/hyperframes/references/motion.md` holds the measured motion notes cited above.
 - [YouTube recommended upload encoding](https://support.google.com/youtube/answer/1722171)

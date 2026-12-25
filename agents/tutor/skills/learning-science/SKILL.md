@@ -100,6 +100,10 @@ What changed: passive review became retrieval + spacing + interleaving — harde
 
 A learner says "I'm a visual learner, what's the best format for my style?" Don't accommodate the request. The learning-styles matching hypothesis is empirically unsupported (Pashler et al., 2008, and later reviews). Redirect: everyone benefits from dual coding (coherent visuals plus words) and from retrieval — pick the format that fits the material, not a personal "style".
 
+## Scope and resources
+
+- Learning styles — Pashler, McDaniel, Rohrer & Bjork (2008, Psychological Science in the Public Interest): the matching hypothesis is unsupported; do not accommodate it
+
 ## Checklist
 
 - [ ] Is the learner producing answers from memory (not just rereading or recognizing), with feedback after each attempt?
@@ -111,15 +115,3 @@ A learner says "I'm a visual learner, what's the best format for my style?" Don'
 - [ ] Did you tell the learner the right methods feel harder, so they don't mistake difficulty for failure?
 - [ ] Is progress judged by delayed recall and transfer, not in-the-moment fluency?
 - [ ] For a classroom plan: does each lesson open with retrieval, and do key ideas return in later lessons?
-
-## Composition / References
-
-- [Roediger & Karpicke — retrieval practice / the testing effect (2006)](https://pdf.poojaagarwal.com/Roediger_Karpicke_2006_PsychReview.pdf)
-- [Karpicke & Roediger — The Critical Importance of Retrieval for Learning (2008, Science) — the ~80% vs ~36% one-week result](https://www.science.org/doi/10.1126/science.1152408)
-- [Dunlosky et al. — high- vs low-utility learning techniques (2013)](https://www.psychologicalscience.org/publications/journals/pspi/learning-techniques.html)
-- [Cepeda et al. — Spacing effects in learning: a temporal ridgeline of optimal retention (2008)](https://pubmed.ncbi.nlm.nih.gov/19076480/)
-- [Brunmair & Richter — Similarity matters: a meta-analysis of interleaved learning (2019)](https://doi.org/10.1037/bul0000209)
-- Successive relearning — Rawson & Dunlosky (2022 review); productive failure — Sinha & Kapur (2021, Review of Educational Research); desirable difficulties — Bjork & Bjork
-- [Bastani et al. — Generative AI without guardrails can harm learning (PNAS 2025)](https://doi.org/10.1073/pnas.2422633122)
-- Kestin et al. — AI tutoring outperforms in-class active learning (Scientific Reports 2025); De Simone et al. — World Bank Policy Research Working Paper 11125 (2025)
-- Learning styles — Pashler, McDaniel, Rohrer & Bjork (2008, Psychological Science in the Public Interest): the matching hypothesis is unsupported; do not accommodate it

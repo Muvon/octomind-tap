@@ -106,10 +106,9 @@ An employee can be exempt from overtime only if paid a salary of at least $684 p
 - [ ] The posting jurisdiction was checked against the pay-transparency table and the state page.
 - [ ] Contracts, classification and dismissal questions went to a qualified employment lawyer.
 
-## Composition / References
+## Live pages
 
-- [Clockspot: pay transparency laws by state, fact-checked 2026-05-27](https://www.clockspot.com/research/pay-transparency-laws-by-state)
-- [Cooley: new state pay transparency laws, 2026-07-06](https://www.cooley.com/news/insight/2026/2026-07-06-show-me-the-money-or-the-wage-range-new-state-pay-transparency-laws)
+Open the matching page before you say what a pay-transparency law requires.
+
 - [EUR-Lex: Directive (EU) 2023/970](https://eur-lex.europa.eu/eli/dir/2023/970/oj/eng)
 - [European Commission: Pay Transparency Directive FAQ](https://commission.europa.eu/document/download/828ecf2a-e13d-4346-bdca-7eccbbfe28d3_en)
-- [US Department of Labor: executive, administrative and professional exemptions, 2026-05-14](https://www.dol.gov/newsroom/releases/whd/whd20260514)

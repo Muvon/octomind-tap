@@ -20,7 +20,7 @@ Model data as data: a record per value, a sealed interface per closed set of alt
 
 ## Version gate
 
-As of 2026-12: JDK 27 (GA 2026-09-15, latest update 27.0.1.1 from 2026-11-17) is the current feature release and Java 25 is the latest LTS. Oracle plans the next LTS, Java 29, for September 2027.
+As of 2026-12: JDK 27 (GA 2026-09-15) is the current feature release and Java 25 is the latest LTS. Oracle plans the next LTS, Java 29, for September 2027.
 
 Before choosing syntax or APIs, read the release the build compiles for: `maven.compiler.release` in Maven, the toolchain `languageVersion` or the compile task's `release` property in Gradle, then CI images and deployment constraints. A newer local JDK does not authorize raising that release, adding `--enable-preview`, or changing other settings. `--release` rejects APIs the target release lacks; `-source` and `-target` do not, so under those check each API's `Since` tag.
 
@@ -133,14 +133,3 @@ sealed interface Lookup {
 - [ ] Absence, failure, timeout and cancellation stay distinguishable; causes are preserved.
 - [ ] No generic exception, dead code, deprecated API or hard-coded secret was added.
 - [ ] Relevant checks were run when authorized; unexecuted checks are reported.
-
-## References
-
-- Releases: [JDK 27](https://openjdk.org/projects/jdk/27/), [JDK 28](https://openjdk.org/projects/jdk/28/), [27 notes](https://www.oracle.com/java/technologies/javase/27-relnote-issues.html), [26 notes](https://www.oracle.com/java/technologies/javase/26-relnote-issues.html), [roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html), [language changes](https://docs.oracle.com/en/java/javase/27/language/java-language-changes-summary.html)
-- Build: [javac](https://docs.oracle.com/en/java/javase/27/docs/specs/man/javac.html), [Maven](https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html), [Gradle](https://docs.gradle.org/current/userguide/building_java_projects.html), [JEP 12](https://openjdk.org/jeps/12)
-- Language: [JEP 395](https://openjdk.org/jeps/395), [JEP 441](https://openjdk.org/jeps/441), [JEP 500](https://openjdk.org/jeps/500), [data-oriented programming](https://www.infoq.com/articles/data-oriented-programming-java/)
-- Contracts: [Record](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Record.html), [List](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/List.html), [Optional](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Optional.html), [Stream](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/Stream.html), [Clock](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/time/Clock.html), [URL](https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/net/URL.html)
-- Concurrency: [virtual threads](https://docs.oracle.com/en/java/javase/27/core/virtual-threads.html), [JEP 444](https://openjdk.org/jeps/444), [JEP 491](https://openjdk.org/jeps/491), [JEP 506](https://openjdk.org/jeps/506), [JEP 543](https://openjdk.org/jeps/543)
-- Retired APIs: [JEP 421](https://openjdk.org/jeps/421), [JEP 472](https://openjdk.org/jeps/472), [JEP 498](https://openjdk.org/jeps/498)
-- Checks: [Error Prone](https://errorprone.info/bugpatterns), [Google style](https://google.github.io/styleguide/javaguide.html), [JSpecify](https://jspecify.dev/docs/user-guide/), [Spring](https://docs.spring.io/spring-framework/reference/core/null-safety.html), [JUnit](https://docs.junit.org/current/release-notes/), [JMH](https://github.com/openjdk/jmh)
-- Generated code: [Sonar study](https://arxiv.org/html/2508.14727), [Sonar summary](https://www.sonarsource.com/blog/the-coding-personalities-of-leading-llms/), [ChatGPT study](https://arxiv.org/pdf/2307.12596), [Veracode](https://www.veracode.com/blog/genai-code-security-report/)

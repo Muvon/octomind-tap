@@ -57,13 +57,13 @@ Save a plan or readout as `aeo-referrals-[slug]-[YYYY-MM-DD].md` in the working 
 - Treated referrals grew 6.1× and untreated referrals grew 3.5×. Their growth ratio is about 1.75×; it is not the intervention effect because the ratio was already rising. The paper's trend-adjusted level estimate was 1.82× (95% CI 1.31–2.54; HAC p=0.001), but placebo p=0.16 makes it suggestive, not conclusive.
 - Logs show repeated verified 404s for aliases of a covered question. Route readers to the existing canonical page after checking the defect; don't create a new page per alias or claim prompt demand.
 
+## Scope and resources
+
+- `references/field-method.md` maps the study's results to operational decisions, gives an analysis specification and supplies a reusable report record.
+
 ## Checklist
 
 - [ ] Named engine, source rules, stable cohort keys, untreated comparison and exact rollout recorded; legacy and new-page effects separated where possible.
 - [ ] Protected pages, review queue and stop criteria documented; crawls, citations, referrals and conversions not conflated.
 - [ ] Raw growth, adjusted effect, interval, placebo and sensitivities distinguished; weak controls, pre-trends and measurement changes disclosed.
 - [ ] Organic and indexation results reported separately; no per-tactic, universal uplift or safety claim from the Glasp bundle.
-
-## Composition / References
-
-`references/field-method.md` maps the study's results to operational decisions, gives an analysis specification and supplies a reusable report record.

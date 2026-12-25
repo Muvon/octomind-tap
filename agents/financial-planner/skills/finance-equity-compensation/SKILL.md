@@ -48,7 +48,7 @@ Source for the option, ESPP and 83(b) rows: IRS Publication 525 (2025) and Topic
 
 ### ISO rules
 
-- Qualifying sale: sell no earlier than the later of 2 years after the grant and 1 year after the exercise. Missing either date makes it a disqualifying disposition.
+- Qualifying sale: sell only after the later of 2 years after the grant and 1 year after the exercise. Missing either date makes it a disqualifying disposition.
 - A yearly cap applies to options first exercisable: the part above $100,000 of share value at grant, per calendar year, is treated as an NSO (Treasury Regulation 1.422-4).
 - Exercise creates an AMT adjustment on Form 6251, line 2i, equal to the spread. Form 3921 arrives after an ISO exercise and carries the dates and values.
 - AMT paid because of an ISO spread can produce a minimum tax credit carried forward on Form 8801.
@@ -101,7 +101,9 @@ Good: "Exercising ISOs creates no regular tax, but the spread (share value at ex
 - [ ] Any 30-day or exercise-window deadline was named with its start date.
 - [ ] The answer ends with the question list for a CPA or Enrolled Agent.
 
-## References
+## Live pages
+
+Open the matching page before you state how a grant, exercise or sale is taxed.
 
 - IRS Topic 427, stock options: https://www.irs.gov/taxtopics/tc427
 - IRS Publication 525, statutory stock options and restricted property: https://www.irs.gov/publications/p525

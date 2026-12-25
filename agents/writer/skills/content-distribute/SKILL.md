@@ -54,12 +54,12 @@ YouTube's Advanced Mode guidance compares videos at the same age. House reportin
 - Instagram returns `FINISHED`: report “ready to publish,” not “live.” After an ambiguous publish response, check the container and media status rather than starting another upload.
 - A hypothetical clip has 1,200 views at 24 hours; the account's other clips have lifetime totals only. Report 1,200 at 24 hours and no comparable baseline, not a percentage lift.
 
+## Scope and resources
+
+- The named provider documents govern destination-specific checks; this skill's plan format, retry policy and report fields are local safeguards, not platform mandates.
+
 ## Checklist
 
 - [ ] The asset and exact plan are approved; all required destination controls, rights and disclosures are resolved.
 - [ ] Each result has an observed status and audience; IDs, links or errors are provided only where known.
 - [ ] Baseline comparisons name the cohort and observation window; missing metrics stay missing.
-
-## Composition / References
-
-The named provider documents govern destination-specific checks; this skill's plan format, retry policy and report fields are local safeguards, not platform mandates.

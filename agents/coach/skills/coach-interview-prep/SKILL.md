@@ -103,7 +103,3 @@ In a mock, give feedback as: what was strong (specific behavior), what to improv
 - [ ] Each mock note names an observable behavior, and one question was re-run.
 - [ ] Scores use the 1-4 anchors.
 - [ ] No memorized scripts, fabricated metrics or hidden AI help.
-
-## Composition / References
-
-- McDowell, Cracking the Coding Interview; Xu, System Design Interview.

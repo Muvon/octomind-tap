@@ -36,6 +36,10 @@ A wish such as "success" cannot be diagnosed until it is written as things one c
 - "I want to build something huge." Ask what huge would change on an ordinary day. If the end is freedom from paid work, compute the income that buys it; a small profitable product may reach it sooner than a large company.
 - "I am running several projects at once and none is growing." List evidence and hours for each. Keep the one with paying users, give one other a ninety-day stop rule, and pause the rest.
 
+## Scope and resources
+
+- Use `mentor-next-experiment` for stop rules and `mentor-personal-situations` for if-then plans.
+
 ## Checklist
 
 - [ ] Wish written as observable states with numbers?
@@ -43,14 +47,3 @@ A wish such as "success" cannot be diagnosed until it is written as things one c
 - [ ] Last year's hours and money compared with the stated aims?
 - [ ] Floor checked before any large bet?
 - [ ] One ninety-day goal with a measure and a review date?
-
-## Composition / References
-
-- Use `mentor-next-experiment` for stop rules and `mentor-personal-situations` for if-then plans.
-- [Locke and Latham: 35 years of research on goal setting and task motivation (2002)](https://pubmed.ncbi.nlm.nih.gov/12237980/)
-- [Utman: goals to master a task beat goals to show ability, mainly on complex tasks, meta-analysis (1997)](https://doi.org/10.1207/s15327957pspr0102_4)
-- [Azoulay et al.: age and high-growth entrepreneurship (2020)](https://www.aeaweb.org/articles?id=10.1257/aeri.20180582)
-- [Killingsworth, Kahneman and Mellers: income and emotional well-being (2023)](https://pubmed.ncbi.nlm.nih.gov/36857342/)
-- [Arslan: the evidence for flattening at 100,000 dollars is not strong (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11572980/)
-- [Rohrer and Wenz: the income data show association, not cause (2024)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11572929/)
-- [Ordóñez et al.: the side effects of goal setting (2009)](https://www.hbs.edu/ris/Publication%20Files/09-083.pdf)

@@ -34,8 +34,8 @@ Check the live cluster before applying any version fact below: `kubectl version`
 
 ### Platform facts (2026)
 
-- Upstream supports the newest three minors: 1.37 (Aug 2026), 1.36, 1.35. 1.34 reached end of life on 2026-10-27; 1.38 is planned for 2026-12-16.
-- The ingress-nginx controller was retired in March 2026 and gets no security fixes. Put new HTTP routing on Gateway API (v1.5 standard channel: Gateway, HTTPRoute, GRPCRoute, TLSRoute, ListenerSet) through a maintained implementation, and migrate existing Ingress objects with ingress2gateway. The Ingress API remains but is feature-frozen.
+- Upstream maintains the newest three minors: 1.38 (2026-12-16), 1.37, 1.36; 1.35 reaches end of life on 2027-02-28. 1.34 reached end of life on 2026-10-27.
+- The ingress-nginx controller was retired in March 2026 and gets no security fixes. Put new HTTP routing on Gateway API (v1.7 is current; the standard channel has Gateway, HTTPRoute, GRPCRoute, TLSRoute, ListenerSet and, since v1.6, TCPRoute and UDPRoute) through a maintained implementation, and migrate existing Ingress objects with ingress2gateway. The Ingress API remains but is feature-frozen.
 - Nodes need cgroup v2: since 1.35 the kubelet refuses to start on cgroup v1 by default. kube-proxy IPVS mode is deprecated in favor of nftables mode. kube-dns is being retired for CoreDNS.
 - Helm 4 (Nov 2025) is current: server-side apply for new releases, `--atomic` became `--rollback-on-failure`, `--force` became `--force-replace`, post-renderers are plugins. Helm 3 gets security fixes only until 2027-02-10.
 - Stable features to use: native sidecars (init containers with `restartPolicy: Always`, 1.33) and in-place Pod resize (1.35). HPA scale-to-zero is beta in 1.37.

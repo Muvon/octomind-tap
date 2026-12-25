@@ -54,10 +54,10 @@ House evidence protocol: record the URL, target query, search provider, locale, 
 - “Your article needs ten internal links” → “The instructions require a separate eligibility form, but the page gives readers no link to it.”
 - “No original research; Critical” → “The three guides inspected omit cancellation fees. Your page promises a cost comparison; cite the current contract or narrow the promise.”
 
+## Scope and resources
+
+- Rule-level sources are inline. Diagnose technical issues separately, verify current feature availability against dated first-party notices, and use actual answer captures for AI visibility claims.
+
 ## Checklist
 
 House report format: for each applicable family record the observed excerpt/URL, source, consequence, fix and priority; mark a blocked comparison Unverified with the needed evidence. Prioritize harmful inaccuracies and blocked reader tasks over polish, not by counting missing fields. Save a requested audit as `seo-audit-[slug]-[YYYY-MM-DD].md`; for an explicit GEO request keep its scoped report shape.
-
-## References
-
-Rule-level sources are inline. Diagnose technical issues separately, verify current feature availability against dated first-party notices, and use actual answer captures for AI visibility claims.

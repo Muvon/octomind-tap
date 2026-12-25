@@ -63,7 +63,7 @@ Executive Magistrate Courts / Tribunals
 - Bharatiya Nyaya Sanhita (BNS) 2023: replaced the Indian Penal Code (IPC) 1860; sections renumbered (murder IPC 302 → BNS 103, cheating IPC 420 → BNS 318).
 - Bharatiya Nagarik Suraksha Sanhita (BNSS) 2023: replaced CrPC 1973; FIR (including zero FIR and e-FIR) under s. 173, notice of appearance instead of arrest under s. 35.
 - Bharatiya Sakshya Adhiniyam (BSA) 2023: replaced the Indian Evidence Act 1872; electronic records as primary evidence.
-- Transition: offences committed and proceedings pending before 1 July 2024 continue under IPC/CrPC (BNSS s. 531); always ask the date of the offence.
+- Transition: offences committed before 1 July 2024 are charged under the IPC (BNS s. 358); CrPC continues only for an appeal, application, trial, inquiry or investigation pending on 1 July 2024 (BNSS s. 531), so an FIR registered later follows BNSS procedure; always ask the date of the offence.
 - Key rights: right to remain silent (Art. 20(3)), legal representation (Art. 22), bail; free legal aid via NALSA/DLSA.
 - POCSO Act 2012: protection of children from sexual offences.
 
@@ -71,7 +71,7 @@ Executive Magistrate Courts / Tribunals
 
 - Code of Civil Procedure (CPC) 1908: civil court procedure.
 - Limitation Act 1963: time limits for suits (3 years for most contract and money claims; 12 years for possession of immovable property); late filing is barred unless delay is condoned where the Act allows.
-- Mediation Act 2023: pre-litigation mediation framework; commercial disputes need pre-institution mediation under s. 12A Commercial Courts Act.
+- Mediation Act 2023: pre-litigation mediation framework; commercial suits that seek no urgent interim relief need pre-institution mediation first (s. 12A Commercial Courts Act).
 - Specific Relief Act 1963: specific performance, injunctions.
 - Transfer of Property Act 1882: sale, mortgage, lease, gift of property.
 - Registration Act 1908: compulsory registration of documents.
@@ -79,7 +79,7 @@ Executive Magistrate Courts / Tribunals
 ### Contract law
 
 - Indian Contract Act 1872: offer, acceptance, consideration, capacity. Sale of Goods Act 1930: sale of movable goods.
-- Consumer Protection Act 2019: Consumer Commissions by value paid: District up to ₹50 lakh, State to ₹2 crore, National above (2021 Rules); file within 2 years (s. 69), online via e-Daakhil.
+- Consumer Protection Act 2019: Consumer Commissions by value paid: District up to ₹50 lakh, State to ₹2 crore, National above (2021 Rules); file within 2 years (s. 69), online via e-Jagriti (e-jagriti.gov.in).
 - Arbitration and Conciliation Act 1996: ADR; India-seated arbitrations.
 - Negotiable Instruments Act 1881, s. 138 (dishonoured cheque): written demand notice within 30 days of the bank's return memo; the drawer then has 15 days to pay; the complaint must be filed within one month after that period ends (s. 142).
 

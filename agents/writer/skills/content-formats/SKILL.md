@@ -64,7 +64,7 @@ House intake: ask once for who did what, dates, versions/settings, test logs or 
 
 ### Editorial visuals
 
-Choose the visual at the passage it clarifies; no visual quota or default hero. These production choices are house practice; the sources below govern the relevant evidence, rights and accessibility checks.
+Choose the visual at the passage it clarifies; no visual quota or default hero. These production choices are house practice; the sources named beside each rule govern the relevant evidence, rights and accessibility checks.
 
 - Recognition: use a real screenshot or photo for the control or physical detail. Check the crop for private data, verify the rights basis and apply required credit. A search result is not a reuse licence (US Copyright Office: using others' work). Original field evidence is not interchangeable with a generated illustration; label schematics or generated artwork accurately (Reuters: attribution and reflecting reality).
 - Change over time: plot the verified series with units, dates and a nearby source (ONS: line charts, chart text). For two exact prices, use a small table if clearer. For a process, consider a labelled schematic of the documented steps.
@@ -84,6 +84,10 @@ Choose the visual at the passage it clarifies; no visual quota or default hero. 
 
 “What is a canary deployment?”: give the definition and one illustrative rollout. Call it the team's rollout only if the team supplied the percentages and rollback trigger.
 
+## Scope and resources
+
+- Verify material claims separately, and do not treat citation eligibility as observed visibility. Format and visual decisions are grounded above at their point of use; checklist items summarize those decisions, not additional ranking signals.
+
 ## Checklist
 
 - [ ] Reader task, evidence, format and original contribution are explicit; unobserved result features aren't reported.
@@ -91,7 +95,3 @@ Choose the visual at the passage it clarifies; no visual quota or default hero. 
 - [ ] The title promises what the page delivers; dates reflect real changes; links resolve.
 - [ ] Each visual has a purpose, cleared source, working embed and appropriate text alternative.
 - [ ] Unresolved evidence or assets stay outside the publishable draft.
-
-## Composition / References
-
-Verify material claims separately, and do not treat citation eligibility as observed visibility. Format and visual decisions are grounded above at their point of use; checklist items summarize those decisions, not additional ranking signals.

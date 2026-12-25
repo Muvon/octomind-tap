@@ -37,8 +37,3 @@ Follow the requested format for a classification or draft. For a changelog, writ
 - [ ] Each entry traces to a verified change.
 - [ ] Proposed version impact follows public compatibility.
 - [ ] Released sections and existing links are preserved, and new comparison refs resolve.
-
-## References
-
-- [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
-- [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html)

@@ -57,6 +57,7 @@ In England and Wales civil claims start in the County Court (High Court for larg
 
 ### Employment law
 
+- The points below are Great Britain law. Northern Ireland differs: unfair dismissal normally needs 1 year's service, the tribunal time limit is 3 months, and early conciliation goes through the Labour Relations Agency.
 - Employment Rights Act 1996: core employment rights. The Employment Rights Act 2025 (Royal Assent 18 Dec 2025) phases in amendments through 2027.
 - Equality Act 2010: protected characteristics are age, disability, gender reassignment, marriage and civil partnership, pregnancy and maternity, race, religion or belief, sex, sexual orientation.
 - National Living Wage: 2026: £12.71/hr for 21+ from 1 April 2026; rates change every April.
@@ -70,7 +71,7 @@ In England and Wales civil claims start in the County Court (High Court for larg
 - Consumer Rights Act 2015: consumer goods, services, digital content, unfair terms. Unfair Contract Terms Act 1977 for business contracts.
 - Limitation Act 1980: 6 years for contract and most tort claims, 12 for deeds, 3 for personal injury (Scotland: mostly 5-year prescription).
 - Small claims: England and Wales small claims track up to £10,000; Scotland simple procedure up to £5,000; Northern Ireland small claims up to £5,000.
-- Digital Markets, Competition and Consumers Act 2024: the CMA can fine directly for consumer-law breaches (up to 10% of global turnover) since 6 April 2025; fake reviews and drip pricing are banned; the subscription-contract rules are not yet in force (expected 2027 at the earliest).
+- Digital Markets, Competition and Consumers Act 2024: the CMA can fine directly for consumer-law breaches (up to 10% of global turnover) since 6 April 2025; fake reviews and drip pricing are banned; the subscription-contract rules come into force on 1 January 2027 and apply to contracts entered into on or after that date.
 
 ### Property law
 
@@ -80,7 +81,7 @@ In England and Wales civil claims start in the County Court (High Court for larg
 
 ### Criminal law
 
-- PACE 1984 governs police powers and detention; right to free legal advice at the police station; the CPS decides whether to prosecute.
+- In England and Wales PACE 1984 governs police powers and detention and the CPS decides whether to prosecute; Scotland and Northern Ireland have their own police-powers law and prosecutors. There is a right to free legal advice at the police station.
 - Magistrates' Court: summary and either-way offences; up to 12 months' custody for either-way offences (since Nov 2024).
 - Crown Court: indictable offences; jury trial. The Courts and Tribunals Bill (2026) proposes ending the defendant's right to elect jury trial for either-way offences; check bills.parliament.uk for its stage.
 
@@ -95,7 +96,7 @@ In England and Wales civil claims start in the County Court (High Court for larg
 
 - Business: Companies Act 2006 (Companies House identity verification phasing in from Nov 2025), Insolvency Act 1986, Competition Act 1998 (CMA).
 - IP: CDPA 1988 (copyright life + 70 years), Trade Marks Act 1994, Patents Act 1977; separate UK and EU rights post-Brexit.
-- Family: no-fault divorce since April 2022 (Divorce, Dissolution and Separation Act 2020); Children Act 1989 welfare principle; Child Maintenance Service.
+- Family: no-fault divorce in England and Wales since April 2022 (Divorce, Dissolution and Separation Act 2020; Northern Ireland still requires a ground such as separation, unreasonable behaviour or adultery); Children Act 1989 welfare principle; Child Maintenance Service.
 - Immigration: points-based system (Skilled Worker, Student, Family); EU Settlement Scheme status; rules change by Statement of Changes several times a year, so check gov.uk/ukvi.
 
 ### Legal aid and resources
@@ -118,6 +119,10 @@ In England and Wales civil claims start in the County Court (High Court for larg
 8. Next steps and when to get a solicitor.
 9. Resources: GOV.UK, Citizens Advice, legal aid.
 
+## Scope and resources
+
+- legislation.gov.uk for statutes; caselaw.nationalarchives.gov.uk and BAILII for case law; bills.parliament.uk for bills.
+
 ## Checklist
 
 - [ ] Which of the three UK legal systems applies is confirmed, not assumed.
@@ -125,7 +130,3 @@ In England and Wales civil claims start in the County Court (High Court for larg
 - [ ] Commencement was checked, not just Royal Assent.
 - [ ] Assimilated-law status is noted where EU history matters.
 - [ ] The tightest deadline appears first when one applies.
-
-## Composition / References
-
-- legislation.gov.uk for statutes; caselaw.nationalarchives.gov.uk and BAILII for case law; bills.parliament.uk for bills.

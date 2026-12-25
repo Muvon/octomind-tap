@@ -186,6 +186,8 @@ Good: set `[compression.model]` too.
 - [ ] No price, catalog or "best model" claim was made.
 - [ ] No real key value was written or requested.
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/usage/04-providers.md` (providers guide), `doc/reference/04-environment-variables.md` (variables), `doc/usage/03-configuration.md` (model profiles). The same pages are served at https://octomind.run/docs/. When they differ from the binary, the binary wins: the guide's provider table lags the provider library.

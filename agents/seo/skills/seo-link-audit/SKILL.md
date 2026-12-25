@@ -143,12 +143,12 @@ Group findings under Critical, Moderate and Minor; list what's working, unverifi
 - [ ] Every finding cites concrete evidence (referring domain, anchor, page context, capture date)
 - [ ] Report saved to disk with timestamped filename
 
-## References
+## Live pages
+
+Open the matching page before you recommend a disavow file or explain a manual action.
+
 - [Google Search Console — Manual actions report](https://support.google.com/webmasters/answer/9044175)
 - [Google Search Console — Disavow links](https://support.google.com/webmasters/answer/2648487)
 - [Google Search Central — Link spam policy](https://developers.google.com/search/docs/essentials/spam-policies#link-spam)
 - [Google Search Central — Qualifying outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - [Google Search Central — Site Reputation Abuse policy](https://developers.google.com/search/docs/essentials/spam-policies#site-reputation)
-- [Ahrefs — Referring domains vs backlinks](https://ahrefs.com/blog/referring-domains-vs-backlinks/)
-- [Search Engine Journal — Anchor text distribution research](https://www.searchenginejournal.com/anchor-text-seo/)
-- [Backlinko — Link audit guide](https://backlinko.com/link-audit)

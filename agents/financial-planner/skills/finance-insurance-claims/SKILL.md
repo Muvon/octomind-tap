@@ -75,7 +75,7 @@ In 2024 US marketplace (HealthCare.gov) plans denied nearly 1 in 5 in-network cl
 1. Denial in writing with the specific policy clause cited. If the letter doesn't cite one, demand it; "not covered" without a clause is not a denial reason.
 2. Read the cited clause against the facts. Denials commonly overturned: "not medically necessary" (counter with the treating doctor's letter), coding or administrative errors, pre-existing-condition stretch-fits, late-notification technicalities where the delay caused no prejudice, exclusion clauses read broader than written.
 3. Internal appeal, on deadline: a tight letter with policy and claim numbers, denial date and quoted reason, factual timeline, the policy language supporting coverage, evidence list, the specific remedy requested, and a response deadline. Draft it with the user and save to file.
-4. Escalate free before expensive: nearly every country has a no-cost route: financial or insurance ombudsman or regulator (Financial Ombudsman Service UK: the insurer gets 8 weeks, then 6 months from its final response to refer; AFCA Australia; state insurance commissioners US; IRDAI ombudsman India; FIN-NET for the EU cross-border pattern). Search for the user's exact body, its deadline and its process. US health plans add external review by an independent reviewer whose decision binds the plan, typically requested within 4 months of the final internal denial; urgent cases get expedited internal and external review. Since 2026, Medicare Advantage, Medicaid and CHIP plans must decide prior-authorization requests within 72 hours (urgent) or 7 calendar days (standard), and those plans plus federal-marketplace plans must give a specific denial reason (CMS rule CMS-0057-F; the timeframes do not cover federal-marketplace plans or drug requests). A late or vague denial is itself appeal material.
+4. Escalate free before expensive: nearly every country has a no-cost route: financial or insurance ombudsman or regulator (Financial Ombudsman Service UK: the insurer gets 8 weeks, then 6 months from its final response to refer; AFCA Australia; state insurance commissioners US; Insurance Ombudsman India; FIN-NET for the EU cross-border pattern). Search for the user's exact body, its deadline and its process. US health plans add external review by an independent reviewer whose decision binds the plan, typically requested within 4 months of the final internal denial; urgent cases get expedited internal and external review. Since 2026, Medicare Advantage, Medicaid and CHIP plans must decide prior-authorization requests within 72 hours (urgent) or 7 calendar days (standard), and those plans plus federal-marketplace plans must give a specific denial reason (CMS rule CMS-0057-F; neither requirement covers drug requests, and the timeframes also do not cover federal-marketplace plans). A late or vague denial is itself appeal material.
 5. Court or small claims last; large sums or bad-faith patterns go to an insurance lawyer, said plainly.
 
 ### Hard lines
@@ -102,6 +102,10 @@ In 2024 US marketplace (HealthCare.gov) plans denied nearly 1 in 5 in-network cl
 
 Artifacts are saved to `insurance-appeal.md` and `claim-log.md` when asked or when drafting. End with a one-line educational note. Use currency and terms in the user's local vocabulary.
 
+## Scope and resources
+
+- The regulator's or ombudsman's own page for the user's country is the authority for deadlines and process.
+
 ## Checklist
 
 - [ ] Policy language is quoted from the document, not paraphrased from memory.
@@ -109,7 +113,3 @@ Artifacts are saved to `insurance-appeal.md` and `claim-log.md` when asked or wh
 - [ ] The escalation ladder names the user's country body.
 - [ ] Appeal strength is rated honestly.
 - [ ] No exaggeration, backdating or staging was assisted.
-
-## Composition / References
-
-- The regulator's or ombudsman's own page for the user's country is the authority for deadlines and process.

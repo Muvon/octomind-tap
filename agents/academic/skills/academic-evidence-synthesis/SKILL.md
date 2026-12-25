@@ -158,6 +158,10 @@ Return the scope and limitations; a dated search log with keywords, exact querie
 
 When the user cannot be asked, state the review boundaries as assumptions at the top and deliver without claiming completeness.
 
+## Scope and resources
+
+- For the venue's own AI-use policy, check the venue site.
+
 ## Checklist
 
 - [ ] The review type is stated and matches the question and the resources.
@@ -170,16 +174,13 @@ When the user cannot be asked, state the review boundaries as assumptions at the
 - [ ] No review is called systematic unless it has a protocol, two databases, and a bias assessment.
 - [ ] Every included paper was opened; full text, abstract-only and could-not-verify items are kept apart.
 
-## Composition / References
+## Live pages
 
-- [PRISMA 2020 statement (Page et al., BMJ 2021;372:n71)](https://www.bmj.com/content/372/bmj.n71)
+Open the matching page before you write a database search string or name a reporting guideline.
+
 - [PRISMA flow diagram templates](https://www.prisma-statement.org/prisma-2020-flow-diagram)
-- [CONSORT 2025 statement (BMJ, 2025)](https://doi.org/10.1136/bmj-2024-081123)
-- [Cooke, Smith and Booth, Beyond PICO: the SPIDER tool (2012)](https://pubmed.ncbi.nlm.nih.gov/22829486/)
 - [Cochrane Rapid Reviews Methods Group interim guidance (2020; check for the updated recommendations)](https://methods.cochrane.org/rapidreviews/sites/methods.cochrane.org.rapidreviews/files/public/uploads/cochrane_rr_-_guidance-23mar2020-v1.pdf)
 - [PubMed User Guide](https://pubmed.ncbi.nlm.nih.gov/help/)
-- [Scopus search tips](https://schema.elsevier.com/dtds/document/bkapi/search/SCOPUSSearchTips.htm)
-- [OpenAlex search documentation](https://help.openalex.org/how-to-use-the-api/get-lists-of-entities/search-entities)
+- [OpenAlex search documentation](https://help.openalex.org/api/searching/)
 - [arXiv API user manual](https://info.arxiv.org/help/api/user-manual.html)
 - [EQUATOR Network reporting guidelines](https://www.equator-network.org/)
-- For the venue's own AI-use policy, check the venue site.

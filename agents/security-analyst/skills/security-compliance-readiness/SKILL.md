@@ -87,6 +87,10 @@ Answer what is true today: "No, planned for Q3" beats a yes that a breach later 
 - Drafts (`privacy-policy.md`, `dpia-<feature>.md`, procedures) with every verify-with-counsel clause explicitly marked.
 - Questionnaire answers as: question, honest answer, evidence pointer.
 
+## Scope and resources
+
+- For a DPIA risk section, identify design-level trust boundaries and document likely harms and mitigations.
+
 ## Checklist
 
 - [ ] The data map exists before any downstream artifact.
@@ -94,7 +98,3 @@ Answer what is true today: "No, planned for Q3" beats a yes that a breach later 
 - [ ] No draft or answer claims a practice the team doesn't have.
 - [ ] Every threshold, deadline, and transfer-framework status was searched and labeled "verify as of <date>".
 - [ ] Enforcement contact, real breaches, and DPA negotiations were escalated to counsel with the facts prepared.
-
-## Composition / References
-
-- For a DPIA risk section, identify design-level trust boundaries and document likely harms and mitigations.

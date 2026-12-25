@@ -142,6 +142,8 @@ octomind config --validate
 - [ ] The failure message was matched to a row above, with its cause confirmed against the user's output?
 - [ ] A recovery step names the backup path that Octomind printed?
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs, served at https://octomind.run/docs/: Sessions (`usage/05-sessions.md`), Compression (`usage/08-compression.md`), Common Issues (`troubleshooting/01-common-issues.md`), Migration Guide (`troubleshooting/02-migration-guide.md`) and Session Commands (`02-session-commands.md` in the reference section).

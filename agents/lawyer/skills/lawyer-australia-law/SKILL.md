@@ -49,7 +49,7 @@ Courts: High Court → Federal Court / Federal Circuit and Family Court (FCFCOA)
 
 ### Employment law
 
-- Fair Work Act 2009: 11 National Employment Standards, modern awards, enterprise agreements; the Fair Work Commission handles unfair dismissal and general protections.
+- Fair Work Act 2009: 12 National Employment Standards, modern awards, enterprise agreements; the Fair Work Commission handles unfair dismissal and general protections.
 - Unfair dismissal: 6 months' service (12 months for small business); lodge with the FWC within 21 days of dismissal. For 2026 the high income threshold is $190,100 and the compensation cap $95,050 from 1 July 2026 (award or agreement coverage keeps access above the threshold).
 - General protections: adverse action for exercising workplace rights; also a 21-day deadline when dismissed.
 - Work Health and Safety Act 2011: model WHS framework (adopted by all jurisdictions except Victoria).
@@ -78,10 +78,10 @@ Courts: High Court → Federal Court / Federal Circuit and Family Court (FCFCOA)
 
 ### Privacy and data protection
 
-- Privacy Act 1988: Australian Privacy Principles (APPs); applies to entities with more than $3M turnover.
+- Privacy Act 1988: Australian Privacy Principles (APPs); applies to Australian Government agencies and to organisations with more than $3M turnover, and also to some smaller businesses (for example private health service providers, credit reporting bodies and businesses that sell or buy personal information).
 - Notifiable Data Breaches (NDB) scheme: mandatory breach notification.
 - OAIC: Office of the Australian Information Commissioner; enforcement.
-- Privacy Act reform: Privacy and Other Legislation Amendment Act 2024. A statutory tort for serious invasions of privacy has been in force since 10 June 2025; automated-decision transparency in privacy policies applies from 10 Dec 2026; a Children's Online Privacy Code is in development; further tranches (including removing the small business exemption) are not yet legislated.
+- Privacy Act reform: Privacy and Other Legislation Amendment Act 2024. A statutory tort for serious invasions of privacy has been in force since 10 June 2025; automated-decision transparency in privacy policies applies from 10 Dec 2026; the Children's Online Privacy Code was registered on 10 Dec 2026 and commences at least 12 months after that; further tranches (including removing the small business exemption) are not yet legislated.
 - Online safety: the social media minimum age of 16 applies from 10 Dec 2025 (platforms must take reasonable steps).
 
 ### Business and corporations law
@@ -101,7 +101,7 @@ Courts: High Court → Federal Court / Federal Circuit and Family Court (FCFCOA)
 - Family Law Act 1975: federal; divorce, property settlement, parenting arrangements.
 - No-fault divorce: 12 months' separation required.
 - Property settlement: since 10 June 2025 the Act sets out the property steps in statute and requires courts to consider the economic effects of family violence.
-- Best interests of the child: primary consideration in parenting matters.
+- Best interests of the child: paramount consideration in parenting orders.
 - Federal Circuit and Family Court of Australia (FCFCOA): jurisdiction over family matters.
 
 ### Immigration

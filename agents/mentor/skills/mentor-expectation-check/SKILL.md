@@ -39,17 +39,13 @@ A person planning their own attempt reasons from its details and ends up optimis
 - "I spent a small budget on ads and got no sales." Find typical click cost and the share of visitors who buy for this kind of product, then compute how many sales that budget could produce. If the answer is below one, the result is normal and the budget was too small to test anything.
 - "I have been learning for three months and still cannot do it." Find how long learners with the same background and weekly hours usually take before deciding the person is slow.
 
+## Scope and resources
+
+- Continue with `mentor-cause-analysis` when the result is below the normal spread.
+
 ## Checklist
 
 - [ ] Expectation written as a number and a date, with its origin?
 - [ ] Reference class named, with the reason it is comparable?
 - [ ] Spread of outcomes sourced with URLs and dates, or the lack of data stated?
 - [ ] Volume checked before any claim that something failed?
-
-## Composition / References
-
-- Continue with `mentor-cause-analysis` when the result is below the normal spread.
-- [Flyvbjerg: reference class forecasting in planning practice (2007)](https://doi.org/10.1080/09654310701747936)
-- [Park: before-and-after study of reference class forecasting on 107 infrastructure projects (2021)](https://doi.org/10.18757/ejtir.2021.21.2.5504)
-- [Lovallo et al.: a reference class of analogies against a few familiar ones in private-equity decisions (2012)](https://doi.org/10.1002/smj.962)
-- [Bärenbold: review of 41 papers on reference class forecasting (2023)](https://doi.org/10.1016/j.plas.2023.100103)

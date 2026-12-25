@@ -34,6 +34,10 @@ A result appears only when every step of a chain works, and the weakest step set
 - "Ads get clicks but nobody buys." Is: paid visitors leave. Is not: visitors from search buy. The page works for people who were already looking, so the break is the match between the ad's promise and the audience, not the page.
 - "I send applications and hear nothing." Split the chain: found, opened, read, invited. Zero replies across many applications points at the first screen, such as the summary or missing keywords, not at interview skill.
 
+## Scope and resources
+
+- Run `mentor-expectation-check` first; hand the diagnosis to `mentor-next-experiment`.
+
 ## Checklist
 
 - [ ] Event rebuilt from facts the person confirmed?
@@ -41,14 +45,3 @@ A result appears only when every step of a chain works, and the weakest step set
 - [ ] At least three candidates, one about the goal or approach itself?
 - [ ] Main cause explains both what fails and what works?
 - [ ] Observation that would prove the diagnosis wrong is named?
-
-## Composition / References
-
-- Run `mentor-expectation-check` first; hand the diagnosis to `mentor-next-experiment`.
-- [Keiser and Arthur: meta-analysis of 61 studies of the after-action review, which improved training outcomes by 0.79 standard deviations (2021)](https://doi.org/10.1037/apl0000821)
-- [AHRQ: the Kepner-Tregoe is / is not matrix](https://digital.ahrq.gov/health-it-tools-and-resources/evaluation-resources/workflow-assessment-health-it-toolkit/all-workflow-tools/kepner-tregoe-matrix)
-- [Merck Manual: premature closure, anchoring and how to counter them](https://www.merckmanuals.com/professional/special-subjects/clinical-decision-making/cognitive-errors-in-clinical-decision-making)
-- [Şimşit et al.: review of the theory of constraints, which aims to improve a system by focusing on its weakest link (2014)](https://doi.org/10.1016/j.sbspro.2014.09.104)
-- [Auqui-Caceres and Furlan: systematic review of 128 studies on double-loop learning, the second type of learning in Argyris and Schön's model (2023)](https://doi.org/10.1111/emre.12615)
-- [Martin-Delgado et al.: how much of root cause analysis translates into improved patient safety, a systematic review of 21 studies (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7768139)
-- [Shah et al.: does root cause analysis improve patient safety, a systematic review of ten Veterans Affairs studies (2022)](https://doi.org/10.1097/qmh.0000000000000344)

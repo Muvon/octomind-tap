@@ -41,6 +41,10 @@ Outside money is a tool with a price, not a sign of success. Few companies use v
 - "I have a working product and no revenue. How do I find investors?" The honest order is evidence first. Next step: reach paying customers or fast usage growth, while building a list of twenty investors who funded this field.
 - "Should I raise or stay self-funded?" Ask what growth the market allows and what the person wants to own in five years. A profitable niche product points to self-funding or a small-company fund.
 
+## Scope and resources
+
+- Use `mentor-demand-validation` and `mentor-first-customers` to build the evidence investors ask for.
+
 ## Checklist
 
 - [ ] Purpose of the money and the plan without it stated?
@@ -48,14 +52,3 @@ Outside money is a tool with a price, not a sign of success. Few companies use v
 - [ ] Evidence an investor would ask for listed, with the gaps?
 - [ ] Investor list built from research, with dated sources?
 - [ ] Terms explained in plain words; lawyer named for documents?
-
-## Composition / References
-
-- Use `mentor-demand-validation` and `mentor-first-customers` to build the evidence investors ask for.
-- [CB Insights: why startups fail, analysis of shutdowns (2026)](https://www.cbinsights.com/research/report/startup-failure-reasons-top/)
-- [Seitz et al.: meta-analysis of 21 studies on the effectiveness of startup accelerators (2025)](https://link.springer.com/article/10.1007/s10961-025-10218-6)
-- [Kauffman Foundation: sources of start-up capital for new businesses with employees, 0.5 percent venture capital (2023)](https://www.kauffman.org/wp-content/uploads/2023/06/Access-to-Capital-for-Entrepreneurs-Report-2-June-2023.pdf)
-- [Federal Reserve Banks: Small Business Credit Survey, 2026 report on employer firms, funding received (2026)](https://www.fedsmallbusiness.org/-/media/project/clevelandfedtenant/fsbsite/reports/2026/2026-report-on-employer-firms/2026-report-on-employer-firms.pdf)
-- [Y Combinator: a guide to seed fundraising (2016)](https://www.ycombinator.com/blog/how-to-raise-a-seed-round/)
-- [Y Combinator: Aaron Harris on meeting investors (2019)](https://www.ycombinator.com/blog/aaron-harris-on-fundraising-and-meeting-with-investors)
-- [TinySeed: terms of a fund for small software companies](https://tinyseed.com/program#program-faq)

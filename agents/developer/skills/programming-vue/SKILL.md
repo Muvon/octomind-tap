@@ -19,7 +19,7 @@ rules:
 
 ## Overview
 
-Write Vue 3 single-file components with reactive connections that hold, typed props and events, and matching server and client renders. As of 2026-12: Vue 3.5.47 (2026-12-03) is the stable release; Vue 3.6 is at release candidate 18 (2026-12-04) and is not stable. Vue 2 reached end of life on 2023-12-31. Also current: Vue Router 5.6.1, Pinia 4.1.0, Vite 8.4.1, Vitest 5.1.2, Nuxt 4.7.1.
+Write Vue 3 single-file components with reactive connections that hold, typed props and events, and matching server and client renders. As of 2026-12: Vue 3.5 is the stable release; Vue 3.6 is a release candidate and is not stable. Vue 2 reached end of life on 2023-12-31. Also current: Vue Router 5, Pinia 4, Vite 8, Vitest 5, Nuxt 4.
 
 Before editing, read the installed versions of `vue`, router, store, Vite or Nuxt, and the API style in use (Composition or Options API, `<script setup>`, TypeScript). Keep what the project uses. A newer release or a newer toolchain on the machine does not authorize raising the project's minimum versions or changing its settings.
 
@@ -38,7 +38,7 @@ Use a feature only at or above its line.
 - Vue Router 5 (2026-01-29): no breaking changes for Vue Router 4 code that does not use unplugin-vue-router (file-based routing moved into core). Since 5.0.3, calling `next` in a navigation guard logs a deprecation warning: return `false`, a route location, or nothing.
 - Pinia 4 (2026-07-14): ESM only, and `@vue/devtools-api` must be installed next to `pinia`.
 - Vite 8 (2026-03-12): Rolldown and Oxc replace Rollup and esbuild; it needs Node.js 20.19+ or 22.12+. `build.rollupOptions` is renamed `build.rolldownOptions` and the `esbuild` option is deprecated for `oxc`; the old names are still converted.
-- Vitest 5 (2026-09-03): requires Node.js 22 and Vite 6.4, clears mocks before each test by default, and fails a test whose asynchronous assertion is not awaited.
+- Vitest 5 (2026-09-03): requires Node.js 22.12 and Vite 6.4, clears mocks before each test by default, and fails a test whose asynchronous assertion is not awaited.
 
 ## Reactivity rules
 
@@ -144,15 +144,3 @@ const { user } = useUser(() => id) // a getter keeps the destructured prop react
 - No destructured `reactive` object, no bare prop passed to `watch` or a composable, no side effect in `computed`.
 - No prop is mutated; SSR state is created per request.
 - Lint, `vue-tsc` and component tests were run, or the report says they were not.
-
-## References
-
-- [Vue release policy](https://vuejs.org/about/releases), [core releases](https://github.com/vuejs/core/releases), [3.6 RC notes](https://github.com/vuejs/core/releases/tag/v3.6.0-rc.1)
-- Announcements: [3.5](https://blog.vuejs.org/posts/vue-3-5), [3.4](https://blog.vuejs.org/posts/vue-3-4), [3.3](https://blog.vuejs.org/posts/vue-3-3)
-- Vue guide: [reactivity](https://vuejs.org/guide/essentials/reactivity-fundamentals.html), [watchers](https://vuejs.org/guide/essentials/watchers.html), [props](https://vuejs.org/guide/components/props.html), [composables](https://vuejs.org/guide/reusability/composables.html), [performance](https://vuejs.org/guide/best-practices/performance.html), [security](https://vuejs.org/guide/best-practices/security.html), [SSR](https://vuejs.org/guide/scaling-up/ssr.html), [testing](https://vuejs.org/guide/scaling-up/testing.html)
-- Pinia: [stores](https://pinia.vuejs.org/core-concepts/), [testing](https://pinia.vuejs.org/cookbook/testing.html), author's [mistakes](https://masteringpinia.nuxt.dev/blog/top-5-mistakes-to-avoid-when-using-pinia) and [tips](https://masteringpinia.nuxt.dev/blog/my-top-5-tips-for-using-pinia)
-- Vue Router: [guards](https://router.vuejs.org/guide/advanced/navigation-guards.html), [lazy loading](https://router.vuejs.org/guide/advanced/lazy-loading.html), [version 5](https://router.vuejs.org/guide/migration/v4-to-v5.html)
-- [Vite 8 migration](https://vite.dev/guide/migration), [Vitest 5](https://github.com/vitest-dev/vitest/releases/tag/v5.0.0), [Nuxt data fetching](https://nuxt.com/docs/4.x/getting-started/data-fetching)
-- Style: [Vue essential rules](https://vuejs.org/style-guide/rules-essential.html)
-- Generated code: [Vue in the Age of AI](https://www.programwitherik.com/blog/vue-in-the-age-of-ai/), [Vue agent skills](https://vueschool.io/articles/vuejs-tutorials/vue-agent-skills-for-reliable-ai-development/), [vuejs-ai skills](https://github.com/vuejs-ai/skills)
-

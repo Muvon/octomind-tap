@@ -43,6 +43,13 @@ SYSTEM_TAGS = [
     "critical",
 ]
 RENDER_TOKEN = re.compile(r"__[A-Z][A-Z0-9_]*__")
+SOURCE_LIST = re.compile(
+    r"^##\s+(?:Composition\s*/\s*)?(?:References?|Sources?|Bibliography|Further reading)\s*$", re.MULTILINE | re.IGNORECASE
+)
+LIVE_PAGES = re.compile(r"^## Live pages[ \t]*\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+ARTICLE_URL = re.compile(r"https?://(?:(?:blog|newsroom)\.|[^\s)/]+\.blog/|[^\s)]+/(?:blog|news|newsroom|press)/)[^\s)]*")
+# Agencies publish yearly figures as news pages, so government sites are exempt
+GOVERNMENT_URL = re.compile(r"https?://[^/]*(?:\.gov|europa\.eu)/")
 
 
 def parse_toml(path: Path, errors: list[str]):
@@ -329,6 +336,17 @@ def validate_skill(path: Path, root: Path, errors: list[str]) -> None:
         errors.append(f"{path}: frontmatter name must match directory '{path.parent.name}'")
     if "**" in body:
         errors.append(f"{path}: Markdown bold is not allowed in skill bodies")
+    prose = re.sub(r"```.*?```", "", body, flags=re.DOTALL)
+    if SOURCE_LIST.search(prose):
+        errors.append(f"{path}: BODY_HAS_SOURCE_LIST: put sources in the commit message or pull request")
+    live_pages = LIVE_PAGES.search(prose)
+    if live_pages:
+        intro = re.split(r"^[ \t]*[-*|][ \t]", live_pages[1], maxsplit=1, flags=re.MULTILINE)[0]
+        if not re.search(r"\b(?:when|before|after|if)\b", intro, re.IGNORECASE):
+            errors.append(f"{path}: LIVE_PAGES_NO_TRIGGER: start with a sentence that says when to open the pages")
+        for url in ARTICLE_URL.findall(live_pages[1]):
+            if not GOVERNMENT_URL.match(url):
+                errors.append(f"{path}: LIVE_PAGES_ARTICLE: {url} is a dated article; link the current page or remove it")
     relative = path.relative_to(root)
     if "domains" in fields:
         errors.append(f"{path}: OWNED_SKILL_HAS_DOMAINS: belongs to namespace '{relative.parts[1]}' by location; remove the domains line")

@@ -86,8 +86,10 @@ Keep redirects for at least one year, and longer where old URLs still earn links
 - [ ] New sitemap submitted; old sitemap kept reachable.
 - [ ] Monitoring plan with dates and fault triggers; redirects kept at least a year.
 
-## Composition / References
+## Live pages
+
+Open the matching page before you choose a status code or give a migration timeline.
 
 - [Google: site move with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
 - [Google: redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
-- [Google: HTTP status codes, network and DNS errors](https://developers.google.com/search/docs/crawling-indexing/http-network-errors)
+- [Google: HTTP status codes, network and DNS errors](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)

@@ -75,10 +75,14 @@ Bad: "Weekly budget 50, so here are 7 dinners at about 7 each."
 Good: Ask which meals the 50 covers. Plan breakfasts, lunches and dinners within it, and total the basket.
 
 Bad: "Rice costs 0.20 for the 100 g used, so the list is 14.80."
-Good: "Rice 1 kg bag, 1 pack at 2.10, charged in full. Basket 49.20 plus 2.00 contingency, headroom 0.80. Checked 4 Nov, flyer link below."
+Good: "Rice 1 kg bag, 1 pack at 2.10, charged in full. Basket 47.20 plus 2.00 contingency, headroom 0.80. Checked 4 Nov, flyer link below."
 
 Bad: "Chili makes 8 portions: Monday dinner, Tuesday lunch, Tuesday dinner."
 Good: Ledger: 8 portions. Mon dinner 2, Tue lunch 2, freeze 4 (next use Fri, thaw in fridge Thu). Total 8.
+
+## Scope and resources
+
+- The session's food-safety, allergy and substitution rules apply unchanged.
 
 ## Checklist
 
@@ -91,7 +95,8 @@ Good: Ledger: 8 portions. Mon dinner 2, Tue lunch 2, freeze 4 (next use Fri, tha
 - [ ] Servings, pack costs and storage windows reconciled?
 - [ ] Output includes brief, grid, priced list, budget check, ledger, sources?
 
-## Composition / References
+## Live pages
 
-- Storage windows and temperatures: cite current [USDA FSIS](https://www.fsis.usda.gov/food-safety) or [UK FSA](https://www.food.gov.uk/safety-hygiene) guidance for the user's country.
-- The session's food-safety, allergy and substitution rules apply unchanged.
+Open the page for the user's country before you state a storage time or a safe temperature.
+
+- Storage windows and temperatures: cite current [USDA FSIS](https://www.fsis.usda.gov/food-safety) or [UK FSA](https://www.food.gov.uk/safety-hygiene/how-to-chill-freeze-and-defrost-food-safely) guidance for the user's country.

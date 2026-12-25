@@ -154,14 +154,13 @@ Case studies (Klarna, Intercom Fin) are useful for direction only; budget from y
 - [ ] Every call tagged for per-feature attribution; per-project keys or workspaces
 - [ ] Cost reported per completed task, not per request
 
-## Composition / References
+## Live pages
 
-Primary sources:
+Open the provider's page before you put a price, cache discount or batch discount in a budget.
+
 - [Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - [Anthropic prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [Anthropic batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
 - [Anthropic effort](https://platform.claude.com/docs/en/build-with-claude/effort)
 - [OpenAI pricing](https://developers.openai.com/api/docs/pricing)
 - [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing)
-- [Langfuse token and cost tracking](https://langfuse.com/docs/observability/features/token-and-cost-tracking)
-- [RouterArena, arXiv:2510.00202](https://arxiv.org/abs/2510.00202)

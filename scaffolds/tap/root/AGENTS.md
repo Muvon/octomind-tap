@@ -261,11 +261,13 @@ Keep skills tied to the agents they serve and do not mention other agents in
 the body. Their recommended body order is:
 
 ```text
-Overview → Mental model → Rules → Examples → Checklist → Composition / References
+Overview → Mental model → Rules → Examples → Checklist → Live pages (optional)
 ```
 
 Do not use `**bold**` in the skill body. Keep the checklist near the end as the
-final action gate. Instructions must tell the model what to do, not merely
+final action gate. Use Live pages only for pages the agent must open during the
+task, and say when to open them. Keep the sources you used to write the skill in
+the commit message or pull request, not in the skill. Instructions must tell the model what to do, not merely
 describe a topic.
 
 ## Workflows

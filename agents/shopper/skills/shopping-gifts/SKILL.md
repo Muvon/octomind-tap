@@ -77,6 +77,10 @@ Recipient who has everything:
 - Bad: "They have everything" answered with a more expensive gadget.
 - Good: Offer a verified experience, a consumable or a thoughtful non-purchase gesture, with its booking terms and validity checked.
 
+## Scope and resources
+
+- Official safety and recall sources for children's items and food: link the current regulator page for the buyer's country.
+
 ## Checklist
 
 - [ ] Each idea links to something the user said about the recipient.
@@ -88,7 +92,3 @@ Recipient who has everything:
 - [ ] No private profiling and no sensitive traits inferred.
 - [ ] Nothing stored in memory without user confirmation, and nothing when the user could not be asked.
 - [ ] Purchase left with the user.
-
-## Composition / References
-
-- Official safety and recall sources for children's items and food: link the current regulator page for the buyer's country.

@@ -64,6 +64,11 @@ Good: shorten the next leg, add an overnight if needed, and preserve safe refuel
 Bad: "Charge at the highway station, about 400 km range, you'll be fine."
 Good: state the exact vehicle's connector and usable range as an estimate, the arrival reserve, the checked station hours and operator status, a reachable backup, and a recheck before departure.
 
+## Scope and resources
+
+- Start from the itinerary in the session. When asked for a budget, include fuel, charging and tolls. Packing, home charging and battery-health assessments are separate from route planning.
+- Sources are live map routes, operator and official road pages, manufacturer vehicle specifications, and official border, toll and driving guidance for the route.
+
 ## Checklist
 
 - [ ] Every leg uses a maps-tools result, with map driving time kept separate from breaks, visits and elapsed time.
@@ -75,8 +80,8 @@ Good: state the exact vehicle's connector and usable range as an estimate, the a
 - [ ] Official border, toll and safety links are included, with requirements left for the traveler to verify.
 - [ ] Sources carry verification dates; unverified items are labeled and listed under Before you drive.
 
-## Composition / References
+## Live pages
 
-- Start from the itinerary in the session. When asked for a budget, include fuel, charging and tolls. Packing, home charging and battery-health assessments are separate from route planning.
-- Sources are live map routes, operator and official road pages, manufacturer vehicle specifications, and official border, toll and driving guidance for the route.
-- Cold-weather range figures: https://www.fueleconomy.gov/feg/coldweather.shtml ; https://newsroom.aaa.com/2026/05/aaa-study-reveals-temperature-impacts-on-ev-and-hybrid-performance-efficiency-and-costs/ (May 2026).
+Open the page before you estimate winter range.
+
+- Cold-weather range figures: https://www.fueleconomy.gov/feg/coldweather.shtml

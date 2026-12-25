@@ -97,10 +97,12 @@ Horizontal lines hold 13 full-width characters, so a 2-second cue holds at most 
 - [ ] Dub segments within budget; voice-clone consent and AI-voice disclosure recorded.
 - [ ] `meta/localization.md` written.
 
-## References
+## Live pages
 
-- [Netflix English Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide)
-- [Netflix Korean Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/216014517-Korean-Timed-Text-Style-Guide)
+Open the guide for the target language before you set reading speed, line length or timing.
+
+- [Netflix English Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide)
+- [Netflix Korean Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/216001127-Korean-Timed-Text-Style-Guide)
 - [Netflix Japanese Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215767517-Japanese-Timed-Text-Style-Guide)
-- [Netflix subtitle timing guidelines](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-Subtitle-Timing-Guidelines)
+- [Netflix subtitle timing guidelines](https://partnerhelp.netflixstudios.com/hc/en-us/articles/360051554394)
 - [YouTube Help: multi-language audio tracks](https://support.google.com/youtube/answer/13338784)

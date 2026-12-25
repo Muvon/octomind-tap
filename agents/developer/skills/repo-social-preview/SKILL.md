@@ -124,6 +124,10 @@ Deliver `<out>/social-preview.png` (1280x640) and `<out>/social-preview-preview.
 
 ✅ The accent comes from the logo SVG's fill, the defaults cover the rest, and the report says "no brand doc; accent taken from assets/logo.svg fill #0969da".
 
+## Scope and resources
+
+- Scope the output to the repository card, not a website’s per-page Open Graph images.
+
 ## Checklist
 
 - [ ] Current state read with `gh repo view`; an existing custom card was shown before replacing it.
@@ -133,9 +137,9 @@ Deliver `<out>/social-preview.png` (1280x640) and `<out>/social-preview-preview.
 - [ ] Full card and 480 px preview viewed, or reported as unverified.
 - [ ] Upload steps handed over; `usesCustomOpenGraphImage` checked true before reporting done.
 
-## Composition / References
+## Live pages
 
-- Scope the output to the repository card, not a website’s per-page Open Graph images.
+Open the GitHub page before you state a size limit; open the inspector when a shared link shows an old card.
+
 - [GitHub Docs: customizing your repository's social media preview](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview)
 - [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/)
-- [Typst](https://typst.app)

@@ -226,18 +226,10 @@ Why it works: the record distinguishes an unresolved service question from proof
 - [ ] The brief contains no invented metrics or customer stories.
 - [ ] Only harvest-created tabs are closed.
 
-## References
+## Live pages
 
-- [X algorithm README](https://github.com/xai-org/x-algorithm/blob/main/README.md), [cold-start](https://github.com/xai-org/x-algorithm/blob/main/home-mixer/scorers/author_cold_start.rs), August 13, 2026; [parameters](https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs), August 12, 2026. Dated evidence snapshot with September corrections; mutable source URLs don't pin live deployment.
-- [X posting help](https://help.x.com/en/using-x/how-to-post), [Premium](https://help.x.com/en/using-x/x-premium), [Paid Partnerships](https://help.x.com/en/rules-and-policies/paid-partnerships-policy), undated, reviewed September 2026.
-- [Authenticity](https://help.x.com/en/rules-and-policies/authenticity), April 2025; [Media Literacy](https://help.x.com/en/rules-and-policies/media-literacy-plan), July 2026.
-- [Buffer engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/), March 5, 2026; [Buffer timing](https://buffer.com/resources/best-time-to-post-on-twitter-x/), March 13, 2026.
-- [Emplifi benchmark PDF](https://go.emplifi.io/rs/284-ENW-442/images/Emplifi-Social-Media-Benchmarks-Report.pdf), undated, reviewed September 2026; [NDSS link study](https://www.ndss-symposium.org/wp-content/uploads/2026-s718-paper.pdf), February 2026.
-- [MailTest founder account](https://www.indiehackers.com/post/i-launched-on-product-hunt-today-with-0-followers-0-network-and-0-users-heres-what-i-learned-in-12-hours-1c89889702?commentId=-Oql0RP2NQlQXltRvwH7), April 20, 2026; [Clickstrike cases](https://clickstrike.com/launch-playbook/), undated agency self-reports.
+Open the matching page before you rely on a posting limit, a paid feature or a ranking factor. Facts here were last checked in 2026-09.
 
-Re-validate when:
-- Search operators, feed names, access gates, or format controls change.
-- Policy updates, algorithm commits, or runtime defaults change.
-- New vendor reports replace the benchmark samples.
-
-Validated: 2026-09
+- [X algorithm README](https://github.com/xai-org/x-algorithm/blob/main/README.md), [cold-start](https://github.com/xai-org/x-algorithm/blob/main/home-mixer/scorers/author_cold_start.rs); [parameters](https://github.com/xai-org/x-algorithm/blob/main/home-mixer/params/param.rs). Dated evidence snapshot with September corrections; mutable source URLs don't pin live deployment.
+- [X posting help](https://help.x.com/en/using-x/how-to-post), [Premium](https://help.x.com/en/using-x/x-premium), [Paid Partnerships](https://help.x.com/en/rules-and-policies/paid-partnerships-policy).
+- [Authenticity](https://help.x.com/en/rules-and-policies/authenticity); [Media Literacy](https://help.x.com/en/rules-and-policies/media-literacy-plan).

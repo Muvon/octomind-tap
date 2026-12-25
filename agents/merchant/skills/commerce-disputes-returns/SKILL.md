@@ -89,7 +89,9 @@ Keep a record per customer of orders, refunds and disputes. A pattern is a reaso
 - [ ] Refund or exchange issued by the seller, not by this skill.
 - [ ] Cause logged: supplier, listing, carrier or fraud.
 
-## Composition / References
+## Live pages
+
+Open the matching page before you state a dispute deadline, a reason code or a monitoring threshold.
 
 - [Stripe: dispute categories and reason codes](https://docs.stripe.com/disputes/categories)
 - [Stripe: respond to disputes](https://docs.stripe.com/disputes/responding)

@@ -121,6 +121,10 @@ Results as typed text. Bad: "Revenue grew 12%" typed into a markdown cell. Good:
 
 Absolute path to parameter. Bad: `pd.read_csv("/Users/ana/Downloads/q3.csv")`. Good: `pd.read_csv(data_path)` with `data_path` set in the parameters cell to a relative path.
 
+## Scope and resources
+
+- Scope limits: the content of the analysis, chart design, the structure of a data report outside notebooks and dashboards are separate jobs.
+
 ## Checklist
 
 - [ ] The notebook opens with the question and ends with the answer in prose.
@@ -131,13 +135,3 @@ Absolute path to parameter. Bad: `pd.read_csv("/Users/ana/Downloads/q3.csv")`. G
 - [ ] The shared source has outputs cleared.
 - [ ] The secrets and path search came back empty or each hit was explained.
 - [ ] Any step that could not run (no Quarto, no TeX) is named in the hand-off.
-
-## Composition / References
-
-Scope limits: the content of the analysis, chart design, the structure of a data report outside notebooks and dashboards are separate jobs.
-
-- Sandve et al., "Ten Simple Rules for Reproducible Computational Research", PLOS Computational Biology, 2013: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1003285
-- Rule et al., "Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks", PLOS Computational Biology, 2019: https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007
-- nbconvert, "Using as a command line tool": https://nbconvert.readthedocs.io/en/latest/usage.html and "Removing cells": https://nbconvert.readthedocs.io/en/latest/removing_cells.html
-- Papermill, "Execute": https://papermill.readthedocs.io/en/latest/usage-execute.html
-- Quarto: https://quarto.org/docs/computations/parameters.html , https://quarto.org/docs/computations/execution-options.html , https://quarto.org/docs/output-formats/html-code.html , https://quarto.org/docs/projects/code-execution.html , https://quarto.org/docs/tools/jupyter-lab.html

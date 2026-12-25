@@ -47,7 +47,7 @@ Every cloud question has a provider, an account, and a time window. Confirm the 
 - AWS: build from access evidence. IAM Access Analyzer can generate a policy from CloudTrail for up to 90 days. A trail must exist, and it does not capture `iam:PassRole` or give action-level detail for every data event, so add those by hand. `generate-service-last-accessed-details` shows unused services per role.
 - AWS review checks: `Principal: "*"` without a condition, `NotAction`, `iam:*` or `sts:AssumeRole` on `*`, `iam:PassRole` on `*`, long-lived access keys on humans, and trust policies without an external ID or source condition for cross-account roles.
 - Azure: assign built-in roles at the narrowest scope (resource, then resource group, then subscription). A custom role needs the actions list and `NotActions` checked. Check `az role assignment list --all` for Owner and User Access Administrator.
-- Google Cloud: bind predefined or custom roles to groups or service accounts at the lowest resource level. Flag primitive roles (Owner, Editor, Viewer) and user-managed service-account keys. Use the IAM recommender and the Policy Troubleshooter for denials.
+- Google Cloud: bind predefined or custom roles to groups or service accounts at the lowest resource level. Flag basic roles (Admin, Writer, Reader, and the legacy Owner, Editor, Viewer) and user-managed service-account keys. Use the IAM recommender and the Policy Troubleshooter for denials.
 - Prefer short-lived credentials (roles, workload identity, federation from CI) over keys.
 
 ### Network debugging order

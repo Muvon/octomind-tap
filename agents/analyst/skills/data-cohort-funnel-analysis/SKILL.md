@@ -134,6 +134,10 @@ Funnel on events. Bad: 5,000 cart events over 4,000 view events, "125% conversio
 
 Blended comparison. Bad: "Version A converts 28% and B 17%, so revert B." Good: B converts better in both segments (mobile 15% against 10%, desktop 40% against 30%); A looks better only because 91% of its users are on desktop against 9% for B.
 
+## Scope and resources
+
+- Scope limits: predicting who will churn, chart styling, significance tests of an experiment and warehouse pipeline design are separate jobs.
+
 ## Checklist
 
 - [ ] Starting event, return event, grain and time zone are written down.
@@ -146,14 +150,3 @@ Blended comparison. Bad: "Version A converts 28% and B 17%, so revert B." Good: 
 - [ ] The query was run and one cohort was recomputed by hand.
 
 When the user cannot be asked, state the retention variant and the churn gap you assumed.
-
-## Composition / References
-
-Scope limits: predicting who will churn, chart styling, significance tests of an experiment and warehouse pipeline design are separate jobs.
-
-- Mixpanel retention report: https://docs.mixpanel.com/docs/reports/retention
-- Mixpanel funnels, advanced concepts: https://docs.mixpanel.com/docs/reports/funnels/funnels-advanced
-- Amplitude, interpret a retention chart: https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret
-- Amplitude, build a funnel: https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-build
-- lifelines, survival analysis: https://lifelines.readthedocs.io/en/latest/Survival%20analysis%20with%20lifelines.html
-- lifelines statistics, log-rank test: https://lifelines.readthedocs.io/en/latest/lifelines.statistics.html

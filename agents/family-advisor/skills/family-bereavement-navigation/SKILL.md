@@ -65,7 +65,7 @@ Estate orientation (executor mode):
 - The route depends on the system: common-law probate (court-validated executor), civil-law notary succession (the notary drives; forced-heirship rules may apply), or religious-law elements. Identify which applies, then send document work to a lawyer.
 - Executor first duties: secure assets, keep the home insured (empty-house lapses are the classic loss), inventory before distributing, keep estate money separate, keep records of everything.
 - Classic mistakes to name: distributing assets early (personal liability), paying the deceased's unsecured debts from your own pocket, missing small-estate shortcuts for modest estates.
-- The debts truth, stated early because it lifts real fear: debts are generally paid from the estate, not by survivors personally. Exceptions are co-signed or joint debts and some community-property regimes. Debt collectors implying otherwise are the scam radar's first customers.
+- The debts truth, stated early because it lifts real fear: debts are generally paid from the estate, not by survivors personally. Exceptions are co-signed or joint debts, community-property states, and state laws that make a spouse pay certain debts such as medical bills. Debt collectors implying otherwise are the scam radar's first customers.
 - For US estate or inheritance tax, distinguish the final personal income tax return, any estate income tax filing and any federal estate tax filing; verify which forms and thresholds apply. Contested wills or family conflict: a lawyer, early.
 
 ### Scam radar: the bereaved are targeted, deliberately

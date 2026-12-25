@@ -70,7 +70,9 @@ The package candidate uses cached indexes; it does not establish current securit
 - [ ] Network/service changes persist through the relevant restart or recreation.
 - [ ] Report changes, observed results, and outstanding verification separately.
 
-## References
+## Live pages
+
+Open the matching page before you decide on a release, an upgrade or a support date.
 
 - [Ubuntu lifecycle](https://ubuntu.com/about/release-cycle) and [release list](https://ubuntu.com/project/docs/release-team/list-of-releases/).
 - [26.04 changes for LTS users](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/) and [sudo-rs compatibility](https://ubuntu.com/server/docs/reference/other-tools/sudo-rs/).

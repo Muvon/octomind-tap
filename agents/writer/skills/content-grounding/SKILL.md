@@ -65,6 +65,10 @@ Illustrative record: one team's task took 12 instead of 18 minutes on one projec
 
 A price appears in a cached release note but the current regional pricing page is inaccessible. Report what the dated release said, if useful; do not call it today's price.
 
+## Scope and resources
+
+- AP/Reuters ground the accuracy and attribution principles; domain sources beside individual rules govern statistics, endorsement, reuse and AI metadata. The ledger schema, status labels and handoff are local implementation choices.
+
 ## Checklist
 
 - [ ] Each material factual claim resolves to inspected evidence or explicitly supplied material.
@@ -72,7 +76,3 @@ A price appears in a cached release note but the current regional pricing page i
 - [ ] Experience belongs to the named speaker; causation and typicality aren't inferred from one outcome.
 - [ ] Freshness, reuse and disclosure questions are resolved for the intended publication.
 - [ ] Public copy is separated from the internal ledger and unresolved claims.
-
-## Composition / References
-
-AP/Reuters ground the accuracy and attribution principles; domain sources beside individual rules govern statistics, endorsement, reuse and AI metadata. The ledger schema, status labels and handoff are local implementation choices.

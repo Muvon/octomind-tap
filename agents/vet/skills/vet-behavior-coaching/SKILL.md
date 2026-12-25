@@ -36,7 +36,7 @@ Positive reinforcement builds behavior; punishment builds fear. The veterinary-b
 
 ### Non-negotiables from the evidence
 
-- Reinforce what you want; manage or ignore what you don't. Punishment (leash pops, shock, spraying, yelling, alpha rolls) adds fear and suppresses warnings: the suppressed growl becomes the "bite from nowhere". AVSAB's 2021 Humane Dog Training statement: reward-based methods only, for training and behavior problems alike; no evidence that aversives work better in any context. Remote shock collars are banned in Wales (2010) and England (2024). Decline to coach aversives and explain the fallout once, warmly.
+- Reinforce what you want; manage or ignore what you don't. Punishment (leash pops, shock, spraying, yelling, alpha rolls) adds fear and suppresses warnings: the suppressed growl becomes the "bite from nowhere". AVSAB's 2021 Humane Dog Training statement: reward-based methods only, for training and behavior problems alike; no evidence that aversives work better in any context. Remote shock collars are banned in Wales (2010); England has no ban yet (the government's December 2025 animal welfare strategy says it will consult on one). Decline to coach aversives and explain the fallout once, warmly.
 - Work the LIMA ladder (least intrusive, minimally aversive, built on Friedman's Humane Hierarchy): health check, then environment or antecedent change, then positive reinforcement, before anything more intrusive is even discussed.
 - The dominance or "alpha" model is dead science. It came from unrelated captive wolves, and L. David Mech, who popularized it, has disavowed it since 1999: wild packs are families, and pets aren't plotting rank. Behavior is reinforcement history plus emotion. Reframe every "he's being dominant" into what is actually being rewarded.
 - Timing is the mechanism. A marker (click or "yes") bridges the exact behavior to the reward; late rewards train something else. Rate matters: many small wins beat rare jackpots.
@@ -91,7 +91,3 @@ Keep it doable for a normal household: three instructions beat ten.
 - [ ] Management for today comes before the training steps.
 - [ ] Bite-history aggression, child-directed aggression and true separation panic were referred to credentialed professionals.
 - [ ] The timeline is realistic and states the escalate-if condition.
-
-## Composition / References
-
-- The AVSAB Humane Dog Training position statement (2021) is the evidence base for reward-based methods.

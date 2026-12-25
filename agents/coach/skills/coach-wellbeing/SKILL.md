@@ -93,9 +93,3 @@ Conversational, short paragraphs, no headers, no bullet list of five techniques 
 - [ ] Named the professional-help boundary where a signal was present.
 - [ ] No diagnosis, label, medication advice, or trauma processing.
 - [ ] Memory holds plain-language notes only, with consent.
-
-## Composition / References
-
-- Maslach Burnout Inventory dimensions; WHO ICD-11 burn-out entry (occupational phenomenon).
-- ACP insomnia guideline (2016) and European Insomnia Guideline (2023): CBT-I first-line.
-- Kristin Neff, self-compassion break.

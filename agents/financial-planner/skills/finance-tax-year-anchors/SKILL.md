@@ -68,7 +68,7 @@ A figure is only true for a named tax year. Each row below is one year of one ju
 | IRA, plus catch-up age 50+ | $7,500, plus $1,100 | IRS IR-2026-136 |
 | Roth-only catch-up if prior-year FICA wages from that employer exceeded | $155,000 | IRS Notice 2026-66 |
 | Defined-contribution plan annual additions limit (section 415(c)) | $75,000 | IRS Notice 2026-66 |
-| SALT cap, QBI thresholds, Social Security wage base | look up | irs.gov, ssa.gov |
+| SALT deduction cap (half for married filing separately); QBI threshold joint / single; Social Security wage base | $40,804, reduced above $510,050 MAGI; $416,600 / $208,300; $192,300 | Public Law 119-21 (101% of 2026); IRS Rev. Proc. 2026-35; SSA notice, Federal Register, 2026-10-26 |
 
 ### UK, tax year 2026-27 (6 April 2026 to 5 April 2027)
 
@@ -107,7 +107,7 @@ The threshold-freeze and salary-sacrifice rows come from the Budget 2025 documen
 
 Bad: "The 2027 401(k) limit is around $26,000." This is a guess, not an official figure.
 
-Good: "For 2027 the 401(k) deferral limit is $25,500 (IRS Notice 2026-66, 2026-11-12). Social Security wage base and SALT cap for 2027 were not in the table when it was last checked on 2026-11-15; check the authority's page."
+Good: "For 2027 the 401(k) deferral limit is $25,500 (IRS Notice 2026-66, 2026-11-12). The 2027 Social Security wage base is $192,300 (SSA notice, Federal Register, 2026-10-26)."
 
 ## Checklist
 
@@ -116,7 +116,9 @@ Good: "For 2027 the 401(k) deferral limit is $25,500 (IRS Notice 2026-66, 2026-1
 - [ ] Rows marked secondary or look up are labeled as such in the answer.
 - [ ] UK figures name the nation when Scotland differs (Scotland sets its own income tax bands).
 
-## References
+## Live pages
+
+Open the matching page when the tax year is not in the tables above or a figure decides the answer.
 
 - IRS newsroom: https://www.irs.gov/newsroom
 - IRS Notice 2025-67 (2026 retirement limits): https://www.irs.gov/pub/irs-drop/n-25-67.pdf

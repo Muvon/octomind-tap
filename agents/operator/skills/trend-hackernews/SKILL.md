@@ -144,18 +144,10 @@ Search [topic terms] over [declared date bounds]. Link the reviewed threads and 
 - [ ] No booster-comment plan, pasted prose, or invented personal experience enters the handoff.
 - [ ] All research tabs opened for this task are closed when no longer needed.
 
-## References
+## Live pages
 
-Official pages are undated unless stated; labels use the validation month.
+Open the matching page before you recommend a title, a Show HN or any contact with voters; use the search for each harvest. Facts here were last checked in 2026-10.
 
 - [HN Guidelines](https://news.ycombinator.com/newsguidelines.html), [HN FAQ](https://news.ycombinator.com/newsfaq.html), [HN Lists](https://news.ycombinator.com/lists): checked 2026-09.
 - [Show HN Guidelines](https://news.ycombinator.com/showhn.html), [Show HN Tips](https://news.ycombinator.com/item?id=22336638), [Launch HN Instructions](https://news.ycombinator.com/yli.html): checked 2026-09.
 - [Algolia search](https://hn.algolia.com/): use the current interface; coverage recorded per harvest, 2026-09.
-- [Jonno study](https://jonno.nz/posts/your-show-hn-dies-in-7-hours/): 2026-07; distinguish the full corpus from the discussion subset.
-
-Re-validate when:
-- Feed names or Algolia filter behavior change.
-- HN policy, moderation guidance, or submission text placement changes.
-- New reproducible outcome or response-timing studies appear.
-
-Validated: 2026-10

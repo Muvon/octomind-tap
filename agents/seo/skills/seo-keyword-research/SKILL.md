@@ -183,6 +183,16 @@ User: "We just launched. We sell project management software. Find me 50 keyword
 
 For any site live ≥ 3 months with Search Console, run this first; it's the highest-ROI single source. Pull queries with impressions > 100 and average position 8–20 (page 2), confirm intent against the existing page, and SERP-review for room to climb. Matching intent: a 200-word section plus an intent-aligned H2 typically lifts it into the top 10 in 4–8 weeks. Mismatched intent or incidental overlap: a new dedicated page that outranks the parent.
 
+## Scope and resources
+
+- `references/modifier-library.md` — full modifier library, SERP-mined sources, and free-vs-paid tool table for Stage 3
+- `references/brief-template.md` — canonical Stage 6 brief template, field definitions, and the full Example 1 walkthrough
+- A P0 cluster with a weak pillar link profile warrants qualified link prospecting.
+- A cluster with a recurring problem that a calculator, checker or generator could solve warrants validating demand and defensible data before proposing a build.
+- GEO content writing (clear answers, information gain, crawlable text); the brief only flags GEO-eligible keywords.
+- Content briefs, internal-link wiring, on-page schema, outreach copy consume this brief.
+- AI search visibility tracking setup (Profound / Otterly / AthenaHQ / Peec); the brief lists which keywords to track.
+
 ## Checklist
 
 - [ ] Stage 1 profile captured: niche, audience, DR if available, existing coverage, commercial position, geo
@@ -203,29 +213,10 @@ For any site live ≥ 3 months with Search Console, run this first; it's the hig
 - [ ] Cannibalization checked: any P0 keyword already targeted by an existing page?
 - [ ] AI search visibility tracking listed in Open Items for GEO-flagged P0/P1 keywords
 
-## Composition / References
+## Live pages
 
-In-skill references (load on demand):
-- `references/modifier-library.md` — full modifier library, SERP-mined sources, and free-vs-paid tool table for Stage 3
-- `references/brief-template.md` — canonical Stage 6 brief template, field definitions, and the full Example 1 walkthrough
+Open the matching page before you say that a page type breaks Google policy or can appear in AI results.
 
-Follow-up decisions:
-- A P0 cluster with a weak pillar link profile warrants qualified link prospecting.
-- A cluster with a recurring problem that a calculator, checker or generator could solve warrants validating demand and defensible data before proposing a build.
-
-Downstream concerns (other domains):
-- GEO content writing (clear answers, information gain, crawlable text); the brief only flags GEO-eligible keywords.
-- Content briefs, internal-link wiring, on-page schema, outreach copy consume this brief.
-- AI search visibility tracking setup (Profound / Otterly / AthenaHQ / Peec); the brief lists which keywords to track.
-
-External authoritative sources:
-- [Ahrefs — long-tail keyword research](https://ahrefs.com/blog/long-tail-keywords/)
-- [Backlinko — keyword research definitive guide](https://backlinko.com/keyword-research)
 - [Google Search Central — Helpful Content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
 - [Google Search Central — Site Reputation Abuse policy](https://developers.google.com/search/docs/essentials/spam-policies#site-reputation)
-- [SparkToro — zero-volume keyword research framework](https://sparktoro.com/blog/keyword-research-in-2024-the-3-rules-i-follow/)
-- [Search Engine Journal — SERP analysis for keyword qualification](https://www.searchenginejournal.com/serp-analysis-seo/)
-- [Search Engine Land — AI Overviews CTR impact studies 2024–2026](https://searchengineland.com/google-ai-overviews-traffic-loss-440873)
-- [Google Search Central — AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) — eligibility and AI-feature traffic within Search Console Web performance.
 - [Google Search Central — Optimizing for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) — query fan-out, scaled content abuse, mythbusting
-- [Princeton/Georgia Tech — GEO research paper (Aggarwal et al)](https://arxiv.org/abs/2311.09735) — original framework for AI-citation optimization

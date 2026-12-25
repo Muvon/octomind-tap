@@ -174,18 +174,8 @@ Limited conclusion: retain usage language and the comfort objection for research
 - [ ] Source experience remains attributed; the brief doesn't fabricate a future author's proof.
 - [ ] Research-created tabs closed; pre-existing user tabs preserved.
 
-## References
+## Live pages
 
-- [Meta Web](https://about.fb.com/news/2025/04/new-features-threads-web-experience/), 2025-04-24.
-- [Meta Introduction](https://about.fb.com/news/2023/07/introducing-threads-new-app-text-sharing/), keyword-search update 2023-09-07.
-- [Meta Communities](https://about.fb.com/news/2026/06/meta-launching-new-features-500-million-monthly-threads-users/), 2026-06-16.
-- [Meta Personalization](https://about.fb.com/news/2025/03/new-threads-features-more-personalized-experience-you-control/), updated 2025-07-22.
-- [Meta Text](https://about.fb.com/news/2025/09/attach-text-threads-posts-share-longer-perspectives/), 2025-09-04.
-- [Meta Civic](https://about.fb.com/news/2025/01/meta-more-speech-fewer-mistakes/), 2025-01-07.
-- [Threads API posts reference](https://developers.facebook.com/docs/threads/posts), reviewed 2026-10; [Engadget on ghost posts](https://www.engadget.com/social-media/threads-introduces-ghost-posts-that-disappear-after-24-hours-160000228.html), 2025-10.
-- [Buffer Replies](https://buffer.com/resources/threads-comments-engagement/), 2026-02-24.
-- [Buffer Engagement](https://buffer.com/resources/state-of-social-media-engagement-2026/), 2026-03-05.
-- [Buffer Timing](https://buffer.com/resources/the-best-time-to-post-on-threads/), 2026-02-04.
+Open the page before you rely on a post type or a length limit. Facts here were last checked in 2026-10.
 
-Re-validate when: domain or navigation changes; metric visibility changes; limits or policies update; Meta publishes ranking details; new vendor reports change the baseline.
-Validated: 2026-10
+- [Threads API posts reference](https://developers.facebook.com/docs/threads/posts)

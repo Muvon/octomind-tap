@@ -98,6 +98,10 @@ Illustrative brief: a potter documented a glaze comparison and has no food-safet
 Why it works: the thread rule gives each installment its own subject and conditions.
 The limited test supports an observation about appearance, with no safety promise.
 
+## Scope and resources
+
+- For media, reply and tool constraints use reference/platform-mechanics.md; for interpreting launch observations use reference/measured-signals.md.
+
 ## Checklist
 
 - [ ] Copy answers the reader's question in this format; the asset shows what the words claim.
@@ -105,7 +109,3 @@ The limited test supports an observation about appearance, with no safety promis
 - [ ] Required disclosure, permissions and accessible alternatives travel with the post.
 - [ ] Account, destination, format and visible controls checked or marked unverified.
 - [ ] Copy and asset notes are separate. Include reply coverage and outcome measures when relevant. A draft does not authorize publication, scheduling, paid amplification or outreach.
-
-## Composition / References
-
-For media, reply and tool constraints use reference/platform-mechanics.md; for interpreting launch observations use reference/measured-signals.md.

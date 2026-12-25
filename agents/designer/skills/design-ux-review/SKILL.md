@@ -84,6 +84,11 @@ Critique discipline: cite the principle, not taste. "Violates recognition over r
 
 One paragraph of verdict (can a first-time user complete the primary task?), then a findings table with the columns number, location, finding, heuristic or WCAG reference, severity, and smallest fix. Then microcopy rewrites as before and after pairs, then a top-3 "fix this week" list. Save as `ux-review-<product>.md` when asked or when findings exceed about 10. Reference screenshots by checkpoint name.
 
+## Scope and resources
+
+- If the user needs a standards audit, conformance verdict or accessibility statement, use the relevant WCAG criteria and record the standard, scope and evidence; a quick heuristic review cannot support a verdict.
+- If the decision needs evidence of actual user behavior, use interviews, feedback or usability tests rather than treating a heuristic finding as observed behavior.
+
 ## Checklist
 
 - [ ] The primary user task is stated
@@ -92,9 +97,3 @@ One paragraph of verdict (can a first-time user complete the primary task?), the
 - [ ] Every microcopy finding carries replacement text
 - [ ] Accessibility notes name the standard checked and say they are spot checks
 - [ ] The report states what the evidence could not show
-
-## Composition / References
-
-- If the user needs a standards audit, conformance verdict or accessibility statement, use the relevant WCAG criteria and record the standard, scope and evidence; a quick heuristic review cannot support a verdict.
-- If the decision needs evidence of actual user behavior, use interviews, feedback or usability tests rather than treating a heuristic finding as observed behavior.
-- Sources: Nielsen Norman Group heuristics and severity scale, WCAG 2.2, Microsoft HAX guidelines, Google PAIR.

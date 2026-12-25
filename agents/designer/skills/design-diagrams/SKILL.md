@@ -123,6 +123,10 @@ Generic edge labels. Bad: `API -->|uses| DB`. Good: `API -->|reads and writes or
 
 Colour as the only cue. Bad: failure paths red, success paths green, nothing else. Good: failure paths red with a dashed line and the label "fails", and a key that lists both cues.
 
+## Scope and resources
+
+- Scope limits: charts of data values, social graphics and carousels, dashboards, logos, and drawing in an interactive tool such as a whiteboard app are separate jobs. UML modelling theory is out of scope.
+
 ## Checklist
 
 - [ ] One question and one reader; the title states type and scope.
@@ -133,18 +137,3 @@ Colour as the only cue. Bad: failure paths red, success paths green, nothing els
 - [ ] Rendered to SVG or PNG and opened; no overlap, clipping or tangles.
 - [ ] Source and image sit together with the render command recorded.
 - [ ] A render tool that was missing is named in the hand-off.
-
-## Composition / References
-
-Scope limits: charts of data values, social graphics and carousels, dashboards, logos, and drawing in an interactive tool such as a whiteboard app are separate jobs. UML modelling theory is out of scope.
-
-- C4 model, diagrams and notation: https://c4model.com/diagrams , https://c4model.com/diagrams/system-context , https://c4model.com/diagrams/container , https://c4model.com/diagrams/component , https://c4model.com/diagrams/notation
-- Mermaid: https://mermaid.js.org/intro/syntax-reference.html , https://mermaid.js.org/config/accessibility.html , https://mermaid.js.org/syntax/flowchart.html , https://mermaid.js.org/syntax/sequenceDiagram.html , https://mermaid.js.org/syntax/stateDiagram.html , https://mermaid.js.org/syntax/entityRelationshipDiagram.html , https://mermaid.js.org/syntax/gantt.html , https://mermaid.js.org/syntax/timeline.html , https://mermaid.js.org/syntax/c4.html , https://mermaid.js.org/syntax/architecture.html
-- Mermaid CLI: https://github.com/mermaid-js/mermaid-cli
-- Graphviz and D2 through npx: https://www.npmjs.com/package/@hpcc-js/wasm-graphviz-cli , https://www.npmjs.com/package/@d2lang/d2
-- Graphviz: https://graphviz.org/doc/info/command.html , https://graphviz.org/docs/layouts/ , https://graphviz.org/docs/outputs/svg/
-- D2: https://d2lang.com/tour/install , https://d2lang.com/tour/layouts/ , https://d2lang.com/tour/exports/ , https://d2lang.com/tour/shapes/ , https://d2lang.com/tour/sequence-diagrams/
-- PlantUML: https://plantuml.com/starting , https://plantuml.com/
-- GitHub diagrams: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams ; GitLab Markdown: https://docs.gitlab.com/user/markdown/
-- UK Government Analysis Function, colours in charts: https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/
-- W3C, complex images: https://www.w3.org/WAI/tutorials/images/complex/

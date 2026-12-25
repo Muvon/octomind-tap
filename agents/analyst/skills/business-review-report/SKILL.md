@@ -105,6 +105,10 @@ Silent redefinition to restatement. Bad: active users falls 12% after the filter
 
 Order: headline sentence; summary metric table; one commentary block per exception; next steps with owner and date; appendix. A weekly pack stays on a page or two; a board pack carries detail in the appendix.
 
+## Scope and resources
+
+- Scope limits: a one-off data report, the choice of chart type, the statistics of a test, and the definition of a single metric are separate jobs.
+
 ## Checklist
 
 - [ ] Every figure has a named comparison: plan, prior period or prior year.
@@ -114,12 +118,3 @@ Order: headline sentence; summary metric table; one commentary block per excepti
 - [ ] Definitions are unchanged, or restated with a flag.
 - [ ] Rounded totals are footnoted where they differ from the sum of parts.
 - [ ] The pack was opened and read as the reader will read it.
-
-## Composition / References
-
-Scope limits: a one-off data report, the choice of chart type, the statistics of a test, and the definition of a single metric are separate jobs.
-
-- UK Government Analysis Function, "Data visualisation: tables": https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-tables/
-- IBCS, International Business Communication Standards: https://www.ibcs.com/IBCS/ and https://www.ibcs.com/standards/page/2/
-- Cedric Chin, "The Amazon Weekly Business Review", Commoncog: https://commoncog.com/the-amazon-weekly-business-review/
-- Datama, "Price volume mix analysis: the complete guide": https://datama.io/price-volume-mix-analysis-complete-guide

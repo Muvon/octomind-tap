@@ -52,7 +52,7 @@ The set-aside is the sum of the first two bills divided by profit, not a fixed p
 | Uneven income | The annualized income installment method (Form 2210, Schedule AI) can lower early payments for seasonal income | Publication 505 (2026) |
 
 - The safe harbor on last year's tax is the lowest-risk plan: pay one quarter of last year's tax (or 110%) each quarter and the penalty does not apply, even if this year's profit is much higher. The balance is due with the return.
-- Payments can go through IRS Direct Pay, the online account, or EFTPS; check the current options on irs.gov.
+- Individuals pay through IRS Direct Pay or the IRS online account; since November 13, 2026 individual taxpayers can no longer pay through EFTPS. Check the current options on irs.gov.
 - A state usually has its own estimated-tax dates and rules; look them up for the user's state.
 
 ### US: qualified business income (QBI) deduction
@@ -105,7 +105,9 @@ Good: "For a US freelancer with $80,000 net profit in 2026, SE tax is about $11,
 - [ ] Figures that change yearly were verified against a dated authority page for the relevant tax year.
 - [ ] The answer ends with the questions to bring to a CPA, Enrolled Agent or accountant.
 
-## References
+## Live pages
+
+Open the matching page before you state a rate, a threshold or a payment date.
 
 - IRS estimated taxes: https://www.irs.gov/businesses/small-businesses-self-employed/estimated-taxes
 - IRS Publication 505 (2026): https://www.irs.gov/publications/p505

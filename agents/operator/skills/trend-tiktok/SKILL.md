@@ -162,12 +162,10 @@ Illustrative judgment, not live observations; placeholders require verification 
 - [ ] Commercial music and regional policy checks are identified where needed; no popularity-to-permission inference remains.
 - [ ] Reusable observations are returned or stored only as authorized; research tabs are closed.
 
-## References
+## Live pages
 
-- [TikTok One Creative Suite](https://ads.tiktok.com/creative/creativeCenter), undated, verified 2026-09.
-- [SMB Playbook](https://ads.tiktok.com/business/library/Global_SMB_Creative_Playbook.pdf), undated, verified 2026-09.
-- [Content Suite announcement](https://ads.tiktok.com/business/en/blog/content-suite-creator-ugc-library?redirected=1), 2026-06-22; [Product Preview](https://ads.tiktok.com/business/en/blog/tiktok-product-preview), 2026-07-28.
-- [TikTok recommendation system](https://www.tiktok.com/transparency/en/recommendation-system), undated, checked 2026-10; [TikTok recommendation explainer](https://newsroom.tiktok.com/how-tiktok-recommends-videos-for-you?lang=en), 2020-06-18; [Integrity and Authenticity](https://www.tiktok.com/community-guidelines/en/integrity-authenticity), released 2026-08-25, effective 2026-09-24.
+Open the matching page before you collect current trends or judge whether a post may be recommended. Facts here were last checked in 2026-10.
 
-Re-validate when: URLs redirect or navigation/filter labels change; login or regional access changes; music permissions change; recommendation or authenticity guidance changes.
-Validated: 2026-10
+- [TikTok One Creative Suite](https://ads.tiktok.com/creative/creativeCenter).
+- [SMB Playbook](https://ads.tiktok.com/business/library/Global_SMB_Creative_Playbook.pdf).
+- [TikTok recommendation system](https://www.tiktok.com/safety/en/policies-and-engagement/recommendation-system); [Integrity and Authenticity](https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity), released 2026-08-25, effective 2026-09-24.

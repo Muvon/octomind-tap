@@ -99,6 +99,10 @@ For synthesis, save as `synthesis-[study].md`:
 [Open questions and suggested next study]
 ```
 
+## Scope and resources
+
+- Draw conclusions from evidence from people; a heuristic evaluation alone is not user research.
+
 ## Checklist
 
 - [ ] The study question is stated
@@ -108,9 +112,3 @@ For synthesis, save as `synthesis-[study].md`:
 - [ ] Reported and observed behavior are separated
 - [ ] Personas exist only where clusters support them
 - [ ] The report names what the data can't answer
-
-## Composition / References
-
-- Draw conclusions from evidence from people; a heuristic evaluation alone is not user research.
-- [Nielsen Norman Group, When to Use Which User-Experience Research Methods](https://www.nngroup.com/articles/which-ux-research-methods/): behavioral versus attitudinal evidence and qualitative versus quantitative questions.
-- Sources: Hennink and Kaiser (2022) on saturation, Nielsen Norman Group sample-size guidance, MeasuringU on SUS.

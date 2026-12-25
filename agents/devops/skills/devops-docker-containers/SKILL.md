@@ -54,7 +54,7 @@ Check the live environment before applying any version fact below: `docker versi
 
 ```dockerfile
 # syntax=docker/dockerfile:1
-# Node 24 = LTS line at time of writing; confirm the current LTS before pinning
+# Node 24 = Maintenance LTS, Node 26 = Active LTS (since 2026-10-28); confirm before pinning, and add @sha256:<digest> for production
 FROM node:24-alpine AS builder
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -67,7 +67,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder --chown=node:node /app/node_modules ./node_modules
 COPY --from=builder --chown=node:node /app/dist ./dist
-USER node
+USER 1000
 EXPOSE 3000
 CMD ["node", "dist/index.js"]
 ```

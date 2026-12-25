@@ -173,6 +173,10 @@ Layer 3, source, always last:
 </details>
 ```
 
+## Scope and resources
+
+- Explain what changed; don’t present a diff briefing as a multi-lens bug or security review.
+
 ## Checklist
 
 - [ ] Every finding traced with a tool and backed by a Source link; none asserted from the diff alone.
@@ -180,7 +184,3 @@ Layer 3, source, always last:
 - [ ] Narrative sections free of identifiers and jargon.
 - [ ] Empty questions and divergence omitted; at most 5 cards; output stops after the source section.
 - [ ] Exposure and residual stated separately; R-numbers match card order.
-
-## Composition / References
-
-- Explain what changed; don’t present a diff briefing as a multi-lens bug or security review.

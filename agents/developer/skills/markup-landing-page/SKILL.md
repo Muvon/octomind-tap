@@ -119,6 +119,7 @@ For each supported theme, define paired foreground/background tokens; keep the c
     --border: #2a2a2e;
     --border-light: #1c1c1f;
     --nav-bg: rgba(0, 0, 0, 0.72);
+    --accent-50: #1c2140;
     --accent-500: #a7b7ff;
     --accent-600: #bcc8ff;
     --on-accent: #14172a;
@@ -183,7 +184,7 @@ Example: a downloadable software product. Select sections by the visitor's unans
 One primary action, zero or one secondary; equal-weight CTAs = no CTA.
 
 1. Primary — high-contrast action in the chosen style, for the conversion goal (Download, Buy, Sign up); same label and color in Nav, Hero and Footer CTA.
-2. Secondary — outline pill (accent border + text) for alternate paths (Learn more, Buy after free trial), different label.
+2. Secondary — outline pill (accent border + text) for alternate paths (See pricing, Buy after free trial), different label.
 3. Tertiary — text links, underline on hover.
 
 Rules:
@@ -264,7 +265,7 @@ JSON-LD for a software product:
 
 Add `Organization`. `FAQPage` is harmless, but Google stopped showing FAQ rich results on 7 May 2026 (from 2023 they had shown only for authoritative government and health sites); don't promise a rich result from it. The software-app rich result needs a real `aggregateRating` or `review` (otherwise no stars, though other parsers still benefit). Never invent ratings or review counts — it violates Google's structured-data policy and the US FTC fake-review rule.
 
-Canonical and sitemap: `<link rel="canonical">` on every page; static `sitemap.xml` of all routes with accurate `lastmod` (Google ignores `priority` and `changefreq`); `robots.txt` allowing everything except `/api/` and `/_`.
+Canonical and sitemap: `<link rel="canonical">` on every page; static `sitemap.xml` of all routes with accurate `lastmod` (Google ignores `priority` and `changefreq`); `robots.txt` allowing everything except `/api/`; never block the framework's script and style folder (SvelteKit `/_app/`, Astro `/_astro/`).
 
 ## Error Pages (404, 5xx)
 
@@ -272,7 +273,7 @@ One error component (`+error.svelte`, `error.tsx` or equivalent) branching on `s
 
 - Monospace status pill, friendly headline, one human sentence (no stack trace), "Back home" primary CTA + one secondary path, 3–5 common links.
 - Same nav, footer, tokens and dark mode; `<title>404 — Brand</title>`; `<meta name="robots" content="noindex">`; no third-party calls, so it renders when APIs are down.
-- Static sites emit `404.html` from the same component (SvelteKit: `adapter({ fallback: '404.html' })`); Cloudflare Pages, Netlify, Vercel and S3 serve it for unknown routes.
+- Static sites emit `404.html` from the same component (SvelteKit: `adapter({ fallback: '404.html' })`); Cloudflare Pages, Netlify and Vercel serve it for unknown routes; S3 static website hosting does so only after you set it as the bucket's error document.
 - Don't: timed auto-redirects, a search box with no backend, stock "lost robot" art, blaming the user ("You typed the wrong URL").
 
 ## Animation (Progressive Enhancement)

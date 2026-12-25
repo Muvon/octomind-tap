@@ -183,6 +183,8 @@ A headless daemon needs `--format jsonl`, a `--name`, and a first message on std
 - [ ] Provider variable is the exact name that provider reads, including the documented exceptions?
 - [ ] Session-scoped answers use slash commands; persistent changes use the corresponding config field?
 
-## Composition / References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/reference/01-cli-reference.md`, `doc/reference/02-session-commands.md`, `doc/reference/04-environment-variables.md`; the same pages are served at https://octomind.run/docs/.

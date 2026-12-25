@@ -103,7 +103,3 @@ For a topic only, propose bounded angles before committing to a position. For an
 - [ ] Every cited source was opened; access limits are stated.
 - [ ] Every claim has an evidence path and a credible counterargument.
 - [ ] The result is a scaffold the researcher adapts, not a finished assessed piece.
-
-## Composition / References
-
-- Hulley et al., Designing Clinical Research, for the FINER criteria.

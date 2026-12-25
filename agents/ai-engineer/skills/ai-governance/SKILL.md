@@ -111,7 +111,3 @@ When the user cannot be asked, state the assumptions about markets and roles in 
 - [ ] One control set mapped across AI Act, NIST AI RMF, and ISO 42001
 - [ ] State laws mapped to the states each system touches
 - [ ] Open legal questions listed for counsel
-
-## Composition / References
-
-- Sources: Regulation (EU) 2024/1689 and its 2026 amendment, NIST AI RMF 1.0 and AI 600-1, ISO/IEC 42001:2023.

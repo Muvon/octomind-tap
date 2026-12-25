@@ -122,6 +122,10 @@ Raw to decimated. Bad: 200,000 points drawn at 600 px wide. Good: lttb decimatio
 - Accessibility provided by the library and added by you.
 - Checks run, with results; checks not run.
 
+## Scope and resources
+
+- Scope limits: choice of chart form and palette, statistics, spreadsheet charts and maps are separate jobs.
+
 ## Checklist
 
 - [ ] Library choice follows the table, or the existing library meets every rule.
@@ -132,20 +136,3 @@ Raw to decimated. Bad: 200,000 points drawn at 600 px wide. Good: lttb decimatio
 - [ ] Data labels are rendered as text; the test label showed as text.
 - [ ] Large data is reduced before drawing and disclosed.
 - [ ] Server render and hydration run without mismatch warnings.
-
-## Composition / References
-
-Scope limits: choice of chart form and palette, statistics, spreadsheet charts and maps are separate jobs.
-
-- Chart.js: https://www.chartjs.org/docs/latest/general/accessibility.html , https://www.chartjs.org/docs/latest/general/performance.html , https://www.chartjs.org/docs/latest/configuration/decimation.html , https://www.chartjs.org/docs/latest/configuration/interactions.html , https://www.chartjs.org/docs/latest/configuration/responsive.html , https://www.chartjs.org/docs/latest/configuration/tooltip.html
-- ECharts handbook: https://echarts.apache.org/handbook/en/best-practices/aria/ , https://echarts.apache.org/handbook/en/best-practices/canvas-vs-svg/ , https://echarts.apache.org/handbook/en/how-to/cross-platform/server/ , https://echarts.apache.org/handbook/en/concepts/chart-size/
-- Plotly.js: https://plotly.com/javascript/webgl-vs-svg/ , https://plotly.com/javascript/responsive-fluid-layout/
-- Vega-Lite and Vega: https://vega.github.io/vega-lite/docs/size.html , https://vega.github.io/vega-lite/docs/mark.html , https://vega.github.io/vega/docs/api/view/
-- Observable Plot: https://observablehq.com/plot/interactions/pointer , https://observablehq.com/plot/features/accessibility
-- Recharts: https://recharts.github.io/en-US/api/LineChart/ , https://recharts.github.io/en-US/api/ResponsiveContainer/
-- D3: https://d3js.org/what-is-d3 , https://d3js.org/d3-array/bisect , https://d3js.org/d3-delaunay/delaunay
-- OWASP, DOM based XSS Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html
-- WCAG 2.2 Understanding: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html , https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html , https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html , https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
-- MDN: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark , https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle , https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event , https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas
-- React, hydrateRoot: https://react.dev/reference/react-dom/client/hydrateRoot ; Next.js lazy loading: https://nextjs.org/docs/app/guides/lazy-loading
-- Playwright: https://playwright.dev/docs/emulation , https://playwright.dev/docs/aria-snapshots , https://playwright.dev/docs/test-snapshots

@@ -36,8 +36,3 @@ The best option is the least costly to own that satisfies the actual contract an
 
 - [ ] The proposed approach satisfies the real contract; any unverified requirement is explicit.
 - [ ] Evidence, the smallest next check and what flips the choice are clear.
-
-## References
-
-- [Michael Nygard, Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions): record context, decision and consequences for significant changes.
-- [SQLite project, Appropriate Uses for SQLite](https://sqlite.org/whentouse.html): local storage and concurrent-writer tradeoffs.

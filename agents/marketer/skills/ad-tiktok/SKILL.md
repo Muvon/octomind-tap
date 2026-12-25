@@ -214,6 +214,8 @@ Brand briefs creators to produce videos under a campaign tag. The brand pays a f
 - Pixel events, conversion tracking → out of scope
 - Branded content disclosure rules → covered briefly, full compliance review separate
 
-## References
+## Live pages
 
-- [Video ads specifications](https://ads.tiktok.com/help/article/video-ads-specifications), official, 2026-06; [Creative best practices](https://ads.tiktok.com/help/article/creative-best-practices), official, 2025-06; [Search Ads creative tips](https://ads.tiktok.com/help/article/search-ads-creative), official, updated 2026-01.
+Open the matching page before you export a video or quote a specification.
+
+- [Video ads specifications](https://ads.tiktok.com/help/article/video-ads-specifications); [Creative best practices](https://ads.tiktok.com/help/article/creative-best-practices); [Search Ads creative tips](https://ads.tiktok.com/help/article/search-ads-creative).

@@ -77,7 +77,9 @@ For any fulfilment program, ask the seller for last quarter's units, average sal
 - [ ] No step involves a second account, review manipulation or invented documents.
 - [ ] Nothing was submitted, repriced or edited without the seller's yes.
 
-## Composition / References
+## Live pages
+
+Open the marketplace's page before you use a fee or an account threshold in a calculation.
 
 - [Amazon selling plans and referral fees](https://sell.amazon.com/pricing)
 - [Amazon Seller Forums: account health targets, posted by Amazon staff](https://sellercentral.amazon.com/seller-forums/discussions/t/f360047c-af63-4910-a37a-e26df9b14b45)

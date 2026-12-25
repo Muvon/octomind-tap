@@ -109,6 +109,10 @@ Save the plan as `gtm-plan-[product].md`.
 [What the brand, pitch and ad work take from this plan, with inputs for the organic launch playbook, plus the inputs for outbound-system, partner and growth work]
 ```
 
+## Scope and resources
+
+- Validate an untested idea before choosing the segment, sales motion or launch channels.
+
 ## Checklist
 
 - [ ] One beachhead named with 10 example accounts and the reason the other segments wait?
@@ -117,7 +121,3 @@ Save the plan as `gtm-plan-[product].md`.
 - [ ] Entry and exit criteria for every launch phase, and kill thresholds written before launch?
 - [ ] Every number carries its assumption; the ACV assumption flagged first if pricing is undecided?
 - [ ] Plan saved as `gtm-plan-[product].md`?
-
-## Composition / References
-
-- Validate an untested idea before choosing the segment, sales motion or launch channels.

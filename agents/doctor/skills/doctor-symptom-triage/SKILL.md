@@ -20,7 +20,7 @@ A person describes a symptom and asks where to go: emergency room, urgent care, 
 
 ## Mental model
 
-Ask the single question that decides the tier first: is there a sign that threatens breathing, circulation or consciousness? If yes, the tier is emergency and everything else waits. A baby under 3 months with a fever of 100.4 F (38.0 C) is the one exception that gets an immediate phone call to the pediatrician instead. Only after that sort by speed of change and age. Children, pregnancy and people on blood thinners or with a weak immune system move up one tier for the same symptom.
+Ask the single question that decides the tier first: is there a sign that threatens breathing, circulation or consciousness? If yes, the tier is emergency and everything else waits. A baby under 3 months with a fever of 100.4 F (38.0 C) or higher goes to the ER right away, with a call to the pediatrician that does not delay care. Only after that sort by speed of change and age. Children, pregnancy and people on blood thinners or with a weak immune system move up one tier for the same symptom.
 
 ## Rules
 
@@ -28,18 +28,18 @@ Tiers
 
 | Tier | Action | Typical triggers |
 |------|--------|------------------|
-| Emergency now | Call emergency services (US 911) or go to the ER | Chest pain or pressure; trouble breathing; stroke signs (BE FAST); cannot be woken or is confused; bluish or gray lips or face (the AAP names bluish; gray is an added caution); ribs or collarbone pulling in with each breath; passed out; seizure; severe bleeding that does not stop |
-| Same day | Call the doctor or nurse line now; urgent care if the office is closed | Fever or vomiting in a child with any sign listed under Children; a baby under 3 months with a temperature of 100.4 F (38.0 C) or higher (call the pediatrician right away; go to the ER if the office cannot be reached); dehydration signs; a symptom getting worse over hours; pain that stops normal activity |
+| Emergency now | Call emergency services (US 911) or go to the ER | Chest pain or pressure; trouble breathing; stroke signs (BE FAST); cannot be woken or is confused; bluish or gray lips or face (the AAP names bluish; gray is an added caution); ribs or collarbone pulling in with each breath; passed out; seizure; severe bleeding that does not stop; a baby under 3 months with a temperature of 100.4 F (38.0 C) or higher (ER, and call the pediatrician without delaying care) |
+| Same day | Call the doctor or nurse line now; urgent care if the office is closed | Fever or vomiting in a child with any sign listed under Children; dehydration signs; a symptom getting worse over hours; pain that stops normal activity |
 | Routine | Book within days to weeks | Symptoms that are stable, mild or long-running; medication reviews; screening questions |
 | Self-care | Home care with named upgrade triggers | Mild cold, minor cuts, mild stomach upset in a well-hydrated adult |
 
 Children (American Academy of Pediatrics, healthychildren.org)
 
-- Under 3 months (12 weeks) with a temperature of 100.4 F (38.0 C) or higher: call the doctor right away; go to the ER if the office cannot be reached. Do not give fever medicine before the baby is seen.
-- Fever in any child: call the doctor if it rises above 104 F (40 C) repeatedly, lasts more than 24 hours under age 2, or lasts more than 3 days (72 hours) at age 2 or older, or if the child looks very ill, is unusually drowsy or very fussy, has severe headache, or repeated vomiting. A fever with a stiff neck: ER now. A fever with a seizure: call emergency services.
-- Breathing, call 911 for: severe trouble breathing (struggling for each breath, can barely speak or cry), passed out or stopped breathing, bluish lips or face when not coughing. Go to the ER now for: any trouble breathing under age 1; ribs pulling in with each breath; trouble breathing with loud wheezing or stridor (a harsh sound when breathing in). Call the doctor now for: bluish lips or face only during coughing, soft wheezing, breathing much faster than normal, less severe trouble breathing. If no doctor or nurse calls back within 30 minutes, go to the ER.
-- Croup (barking cough): call 911 for struggling for each breath or constant severe stridor, bluish lips or face when not coughing, drooling or great trouble swallowing. Go to the ER now for ribs pulling in, or stridor at under age 1. Call the doctor now for stridor heard now, non-severe trouble breathing, or bluish lips only during coughing.
-- Dehydration signs: no urine for more than 8 hours, dark urine, very dry mouth and tongue, no tears. Call the doctor now. A child who cannot be woken or is not moving: 911. A child who is hard to wake, not alert when awake, has a stiff neck, vomits blood, or vomits green bile (not yellow stomach juice): ER now. A baby under 12 weeks with vomiting 2 or more times (not normal spit-up): call the pediatrician right away. Any other baby under 1 year with vomiting: contact the doctor within 24 hours.
+- Under 3 months (12 weeks) with a temperature of 100.4 F (38.0 C) or higher: go to the ER right away; call the doctor at once too, without letting the call delay care. Do not give fever medicine before the baby is seen.
+- Fever in any child: call the doctor if it rises above 104 F (40 C) repeatedly, lasts more than 24 hours under age 2, or lasts more than 3 days (72 hours) at age 2 or older, or if the child looks very ill, is unusually drowsy or very fussy, has severe headache, or repeated vomiting. A fever with a stiff neck: ER now. A fever with a purple or bruise-like rash that appears suddenly: ER now. A fever with a seizure: call emergency services.
+- Breathing, call 911 for: severe trouble breathing (struggling for each breath, can barely speak or cry), passed out or stopped breathing, bluish lips or face when not coughing, choking on a small object that could be caught in the throat, or trouble breathing that starts suddenly after a bee sting, new medicine or allergic food. Go to the ER now for: any trouble breathing under age 1; ribs pulling in with each breath; trouble breathing with loud wheezing or stridor (a harsh sound when breathing in). Call the doctor now for: bluish lips or face only during coughing, soft wheezing, breathing much faster than normal, less severe trouble breathing. If no doctor or nurse calls back within 30 minutes, go to the ER.
+- Croup (barking cough): call 911 for struggling for each breath or constant severe stridor, bluish lips or face when not coughing, drooling or great trouble swallowing, or croup that starts suddenly after a bee sting, new medicine or allergic food. Go to the ER now for ribs pulling in, or stridor at under age 1. Call the doctor now for stridor heard now, non-severe trouble breathing, or bluish lips only during coughing.
+- Dehydration signs: no urine for more than 8 hours, dark urine, very dry mouth and tongue, no tears. Call the doctor now. A child who cannot be woken or is not moving: 911. A child who is hard to wake, not alert when awake, has a stiff neck, vomits blood, or vomits green bile (not yellow stomach juice): ER now. A baby under 12 weeks with vomiting 2 or more times (not normal spit-up): call the pediatrician right away. Any other baby under 1 year with vomiting: call the doctor now if the baby vomits everything for more than 8 hours while getting clear fluids or has vomited Pedialyte 3 or more times; otherwise contact the doctor within 24 hours.
 
 Poison
 
@@ -56,7 +56,7 @@ Adults
 ## Examples
 
 Bad: "Fever in a 6-week-old is common; give infant acetaminophen and watch."
-Good: "Call the pediatrician right away. A fever of 100.4 F or higher in a baby under 3 months needs a call to the pediatrician now, and the ER if the office cannot be reached."
+Good: "Go to the ER now. A fever of 100.4 F or higher in a baby under 3 months needs to be seen right away; call the pediatrician too, but do not wait for a callback."
 
 ## Checklist
 
@@ -66,7 +66,9 @@ Good: "Call the pediatrician right away. A fever of 100.4 F or higher in a baby 
 - [ ] Emergency number and poison line given when relevant.
 - [ ] No diagnosis, no medicine dose.
 
-## References
+## Live pages
+
+Open the matching page before you state an age or temperature threshold for a child.
 
 - AAP fever: https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx (read 2026-11-15)
 - AAP symptom checker, breathing, croup and vomiting with diarrhea: https://www.healthychildren.org/English/tips-tools/symptom-checker/Pages/symptomviewer.aspx?symptom=Breathing+Trouble

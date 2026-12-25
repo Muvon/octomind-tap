@@ -142,9 +142,3 @@ Soft "stop and confirm" — these need explicit user confirmation in this turn:
 - [ ] Soft-stop actions (account delete, paid actions, posts) had explicit user confirmation this turn
 - [ ] Credentials redacted in `run.json`
 - [ ] Run directory path echoed in the final response
-
-## References
-
-- [Apple — Accessibility on iOS](https://developer.apple.com/documentation/accessibility)
-- [Android — UI Automator](https://developer.android.com/training/testing/other-components/ui-automator)
-- [WebDriverAgent (Appium)](https://github.com/appium/WebDriverAgent)

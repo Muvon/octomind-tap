@@ -51,7 +51,7 @@ Risk amount = equity x risk % (default 1%). Quantity = risk amount / |entry - st
 
 ### Execution
 
-1. Set isolated margin (the default, so one position cannot take the account; it can only change with no position or open orders on the symbol), then set leverage. In hedge mode, name the long or short side on every order.
+1. Set isolated margin (the default, so one position cannot take the account; it can only change with no position or open orders on the symbol), then set leverage. In hedge mode, name the long or short side on every order and leave reduce-only off (Binance rejects it there); close or trim a side with the opposite order on that same side, sized by quantity.
 2. Enter with a limit order: good-till-cancelled, or post-only for maker. A non-reduce-only limit priced through the book is refused because it would fill instantly as taker. Fix the side or price, use a market order if urgency is the point, and allow a marketable limit only when it is deliberate.
 3. Place the protective stop immediately after the fill: a stop-market order that closes the whole position (no quantity). Reduce-only and close-position orders are refused until a position exists and must be on the opposite side.
 4. Place the target: a take-profit-market order that closes the position, or a reduce-only quantity for partial exits (only one close-position order per type per direction).
@@ -142,6 +142,8 @@ For a position review: current PnL, distance to stop and liquidation, whether th
 - [ ] Positions and open orders were checked after execution.
 - [ ] No profit promise or price prediction appears; the not-investment-advice note is present.
 
-## Composition / References
+## Live pages
+
+Open the page before you rely on an order type, a margin rule or a rate limit.
 
 - Binance USDT-M futures documentation: https://developers.binance.com/docs/derivatives/usds-margined-futures

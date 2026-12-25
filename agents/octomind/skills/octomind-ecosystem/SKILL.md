@@ -134,6 +134,10 @@ Good: "octofs is a separate program. The tap's `filesystem-read` capability star
 Bad: "Run `brew tap muvon/tap` to add the Octomind agent registry."
 Good: "That command adds the Homebrew tap, which installs programs. The agent registry is a different `muvon/tap`; `octomind tap` lists it."
 
+## Scope and resources
+
+- octofs, octocode, octobrain, octohub, octolib, octoweb, octobench, octomind-action, octomind-plugin, octocode.nvim: the repository of the same name under github.com/muvon (README and `doc/`)
+
 ## Checklist
 
 - [ ] Named the part, its install command, and the capability, MCP command, config key or variable that connects it?
@@ -143,8 +147,9 @@ Good: "That command adds the Homebrew tap, which installs programs. The agent re
 - [ ] Docs location given: https://octomind.run/docs/ or the tool's own README?
 - [ ] Anything not in this skill answered from `<tool> --help` or marked unverified; a disagreement with the installed program settled in the program's favour?
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind: https://octomind.run/docs/, https://github.com/muvon/octomind
-- octofs, octocode, octobrain, octohub, octolib, octoweb, octobench, octomind-action, octomind-plugin, octocode.nvim: the repository of the same name under github.com/muvon (README and `doc/`)
 - Besydr: https://besydr.com (terms at https://besydr.com/terms)

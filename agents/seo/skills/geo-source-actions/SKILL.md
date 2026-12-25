@@ -95,6 +95,11 @@ Unreadable rules mean eligibility unknown and no recommendation to act.
 - Wrong: "Pay the listicle site to rank us first." Right: "A.05: send the editor a factual fit case and trial access; if a paid slot is offered, it must be labelled and carry rel="sponsored"."
 - Wrong: "Reddit gets 25% of Perplexity citations, so prioritize it." Right: "Reddit's measured share on this buyer's engine is re-checked this run; the thread ranks only after a capture cites it."
 
+## Scope and resources
+
+- Carry the linked finding, question and trial IDs into any retest so it can compare the same decision and surfaces.
+- Source ordering, the 10-action cap and the sampling approach are conventions, not published ranking rules.
+
 ## Checklist
 
 - [ ] Each URL is tagged observed citation, discovery evidence, or community question.
@@ -105,16 +110,11 @@ Unreadable rules mean eligibility unknown and no recommendation to act.
 - [ ] List ranked and capped; each record names owner and authorization.
 - [ ] Nothing was posted, sent, or edited.
 
-## Composition / References
+## Live pages
 
-- Carry the linked finding, question and trial IDs into any retest so it can compare the same decision and surfaces.
-- [Ahrefs: brand visibility correlations, 2025-12-12](https://ahrefs.com/blog/ai-brand-visibility-correlations)
-- [Ahrefs: AI Overview brand correlation, 2025-05-26](https://ahrefs.com/blog/ai-overview-brand-correlation/)
-- [Tinuiti: AI Citation Trends Report Q1 2026](https://tinuiti.com/research-insights/research/ai-citation-trends-report-q1-2026/)
-- [Shopifreaks on Tinuiti Feb-Apr Perplexity data](https://www.shopifreaks.com/reddits-share-of-perplexity-ai-citations-collapsed-from-25-to-7-between-february-and-april-tinuiti-report-finds/)
+Open the matching page before you recommend a mention, a paid placement or a link attribute.
+
 - [Google: optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
 - [Google: qualify outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - [Google: spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
 - [FTC: Disclosures 101 for influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers)
-
-Sources checked 2026-11-09. Source ordering, the 10-action cap and the sampling approach are conventions, not published ranking rules.

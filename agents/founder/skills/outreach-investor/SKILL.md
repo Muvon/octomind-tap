@@ -163,6 +163,10 @@ Good claim: Name the investor, with their permission, or drop the claim.
 
 Investor list as a table: investor, firm, tier, fit score, stage and check size (sourced), recent deal, conflict check, path in, source links. Messages as drafts in fenced blocks headed by recipient and channel. Save substantial packages as `investors-<company>.md` and the tracker as `investor-tracker-<company>.md`. The package also carries a data-room readiness checklist.
 
+## Scope and resources
+
+- Check current round-size and valuation data from live sources; do not quote benchmarks from memory.
+
 ## Checklist
 
 - [ ] Every investor fact traces to a source URL, or is marked unverified?
@@ -173,7 +177,3 @@ Investor list as a table: investor, firm, tier, fit score, stage and check size 
 - [ ] Update email has the same metrics as last time, plus misses?
 - [ ] Every number is the founder's, with unit and period, and matches the deck?
 - [ ] No return promises, no fake scarcity, counsel pointer present for terms and the 506(b) or 506(c) question?
-
-## Composition / References
-
-- Check current round-size and valuation data from live sources; do not quote benchmarks from memory.

@@ -20,7 +20,7 @@ macOS combines Unix permissions, signed system software, privacy controls, sessi
 
 ## Release and hardware gate
 
-Verified 2026-10-12: macOS Golden Gate 27 is the current stable family (27.0.1 on Apple's security page) and runs on Apple silicon only; Tahoe 26 is the last release for Intel Macs. Tahoe 26.7.x and Sequoia 15.8.x still receive listed updates, but don't infer identical security coverage or guaranteed support dates from a three-release rule. Recheck the security releases page before lifecycle decisions.
+Verified 2026-12-22: macOS Golden Gate 27 is the current stable family (27.3.1 on Apple's security page) and runs on Apple silicon only; Tahoe 26 is the last release for Intel Macs. Tahoe 26.7.x and Sequoia 15.8.x still receive listed updates, but don't infer identical security coverage or guaranteed support dates from a three-release rule. Recheck the security releases page before lifecycle decisions.
 
 - Record product version/build, model, Intel versus Apple silicon, native/process architecture, logged-in user, shell, and enrollment status. macOS has no Windows-style Home/Pro editions; release, hardware eligibility, and management enrollment are the relevant distinctions.
 - Rosetta can make an Apple-silicon process report x86_64. Prefer native compatible tools, and inspect binary architecture and dependencies before choosing Intel packages. Rosetta is general-purpose only through macOS 27; from macOS 28 Apple keeps it for certain older games only, so treat Intel-only tooling as a migration item, not a fallback.
@@ -72,7 +72,9 @@ Compare hardware chip/processor information with the process architecture. Syste
 - [ ] Changes have explicit completion evidence, retry bounds, and recovery.
 - [ ] Observed results and unverified assumptions are reported separately.
 
-## References
+## Live pages
+
+Open the matching page before you state which releases get security updates or change a protected setting.
 
 - [Security releases](https://support.apple.com/en-us/100100) and [Rosetta](https://support.apple.com/en-us/102527)
 - [launchd management](https://support.apple.com/guide/terminal/script-management-with-launchd-apdc6c1077b-5d5d-4d35-9c19-60f2397b2369/mac)

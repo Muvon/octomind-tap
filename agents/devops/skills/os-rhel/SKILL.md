@@ -12,7 +12,7 @@ rules:
 
 ## Overview
 
-Apply RHEL-specific operational rules after establishing the target environment. Research baseline: 2026-10-12, RHEL 10.2 (GA 2026-05-19) is the latest minor release; minors arrive roughly every six months, so check for 10.3 before planning. Maintained older branches require their own documentation. Use the [Linux baseline](../os-linux/SKILL.md) for shared host/container, systemd, and resource diagnostics. Do not infer that a compatible derivative, Fedora installation, or UBI container has RHEL host support or identical tooling.
+Apply RHEL-specific operational rules after establishing the target environment. Research baseline: 2026-12-22, RHEL 10.3 (GA 2026-11-10) is the latest minor release; minors arrive roughly every six months, so check for a newer one before planning. Maintained older branches require their own documentation. Use the [Linux baseline](../os-linux/SKILL.md) for shared host/container, systemd, and resource diagnostics. Do not infer that a compatible derivative, Fedora installation, or UBI container has RHEL host support or identical tooling.
 
 ## Mental model
 
@@ -66,13 +66,13 @@ Retain missing-package and permission diagnostics; do not install utilities or s
 - Check reboot, user-service, and persistent-data consequences of authorized changes.
 - Report observed evidence, the exact proposed/applied change, and any unverified recovery or runtime behavior.
 
-## References
+## Live pages
 
-- [RHEL 10.2 release](https://www.redhat.com/en/blog/rhel-102-and-98-intelligent-evolution-enterprise-linux)
+Open the matching page before you plan an upgrade, redistribute a UBI image or change SELinux.
+
 - [RHEL 10 architecture and migration changes](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/considerations_in_adopting_rhel_10/index)
 - [DNF and content management](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/managing_software_with_the_dnf_tool/index)
 - [Current UBI 10 DNF packages](https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/os/Packages/d/)
 - [UBI content and redistribution](https://developers.redhat.com/articles/ubi-faq)
 - [RHEL container management](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/building_running_and_managing_containers/index)
 - [SELinux diagnosis](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/using_selinux/index)
-- [NetworkManager command reference](https://networkmanager.dev/docs/api/latest/nmcli.html)

@@ -70,7 +70,3 @@ Specific open (grounded, human): "I spent the last two years cutting a data pipe
 - [ ] 2–3 achievements, each mapped to a top posting requirement.
 - [ ] Swap the company name for a competitor's: if a sentence still works, it's rewritten.
 - [ ] No template phrases; 250–400 words; local greeting and formality.
-
-## References
-
-- [Cui, Dias & Ye — Signaling in the Age of AI: Evidence from Cover Letters (arXiv 2025)](https://arxiv.org/abs/2509.25054)

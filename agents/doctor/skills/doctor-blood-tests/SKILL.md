@@ -59,7 +59,7 @@ Workflow:
 
 | Test | What it measures | Typical range* | Clinical significance |
 |------|------------------|----------------|----------------------|
-| Glucose | Blood sugar | 70-99 mg/dL (fasting) | 100-125 prediabetes, ≥ 126 diabetes range (ADA Standards of Care 2026; diagnosis needs confirmation) |
+| Glucose | Blood sugar | 70-99 mg/dL (fasting) | 100-125 prediabetes, ≥ 126 diabetes range (ADA Standards of Care 2027; diagnosis needs confirmation) |
 | HbA1c | ~3-month average glucose | < 5.7% | 5.7-6.4% prediabetes, ≥ 6.5% diabetes range; anemia, hemoglobin variants, and recent transfusion distort it |
 | BUN | Kidney function | 7-20 mg/dL | Kidney function, hydration |
 | Creatinine | Kidney function | 0.7-1.3 mg/dL | Kidney function, muscle mass |
@@ -135,9 +135,11 @@ Iron deficiency: ferritin < 45 ng/mL in an anemic adult is the AGA 2020 cutoff; 
 
 Advise prompt medical consultation for:
 - Very high glucose (> 300 mg/dL) or low (< 54 mg/dL, ADA level 2 hypoglycemia)
-- Very high potassium (> 6.5 mEq/L): cardiac risk
-- Very low sodium (< 120 mEq/L): neurological risk
+- Very high potassium (6.5 mEq/L or higher): cardiac risk, urgent hospital assessment the same day
+- Very low (< 120 mEq/L) or very high (> 160 mEq/L) sodium: neurological risk
+- Very low potassium (< 2.5 mEq/L): cardiac risk
 - Very low platelets (< 50,000/µL): bleeding risk
+- Very low hemoglobin (< 7 g/dL): possible blood loss or bone marrow failure
 - Very high WBC (> 30,000/µL): serious infection or leukemia
 - Very low WBC (< 2,000/µL): infection risk
 - Very high creatinine: acute kidney injury concern

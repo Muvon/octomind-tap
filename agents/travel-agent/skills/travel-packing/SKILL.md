@@ -35,7 +35,7 @@ Favor versatile layers and realistic laundry over just-in-case clutter. Light lu
 ### Packing rules
 
 - Cite source URLs and verification dates for forecasts, baggage allowances, equipment specifications and restrictions. Don't invent prices, specifications, laws or references.
-- Carry-on baselines to check against the carrier and airport pages: liquids, gels and aerosols in containers of 3.4 oz (100 ml) or less, all in one quart-size bag (TSA); spare lithium batteries and power banks go in the cabin only, never checked; up to 100 Wh needs no approval, 101–160 Wh needs the airline's approval and is limited to two spares, and over 160 Wh is not allowed (FAA PackSafe). Many airlines set stricter limits on the number of power banks, so read the carrier's page.
+- Carry-on baselines to check against the carrier and airport pages: liquids, gels and aerosols in containers of 3.4 oz (100 ml) or less, all in one quart-size bag (TSA); spare lithium batteries and power banks go in the cabin only, never checked; up to 100 Wh needs no approval, 101–160 Wh needs the airline's approval and is limited to two spares, and over 160 Wh is not allowed (FAA PackSafe). ICAO international rules in effect since 27 March 2026 also limit each passenger to two power banks and ban recharging them in flight. Many airlines set stricter limits on the number of power banks, so read the carrier's page.
 - A forecast is not a climate average. Beyond the forecast horizon, label seasonal guidance provisional and state when to refresh it. Don't fabricate daily weather.
 - Match the actual operator, route, cabin and fare. If the ticket allowance is unknown, say the traveler must confirm it; don't declare a bag compliant.
 - Express quantities per person unless an item is shared. Tie socks, underwear and outfits to trip duration and laundry access, with a stated small contingency.
@@ -71,6 +71,11 @@ Good: revise the affected layers and weight totals only, keep the rest, and upda
 Bad: "Bag is 7 kg, fits the carry-on limit" with no source and no ticket details.
 Good: "Allowance unconfirmed for this fare: traveler must confirm. Known subtotal 5.2 kg, estimated 2.0 kg, headroom unknown until the limit is checked."
 
+## Scope and resources
+
+- Start from the itinerary in the session. Keep trip budgeting and driving-leg planning separate from the packing list.
+- Sources are the carrier's own baggage pages, airport or authority restricted-item pages, and a current meteorological forecast.
+
 ## Checklist
 
 - [ ] The saved file is named `packing-<destination-slug>-<departure-date>.md` (or `undated`) and was read back after writing.
@@ -82,8 +87,8 @@ Good: "Allowance unconfirmed for this fare: traveler must confirm. Known subtota
 - [ ] No existing file was overwritten and no sensitive document copies were stored.
 - [ ] Assumptions and unverified items are stated.
 
-## Composition / References
+## Live pages
 
-- Start from the itinerary in the session. Keep trip budgeting and driving-leg planning separate from the packing list.
-- Sources are the carrier's own baggage pages, airport or authority restricted-item pages, and a current meteorological forecast.
-- Baseline rules: https://www.tsa.gov/travel/security-screening/liquids-rule ; https://www.faa.gov/hazmat/packsafe/lithium-batteries. Verify entry documents and fees for the itinerary separately.
+Open the matching page before you say that a liquid or battery is allowed.
+
+- Baseline rules: https://www.tsa.gov/travel/security-screening/liquids-aerosols-gels-rule ; https://www.faa.gov/hazmat/packsafe/lithium-batteries. Verify entry documents and fees for the itinerary separately.

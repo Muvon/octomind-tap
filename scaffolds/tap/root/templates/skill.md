@@ -38,6 +38,10 @@ Show at least one concrete bad-to-good transformation for non-trivial rules.
 - [ ] Every required validation was performed or marked unverified.
 - [ ] The output follows the requested format.
 
-## Composition / References
+## Live pages
 
-- Point to supporting material when needed. Describe the decision itself; Octomind matches skills to user intent, not to names listed in prompt prose.
+Open the matching page before you quote a current price, limit or rule. Omit this
+section when the agent opens no page during the task; sources used to write the
+skill go in the pull request.
+
+- <Page the agent must open>: <URL>

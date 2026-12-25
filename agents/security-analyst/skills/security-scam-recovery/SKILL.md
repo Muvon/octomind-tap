@@ -111,7 +111,3 @@ California residents: DROP (CalPrivacy, consumer.drop.privacy.ca.gov) sends one 
 - [ ] Contacts and deadlines were verified for the user's country or labeled "verify".
 - [ ] The crisis check ran when hopelessness or self-harm appeared, and it took priority.
 - [ ] Evidence was kept as text, with no intimate images copied or logged.
-
-## Composition / References
-
-- Official reporting channels per country are listed in the reporting directory above.

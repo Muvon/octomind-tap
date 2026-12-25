@@ -40,7 +40,7 @@ Every rule, rate, cap, threshold and deadline comes from the live studentaid.gov
 - Plan names to look up: the Repayment Assistance Plan (RAP), the Standard plan and the Tiered Standard plan, Income-Based Repayment (IBR), and the older income-driven plans being phased out. The Saving on a Valuable Education (SAVE) plan was ended by court order on 2026-03-10.
 - SAVE borrowers receive a servicer notice and then a 90-day window to choose a plan, with notices sent in waves from 2026-07-01 and a final 30-day notice after it. Borrowers who do not choose are placed in a fixed-payment plan. The deadline is the one on the user's own notice, not a calendar date.
 - The Income-Contingent Repayment (ICR) and Pay As You Earn (PAYE) plans end no later than 2028-07-01 (studentaid.gov, as of 2026-11); a borrower in one of them should check the date on their own servicer notice.
-- Whether RAP and Tiered Standard payments count toward public-service forgiveness has conditions; read the current public-service page.
+- RAP payments can count toward public-service forgiveness; Tiered Standard payments do not count. Read the current public-service page.
 - Collections, wage garnishment and Treasury offset have been paused and restarted by turns; check the current status page before saying anything about default.
 - FAFSA: the 2027-28 form has been open since 2026-09-23. The federal deadline is 2028-06-30 (studentaid.gov, 2027-28 FAFSA form, as of 2026-11) and school and state deadlines are earlier, sometimes first-come. Confirm each school's date on its own aid page.
 
@@ -89,7 +89,9 @@ Working files as Markdown when asked: `loan-plan.md` (current state, the plan co
 - [ ] No login, FSA ID, SSN or account number was requested or repeated.
 - [ ] The next action names who does it and by when.
 
-## Composition / References
+## Live pages
+
+Open the page before you name a repayment plan, a forgiveness rule or a deadline.
 
 - Official source: https://studentaid.gov
 - Free credit reports: https://www.annualcreditreport.com

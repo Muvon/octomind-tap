@@ -40,8 +40,3 @@ A swipe-only delete in a phone list doesn't become a Mac interaction by making t
 ## Checklist
 
 Deliver a flow or annotated screens, the platform differences, and a short list of acceptance tests. For each blocker name the affected task, evidence, smallest fix and how to retest. For implementation, hand back platform, task, selected interaction, evidence and a pass/fail scenario (starting state, action, expected result). If the source or artifact is unavailable, say which recommendation is not grounded; label device checks not run separately.
-
-## References
-
-- Apple's [iOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios), [iPadOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados) and [macOS](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) Human Interface Guidelines.
-- [Adopting Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass).

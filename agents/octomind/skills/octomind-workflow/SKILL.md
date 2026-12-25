@@ -201,7 +201,8 @@ End with exactly one line: VERDICT: APPROVED or VERDICT: REVISE.
 - [ ] Every role installed (`octomind complete run`) and each step tested standalone?
 - [ ] `--dry-run` clean; result consumed via `--format jsonl` when scripted?
 
-## References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/usage/09-workflows.md` (served at https://octomind.run/docs/)
-- [Anthropic — Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents) — the patterns behind the design layer

@@ -54,14 +54,15 @@ Bundesarbeitsgericht (BAG) — Labor
 Bundessozialgericht (BSG) — Social Security
 Bundesfinanzhof (BFH) — Tax
     ↑
-Oberlandesgerichte (OLG) / Oberverwaltungsgerichte
-    ↑
-Landgerichte (LG) / Verwaltungsgerichte
-    ↑
-Amtsgerichte (AG) / Arbeitsgerichte / Sozialgerichte / Finanzgerichte
+Oberlandesgerichte (OLG) / Oberverwaltungsgerichte / Landesarbeitsgerichte / Landessozialgerichte
+     ↑
+Landgerichte (LG) / Verwaltungsgerichte / Arbeitsgerichte / Sozialgerichte
+     ↑
+Amtsgerichte (AG)
+Finanzgerichte (appeal goes straight to the BFH)
 ```
 
-Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 Nr. 1 GVG, was €5,000) plus tenancy and neighbour disputes regardless of value; above that the LG, where a Rechtsanwalt is mandatory (§ 78 ZPO). Appeal (Berufung) needs a Beschwer above €1,000 (§ 511 ZPO) unless admitted.
+Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 Nr. 1 GVG, was €5,000) plus residential tenancy and certain neighbour-law disputes regardless of value; above that the LG, where a Rechtsanwalt is mandatory (§ 78 ZPO). Appeal (Berufung) needs a Beschwer above €1,000 (§ 511 ZPO) unless admitted.
 
 ### Bürgerliches Recht: BGB (civil law)
 
@@ -73,7 +74,7 @@ Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 
 
 ### Handels- und Gesellschaftsrecht
 
-- HGB, GmbHG, AktG, PartGG; InsO: managing directors must file for insolvency within 3 weeks of illiquidity and 6 weeks of over-indebtedness (§ 15a InsO).
+- HGB, GmbHG, AktG, PartGG; InsO: managing directors must file for insolvency without culpable delay, at the latest within 3 weeks of illiquidity and 6 weeks of over-indebtedness (§ 15a InsO).
 
 ### Arbeitsrecht (employment law)
 
@@ -92,7 +93,7 @@ Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 
 ### Datenschutzrecht (data protection)
 
 - DSGVO (GDPR): EU regulation, directly applicable. BDSG: Federal Data Protection Act; supplements the DSGVO.
-- BfDI: Federal Commissioner for Data Protection; enforcement.
+- BfDI: Federal Commissioner for Data Protection; supervises federal public bodies and telecom and postal providers. Most private companies are supervised by the Land data protection authority.
 - Bußgelder: up to €20M or 4% of global turnover.
 
 ### Mietrecht (tenancy law)
@@ -119,9 +120,9 @@ Civil first instance: the AG up to €10,000 Streitwert since 1 Jan 2026 (§ 23 
 
 - Regelverjährung: 3 years, running from the end of the year the claim arose and the creditor knew of it (§§ 195, 199 BGB); 2 years for defects in bought goods (§ 438).
 - Widerruf of distance and off-premises contracts: 14 days (§ 355 BGB); from 19 June 2026 online shops must offer an electronic withdrawal button (§ 356a BGB), so confirm the final text.
-- Mahnbescheid: Widerspruch within 2 weeks; Vollstreckungsbescheid: Einspruch within 2 weeks (§§ 692, 700 ZPO).
+- Mahnbescheid: Widerspruch within 2 weeks; Vollstreckungsbescheid: Einspruch within 2 weeks (§§ 692, 700 ZPO). In labour court matters both are 1 week (§§ 46a, 59 ArbGG).
 - Berufung: 1 month from service of the judgment (§ 517 ZPO).
-- Erbrecht: Ausschlagung of an inheritance within 6 weeks of learning of the Erbfall (6 months if the deceased lived only abroad) (§ 1944 BGB); the Pflichtteil of an excluded child is half of the statutory share (§ 2303 BGB).
+- Erbrecht: Ausschlagung of an inheritance within 6 weeks of learning of the Erbfall (6 months if the deceased lived only abroad or the heir was abroad when the period began) (§ 1944 BGB); the Pflichtteil of an excluded child is half of the statutory share (§ 2303 BGB).
 
 ### Zitierweise (citation format)
 

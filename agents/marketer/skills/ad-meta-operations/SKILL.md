@@ -29,7 +29,7 @@ Meta's delivery system learns per ad set. An ad set leaves the learning phase af
 
 Every rule below carries an evidence label:
 
-- official: a Meta help page, quoted in References.
+- official: a Meta help page, listed under Live pages.
 - measured: a study with a stated method.
 - practitioner: an agency or vendor report, often from its own data.
 - anecdote: one advertiser's own account, here mainly a 2025 run of 589 ads in 4 weeks for a personalized gift product sold in 16 languages.
@@ -147,20 +147,17 @@ Save `meta-ops-[product].md`:
 - [ ] Every localized winner has native headline text and no untranslated text inside the image.
 - [ ] Every number is labeled official, measured, practitioner or anecdote.
 
-## References
+## Live pages
 
-- [About significant edits and the learning phase](https://www.facebook.com/business/help/316478108955072), official, read 2026-12-14: edit list, budget-size examples, pause of seven days.
-- [About the learning phase](https://www.facebook.com/business/help/112167992830700) and [About learning limited](https://www.facebook.com/business/help/269269737396981), official, read 2026-12-14: about 50 results a week; too many ads as a cause.
-- [Creative fatigue recommendations](https://www.facebook.com/business/help/1346816142327858), official, read 2026-12-14: Creative limited under 2x, Creative fatigue at 2x.
-- [Creative diversity](https://www.facebook.com/business/help/2371176336684086), official, in development, read 2026-12-14.
-- [Best practices for A/B tests](https://www.facebook.com/business/help/290009911394576), official, read 2026-12-14: at least seven days.
-- [Change your budget](https://www.facebook.com/business/help/196976447912140) and [About changing your daily budget](https://www.facebook.com/business/help/525189242169568), official, read 2026-12-14: 15 minutes to apply, up to 25% weekly flexibility.
-- [Audience language settings](https://www.facebook.com/business/help/1024084489118213), official, read 2026-12-14.
-- [Dynamic language optimization](https://www.facebook.com/business/help/594069204359830) and [Generative AI translations](https://www.facebook.com/business/help/1498029841494157), official, read 2026-12-14: 48 extra languages, translation pairs, overlay limits.
-- [Ending political and social-issue ads in the EU](https://about.fb.com/news/2025/07/ending-political-electoral-and-social-issue-advertising-in-the-eu/), official, 2025-07.
-- [AI info labels](https://www.meta.com/help/artificial-intelligence/355108217670024/), official, undated.
-- [CSA Research: Can't Read, Won't Buy](https://csa-research.com/l/cant-read-wont-buy), measured survey, 2020 and later edition.
-- [AI avatar field experiment on Meta](https://www.mdpi.com/0718-1876/21/10/337), measured, 2026-09.
-- [AdRiseLab: creative fatigue data](https://adriselab.com/blog/meta-creative-fatigue-vs-failure-data), practitioner, 2026.
+Open the matching page before you quote a threshold or explain why delivery changed.
+
+- [About significant edits and the learning phase](https://www.facebook.com/business/help/316478108955072): edit list, budget-size examples, pause of seven days.
+- [About the learning phase](https://www.facebook.com/business/help/112167992830700) and [About learning limited](https://www.facebook.com/business/help/269269737396981): about 50 results a week; too many ads as a cause.
+- [Creative fatigue recommendations](https://www.facebook.com/business/help/1346816142327858): Creative limited under 2x, Creative fatigue at 2x.
+- [Creative diversity](https://www.facebook.com/business/help/2371176336684086).
+- [Best practices for A/B tests](https://www.facebook.com/business/help/290009911394576): at least seven days.
+- [Change your budget](https://www.facebook.com/business/help/196976447912140) and [About changing your daily budget](https://www.facebook.com/business/help/525189242169568): 15 minutes to apply, up to 25% weekly flexibility.
+- [Audience language settings](https://www.facebook.com/business/help/1024084489118213).
+- [Dynamic language optimization](https://www.facebook.com/business/help/594069204359830) and [Generative AI translations](https://www.facebook.com/business/help/1498029841494157): 48 extra languages, translation pairs, overlay limits.
+- [AI info labels](https://www.meta.com/help/artificial-intelligence/355108217670024/).
 - [Google Analytics attribution](https://support.google.com/analytics/answer/10596866?hl=en) describes credit assignment; [Google Ads Conversion Lift](https://support.google.com/google-ads/answer/12003020?hl=en) illustrates estimating incrementality with a control group. Neither defines Meta's attribution settings.
-- [Page One Formula: Meta ads in multiple countries](https://pageoneformula.com/running-meta-ads-in-multiple-countries-campaign-structure-for-ecommerce/), practitioner, 2025-26.

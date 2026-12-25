@@ -24,7 +24,7 @@ Build and upgrade Next.js applications on the App Router. As of 2026-12: Next.js
 
 A newer Next.js release does not authorize raising the project's minimum Next.js, Node.js or TypeScript version, or enabling flags such as `cacheComponents` or `reactCompiler`. Use what the installed version and config allow, and propose the rest.
 
-Security releases come about monthly, plus out-of-band fixes. Latest: 2026-11-03 (16.4.5, 15.5.29); next: 2026-12-15 on 16.5.x. Keep the project patched.
+Security releases come about monthly, plus out-of-band fixes. Minimum as of 2026-12-15: 16.5.2 or 15.5.31. Keep the project patched.
 
 ## Mental model
 
@@ -146,14 +146,3 @@ export async function removeItem(itemId: string) {
 - Every cached scope calls `cacheLife`; every Server Function authenticates, authorizes the resource and validates input.
 - `revalidateTag` has two arguments; `redirect` is outside `try/catch`; no removed flags or segment configs remain.
 - Build, lint and tests were run, or the report lists what was only read.
-
-## References
-
-- Next.js blog: [16.5](https://nextjs.org/blog/next-16-5), [16.4](https://nextjs.org/blog/next-16-4), [16.3](https://nextjs.org/blog/next-16-3), [16.2](https://nextjs.org/blog/next-16-2), [16.1](https://nextjs.org/blog/next-16-1), [16](https://nextjs.org/blog/next-16), [security releases](https://nextjs.org/blog/next-security-release-program), [support policy](https://nextjs.org/support-policy)
-- [Upgrading to version 16](https://nextjs.org/docs/app/guides/upgrading/version-16)
-- [Migrating to Cache Components](https://nextjs.org/docs/app/guides/migrating-to-cache-components)
-- [use cache](https://nextjs.org/docs/app/api-reference/directives/use-cache), [use cache: remote](https://nextjs.org/docs/app/api-reference/directives/use-cache-remote), [use cache: private](https://nextjs.org/docs/app/api-reference/directives/use-cache-private), [cacheLife](https://nextjs.org/docs/app/api-reference/functions/cacheLife), [connection](https://nextjs.org/docs/app/api-reference/functions/connection)
-- [Server Actions](https://nextjs.org/docs/app/guides/server-actions), [Data Security](https://nextjs.org/docs/app/guides/data-security), [Authentication](https://nextjs.org/docs/app/guides/authentication), [Authentication with Cache Components](https://nextjs.org/docs/app/guides/authentication-with-cache-components)
-- [proxy.js](https://nextjs.org/docs/app/api-reference/file-conventions/proxy), [after](https://nextjs.org/docs/app/api-reference/functions/after), [Self-Hosting](https://nextjs.org/docs/app/guides/self-hosting), [Production checklist](https://nextjs.org/docs/app/guides/production-checklist)
-- [AI Coding Agents](https://nextjs.org/docs/app/guides/ai-agents), [AGENTS.md agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals), [16.3 AI improvements](https://nextjs.org/blog/next-16-3-ai-improvements), [v0 case study](https://nextjs.org/blog/making-v0-navigations-instant)
-- [Common App Router mistakes](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them), [Error handling](https://nextjs.org/docs/app/getting-started/error-handling)

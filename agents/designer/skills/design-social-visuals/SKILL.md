@@ -174,6 +174,10 @@ A carousel from one file, each slide a `<section class="slide">` of 1080x1350:
 html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size 1080x1350 --each .slide
 ```
 
+## Scope and resources
+
+- `html-render --help` lists every option and check.
+
 ## Checklist
 
 - [ ] The image has one message, and its title states it.
@@ -189,11 +193,10 @@ html-render shot graphics-out/tips/src/carousel.html -o graphics-out/tips --size
 - [ ] Numbers and quotes on the image match the source; a quote has its speaker's permission.
 - [ ] PNGs, HTML source and alt text are in `./graphics-out/<slug>/`, and anything not checked is reported.
 
-## Composition / References
+## Live pages
 
-- Platform limits: [X media best practices](https://docs.x.com/x-api/media/quickstart/best-practices) and [X media metadata](https://docs.x.com/x-api/media/metadata-create); LinkedIn [photos](https://www.linkedin.com/help/linkedin/answer/a527229), [media types](https://www.linkedin.com/help/linkedin/answer/a564109) and [documents](https://www.linkedin.com/help/linkedin/answer/a518909); [Threads posts](https://developers.facebook.com/documentation/threads/posts); [Bluesky image lexicon](https://raw.githubusercontent.com/bluesky-social/atproto/main/packages/api/lexicons/app/bsky/embed/images.json); [Mastodon posting](https://docs.joinmastodon.org/user/posting/); [Instagram content publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing/); [Facebook page photos](https://developers.facebook.com/docs/graph-api/reference/page/photos/); [TikTok photo post](https://developers.tiktok.com/docs/en/content-posting-api-reference-photo-post).
-- Accessibility: W3C WAI images tutorial, [images of text](https://www.w3.org/WAI/tutorials/images/textual/) and [complex images](https://www.w3.org/WAI/tutorials/images/complex/); WCAG 2.2 [contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) and [use of color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html).
+Open the platform's page before you rely on an image size, file limit or alt text limit.
+
+- Platform limits: [X media best practices](https://docs.x.com/x-api/media/quickstart/best-practices) and [X media metadata](https://docs.x.com/x-api/media/create-media-metadata); LinkedIn [photos](https://www.linkedin.com/help/linkedin/answer/a527229), [media types](https://www.linkedin.com/help/linkedin/answer/a564109) and [documents](https://www.linkedin.com/help/linkedin/answer/a518909); [Threads posts](https://developers.facebook.com/documentation/threads/posts); [Bluesky image lexicon](https://raw.githubusercontent.com/bluesky-social/atproto/main/packages/api/lexicons/app/bsky/embed/images.json); [Mastodon posting](https://docs.joinmastodon.org/user/posting/); [Instagram content publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing/); [Facebook page photos](https://developers.facebook.com/docs/graph-api/reference/page/photos/); [TikTok photo post](https://developers.tiktok.com/docs/en/content-posting-api-reference-photo-post).
 - Text size: [Apple typography](https://developer.apple.com/design/human-interface-guidelines/typography); [SVG 1.1 text](https://www.w3.org/TR/SVG11/text.html#TextElement).
-- Design: Wilke, Fundamentals of Data Visualization, [titles](https://clauswilke.com/dataviz/figure-titles-captions.html), [direct labels](https://clauswilke.com/dataviz/redundant-coding.html) and [colour](https://clauswilke.com/dataviz/color-pitfalls.html); [UK Government Analysis Function charts guidance](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/); Nielsen Norman Group on [proximity](https://www.nngroup.com/articles/gestalt-proximity/).
-- Format evidence: [Buffer](https://buffer.com/resources/data-best-content-format-social-media/); Socialinsider [Instagram](https://www.socialinsider.io/social-media-benchmarks/instagram) and [LinkedIn](https://www.socialinsider.io/social-media-benchmarks/linkedin); [Metricool](https://metricool.com/press-release-instagram-study-2026/); [AuthoredUp](https://authoredup.com/blog/best-performing-content-on-linkedin); [Growtempo](https://www.growtempo.com/blog/linkedin-text-vs-image-posts); [Playersells](https://playersells.com/insights). Screenshot marks: [SavvyShot](https://savvyshot.app/blog/how-to-annotate-screenshots-without-clutter), a tool maker's practice guide.
-- `html-render --help` lists every option and check.
+- [UK Government Analysis Function charts guidance](https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/); Nielsen Norman Group on [proximity](https://www.nngroup.com/articles/gestalt-proximity/).

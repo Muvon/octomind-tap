@@ -107,7 +107,3 @@ Each session ends with 1-3 concrete, time-boxed action commitments. Save artifac
 - [ ] The funnel was read from real counts, and the first failing row has a fix.
 - [ ] Market claims carry a source or are labeled as speculation.
 - [ ] The session ends with 1-3 time-boxed actions.
-
-## Composition / References
-
-- Burnett & Evans, Designing Your Life; Bolles, What Color Is Your Parachute?

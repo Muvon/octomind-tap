@@ -74,6 +74,10 @@ Files go under `./design-out/<slug>/`: `concepts.md` (three directions and the p
 
 `usage-sheet.md` holds: logo versions and when to use each; the clear-space rule and minimum size; a palette table (name, HEX, RGB, use, contrast pair and ratio); fonts with licence; a sizes table per platform with source page and date; a do and don't list (stretch, recolour, busy backgrounds); and open items for a human designer.
 
+## Scope and resources
+
+- This skill covers visual brand assets, not interface review.
+
 ## Checklist
 
 - [ ] Three directions shown and one picked, or assumptions listed
@@ -83,7 +87,3 @@ Files go under `./design-out/<slug>/`: `concepts.md` (three directions and the p
 - [ ] Contrast ratios computed for every text and background pair
 - [ ] Usage sheet written with sizes, colours, and clear space
 - [ ] Anything not rendered or not checked is reported
-
-## Composition / References
-
-- This skill covers visual brand assets, not interface review.

@@ -202,6 +202,8 @@ Leave out `input_mode`, `output_mode` or `output_role` and the file fails to loa
 - [ ] Override files named `mcp-*.toml`, with every field of the entry repeated?
 - [ ] Comments, ordering and formatting left as they were, and the report names each field touched?
 
-## Composition / References
+## Live pages
+
+Open the matching page when a flag, key or behavior isn't covered above.
 
 - Octomind docs: `doc/reference/03-config-reference.md`, `doc/usage/03-configuration.md`, `doc/usage/06-roles.md`, `doc/usage/10-commands-and-layers.md`, `doc/usage/18-guardrails.md`. The same pages are served at https://octomind.run/docs/.

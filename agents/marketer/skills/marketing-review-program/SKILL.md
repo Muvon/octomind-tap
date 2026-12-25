@@ -103,6 +103,11 @@ Right: everyone receives the same message with the public link and a separate su
 Wrong post brief: "Post a glowing video and get a free year."
 Right: "Free year offered for any honest post. Turn on the paid partnership label and say you received it."
 
+## Scope and resources
+
+- Save as `review-program-[product].md` with: activation trigger, sites and policy check, eligibility, invitation copy per site, incentive and disclosure, social program, negative-review routing, metrics, legal review items.
+- The frequency cap and one-to-three site limit are practitioner conventions.
+
 ## Checklist
 
 - [ ] Activation trigger defined before any invitation timing?
@@ -115,10 +120,8 @@ Right: "Free year offered for any honest post. Turn on the paid partnership labe
 - [ ] Negative-review routing avoids suppression?
 - [ ] Metrics have denominators; legal review items listed?
 
-## Composition / References
+## Live pages
 
-Save as `review-program-[product].md` with: activation trigger, sites and policy check, eligibility, invitation copy per site, incentive and disclosure, social program, negative-review routing, metrics, legal review items.
+Open the matching rule before you approve an incentive, a disclosure or review copy.
 
 - [16 CFR part 465](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465), [16 CFR part 255](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255), [DMCC Act Schedule 20](https://www.legislation.gov.uk/ukpga/2024/13/schedule/20).
-
-Sources accessed 2026-11-09. The frequency cap and one-to-three site limit are practitioner conventions.

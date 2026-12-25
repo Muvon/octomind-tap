@@ -11,7 +11,7 @@ rules:
 
 ## Overview
 
-Write Elixir as data transformations with explicit ownership of processes and failures. As of 2026-12: Elixir 1.20.5 is stable (1.21 is a release candidate), Erlang/OTP 29 is the current major, and current libraries are Phoenix 1.8.17, LiveView 1.2.15 and Ecto 3.15.0. Read `mix.exs` and `mix.lock` first: the `elixir:` requirement and locked versions decide which features you may use. A newer toolchain does not authorize raising minimum versions, upgrading dependencies, or changing compiler, formatter or linter settings.
+Write Elixir as data transformations with explicit ownership of processes and failures. As of 2026-12: Elixir 1.20 is stable (1.21 is a release candidate), Erlang/OTP 29 is the current major, and current libraries are Phoenix 1.8, LiveView 1.2 and Ecto 3.15. Read `mix.exs` and `mix.lock` first: the `elixir:` requirement and locked versions decide which features you may use. A newer toolchain does not authorize raising minimum versions, upgrading dependencies, or changing compiler, formatter or linter settings.
 
 ## Mental model
 
@@ -55,7 +55,7 @@ Use a feature only when the project's minimum version has it. "Warns" means a de
 - A GenServer around plain calculations queues every caller behind one process. Keep domain logic in pure functions and call them from the callbacks.
 - One module owns the interface of each process. Other modules call its functions, never `GenServer.call` on it.
 - `start_link/3` blocks until `init/1` returns. Return `{:ok, state, {:continue, :load}}` and do slow setup in `handle_continue/2`.
-- `GenServer.call/3` waits 5000 ms by default, then the caller exits. The server may still finish the request; if the caller caught the exit, the late reply lands in its mailbox. Before retrying a mutation, assume it happened. Prefer call over cast when unsure: call gives back-pressure.
+- `GenServer.call/3` waits 5000 ms by default, then the caller exits. The server may still finish the request; since OTP 24 a caller that caught the exit does not receive the late reply. Before retrying a mutation, assume it happened. Prefer call over cast when unsure: call gives back-pressure.
 - Sending a message copies it, and so does a closure given to a task or `spawn`. Pass the fields the receiver needs, not a `conn`, a socket or a whole state.
 - A supervisor allows 3 restarts in 5 seconds by default (`:max_restarts`, `:max_seconds`), then exits with `:shutdown`. `Registry` needs a `name:` in its child spec; give a `DynamicSupervisor` one when other processes address it by name.
 - `Task.async/1` links the task to the caller, and the task must be awaited. Inside a GenServer use `Task.Supervisor.async_nolink/3` and handle both the reply and the `:DOWN` message.
@@ -131,17 +131,3 @@ A crash or timeout arrives as `{:exit, {id, reason}}`, so every account ends in 
 - Required keys are asserted; no atom comes from input.
 - Invariants have database constraints; every event is authorized on the server.
 - When you may run commands: `mix format --check-formatted`, `mix compile --warnings-as-errors`, `mix test`, plus Credo or Dialyzer if configured. No type warning remains.
-
-## References
-
-- [Elixir 1.20 changelog](https://hexdocs.pm/elixir/changelog.html), [1.19](https://github.com/elixir-lang/elixir/blob/v1.19/CHANGELOG.md), [1.18](https://github.com/elixir-lang/elixir/blob/v1.18/CHANGELOG.md), [1.17](https://github.com/elixir-lang/elixir/blob/v1.17/CHANGELOG.md), [1.21.0-rc.0](https://github.com/elixir-lang/elixir/releases/tag/v1.21.0-rc.0)
-- [Compatibility and deprecations](https://hexdocs.pm/elixir/compatibility-and-deprecations.html) and [gradual set-theoretic types](https://hexdocs.pm/elixir/gradual-set-theoretic-types.html)
-- Anti-patterns: [code](https://hexdocs.pm/elixir/code-anti-patterns.html), [design](https://hexdocs.pm/elixir/design-anti-patterns.html), [process](https://hexdocs.pm/elixir/process-anti-patterns.html), [macro](https://hexdocs.pm/elixir/macro-anti-patterns.html)
-- [GenServer](https://hexdocs.pm/elixir/GenServer.html), [Supervisor](https://hexdocs.pm/elixir/Supervisor.html), [Task](https://hexdocs.pm/elixir/Task.html), [Task.Supervisor](https://hexdocs.pm/elixir/Task.Supervisor.html), [Application](https://hexdocs.pm/elixir/Application.html), [naming conventions](https://hexdocs.pm/elixir/naming-conventions.html)
-- [ExUnit.Case](https://hexdocs.pm/ex_unit/ExUnit.Case.html) and [ExUnit.Callbacks](https://hexdocs.pm/ex_unit/ExUnit.Callbacks.html)
-- [Phoenix changelog](https://hexdocs.pm/phoenix/changelog.html), [scopes](https://hexdocs.pm/phoenix/scopes.html), [1.8 release post](https://www.phoenixframework.org/blog/phoenix-1-8-released) and [usage rules](https://github.com/phoenixframework/phoenix/tree/v1.8/usage-rules)
-- [LiveView changelog](https://hexdocs.pm/phoenix_live_view/changelog.html), [1.1 changelog](https://hexdocs.pm/phoenix_live_view/1.1.0/changelog.html), [async operations](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html), [security model](https://hexdocs.pm/phoenix_live_view/security-model.html)
-- [Ecto changelog](https://hexdocs.pm/ecto/changelog.html), [Ecto.Repo](https://hexdocs.pm/ecto/Ecto.Repo.html), [Ecto.Changeset](https://hexdocs.pm/ecto/Ecto.Changeset.html), [Ecto.Multi](https://hexdocs.pm/ecto/Ecto.Multi.html)
-- [To spawn, or not to spawn?](https://www.theerlangelist.com/article/spawn_or_not) and [Good and Bad Elixir](https://keathley.io/blog/good-and-bad-elixir.html)
-- [usage_rules Elixir and OTP rules](https://github.com/ash-project/usage_rules/tree/main/usage-rules) and [Credo checks](https://hexdocs.pm/credo/Credo.Check.Warning.ApplicationConfigInModuleAttribute.html)
-- [Precision in type system design](https://dashbit.co/blog/precision-in-type-system-design)

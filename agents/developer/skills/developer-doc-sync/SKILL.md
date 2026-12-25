@@ -163,6 +163,10 @@ At most 120 characters per item. Drifted historical docs appear only here.
 
 Never list clean docs. Tables only, no prose; plain `file:line` (URLs only if the repo URL was confirmed; never invent permalinks); no closing line. Empty results: audit gives `## 📚 Doc Audit` then `N docs scanned · all current.`; sync gives the same plus `· no changes needed.`; a refused write gives one line saying why.
 
+## Scope and resources
+
+- Keep a sync pass scoped to factual drift; a README rewrite or new changelog and release-note entries are separate deliverables.
+
 ## Checklist
 
 - [ ] No claim stated without the symbol search, implementation read, manifest or `git log -S` that proves it; no change without a `file:line` pointer.
@@ -170,7 +174,3 @@ Never list clean docs. Tables only, no prose; plain `file:line` (URLs only if th
 - [ ] Historical records untouched; drift in them listed under Needs review.
 - [ ] Audit delivered the report; sync the report and a summary; write the draft and its grounding.
 - [ ] Nothing stale found: one line, no trailing summary or offer.
-
-## Composition / References
-
-- Keep a sync pass scoped to factual drift; a README rewrite or new changelog and release-note entries are separate deliverables.

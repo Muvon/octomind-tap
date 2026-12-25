@@ -94,18 +94,24 @@ Fixed section order: the opening and closing are read most carefully; the middle
 ## Rules                 tables, bullets, decision guides
 ## Examples              bad → good pairs
 ## Checklist             verifiable gates before shipping
-## Composition / References   sources and local resources, when needed
+## Live pages            pages the agent opens during the task, when needed
 ```
 
 - Overview names the problem, trigger, and outcome.
 - Rules: tables for decisions, bullets for sequences, prose only when the why is non-obvious.
-- For a recurring judgment, name the decision, the evidence or constraint that decides it, and what would reverse it. Link a primary source to the rule it supports; separate evidence from local heuristics. Use code for decision-relevant arithmetic when useful, and ask only for missing facts that could change the call. Test a short request, a detached brief and a near negative; pair live examples that change one decisive fact. Keep the procedure here, not in the role or a mandatory answer template.
+- For a recurring judgment, name the decision, the evidence or constraint that decides it, and what would reverse it. Name the source in words next to the rule it supports when that changes how far to trust it; separate evidence from local heuristics. Use code for decision-relevant arithmetic when useful, and ask only for missing facts that could change the call. Test a short request, a detached brief and a near negative; pair live examples that change one decisive fact. Keep the procedure here, not in the role or a mandatory answer template.
 - Examples: two or three bad → good pairs with a one-line caption; more go to `reference/`.
 - Checklist: verifiable items only.
+- A line belongs in a skill only if it changes what the agent does. Papers, style guides and articles used to write the skill go in the commit message or pull request, not in the body: the whole body is sent to the model with every request, and it does not open them. A section named References, Sources, Bibliography or Further reading fails lint (`BODY_HAS_SOURCE_LIST`).
+- Live pages: only pages the agent must open during the task, such as current prices, laws, limits, policies or versioned documentation. Start the section with one sentence that names the case in which to open them (`LIVE_PAGES_NO_TRIGGER`), and link pages that always show the current state, never a dated article or announcement (`LIVE_PAGES_ARTICLE`). A link used by a single rule goes in that rule instead.
+- Point to a bundled `reference/` file in the rule that needs it, and say when to read it.
 - Describe the decision and deliverable, not which sibling skill to load. A prose mention is not an Octomind dependency. Keep literal names in actual commands, preload fields or examples about those identifiers.
 
 ### Length and markdown
 
+- Write only what the model lacks: a project convention, an exact procedure, a version limit, a common mistake. Focused skills raise task success; exhaustive ones can lower it.
+- Name the release line (`Node.js 26`), not the newest patch: patch numbers are wrong within weeks. Exception: the minimum version that fixes a known vulnerability, with its date.
+- To shorten a tested skill, delete whole sentences and keep the rest word for word. A model's rewrite of a working skill can lower task success, so test any rewrite against the original on the same tasks.
 - Aim under ~2000 words. `lint-skills.sh` warns above 3000 body words and fails above 4500.
 - Move long tables, exhaustive option lists, and schema dumps to `reference/*.md`; SKILL.md stays the navigator.
 - No `# H1` at the top of the body (`BODY_HAS_REDUNDANT_H1`; frontmatter `title` is the title), no bold, no italics, no `---` rules (`BODY_HAS_BOLD`, `BODY_HAS_BOLD_ITALIC`, `BODY_HAS_ITALIC`, `BODY_HAS_HR`). A `capabilities:` value without a `capabilities/<name>/` directory fails `CAPABILITY_UNKNOWN`, a cited `reference/<file>` that is missing fails `REFERENCE_MISSING`, and a name used twice in the tap fails `SKILL_NAME_DUPLICATE`. Tables and code fences stay.
@@ -198,19 +204,19 @@ rules:
 
 ❌ `- file(Cargo.toml)` on its own line — loads the skill for every request in a Rust repo; lint fails with `RULE_NO_INTENT`. Add a message check on the same line.
 
+## Scope and resources
+
+- `templates/skill.md` — canonical skill template
+
 ## Checklist
 
 - [ ] Description in third person, says what and when, with concrete trigger terms?
 - [ ] `name` equals the directory and exists once in the tap; description 120–155 chars; the tap skill lives under its owner namespace and has no `domains:` field; `capabilities` names existing capabilities?
 - [ ] Rules match the intended prompts and nothing broader; every line has a message check; semantic phrases one idea each?
+- [ ] Every line changes what the agent does; no source list; Live pages, if present, says when to open them?
 - [ ] Body in canonical order, no H1, bold, italics, or `---`; under ~2000 words?
 - [ ] Instructions actionable and specific; examples for non-obvious rules?
 - [ ] Tone calibrated: plain directives, all-caps only for real hard-stops?
 - [ ] No restated run-mode rules; a procedure's own default for that case starts "When the user cannot be asked, "?
 - [ ] Cited `reference/` files exist; `validate` executable if present?
 - [ ] `bash scripts/lint-skills.sh <skill dir>` passes?
-
-## Composition / References
-
-- `templates/skill.md` — canonical skill template
-- [AgentSkills specification](https://agentskills.io/specification)
