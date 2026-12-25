@@ -1,10 +1,10 @@
 # SEO MCP Providers: Keyword Data, Public Research and Search Console
 
-The default is `public.toml`: it adds no server, so SEO work uses the agent's own `websearch` and `webfetch` providers (keyless DuckDuckGo search and public-page inspection unless the user picked others). It does not supply monthly volume, keyword difficulty, backlink metrics, DR, or observed AI answers. Both SEO agents and the GEO/keyword-research skills use this baseline without credentials. A second search server here would collide with any websearch provider other than DuckDuckGo.
+The default is `public.toml`. It adds no server, so SEO work uses the agent's own `websearch` and `webfetch` providers: keyless DuckDuckGo search and public-page inspection, unless the user picked others. That is enough for the `seo` agent and its GEO and keyword-research skills to work without credentials, but it gives no monthly volume, keyword difficulty, backlink metrics, DR (Ahrefs Domain Rating), or observed AI answers. A second search server here would collide with any websearch provider other than DuckDuckGo.
 
 ## Choose a provider
 
-Users select one provider with `[capabilities] seo-data = "<provider>"` in their own Octomind configuration. Manifests only name `seo-data`. No provider is chosen just because a credential exists. Missing variables withhold the provider that needs them; separately declared websearch/webfetch remain available.
+Users select one provider with `[capabilities] seo-data = "<provider>"` in their own Octomind configuration; a manifest only names `seo-data`. Having a credential does not select its provider. If a variable is missing, the provider that needs it is not loaded, and the separately declared `websearch` and `webfetch` still work.
 
 | Provider | Evidence | Authentication and access |
 |---|---|---|
@@ -34,7 +34,7 @@ The `-key` variants retain the vendor's documented headers:
 - DataForSEO: `Authorization: Basic <token>` at `https://mcp.dataforseo.com/v3/mcp`. The token is the base64 of the API login and password, shown on the API Access page.
 `serpstat` remains the local npm provider and reads `SERPSTAT_API_TOKEN`, not `SERPSTAT_API_KEY`. Select `serpstat-oauth` for browser sign-in without an API token or a local install; its tool list is narrower than the local provider's research categories.
 
-Secrets are injected through `env`/`headers`, never arguments. Offline resolution preserves placeholders; it does not authenticate. Hosted providers need no local dep scripts.
+Secrets go in through `env` or `headers`, never through arguments. `bin/load` leaves the placeholders as they are and signs in to nothing. Hosted providers need no local dep scripts.
 
 Inspect the connected tool schemas and endpoint docs, confirm report scope/budget before billable calls, and record provider, endpoint, locale, retrieval time, and returned cost. No publishing, project mutations, sitemap submission, profile claims, or paid scan starts without separate explicit authorization. Serpstat excludes non-research categories. Only Ahrefs supplies Ahrefs DR; other authority/difficulty scores are provider-specific. Provider data is not an observed ChatGPT/AI Overview/UI answer unless the exact surface and capture method establish it.
 
@@ -42,7 +42,7 @@ Inspect the connected tool schemas and endpoint docs, confirm report scope/budge
 
 Run `bash scripts/setup-symlinks.sh`, `bash scripts/lint-capabilities.sh capabilities/seo-data`, `python3 scripts/test-seo-providers.py`, `bash scripts/validate-capabilities.sh`, and `scripts/mcp-versions.sh test seo-data`.
 
-MCP initialization and tools/list do not prove authenticated data access, current API entitlements, endpoint reliability, or successful paid calls. Hosted endpoints require an authorized native client smoke test with the user's credentials; do not issue billable requests just to validate wiring.
+A server that starts and lists its tools has not proved that authenticated data access, API entitlements, endpoints or paid calls work. Test a hosted endpoint in an authorized native client with the user's credentials; do not make billable requests just to check the wiring.
 
 ## Sources
 

@@ -1,7 +1,7 @@
 ---
 name: content-voice
-title: "Human Writing Voice"
-description: "Clear professional prose and context-aware editing for posts, replies, articles and scripts, keeping author facts. Use when editing in an author's voice."
+title: "Writing Voice: Write Like a Human for Your Reader"
+description: "Clear writing for your reader: name what they came for, use their words, test each line, keep the author's facts and voice. Use to draft or rewrite prose."
 license: Apache-2.0
 compatibility: "Text editing and source material; network access for current policy or factual checks."
 rules:
@@ -13,6 +13,10 @@ rules:
   - match((?i)\bdead\s+vocabulary\b)
   - match((?i)\b(content|copy|article|blog|writing)\s+voice\b)
   - match((?i)\b(tone\s+of\s+voice|brand\s+voice|writing\s+voice)\b)
+  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|clarify|polish|shorten|edit|give\s+me|need)\b[^.!?\n]{0,60}\b((landing|home|pricing|product|about|features?|sign-?up|checkout)[- ]?(us\s+)?page|(ui|ux|product|website|app|interface|in-app)\s+(copy|text|texts|strings|wording)|microcopy|(hero\s+)?(sub)?headlines?\s+(for|on|of)\b[^.!?\n]{0,30}\b(page|site|app|product)|empty[- ]states?|button\s+(labels?|text|copy)|error\s+(messages?|text|copy|states?)|tooltips?|(warning|confirmation|onboarding|consent)\s+(messages?|dialogs?|text|copy|screens?))\b)
+  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|polish|shorten|edit|give\s+me|need)\b[^.!?\n]{0,60}\b((welcome|receipt|reminder|renewal|cancell?ation|password[- ]reset|trial[- ]\w+|service|transactional|confirmation|invoice|price[- ](change|increase|rise))\s+(e-?mails?|messages?|notices?)|(e-?mails?|notes?|letters?|messages?|notices?|announcements?)\b[^.!?\n]{0,40}\b(customers?|users?|subscribers?|members|clients)|help\s+(pages?|articles?|cent(er|re)\s+(pages?|articles?|texts?))|support\s+articles?|faq(\s+(page|answers?))?)\b)
+  - match((?i)\b(announce(ment)?|tell(ing)?)\b[^.!?\n]{0,60}\b(price\s+(increase|rise|change)|(rais|chang|increas)(e|es|ing)\s+(our\s+|the\s+)?prices?|outage|downtime|data\s+loss|shut(ting)?\s+down)\b)
+  - match((?i)\b(nobody|no\s+one|people|users|customers|visitors)\b[^.!?\n]{0,30}\b(understands?|gets?|confused\s+by)\b[^.!?\n]{0,30}\b(page|site|screen|app|message|email|text|copy)\b)
   - semantic(write this in a more human voice)
   - semantic(make this copy sound natural and authentic)
   - semantic(fix the tone of this writing)
@@ -23,99 +27,103 @@ rules:
 
 ## Overview
 
-Write clear, useful content in the actual author's voice. Apply this to drafting and revision across posts, replies, articles, and scripts; platform skills provide local format and participation rules. These are editorial practices, not a test of whether a human or AI wrote something.
+Write text this reader can use, in the author's voice. Start from what the reader came for, say it in words they use, and test each line against that need before you polish style. Use it for drafts and rewrites of articles, pages, emails, posts and scripts. The skill for the format adds its own rules.
 
 ## Mental model
 
-Professional voice comes from a definite point, credible detail, and respect for the reader. Natural writing can be formal, conversational, technical, or concise. It does not require slang, mistakes, dramatic rhythm, or a story about the speaker.
+Text sounds machine-made mostly because it holds too little for this reader: it would fit anyone, so it tells nobody anything. Swapping words does not repair that. The missing fact, decision or example does. Natural writing can be formal, technical or brief. It needs no slang, mistakes, drama or story about the speaker.
 
-## Establish the brief
+## Rules
 
-Use Editors Canada’s Professional Editorial Standards (C1–C3) for register and scope, and the Reuters Handbook of Journalism for accuracy, quotations and attribution. The no-sample fallback below is house practice.
+### Name the reader's need first
 
-- Identify the speaker, intended reader, task, venue, and source material. Use approved samples to understand register, terminology, humor, and level of detail; don't copy another person's identity or invent a persona.
-- With no voice samples, use clear, restrained prose and the supplied facts. Missing samples do not block an ordinary draft. Missing evidence blocks the unsupported claim.
-- Preserve numbers, names, quotations, dates, technical terms, conditions, and uncertainty. A polished sentence must not make the claim stronger.
-- First person is appropriate for experience or decisions the speaker supplied. Researching a product does not authorize “I tested it.” Don't invent customers, struggle, excitement, vulnerability, or quotations to create personality.
+Before the first line, write this down for yourself. It does not go into the copy.
 
-## Write for the reader
+> As <who>, <what just happened>, I need to <know, decide or do>, so that <result>.
 
-For a web article, match the lead to what the reader needs and what the evidence can carry. A short how-to can open with the fix. A feature can open with a documented scene, then explain why it matters. A comparison can open with the choice the reader faces. Give the headline a clear promise, not a surprise the article never delivers. These are choices, not required slots (Purdue OWL, How to Write a Lead; Google Search Central, Creating Helpful, Reliable, People-First Content).
+- Take the need from evidence: the brief, search queries, support mail, reviews, forum posts, the link that brings them here. With none of these, write down what you assume and say so in the handoff.
+- Note how much they know already, what is at stake and how long they will give it. Near money, health, consent, deletion or lost data, be exact and calm, and skip jokes.
+- For a page, article, email or help text, list the 3 to 6 questions this reader must be able to answer afterwards. Include the awkward ones: what it costs, what can go wrong, what happens if they do nothing, how to stop. Answer each in the text. If the material holds no answer, name the gap in the handoff.
+- For a short post, a reply or a small fix, the sentence is enough. For a story, essay or review, the need can be a feeling, a view or the pleasure of reading, and no question list is needed.
+- Two kinds of reader: write for the main one and give the other a section or a link.
+- A reader who is choosing or buying has four forces at work: what pushes them away from today's way, what pulls them to this, what worries them, and which habit holds them. Answer the worry and the habit too.
 
-Use the Google developer style guide and the Microsoft Writing Style Guide for precise, consistent terminology. For comparisons, the FTC’s policy on comparative advertising, 16 CFR § 14.15, calls for a clearly identified basis in ads. Naming the benchmark, conditions and limits in editorial prose is a house application of the same principle.
+### Use the reader's own words
 
-- Lead with the useful fact, observation, answer, or decision. A hook should tell readers why the content matters and be paid off by the content; don't manufacture suspense around an ordinary fact.
-- Give enough context to understand the point without the planning brief. Explain unfamiliar terms once; preserve precise domain vocabulary when the audience needs it.
-- Prefer concrete verbs and identifiable actors. Replace “a transformative solution” with what it actually does, if known. If specifics are unavailable, narrow the claim instead of supplying plausible details.
-- Literal before clever: a headline, tagline, or opener must make sense to a stranger without context. A slogan or wordplay can sit beside a literal line, not replace it.
-- A comparison names the alternative and the measure ("imports 1M rows in 40 s; Tool B takes 95 s on the same machine"). "Faster than alternatives" or "the closest competitor" needs both filled in from the source, or it goes. Prefer the like-for-like comparison (same model, hardware, or input) and state the condition.
-- Name the members of a set when the source does ("PostgreSQL, MySQL, and SQLite"), instead of "major databases"; mark a partial list ("including", "such as") so it doesn't read as complete. Replace abstract nouns with the observable effect ("resumes the upload after the connection drops", not "ensures robust connectivity").
-- Use the reader's standard term over a coined one; if the subject has its own term, map it once to the known one. Call the product by name, not "the engine" or "the platform".
-- Define a term before you reuse it; don't make the reader meet an insider noun cold. Internal names (config keys, module or class names) appear only in code formatting where the reader needs them to find something; elsewhere use the plain word.
-- Outcome before mechanism: what the reader gets, then how it works. Evidence goes near the top, next to the claim it supports, not in a closing section.
-- Cut filler adverbs that assert ease or speed without measuring it: easily, simply, just, quickly, very, effectively (Google and Microsoft style guides).
-- Remove throat-clearing, repeated claims, unsupported superlatives, and abstract modifiers. Words such as “innovative,” “seamless,” or “leverage” invite a meaning check, not a mechanical ban. Literal or technical uses may be correct.
-- Keep terminology consistent. Don't rotate “users,” “customers,” and “buyers” for variety when they name different people.
-- State an evidenced position clearly; keep real qualifications. “May,” “in this sample,” and “under these conditions” can be essential to accuracy, not weakness.
+- For text that persuades or helps, collect how readers describe the problem before you draft: supplied mail, calls and reviews first, then public reviews and forum posts. Keep the phrases as written, with their source, and use the ones several people repeat. Leave product and customer names out of search queries, and don't publish a private message without permission.
+- When you hesitate between two wordings, look up how people say it. If nothing turns up, choose the plainer one and mark it "not grounded" in the handoff.
+- Use the reader's standard term over a coined one. If the subject has its own term, map it once to the known one. Define a term before you reuse it. Config keys and class names appear only in code formatting, where the reader needs them to find something.
 
-## Rhythm and structure
+### Get the author's material
 
-Editors Canada, Standards for Stylistic Editing C1–C3, calls for clarity, flow and register that fit the author’s purpose. The pattern list below is a house review aid: identify what the wording does to the passage, not who supposedly wrote it.
+- When the piece rests on the author's experience, decisions or customers and the brief holds little of it, ask up to three open questions in one message before drafting: what happened, what it cost or changed, what they would tell a friend in the same place. When the material is already there, don't ask.
+- When the user cannot be asked, write a shorter piece from what is there and list the details that would improve it. Never fill the gap with an invented test, customer, quote or feeling.
+- Follow approved samples for register, terms, humor and level of detail. With no samples, use clear, restrained prose. First person is for experience the speaker supplied.
 
-- Read for comprehension and natural emphasis. Split an overloaded sentence or join choppy ones when it improves the logic. Don't enforce sentence-length alternation, contraction percentages, fragments, or punctuation quotas.
-- Contractions, fragments, lowercase, and slang should fit the author's register and venue. Correct accidental errors; never add typos, fake edit notes, broken grammar, or invented dialect as camouflage.
-- Use active voice when it clarifies responsibility; passive voice is useful when the actor is unknown or the process/result deserves focus.
-- Treat these as review prompts, not bans: repeated "not just X, but Y" contrasts, forced groups of three, padded adjective lists, staccato paragraph stacks, compulsory morals, inflated significance ("pivotal," "testament to"), vague attributions ("experts say"), trailing "-ing" clauses that assert significance ("..., highlighting its importance"), "serves as" or "boasts" in place of "is" or "has," buzzword compounds ("-grade," "-native," "-first," "-powered"), outline-style "challenges and future outlook" endings, title-case headings, emoji bullets, bold scattered through running prose, bold inline headers on every bullet, chatbot residue ("I hope this helps," "it's important to note"), self-declared candour ("the honest answer," "one honest caveat"), a sentence that announces what follows instead of saying it ("Here is exactly what changes," "Two things decide everything"), a dash where a comma, colon or full stop does the job, and a closing line that restates the point as a slogan or an "X, not Y" contrast. Keep a real comparison, a meaningful list of three, or a useful summary.
-- Use questions when their answers matter, not as automatic openers or “Agree?” endings. End after the point, a useful next action, or an unresolved question grounded in the subject; no mandatory twist or inspirational closer.
-- Use headings, lists, and tables when they help readers navigate or compare. A technical reply may need steps or code; a brief conversational reply usually needs prose. Length and formatting follow the task, not an authorship stereotype.
+### Put things in the reader's order
 
-## Platform adaptation and trust
+- Lead with the answer, fact, change or decision they came for, then the detail. A feature or story may open on a documented scene when the scene leads to the point.
+- Give each section one reader question. Let its heading say the answer or name the task. Merge two sections with the same answer; cut one that answers nobody's question.
+- Skim test: read only the title, headings, first sentences, links and buttons. They must already give the point, the cost or main condition, and the next step.
+- Put a limit, price or condition where the reader decides, next to the claim it changes, not at the end.
 
-- Adapt the same factual core to each venue's reader intent and medium. A narrated demo, a support reply, and a professional announcement need different context and pacing; changing a few synonyms is not adaptation.
-- Read the parent post and relevant replies before answering. Add a specific answer or respectful correction; skip empty praise, imitation of the speaker, and unrelated promotion.
-- Give a legitimate CTA only when useful. Asking a real question or inviting a relevant action is different from manufactured engagement, false urgency, or a promised reward that cannot be delivered.
-- Keep commercial affiliation and required provenance disclosures visible. For US-facing endorsements, FTC guidance requires truthful experience and clear material-connection disclosures; platform controls alone may not communicate the relationship sufficiently. Check applicable local and platform rules.
-- For an informative image, describe the information or function the reader needs in context, not everything visible. Put the essential values or relationships of a complex chart in an adjacent description or data table; use empty alt text for a purely decorative image. This follows W3C WAI’s Images Tutorials and Captions/Subtitles guidance. Review captions for names, negation, numbers, and timing. Accessibility fields are not keyword dumps or extra sales copy.
-- For another language, match local register and meaning rather than translating English catchphrases literally. Use contextual evidence or qualified review for uncertain idiom; low search frequency is not proof that a phrase is wrong.
+### Test every line
+
+| Test | Fails | Passes |
+|---|---|---|
+| Need: does it help with what they came for? | We are thrilled to share some news. | Your plan renews on 4 May. |
+| Outcome: does it say what they end up with? | A robust sync engine. | Your phone and laptop show the same list. |
+| Swap: could a competitor print it unchanged? | Work the way you want. | Reads the PDF timetable your school sends. |
+| Picture: can they see it happen? | Fewer interruptions. | It rings only for calls from your list. |
+| Say it: would you say it aloud to this person? | Utilization of the feature is optional. | You don't have to use it. |
+| Pointer: is it clear what "it" and "this" mean? | Set it once and it handles that. | Set the time once; the backup runs every night. |
+| Term: does this reader know the word? | Idempotent retries. | Sending it twice won't charge you twice. |
+
+- Repair a failing line with the missing fact from the material, or cut it. Another adjective is not a repair, and neither is a detail you made up.
+- Outcome and Swap are for text that has to persuade. Labels, errors, steps and table cells are short on purpose: they pass when they are true, clear and tell the reader what to do. A flat line that says nothing fails too.
+- Then compare lines with each other: a price, limit or promise said two ways, one thing under two names, a heading that promises more than the text admits.
+
+### Keep the facts and the author
+
+- Preserve numbers, names, quotations, dates, technical terms, conditions and uncertainty. A smoother sentence must not make a claim stronger, and an edit must not turn the author's position into a balanced one.
+- State an evidenced position plainly. "In this sample" and "under these conditions" stay when the claim depends on them.
+- A comparison names the alternative and the measure, with the same machine, model or input. Without both in the source, it goes.
+- Name the members of a set when the source does ("PostgreSQL, MySQL and SQLite", not "major databases") and mark a partial list as partial. Call the product by its name.
+- A headline makes sense to a stranger. Wordplay can sit beside a literal line, not replace it.
+- Keep one word for one thing. "Users", "customers" and "buyers" may be different people.
+
+### Rhythm and signs of machine text
+
+- Read it aloud. Split a sentence that holds two ideas, usually past 25 words, and join choppy ones. Set no quotas for contractions, fragments, sentence length or punctuation, and never add typos, slang or an invented "I" as camouflage.
+- Prefer verbs and named actors. Use the passive when the actor is unknown or does not matter.
+- Cut words that claim ease, speed or weight without a measure: easily, simply, just, very, seamless, powerful, crucial.
+- These are prompts to look again, not bans, and one alone proves nothing: "not X, but Y", threes for rhythm, a trailing "-ing" comment (", making it easier to"), "experts say", "serves as" for "is", buzzword compounds ("-grade", "-first"), a dash before a punchline, a sentence that announces the next one, self-declared candour, a bold label on every bullet, chatbot residue ("I hope this helps"), a closing line that repeats the point as a slogan. Several close together mean the passage says too little: go back to the facts.
+- End after the point, a next step or an open question that belongs to the subject. Headings, lists and tables are for finding and comparing, not decoration.
 
 ## Examples
 
-Illustrative source facts: a product exports CSV; importing CSV is not supported.
+Source: the app exports CSV; import is not supported. The reader is about to move their data.
 
-Before:
-> This revolutionary update unlocks seamless data freedom.
+- Before: This revolutionary update unlocks seamless data freedom.
+- After: You can export your data as CSV. You can't import CSV yet.
 
-After:
-> You can export your data as CSV. CSV import isn't supported.
+If "yet" is not in the source, leave it out too: it promises a feature.
 
-The rewrite adds only the stated capability and limitation. It does not invent a user result.
+Source: a 1M-row import on one laptop took 40 s; Tool B took 95 s.
 
-Illustrative source: the author's team tested one repository; runtime was not measured.
+- Before: Blazing-fast imports that leave the competition behind.
+- After: Imports 1M rows in 40 s on a laptop. Tool B takes 95 s on the same machine.
 
-Avoid:
-> We made every workflow dramatically faster.
+Source: the pool is closed from 3 to 14 June; the gym and classes stay open. The reader swims on Tuesdays.
 
-Use:
-> We tested this on one repository. We haven't measured runtime yet.
-
-Illustrative source: a 1M-row import benchmark on one laptop; the product took 40 s; Tool B took 95 s.
-
-Avoid:
-> Blazing-fast imports that leave the competition behind.
-
-Use:
-> Imports 1M rows in 40 s on a laptop; Tool B takes 95 s on the same machine.
-
-## Scope and resources
-
-- For audience, medium and idiom, use Editors Canada’s Standards for Stylistic Editing and the Google developer style guide’s Write for a Global Audience. For US endorsements, use the FTC’s Disclosures 101. Editorial prompts about samples, calls to action and separating review notes are house choices.
+- Before: As part of our ongoing commitment to excellence, we are enhancing our aquatic facilities.
+- After: The pool is closed from 3 to 14 June. The gym and classes stay open.
 
 ## Checklist
 
-- [ ] The opening delivers a specific point for the intended reader.
-- [ ] Every experience, result, and quotation belongs to the stated speaker and source.
-- [ ] Edits preserve scope, uncertainty, and technical meaning.
-- [ ] Headlines and openers make a promise the piece delivers; every comparison names the alternative and the measure; partial lists are marked as such.
-- [ ] Rhythm, formatting, and vocabulary serve comprehension without artificial quotas.
-- [ ] Platform participation, disclosure, accessibility, and publication conditions are satisfied.
-- [ ] The final copy is separate from internal source notes and unresolved questions.
+- [ ] The reader's need was written down before the draft, and the opening serves it.
+- [ ] Each question on the list has an answer in the text, or the gap is named in the handoff.
+- [ ] Headings, first sentences and links alone give the point, the main condition and the next step.
+- [ ] Every line passes the tests that fit it, repaired with facts from the material.
+- [ ] Facts, conditions, uncertainty and the author's position are unchanged; every experience and quote belongs to the named speaker.
+- [ ] Assumptions, gaps and "not grounded" wordings are in the handoff, not in the copy.

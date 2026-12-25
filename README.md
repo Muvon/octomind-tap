@@ -151,7 +151,7 @@ A role in your own Octomind config with the same name as a tap agent takes prior
 
 ## Capability System
 
-A capability is a named set of tools, such as `websearch` or `shell`. An agent lists the capabilities it needs and says nothing about where they come from, so you can switch the provider without touching the agent. A manifest never contains `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` blocks; the lint rejects them.
+A capability is a named set of tools, such as `websearch` or `shell`. An agent lists the capabilities it needs and says nothing about where they come from, so you can switch the provider without touching the agent. A manifest never contains `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` blocks.
 
 ```toml
 # agents/<name>/default.toml
@@ -174,7 +174,7 @@ welcome = "..."
 
 | Capability | What it provides | Default provider |
 |------------|-----------------|-----------------|
-| `core` | `recall` brings back text that context compression folded away; `skill` lists, loads and removes skills by hand. Every agent declares it | built-in |
+| `core` | `recall` brings back text that context compression folded away; `skill` lists, loads and removes skills by hand. A plugin sets the plan. Every agent declares it | built-in |
 | `orchestration` | `tap` (hand work to an agent, create a session variant, save it once you approve) · `schedule` (run something later or repeatedly) · `monitor` (watch events) | built-in |
 | `runtime` | `mcp` · `skill` · `capability` — add or remove MCP servers, skills and capabilities in the running session (high-trust; only `octomind` declares it) | built-in |
 | `filesystem-read` / `filesystem-write` | read files, list directories, search file contents / create, edit and delete files, copy line ranges | `octofs.toml` |
@@ -188,7 +188,7 @@ welcome = "..."
 
 The registry also has 50+ capabilities for single fields — `legal-*`, `video-gen`, `image-gen`, `messaging-*`, `trading-crypto`, and more. [ARCHITECTURE.md](ARCHITECTURE.md#available-capabilities) describes the main ones; the `capabilities/` directory has them all.
 
-> **Access tiers (least privilege).** Every agent declares `core` plus the tools its field needs. An agent declares `orchestration` only if it starts copies of itself or hands tasks to other agents (`grep -H '^# Uses:' agents/*/default.toml` lists the second kind). Agents that answer a question in one session do not declare it. Only `octomind` declares `runtime`. An agent does not see tools it did not declare, unless your request matches the triggers of a capability and Octomind switches it on. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
+> **Access tiers (least privilege).** Every agent declares `core` plus the tools its field needs. An agent declares `orchestration` only if it starts copies of itself or hands tasks to other agents (`grep -H '^# Uses:' agents/*/default.toml` lists the second kind). Agents that answer a question in one session do not declare it. Only `octomind` declares `runtime`. An agent does not see tools it did not declare, unless a skill it loads brings them, or your request matches the triggers of a capability and Octomind switches it on. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
 
 ### Switching providers
 
@@ -222,7 +222,7 @@ bash scripts/validate-capabilities.sh
 
 ## Workflows
 
-A workflow runs several agents in order, in parallel, in a loop or on a condition, and passes the output of each step to later steps by name. It is a TOML file of its own, separate from the agents, and each step is one `octomind run`. A workflow reads its input from stdin and stops with an error if there is none:
+A workflow runs several agents in order, in parallel, in a loop or on a condition, and passes the output of each step to later steps by name. It is a TOML file of its own, separate from the agents, and each agent step or sub-step is one `octomind run`. A workflow reads its input from stdin and stops with an error if there is none:
 
 ```bash
 octomind workflow develop < spec.md      # implements an existing spec, checked by a second agent

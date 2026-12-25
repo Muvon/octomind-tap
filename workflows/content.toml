@@ -1,7 +1,7 @@
 # Title: Content: Brief to Researched, Publish-Ready Article
 #
 # Public workflow: turn a brief into a researched draft, then refine it through
-# an audit ⇄ edit quality loop until it passes. Operates on the current
+# an edit, reader test and audit loop until it passes. Operates on the current
 # directory (roles read/write the piece on disk). Public roles only.
 #
 # Scope: researched articles and short website blog posts, not feed copy. Social promotion is a different intent
@@ -17,7 +17,7 @@ description = "Turns a brief into a researched, publish-ready article in the cur
 [[steps]]
 name    = "draft"
 role    = "writer"
-skills  = ["content-article", "content-blog", "content-formats", "content-grounding", "content-geo", "writing-variety"]
+skills  = ["content-voice", "content-article", "content-blog", "content-formats", "content-grounding", "content-geo", "writing-variety"]
 session = "fresh"
 prompt  = """
 Write the piece to the brief's destination, or a slug-named Markdown file in the
@@ -35,9 +35,14 @@ Save any grounding report alongside the article, not in the publishable copy.
 </brief>
 
 Output only the handoff: article path first, then grounding report path if present, then each embedded asset path with its source and reuse basis. Mark any unresolved material claim.
+Then two parts for the reader test:
+READER: one sentence on who reads this, what just happened to them and what they need to know, decide or do.
+QUESTIONS: the 3 to 6 questions this reader must be able to answer from the article, written from the brief and including cost, risk and when the advice does not apply. No answers here. For a story or an essay, ask what the piece should leave them with.
 """
 
-# ── 2. Audit ⇄ edit quality loop ─────────────────────────────────────────────
+# ── 2. Edit, reader test, audit loop ─────────────────────────────────────────
+# The reader sees only the article, its role and the questions. The audit judges
+# the answers, so a text that is well made but leaves its reader stuck fails.
 [[steps]]
 name           = "polish"
 loop           = true
@@ -64,6 +69,28 @@ rounds address the audit findings in that same file.
 """
 
   [[steps.run]]
+  name     = "reader"
+  role     = "writer"
+  readonly = true
+  session  = "fresh"
+  prompt   = """
+You are the reader described under READER below, not an editor. Open only the
+article at the first path in the handoff. Do not open the grounding report, other
+files, the web or the brief.
+
+Read it once, from the first line to the last. Then answer each question under
+QUESTIONS from the article alone and quote the words you used. If the article
+does not say, answer "not in the text"; do not fill in what is usual.
+
+Finish with three lines: what you would do next, what still worries you, and the
+first place where you had to read twice or would have stopped.
+
+<handoff>
+{{draft}}
+</handoff>
+"""
+
+  [[steps.run]]
   name    = "audit"
   role    = "writer"
   skills  = ["content-audit"]
@@ -80,10 +107,15 @@ classifying every finding minor / major / critical:
 - Brief-fit: intent and audience; keyword or length requirements only if given
 - Attribution: documented first-hand experience or honestly attributed reporting; no invented tests, credentials or speaker.
 - Voice and structure: does the opening, sequence and ending fit this material?
+- Reader result: a test reader who saw only the article answered the questions below. Check each answer against the article and its sources. A wrong answer, an answer without a supporting quote, or "not in the text" on a question the brief calls for is a major finding; name the place where the article should have said it. Ignore a complaint whose fix would lose a fact.
 - Mechanics: grammar, links, and whether embedded figures open, clarify the adjacent text, have text alternatives appropriate to their purpose and are supported and cleared. Text alone can pass.
 
 Any single CRITICAL finding (factual error, unsupported claim) means the piece
 does not pass — withhold the pass token and list the prioritized fixes instead.
+
+<reader_answers>
+{{reader}}
+</reader_answers>
 
 <brief>
 {{input}}

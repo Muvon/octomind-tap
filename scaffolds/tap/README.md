@@ -6,8 +6,9 @@ This directory is the canonical source for repositories created by:
 octomind tap init <owner/name>
 ```
 
-`scaffold.toml` defines the render contract. `root/` is copied to the new
-repository after tokens are replaced in both paths and file contents.
+`scaffold.toml` tells the renderer which tokens to fill in and what to run
+afterwards. `root/` is copied to the new repository, with the tokens replaced in
+both paths and file contents.
 
 ## Render tokens
 
@@ -59,8 +60,8 @@ specialist allowed by the caller’s `# Uses:` header, or run the specialist dir
 
 ## Design boundary
 
-The scaffold copies the tap architecture and authoring foundation, not the
-community catalog. It includes one local `core` capability for the starter
+A new tap gets the structure and templates of this repository and its own check
+script, not the community catalog. It includes one local `core` capability for the starter
 agent; other agents reference community capabilities as `octomind/<name>`,
 which resolve from the baseline tap with their dependencies. Public agents,
 skills, workflows, capabilities, and dependency installers are not copied.

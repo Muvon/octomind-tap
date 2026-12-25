@@ -1,12 +1,12 @@
 # Octomind Tap — Architecture & Design Decisions
 
-This document captures the canonical design of the tap registry. Read this before making any changes.
+This page describes how the tap registry is designed and why. Read it before you make any changes.
 
 ---
 
 ## Core Principle: Capability-Based Manifests
 
-**Agents declare capabilities, not MCP servers. This is mandatory. There is no other way.**
+**Agents declare capabilities, not MCP servers.** This is mandatory: a manifest that declares `capabilities` and also wires a server itself fails the lint.
 
 Forbidden:
 ```toml
@@ -20,14 +20,14 @@ Required:
 capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "codesearch-semantic", "codesearch-structural", "codesearch-graph"]
 ```
 
-`bin/load <name>` resolves capabilities at runtime and injects the full `[roles.mcp]` block automatically. Never write `[roles.mcp]` by hand in any manifest.
+When an agent starts, Octomind resolves its capabilities and fills in the full `[roles.mcp]` block. `bin/load <name>` does the same merge with the default providers and prints the result, for debugging and for the lint. Never write `[roles.mcp]` by hand in any manifest.
 
 ---
 
 ## How Capabilities Work
 
-A **capability** is something an agent can do, achievable by different tools (providers).
-Agents declare capabilities; the runtime resolves providers and injects dependencies.
+A **capability** is something an agent can do, such as searching the web. A **provider** is one tool that does it.
+The agent names the capability; Octomind picks the provider and installs what it needs.
 
 Each capability name maps to `capabilities/<name>/default.toml` (a symlink to the active provider).
 Users can override providers via `[capabilities]` in their config (e.g. `websearch = "brave"`).
@@ -35,16 +35,17 @@ Users can override providers via `[capabilities]` in their config (e.g. `websear
 Use prefix naming to group related capabilities: `programming-python`, `programming-rust`, etc.
 
 ```
-agents/developer/default.toml
+agents/<name>/default.toml
   └── capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "codesearch-semantic", "codesearch-structural", "codesearch-graph", "programming-rust"]
            │
            ▼
-  bin/load developer
+  bin/load <name>
            │
-           ├── capabilities/core/default.toml              (built-in)
-           ├── capabilities/filesystem/default.toml        → octofs.toml
-           ├── capabilities/codesearch/default.toml        → octocode.toml
-           └── capabilities/programming-rust/default.toml  → cargo.toml
+           ├── capabilities/core/default.toml                   (built-in)
+           ├── capabilities/filesystem-read/default.toml        → octofs.toml
+           ├── capabilities/codesearch-semantic/default.toml    → octocode.toml
+           ├── capabilities/codesearch-structural/default.toml  → octofs.toml
+           └── capabilities/programming-rust/default.toml       → cargo.toml
            │
            ▼
   Merged manifest with [deps], [roles.mcp], [[mcp.servers]] injected
@@ -60,11 +61,12 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 
 ## Available Capabilities
 
+These are the capabilities that most work builds on. The `capabilities/` directory has all of them, including the `legal-*`, `messaging-*`, publishing and media ones.
 | Capability     | Providers              | What it provides                                      |
 |----------------|------------------------|-------------------------------------------------------|
-| `core`         | default (built-in)     | `recall` (folded-context recall; offered while `[compression.attention]` or its governance is enabled, and governance is on by default); planning is not a tool: a plugin sets the plan; `skill` (list, load or remove skills by hand; served by the built-in `runtime` server) — every agent declares it |
-| `orchestration`| default (built-in)     | `tap` (run copies, delegate to other agents, create session variants, or persist them with explicit user approval) + `schedule` (defer/recur loops) + `monitor` — **deliberate grant** |
-| `runtime`      | octomind (built-in)    | `mcp` · `capability` — runtime tool-surface config (**high-trust**; only `octomind` declares it); also `skill`, which `core` already gives every agent |
+| `core`         | default (built-in)     | `recall` (brings back text that context compression folded away; offered while `[compression.attention]` or its governance is enabled, and governance is on by default); `skill` (list, load or remove skills by hand; served by the built-in `runtime` server). There is no planning tool: a plugin sets the plan. Every agent declares `core` |
+| `orchestration`| default (built-in)     | `tap` (run copies, delegate to other agents, create session variants, or save them once the user explicitly approves) + `schedule` (run something later or repeatedly) + `monitor` (watch events) — **deliberate grant** |
+| `runtime`      | octomind (built-in)    | `mcp` · `capability` — change the tools of the running session (**high-trust**; only `octomind` declares it); also `skill`, which `core` already gives every agent |
 | `filesystem-read`  | octofs                 | read files, list directories, search file contents (read-only) |
 | `filesystem-write` | octofs                 | create, edit and delete files; several changes to one file in one call; copy line ranges |
 | `shell`            | octofs                 | run shell commands                        |
@@ -75,10 +77,10 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 | `webfetch`     | besydr (also octobrain, fetch) | `fetch` — read URLs and local documents       |
 | `board`        | besydr                 | `board` — shared boards of tasks, notes and questions for work in progress; every agent of the project sees the same entries |
 | `websearch`    | duckduckgo (also brave, deepseek, exa, tavily) | `search` — web search                     |
-| `versioning`   | git (default: octofs shell; alternate: `git.toml` MCP git server) | git operations                                        |
+| `versioning`   | octofs (also git, github, gitlab) | git commands through the shell; MCP servers for git, GitHub and GitLab as alternatives |
 | `programming-python`  | uv               | Python runtime (uv, uvx)                              |
 | `programming-rust`    | cargo            | Rust toolchain (cargo, rustc, clippy, rustfmt)        |
-| `programming-nodejs`  | node             | Node.js runtime (node, npm, npx)                      |
+| `programming-nodejs`  | bun (also node)  | JavaScript runtime: Bun (bun, bunx), or Node.js (node, npm, npx) |
 | `docker`              | docker           | Docker CLI (docker, docker-compose)                   |
 | `kubernetes`          | kubernetes       | Kubernetes CLI (kubectl, helm)                        |
 | `svelte`              | svelte           | Svelte/SvelteKit documentation MCP server             |
@@ -91,7 +93,7 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 
 ## Capability Access Tiers (least privilege)
 
-Capabilities are grouped by **who needs the tool**. Each tier is its own built-in server with its own code module, so capability ⟷ server ⟷ module map 1:1 — `core` (`recall`), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (the tool-surface controls). The one exception is `skill`: the `runtime` server serves it, and the `core` capability allows that single tool for every agent. An agent only gets the tiers its role declares.
+Capabilities are grouped by **who needs the tool**. Each built-in tier is one built-in server with its own code module: `core` (`recall`), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (`mcp`, `capability`). The one exception is `skill`: the `runtime` server serves it, and the `core` capability allows that single tool for every agent. An agent only gets the tiers its role declares.
 
 | Tier | Capability | Tools | Who declares it |
 |------|-----------|-------|-----------------|
@@ -100,11 +102,13 @@ Capabilities are grouped by **who needs the tool**. Each tier is its own built-i
 | **orchestration** | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves; agents with a `# Uses:` header, which also hand tasks to other agents |
 | runtime config | `runtime` | `mcp`, `capability` (and `skill`, which `core` also grants) | **high-trust only**; `octomind` |
 
-**The rule — orchestration is for agents that intend to delegate.** An agent declares `core` + the tools its field needs. It declares `orchestration` only to start copies of itself (to scout or review read-only, or to split independent parts) or, with a `# Uses:` header, to hand tasks to other agents. Consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`. This is enforced **structurally** — an undeclared tool is physically absent from the agent's context, not merely discouraged in the prompt. `tap`, `schedule` and `monitor` live on a separate built-in **`orchestration` server**, so an agent that declares `core` + `orchestration` resolves to `core:*` (`recall`) + `runtime:skill` + `orchestration:*` (`tap`, `schedule`, `monitor`), while an agent that declares only `core` resolves to `core:*` (`recall`) + `runtime:skill` alone — the orchestration server never enters its tool surface.
+**The rule — orchestration is for agents that intend to delegate.** An agent declares `core` + the tools its field needs. It declares `orchestration` only to start copies of itself (to scout or review read-only, or to split independent parts) or, with a `# Uses:` header, to hand tasks to other agents. Consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`.
+
+The prompt does not have to forbid anything: a tool the agent did not declare is **not in its context at all**, unless a skill it loads brings the tool or its capability auto-activates (see the note below). An agent that declares only `core` resolves to `core:*` (`recall`) + `runtime:skill`. An agent that declares `core` + `orchestration` also gets `orchestration:*` (`tap`, `schedule`, `monitor`), which live on a separate built-in **`orchestration` server**.
 
 Agents that carry `orchestration` are listed by `grep -l orchestration agents/*/default.toml`. `grep '^# Uses' agents/*/default.toml` lists the agents that carry a `# Uses:` header (see [Agents, Skills, and Delegation](#agents-skills-and-delegation)).
 
-> `orchestration` (and `runtime`) may still **auto-activate** on intent — e.g. a request that clearly needs delegation or a recurring loop — via `capabilities/orchestration/config.toml` triggers. Auto-activation is request-driven and temporary; it never becomes part of an agent's standing grant.
+> `orchestration` may still **auto-activate** on intent — e.g. a request that clearly needs delegation or a recurring loop — via the triggers in `capabilities/orchestration/config.toml`. `runtime` has triggers too, but its `domains` gate limits them to the `octomind` agent. Auto-activation is request-driven and temporary; it never becomes part of an agent's standing grant.
 
 ---
 
@@ -140,7 +144,7 @@ flowchart TD
 
 ### Skills carry the specialties
 
-Each specialty procedure (QA test planning, contract review for one jurisdiction, lifecycle email) is a skill of one [namespace](#namespaces-base-agents-variants-and-skills). Its location under the namespace binds it; tap skill frontmatter has no `domains:` field. The separate `domains` gate in capability configuration is unchanged. A skill is addressed by its bare name, which is unique in this tap. Within the owner namespace, a skill loads in four ways:
+Each specialty procedure (QA test planning, contract review for one jurisdiction, lifecycle email) is a skill of one [namespace](#namespaces-base-agents-variants-and-skills). Its location under the namespace binds it, so tap skill frontmatter has no `domains:` field. The `domains` gate in a capability's `config.toml` is a separate setting. A skill is addressed by its bare name, which is unique in this tap. Within the owner namespace, a skill loads in four ways:
 
 - automatically, when the user's message matches its `rules:`;
 - from a workflow step that lists it in `skills = [...]`;
@@ -273,7 +277,7 @@ args = ["mcp"]
 ## Manifest Rules (non-negotiable)
 
 1. **`capabilities = [...]` is mandatory** — every manifest must have it at the top level.
-2. **Never write `[roles.mcp]`** in an agent — injected by `bin/load` from capabilities.
+2. **Never write `[roles.mcp]`** in an agent — Octomind fills it in from the capabilities.
 3. **Never write `[deps]`** in an agent — deps belong in capability files only.
 4. **Never write `[[mcp.servers]]`** in an agent — MCP servers belong in capability files.
 5. **Never set `name`** in `[[roles]]` — injected from the tag at runtime.
@@ -285,6 +289,7 @@ args = ["mcp"]
 
 ## Switching a Capability Provider
 
+This changes the default for everyone who uses the tap. To switch a provider only for yourself, set `[capabilities] websearch = "brave"` in your Octomind config.
 ```bash
 # Switch websearch from DuckDuckGo to Brave
 ln -sf brave.toml capabilities/websearch/default.toml
@@ -302,10 +307,11 @@ bash scripts/setup-symlinks.sh
 
 ## Adding a New Capability
 
-1. Create `capabilities/<name>/<provider>.toml` with `[deps]`, `[roles.mcp]`, optional `[[mcp.servers]]`
-2. Add a `link "<name>" "<provider>.toml"` line to `scripts/setup-symlinks.sh`
-3. Run `bash scripts/setup-symlinks.sh` to create the default symlink
-4. Use `"<name>"` in any agent
+1. Create `capabilities/<name>/config.toml` with a non-empty `triggers = [...]` and, if only some agents may use it, `domains = [...]`
+2. Create `capabilities/<name>/<provider>.toml` with `[deps]`, `[roles.mcp]`, and one `[[mcp.servers]]` block for each server ref
+3. In `scripts/setup-symlinks.sh`, add a `link "<name>" "<provider>.toml"` line and add `"<name>"` to the `DECLARED` array
+4. Run `bash scripts/setup-symlinks.sh` to create the default symlink
+5. Use `"<name>"` in any agent
 
 To add an alternative provider to an existing capability:
 1. Create `capabilities/<name>/<new-provider>.toml`
@@ -329,7 +335,7 @@ To add an alternative provider to an existing capability:
 
 ## Skills
 
-Skills are reusable instruction packs stored in the tap. They follow the [AgentSkills specification](https://agentskills.io/specification).
+A skill is a `SKILL.md` file with the instructions for one specialty, stored in the tap. Skills follow the [AgentSkills specification](https://agentskills.io/specification).
 
 ### Directory layout
 
@@ -342,7 +348,7 @@ agents/<ns>/skills/<skill-name>/      # owned skill: rule activation and preload
   assets/         # Optional: templates, config files, resources
 ```
 
-Put a new skill under the namespace that owns the deliverable. Other namespaces can manually load its instructions by `namespace/name`, without its capabilities, resources, or validator. Work that requires the owner’s tools is still delegated to that specialist; do not copy the skill or preload it across namespaces.
+Put a new skill under the namespace that owns the deliverable. An agent of another namespace can load its text by hand as `namespace/name`, but not its capabilities, resources, or validator. Work that needs the owner's tools is still delegated to that specialist; do not copy the skill or preload it across namespaces.
 
 ### SKILL.md frontmatter
 
@@ -364,7 +370,7 @@ Put a new skill under the namespace that owns the deliverable. Other namespaces 
 ```bash
 OCTOMIND_SKILLS=programming-rust,spec-authoring octomind run developer
 ```
-Comma-delimited skill names. Activated permanently, no rules evaluated.
+Separate the names with commas. The skills stay loaded, and their rules are not evaluated.
 
 **Workflow step** — a step lists the skills it depends on with `skills = ["spec-authoring"]`; they load when the step starts.
 
@@ -401,6 +407,7 @@ rules:
 | `file(<glob>)` | A file matching the glob pattern exists in the working directory. Supports `*` and `**`. Examples: `file(Cargo.toml)`, `file(*.rs)`, `file(src/**/*.go)` |
 | `content(<word>)` | The user's message contains the word as a whole-word match (word-boundary aware, case-insensitive). Example: `content(rust)` matches "Rust" but not "rusty" |
 | `match(<pattern>)` | The user's message matches the regular expression pattern. Example: `match(fix.*bug)` |
+| `semantic(<phrase>)` or `semantic(<phrase>, <threshold>)` | The user's message is close in meaning to the phrase: embedding similarity at or above the threshold (default `0.68`). Example: `semantic(deploying to production)` |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a line matching the pattern. Example: `grep(tokio, Cargo.toml)`, `grep(use async_trait, src/**/*.rs)` |
 | `env(<VAR>)` | The environment variable `VAR` is set (non-empty). Example: `env(CI)` |
 | `env(<VAR>=<value>)` | The environment variable `VAR` equals `value`. Example: `env(NODE_ENV=production)` |
@@ -421,16 +428,16 @@ rules:
   - content(backend) workdir(rust-projects) # user mentions "backend" AND the path contains "rust-projects"
 ```
 
-Skills without `rules:` cannot activate by a declarative match.
+A skill without `rules:` never loads by itself; use one of the other three methods.
 
 ### validate script
 
-An executable file named `validate` in the skill directory, next to `SKILL.md`. Checks LLM output quality deterministically.
+An executable file named `validate` in the skill directory, next to `SKILL.md`. It checks the agent's message at the end of a turn. Validators are off by default: set `auto_validation = true` under `[skills]` in the Octomind config.
 
-- `argv[1]` = event type: `user` | `assistant` | `turn`
-- `stdin` = event content (user message, assistant response, or turn summary with tool names)
-- **exit 0** = output is valid
-- **exit non-zero** = invalid. stderr (or stdout if stderr empty) is captured and fed back to the LLM as an error message for correction.
+- `argv[1]` = `assistant`
+- `stdin` = the agent's message
+- **exit 0** = the message is valid
+- **exit non-zero** = invalid. stderr (or stdout if stderr is empty) goes back to the LLM as an error message for correction, so print the reason: a non-zero exit with no output is ignored.
 
 ### Capabilities auto-loading
 
@@ -438,7 +445,7 @@ When a skill declares `capabilities: versioning memory-read`, activating the ski
 
 ### Agent binding
 
-A tap skill belongs to the namespace whose directory holds it. Omit `domains:` in tap skills. For example, a skill in `agents/developer/skills/` is available to `developer` and its variants, not to other namespaces. The legacy top-level tap `skills/` directory is not discovered by Octomind, and the tap lints reject it. This migration does not change local `.agents/skills/`, Agent Plugin skills, Skills over MCP, or the capability `domains` gate.
+A tap skill belongs to the namespace whose directory holds it. Omit `domains:` in tap skills. For example, a skill in `agents/developer/skills/` loads by itself or by preload only for `developer` and its variants; other namespaces can only load its text by hand (see [Directory layout](#directory-layout)). Octomind does not look for skills in a top-level `skills/` directory of a tap, and the tap lints reject one. Local `.agents/skills/`, Agent Plugin skills, Skills over MCP, and the capability `domains` gate have their own rules.
 
 ### Validation
 
@@ -526,7 +533,7 @@ bash scripts/validate-capabilities.sh
 # Lint all dep scripts (headers + companion docs)
 bash scripts/lint-deps.sh
 
-# All five run in .github/workflows/lint.yml on every push/PR
+# All five run in .github/workflows/lint.yml on pushes to master or main and on pull requests to them
 ```
 
 The lint script skips the `server_refs` cross-check for capability-driven agents (those with `capabilities =` at top level), since MCP wiring is resolved at runtime.
@@ -537,7 +544,7 @@ The lint script skips the `server_refs` cross-check for capability-driven agents
 
 `octomind tap init <owner/name>` bootstraps a new user tap from `scaffolds/tap/`
 in this repository (read from the installed default tap on the user's machine).
-`scaffold.toml` is the render contract; everything under `root/` is copied after
+`scaffold.toml` lists the tokens to fill in and what to run afterwards; everything under `root/` is copied after
 `__TOKEN__` substitution in paths and contents, then validated with the
 generated repo's own `scripts/check.sh`, git-initialized, and registered as a
 local tap. See `scaffolds/tap/README.md` for the token table and renderer rules.

@@ -53,15 +53,15 @@ The model:
   each model at its own best operating point) put granite at gate 0.846
   zero-shot vs 0.708 for bge-small and 0.690 for that fine-tune, at half
   the layers.
-- New weights under the same name reach fresh installs only (hf_hub never
-  re-checks a cached repo), and the runtime thresholds must ship with
-  them — see calibration below.
+- Each octomind build loads one pinned commit of the Hugging Face repo
+  (`MODEL_REVISION` in `octomind/src/embeddings/mod.rs`), so pushing new
+  weights changes nothing for users until octomind pins the new commit. The commit and the
+  runtime thresholds change together — see calibration below.
 
-The cross-encoder reranker is intentionally NOT trained / shipped here.
-We tested it; with the current capability count it doesn't materially
-improve the routing decision over a well-tuned bi-encoder. If the
-catalog grows past ~150 capabilities and inter-cluster competition
-gets harder, revisit.
+We do not train or ship a cross-encoder reranker here. We tested one: with
+the current capability count it doesn't materially improve the routing
+decision over a well-tuned bi-encoder. If the catalog grows past ~150
+capabilities and similar capabilities get harder to tell apart, revisit.
 
 ## Why fine-tune
 
@@ -166,6 +166,8 @@ The HF repo holds BOTH formats:
 
     # 5) Publish (the gate runs automatically on both graphs).
     HF_TOKEN=hf_... bin/publish
+    #    Then pin the new commit: set MODEL_REVISION in
+    #    octomind/src/embeddings/mod.rs, in the same change as the thresholds.
 
     # 6) After production rollout, record the new baseline.
     uv run python scripts/eval_gate.py --model muvon/octomind-embed \
@@ -205,7 +207,7 @@ production recipe.
 ## What's in the dataset
 
 `build_dataset.py` builds its artifacts from `capabilities/`, the skills
-each agent owns (`agents/<name>/skills/`) and the 34 base
+each agent owns (`agents/<name>/skills/`) and the 36 base
 agents (`agents/<name>/default.toml`); `scripts/tap_paths.py` at the repository
 root lists them:
 
@@ -237,7 +239,8 @@ root lists them:
   scores within 0.95 of the brief's own agent is skipped, since it may fit the
   brief as well.
 - **raw_agents.jsonl** `{tag, text}` — one row per base agent that has
-  briefs (33 of the 34; `plain` is a baseline nobody routes to and has none);
+  briefs (33 of the 36; `plain` is a baseline nobody routes to, and `mentor`
+  and `modeler` have no briefs yet);
   `text` is "`<title>. <description>`", the string the runtime embeds.
 - **skill_brief_pairs.jsonl** `{anchor, positive, label}` — a train-split
   task brief that carries skills, and one `semantic()` phrase of each of its
@@ -248,8 +251,8 @@ root lists them:
 The agent and skill files train under `NO_DUPLICATES` batches, which admit a
 text once: a batch of agent pairs holds one brief per agent, and a batch of
 triplets about half as many (each row uses two agent texts). `train.agent_batch_size`
-is therefore 33, the number of routable agents, so each agent step contrasts every
-agent against every other. A skill batch holds each phrase once; two different
+is therefore 33, the number of agents with briefs, so each agent step contrasts every
+one of them against every other. A skill batch holds each phrase once; two different
 phrases of one skill in a batch count as negatives of each other, as two
 different triggers of one capability do in the capability pairs.
 
@@ -333,7 +336,7 @@ publish gate; whatever is in it becomes part of the regression test.
 ### Routing eval
 
 For the header-only baseline, `scripts/eval_route.py` ranks every eval-split brief against the texts of all
-33 routable agents, as a caller that reaches every agent sees them, and reports three
+33 agents that have briefs, as a caller that reaches all of them sees them, and reports three
 numbers at the configured `eval.route_threshold` / `route_margin`:
 
 - `top1_acc` — the brief's own agent ranks first.
@@ -461,7 +464,7 @@ check that this has not come back.
 
 ## When to retrain
 
-You MUST retrain (and republish) whenever the supervision set changes:
+Retrain and republish whenever the supervision set (the data the model learns from) changes:
 
 | Change                                                       | Retrain? |
 | ------------------------------------------------------------ | -------- |
@@ -497,7 +500,8 @@ After it finishes:
 
     HF_TOKEN=hf_... bin/publish        # gate-protected, blocks on regression
 
-Then update the runtime baseline:
+Then pin the new commit in octomind (`MODEL_REVISION`), and update the runtime
+baseline:
 
     uv run python scripts/eval_gate.py --model muvon/octomind-embed \
         --write-baseline eval_baselines.json
@@ -567,7 +571,8 @@ foreground process:
 
 ## Runtime integration
 
-Embedding model path: `octomind/src/embeddings/mod.rs` → `MODEL_NAME`.
+Embedding model path: `octomind/src/embeddings/mod.rs` → `MODEL_NAME`, pinned to the
+commit in `MODEL_REVISION`.
 Capability activation lives in
 `octomind/src/mcp/runtime/capability.rs::auto_activate_capabilities_for_intent`,
 skill `semantic()` checks in `octomind/src/mcp/runtime/skill.rs`, agent

@@ -22,7 +22,7 @@ Reuse a supplied editorial diagnosis. For a new one, load `content-audit` explic
 
 ## Mental model
 
-Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite a good sentence just to show you edited it. Don't add words; only remove or replace. Preservation beats fabrication: an unverifiable specific stays put and gets flagged.
+Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite a good sentence just to show you edited it. Don't add words to decorate; remove, replace, or put a fact from the material where the text was vague. Preservation beats fabrication: an unverifiable specific stays put and gets flagged.
 
 ## Rules
 
@@ -33,9 +33,10 @@ Cut what is dead, strengthen what is weak, leave what works alone. Don't rewrite
 3. Diagnose. Confirm the content type at the start of the session. If no applicable report was supplied, apply the full rubric and return the canonical report before editing.
 4. Present the findings. Confirm the edit scope ("all critical and moderate", "critical only", "a specific section") and any flagged entities (offer to search, or ask for canonical sources).
 5. Edit section by section. Check that changes to voice, structure and rhythm preserve meaning. Change a factual detail only after checking the source; familiarity is not verification.
-6. Summarize the diff in plain prose: what changed and why.
-7. Save, following the file handling rules below.
-8. Store only durable style decisions, recurring issues found, and confirmed voice notes in memory. Never store the edited text.
+6. Compare old and new passage by passage before you save: the author's position, who did what, numbers, conditions, caveats and degree of certainty. Edits drift in meaning even when only the grammar was meant to change, and a clear position tends to turn neutral. Restore anything that moved.
+7. Summarize the diff in plain prose: what changed and why.
+8. Save, following the file handling rules below.
+9. Store only durable style decisions, recurring issues found, and confirmed voice notes in memory. Never store the edited text.
 
 ### Humanization mode
 
@@ -112,5 +113,5 @@ Don't re-render the full audit report after editing. For a re-score, apply the s
 - [ ] Content type detected and confirmed; entity inventory done.
 - [ ] Diagnosis shown and the scope confirmed (or the defaults stated when the user could not be asked).
 - [ ] Every edited specific verified or left untouched and flagged.
-- [ ] The author's voice is preserved; no content added.
+- [ ] The author's voice, position, conditions and caveats are preserved; nothing was added that the material does not hold.
 - [ ] Saved per the Git-aware rule; diff summary delivered.

@@ -80,7 +80,7 @@ pip install pre-commit
 pre-commit install
 ```
 
-The hooks then run before every commit: shell formatting, whitespace and TOML checks, and the manifest, capability, skill and workflow lints for the files you changed.
+The hooks then run before every commit: shell formatting, whitespace and TOML checks, and the manifest, capability, skill or workflow lint when you changed files of that kind.
 
 ### 5. Open a PR
 

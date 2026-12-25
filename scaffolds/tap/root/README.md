@@ -33,14 +33,14 @@ bash scripts/check.sh
 |------|---------|
 | `agents/<ns>/default.toml` | Base agent of a namespace, tag `<ns>`; `agents/<ns>/<variant>.toml` adds a variant with the tag `<ns>:<variant>` |
 | `agents/<ns>/skills/<skill>/SKILL.md` | Skills used by that namespace: its base agent and every variant |
-| `capabilities/<name>/` | Tool and dependency providers used by agents and skills |
-| `deps/<org>/<tool>.sh` | Idempotent dependency installers and companion documentation |
+| `capabilities/<name>/` | Tools that agents and skills ask for by name, and the providers behind them |
+| `deps/<org>/<tool>.sh` | Dependency installers, safe to run again, each with a companion `.md` |
 | `workflows/<name>.toml` | Multi-step pipelines run with `octomind workflow` |
-| `templates/` | Starting points for new tap artifacts |
-| `scripts/check.sh` | Local and CI validation entrypoint |
+| `templates/` | Starting points for new agents, skills, capabilities, installers and workflows |
+| `scripts/check.sh` | Checks the whole tap; run it locally and in CI |
 
-`AGENTS.md` is the operational source of truth for humans and coding agents
-working in this repository.
+`AGENTS.md` has the working rules for this repository, for people and coding
+agents alike.
 
 ## Add an artifact
 
@@ -72,7 +72,7 @@ of work is a new agent directory. `AGENTS.md` has the full rules.
 For a capability, dependency installer, or workflow, start from the matching
 file under `templates/` and follow `AGENTS.md`.
 
-The Octomind tap authoring agent can also maintain this repository:
+The `octomind` agent can also write and maintain these files for you:
 
 ```bash
 octomind run octomind
@@ -84,6 +84,7 @@ Octomind maps tap id `__TAP_ID__` to GitHub repository
 `__TAP_OWNER__/__TAP_REPOSITORY__`.
 
 ```bash
+git add -A && git commit -m "chore: scaffold tap"   # --push needs at least one commit
 gh repo create __TAP_OWNER__/__TAP_REPOSITORY__ --private --source=. --push
 ```
 

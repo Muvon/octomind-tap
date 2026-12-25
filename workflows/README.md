@@ -15,7 +15,7 @@ Build / repo (operate on the current directory):
 
 | Name | What it does | Showcases |
 |------|--------------|-----------|
-| [`develop`](./develop.toml) | Implements an existing feature spec. A developer and an independent evaluator take turns: the evaluator re-runs the build and tests, checks that the test for each requirement fails on the old code and passes on the new, and rejects tampered tests. When it approves, you get a summary of the change. | `loop` + `conditional` |
+| [`develop`](./develop.toml) | Implements an existing feature spec. It first gathers context, then a developer and an independent evaluator take turns: the evaluator re-runs the build and tests, checks that the test for each requirement fails on the old code and passes on the new, and rejects tampered tests. When it approves, you get a summary of the change. | `loop` + `conditional` |
 | [`debug`](./debug.toml) | Reproduces a bug and locates its root cause in the current repo, iterates a fix/verify loop until a test proves it fixed, then summarizes the change. | `loop` + `conditional` |
 | [`upgrade`](./upgrade.toml) | Upgrades dependencies (named packages, or safe patch/minor by default), fixes breakages in a bump/verify loop until the project's checks pass, then writes upgrade notes. | `loop` + `conditional` |
 | [`harden`](./harden.toml) | Security-audits the current repo across OWASP lenses, then fixes and independently re-audits in a loop until findings are resolved and checks stay green. | `loop` + `conditional` |
