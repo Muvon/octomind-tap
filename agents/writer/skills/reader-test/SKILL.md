@@ -12,7 +12,7 @@ rules:
 
 ## Overview
 
-Find out whether someone who knows nothing but the text can use it. An audit asks whether a text is well made. This asks whether it works for its reader, and the two find different problems: in a study of one public brochure, 15 technical writers predicted only a small part of what 30 readers stumbled over. A model is also a poor judge of "sounds like AI", but it can report which question a text left open.
+Find out whether someone who knows nothing but the text can use it. An audit asks whether a text is well made. This asks whether it works for its reader, and the two find different problems: in a study of one public brochure, 15 technical writers predicted only a small part of what 30 readers stumbled over. Models also judge "sounds like AI" poorly. Whether an answer is in the text can be checked line by line.
 
 ## Mental model
 
@@ -22,13 +22,13 @@ The writer knows what the text was meant to say and reads that into it. The read
 
 ### When to run it
 
-| Text | Reader test |
-|---|---|
-| Page, article, help text or email that is published or goes to many people | yes |
-| Any text that asks for money, consent or a hard-to-undo decision, even for one person | yes |
-| Set of errors, warnings or screens that ships in a product | yes, with situations instead of questions |
-| Single reply, short social post, internal note, typo fix, story or poem | no |
-| The user wants a quick draft or says to skip checks | no; say that it was not tested |
+Go down the list; the first line that fits decides.
+
+1. The user wants a quick draft or says to skip checks: no. Say the text is untested.
+2. A page, email or message asks its reader to pay, sign, consent, delete or do something else that is hard to undo: yes, even for one person.
+3. A feed post, caption, reply, internal note, small fix, story, poem or personal essay: no.
+4. A finished page, article, help text, email to a group, or any message a product shows: yes. For product messages use situations instead of questions.
+5. Anything else, such as an unfinished draft or an ordinary email to one person: no.
 
 ### Prepare
 
@@ -45,6 +45,8 @@ Start a fresh read-only copy, on another model when one is available. Give it on
 - the questions or situations;
 - these instructions: read it once. Answer from this text only, and quote the words you used. If the text does not say, answer "not in the text"; don't fill in what is usual. Then say what you would do next, what still worries you, and the first place where you had to read twice or would stop reading.
 
+Open the brief with "You are" and the reader's role. Don't mention a test, an audit or a skill: those words make the copy load editing rules and read like an editor.
+
 Leave out the expected answers, the source, the earlier version, the audit and your own opinion. Any of these turns the reader into a second writer.
 
 ### Judge and repair
@@ -52,7 +54,7 @@ Leave out the expected answers, the source, the earlier version, the audit and y
 - Compare each answer with yours. A right answer without a quote that supports it is a guess, and counts as missing.
 - Repair the text where the reader looked for the answer. Move or state the fact; don't add a second explanation elsewhere.
 - Reject a complaint whose fix would lose a fact, break an approved phrase or make the line flatter.
-- After a repair, test the failed questions again with a new reader. Stop after two rounds and report what is still open. More rounds tend to simplify details away.
+- After a repair, test the failed questions again with a new reader. Stop after two rounds and report what is still open. More rounds may simplify details away.
 - A model reads better than a hurried person and tends to overrate how well a text is understood. Report a pass as "answered by a test reader", never as "users understand it". Feedback from a real reader outranks it.
 - With no separate session available, do it yourself after the text is finished and call it a self-test.
 
@@ -72,7 +74,7 @@ If the source holds no deadline, the repair is a question to the owner, not a da
 
 ## Checklist
 
-- [ ] The table says this text needs the test.
+- [ ] The list says this text needs the test.
 - [ ] Questions and expected answers were written from the source, before the reader answered.
 - [ ] The reader got the text, the role and the questions, and nothing else.
 - [ ] Every answer carries a quote; guesses count as missing.

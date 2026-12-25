@@ -13,8 +13,10 @@ rules:
   - match((?i)\bdead\s+vocabulary\b)
   - match((?i)\b(content|copy|article|blog|writing)\s+voice\b)
   - match((?i)\b(tone\s+of\s+voice|brand\s+voice|writing\s+voice)\b)
-  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|clarify|polish|shorten|edit|give\s+me|need)\b[^.!?\n]{0,60}\b((landing|home|pricing|product|about|features?|sign-?up|checkout)[- ]?(us\s+)?page|(ui|ux|product|website|app|interface|in-app)\s+(copy|text|texts|strings|wording)|microcopy|(hero\s+)?(sub)?headlines?\s+(for|on|of)\b[^.!?\n]{0,30}\b(page|site|app|product)|empty[- ]states?|button\s+(labels?|text|copy)|error\s+(messages?|text|copy|states?)|tooltips?|(warning|confirmation|onboarding|consent)\s+(messages?|dialogs?|text|copy|screens?))\b)
-  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|polish|shorten|edit|give\s+me|need)\b[^.!?\n]{0,60}\b((welcome|receipt|reminder|renewal|cancell?ation|password[- ]reset|trial[- ]\w+|service|transactional|confirmation|invoice|price[- ](change|increase|rise))\s+(e-?mails?|messages?|notices?)|(e-?mails?|notes?|letters?|messages?|notices?|announcements?)\b[^.!?\n]{0,40}\b(customers?|users?|subscribers?|members|clients)|help\s+(pages?|articles?|cent(er|re)\s+(pages?|articles?|texts?))|support\s+articles?|faq(\s+(page|answers?))?)\b)
+  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|clarify|polish|shorten|edit|give|need)\s+(?:(?:me|us|the|a|an|our|my|this|your|new|some|short|better|clear|clearer|simple|full|main|text|texts|copy|words|wording|content|headlines?|subheadlines?|hero|and|of|for|on)\s+){0,8}(landing|home|pricing|product|about|features?|sign-?up|checkout)[- ]?(us\s+)?page\b)
+  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|clarify|polish|shorten|edit|give\s+me|need)\b[^.!?\n]{0,60}\b((ui|ux|product|website|app|interface|in-app)\s+(copy|text|texts|strings|wording)|microcopy|empty[- ]states?|button\s+(labels?|text|copy)|error\s+(messages?|text|copy|states?)|tooltips?|(warning|confirmation|onboarding|consent)\s+(messages?|dialogs?|text|copy|screens?))\b)
+  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|polish|shorten|edit|turn|give\s+me|need)\b[^.!?\n]{0,60}\b((welcome|receipt|reminder|renewal|cancell?ation|password[- ]reset|trial[- ]\w+|service|transactional|confirmation|invoice|price[- ](change|increase|rise))\s+(e-?mails?|messages?|notices?)|(e-?mails?|notes?|letters?|messages?|notices?|announcements?)\b[^.!?\n]{0,40}\b(customers?|users?|subscribers?|members|clients)|help\s+(pages?|articles?|cent(er|re)\s+(pages?|articles?|texts?))|support\s+articles?|faq(\s+(page|answers?))?)\b)
+  - match((?i)\b(write|draft|create|rewrite|improve|fix|review|polish|shorten)\b[^.!?\n]{0,30}\b(e-?mails?|messages?|texts?|notices?|dialogs?|warnings?|screens?)\b[^.!?\n]{0,30}\b(people|they|users?|customers?|members|visitors|(our|the|my)\s+(app|site|system|product|shop)|we)\s+(get|gets|receive|receives|see|sees|sends?|shows?)\b)
   - match((?i)\b(announce(ment)?|tell(ing)?)\b[^.!?\n]{0,60}\b(price\s+(increase|rise|change)|(rais|chang|increas)(e|es|ing)\s+(our\s+|the\s+)?prices?|outage|downtime|data\s+loss|shut(ting)?\s+down)\b)
   - match((?i)\b(nobody|no\s+one|people|users|customers|visitors)\b[^.!?\n]{0,30}\b(understands?|gets?|confused\s+by)\b[^.!?\n]{0,30}\b(page|site|screen|app|message|email|text|copy)\b)
   - semantic(write this in a more human voice)
@@ -31,7 +33,7 @@ Write text this reader can use, in the author's voice. Start from what the reade
 
 ## Mental model
 
-Text sounds machine-made mostly because it holds too little for this reader: it would fit anyone, so it tells nobody anything. Swapping words does not repair that. The missing fact, decision or example does. Natural writing can be formal, technical or brief. It needs no slang, mistakes, drama or story about the speaker.
+Text often sounds machine-made because it holds too little for this reader: it would fit anyone, so it tells nobody anything. Swapping words does not repair that. The missing fact, decision or example does. Natural writing can be formal, technical or brief, without slang, mistakes or drama.
 
 ## Rules
 
@@ -51,21 +53,31 @@ Before the first line, write this down for yourself. It does not go into the cop
 ### Use the reader's own words
 
 - For text that persuades or helps, collect how readers describe the problem before you draft: supplied mail, calls and reviews first, then public reviews and forum posts. Keep the phrases as written, with their source, and use the ones several people repeat. Leave product and customer names out of search queries, and don't publish a private message without permission.
-- When you hesitate between two wordings, look up how people say it. If nothing turns up, choose the plainer one and mark it "not grounded" in the handoff.
+- When you hesitate between two wordings, look up how people say it. With no result, take the plainer one and mark it "not grounded" in the handoff.
 - Use the reader's standard term over a coined one. If the subject has its own term, map it once to the known one. Define a term before you reuse it. Config keys and class names appear only in code formatting, where the reader needs them to find something.
 
 ### Get the author's material
 
-- When the piece rests on the author's experience, decisions or customers and the brief holds little of it, ask up to three open questions in one message before drafting: what happened, what it cost or changed, what they would tell a friend in the same place. When the material is already there, don't ask.
+- When the piece rests on the author's experience, decisions or customers and the brief holds little of it, ask before drafting: what happened, what it cost or changed, what they would tell a friend in the same place. Send up to three open questions in one message for a page, article or longer piece, one for a short post. When the material is already there, don't ask.
 - When the user cannot be asked, write a shorter piece from what is there and list the details that would improve it. Never fill the gap with an invented test, customer, quote or feeling.
-- Follow approved samples for register, terms, humor and level of detail. With no samples, use clear, restrained prose. First person is for experience the speaker supplied.
+- Follow approved samples for register, terms, humor and level of detail. With no samples, use clear, restrained prose. First person is for experience the speaker supplied. Don't borrow another person's identity or invent a persona.
 
 ### Put things in the reader's order
 
 - Lead with the answer, fact, change or decision they came for, then the detail. A feature or story may open on a documented scene when the scene leads to the point.
 - Give each section one reader question. Let its heading say the answer or name the task. Merge two sections with the same answer; cut one that answers nobody's question.
 - Skim test: read only the title, headings, first sentences, links and buttons. They must already give the point, the cost or main condition, and the next step.
-- Put a limit, price or condition where the reader decides, next to the claim it changes, not at the end.
+- Put evidence next to the claim it supports, and a limit, price or condition where the reader decides, not at the end.
+
+### Write to one person
+
+Accurate facts in a row still read like a filled-in form. For running text (not labels, errors or steps):
+
+- Picture one reader and write what you would tell them across a table. Say what a fact means for them, then the fact: "You miss one lesson, not the course: the recording stays up for a week." Work out a figure only from numbers in the source, and only for this reader's case. Without their numbers, give the unit price alone; a made-up size reads as a mistake.
+- Tie facts together with the reason that connects them: so, because, but, until, which means. When three sentences in a row have the same shape, two of them usually belong together.
+- Say each fact once, where the reader needs it. A process told in prose and again as steps is told once too often.
+- Break the paragraph where the thought turns. A caveat, an exception or a bad result gets its own paragraph, not the tail of another one. A heading over one or two lines makes a form, so let short texts run as paragraphs.
+- Let the person behind the text show where the material has one: who saw the problem, what they decided, what they would do differently. Keep the author's own odd or exact phrases; they are the first thing smoothing removes. Every event, thought and feeling in a first-person text needs a line in the notes. "We argued about it" or "by then it was too late" is an invented fact, even when it sounds likely.
 
 ### Test every line
 
@@ -80,8 +92,8 @@ Before the first line, write this down for yourself. It does not go into the cop
 | Term: does this reader know the word? | Idempotent retries. | Sending it twice won't charge you twice. |
 
 - Repair a failing line with the missing fact from the material, or cut it. Another adjective is not a repair, and neither is a detail you made up.
-- Outcome and Swap are for text that has to persuade. Labels, errors, steps and table cells are short on purpose: they pass when they are true, clear and tell the reader what to do. A flat line that says nothing fails too.
-- Then compare lines with each other: a price, limit or promise said two ways, one thing under two names, a heading that promises more than the text admits.
+- Outcome and Swap are for text that has to persuade. Labels, errors, steps and table cells are short on purpose: they pass when they are true, clear and tell the reader what to do. In stories and essays, use Picture and Say it only. Even a short, plain line fails if it says nothing.
+- Then compare the lines with each other. These are faults: a price, limit or promise said two ways, one thing under two names, a heading that promises more than the text holds.
 
 ### Keep the facts and the author
 
@@ -94,10 +106,10 @@ Before the first line, write this down for yourself. It does not go into the cop
 
 ### Rhythm and signs of machine text
 
-- Read it aloud. Split a sentence that holds two ideas, usually past 25 words, and join choppy ones. Set no quotas for contractions, fragments, sentence length or punctuation, and never add typos, slang or an invented "I" as camouflage.
+- Read it aloud. Split a sentence that holds two ideas, usually past 25 words, join choppy ones and correct accidental errors. Set no quotas for contractions, fragments, sentence length or punctuation, and never add typos, slang or an invented "I" as camouflage.
 - Prefer verbs and named actors. Use the passive when the actor is unknown or does not matter.
-- Cut words that claim ease, speed or weight without a measure: easily, simply, just, very, seamless, powerful, crucial.
-- These are prompts to look again, not bans, and one alone proves nothing: "not X, but Y", threes for rhythm, a trailing "-ing" comment (", making it easier to"), "experts say", "serves as" for "is", buzzword compounds ("-grade", "-first"), a dash before a punchline, a sentence that announces the next one, self-declared candour, a bold label on every bullet, chatbot residue ("I hope this helps"), a closing line that repeats the point as a slogan. Several close together mean the passage says too little: go back to the facts.
+- Cut words that claim ease, speed or weight without a measure: easily, simply, just, very, seamless, powerful, crucial. Literal and technical uses are fine.
+- Look again at these; one alone proves nothing: "not X, but Y", threes for rhythm, a trailing "-ing" comment (", making it easier to"), "experts say", "serves as" or "boasts" for "is" or "has", padded adjective lists, buzzword compounds ("-grade", "-first"), stacks of one-line paragraphs, a dash before a punchline, a sentence that announces the next one, self-declared candour, title-case headings, emoji bullets, a bold label on every bullet, chatbot residue ("I hope this helps"), a "challenges and outlook" ending, a closing line that repeats the point as a slogan or asks "Agree?". Several together mean the passage says too little: go back to the facts.
 - End after the point, a next step or an open question that belongs to the subject. Headings, lists and tables are for finding and comparing, not decoration.
 
 ## Examples
@@ -105,11 +117,11 @@ Before the first line, write this down for yourself. It does not go into the cop
 Source: the app exports CSV; import is not supported. The reader is about to move their data.
 
 - Before: This revolutionary update unlocks seamless data freedom.
-- After: You can export your data as CSV. You can't import CSV yet.
+- After: You can export your data as CSV. You can't import CSV.
 
-If "yet" is not in the source, leave it out too: it promises a feature.
+"You can't import CSV yet" would promise a feature the source does not mention.
 
-Source: a 1M-row import on one laptop took 40 s; Tool B took 95 s.
+Source: a 1M-row import took 40 s; on the same laptop, Tool B took 95 s.
 
 - Before: Blazing-fast imports that leave the competition behind.
 - After: Imports 1M rows in 40 s on a laptop. Tool B takes 95 s on the same machine.
@@ -125,5 +137,6 @@ Source: the pool is closed from 3 to 14 June; the gym and classes stay open. The
 - [ ] Each question on the list has an answer in the text, or the gap is named in the handoff.
 - [ ] Headings, first sentences and links alone give the point, the main condition and the next step.
 - [ ] Every line passes the tests that fit it, repaired with facts from the material.
+- [ ] Running text tells one person what the facts mean for them, connects them, and says each once.
 - [ ] Facts, conditions, uncertainty and the author's position are unchanged; every experience and quote belongs to the named speaker.
 - [ ] Assumptions, gaps and "not grounded" wordings are in the handoff, not in the copy.

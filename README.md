@@ -1,8 +1,8 @@
 # Octomind Tap
 
-> Run a ready-made AI agent with one command. Its prompt, tools and install scripts come with it.
+> An open-source AI agent library for your terminal. Run any agent with one command: its prompt, tools and install scripts come with it.
 
-This is the community registry, called a tap, for [Octomind](https://github.com/muvon/octomind), an AI agent runtime for the command line. It holds **36 agents**, 390 skills, 33 ready-made workflows and 160+ dependency scripts. They are TOML, Markdown and shell files that Octomind reads when you start an agent.
+This is the community AI agent registry, called a tap, for [Octomind](https://github.com/muvon/octomind), an AI agent runtime for the command line. It holds **36 agents**, 392 skills, 33 ready-made workflows and 160+ dependency scripts. They are TOML, Markdown and shell files that Octomind reads when you start an agent.
 
 ```bash
 octomind run                   # the global assistant
@@ -86,7 +86,7 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 |-----------|---------------|-------|
 | `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 36 |
 | `capabilities/<name>/` | Capabilities — named sets of tools an agent can ask for, each backed by a provider you can switch | 70+ |
-| `agents/<ns>/skills/<skill>/SKILL.md` | Skills — instructions for one specialty (AgentSkills spec), each owned by one agent | 390 |
+| `agents/<ns>/skills/<skill>/SKILL.md` | Skills — instructions for one specialty (AgentSkills spec), each owned by one agent | 392 |
 | `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 33 |
 | `deps/<org>/<tool>.sh` | Dependency install scripts — auto-run before sessions, macOS + Linux | 160+ |
 | `model/` | Fine-tuned embedding model that matches a request to capabilities, skills and agents | — |

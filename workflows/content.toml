@@ -12,7 +12,7 @@
 # Note: chains several agent runs — token/time-heavy by design.
 
 name        = "content"
-description = "Turns a brief into a researched, publish-ready article in the current directory, refined by an edit and audit loop until it passes."
+description = "Turns a brief into a researched, publish-ready article in the current directory, refined by an edit, reader test and audit loop until it passes."
 # ── 1. Draft ─────────────────────────────────────────────────────────────────
 [[steps]]
 name    = "draft"
@@ -34,14 +34,15 @@ Save any grounding report alongside the article, not in the publishable copy.
 {{input}}
 </brief>
 
-Output only the handoff: article path first, then grounding report path if present, then each embedded asset path with its source and reuse basis. Mark any unresolved material claim.
-Then two parts for the reader test:
+The grounding report also lists each embedded asset with its source and reuse basis, every unresolved material claim, and every reader question the sources cannot answer. Save it whenever there is anything to list.
+
+Output only the handoff: article path first, then grounding report path if present, then each embedded asset path. Then two parts for the reader test:
 READER: one sentence on who reads this, what just happened to them and what they need to know, decide or do.
-QUESTIONS: the 3 to 6 questions this reader must be able to answer from the article, written from the brief and including cost, risk and when the advice does not apply. No answers here. For a story or an essay, ask what the piece should leave them with.
+QUESTIONS: the 3 to 6 questions this reader must be able to answer from the article, written from the brief and including cost, risk and when the advice does not apply. No answers here. For a story, poem or personal essay write "QUESTIONS: none".
 """
 
 # ── 2. Edit, reader test, audit loop ─────────────────────────────────────────
-# The reader sees only the article, its role and the questions. The audit judges
+# The reader sees only the article, the reader's role and the questions. The audit judges
 # the answers, so a text that is well made but leaves its reader stuck fails.
 [[steps]]
 name           = "polish"
@@ -74,7 +75,10 @@ rounds address the audit findings in that same file.
   readonly = true
   session  = "fresh"
   prompt   = """
-You are the reader described under READER below, not an editor. Open only the
+If the handoff says "QUESTIONS: none" or has no questions, reply "not tested" and
+stop.
+
+Otherwise you are the reader described under READER below, not an editor. Open only the
 article at the first path in the handoff. Do not open the grounding report, other
 files, the web or the brief.
 
@@ -104,10 +108,10 @@ Audit the saved article against the brief. Score these axes,
 classifying every finding minor / major / critical:
 
 - Factual accuracy: inspect the cited material for each checkable claim, including figures. Does it support the claim as worded, with the same scope, date and units? A plausible link is not verification. Don't demand a citation for a clearly attributed opinion.
-- Brief-fit: intent and audience; keyword or length requirements only if given
+- Brief-fit: intent and audience; keyword or length requirements only if given. Missing detail is a finding only when the brief or a reader question needs it, not because a source also mentions it. When a fix adds lines and the brief sets a length, name what can go instead.
 - Attribution: documented first-hand experience or honestly attributed reporting; no invented tests, credentials or speaker.
 - Voice and structure: does the opening, sequence and ending fit this material?
-- Reader result: a test reader who saw only the article answered the questions below. Check each answer against the article and its sources. A wrong answer, an answer without a supporting quote, or "not in the text" on a question the brief calls for is a major finding; name the place where the article should have said it. Ignore a complaint whose fix would lose a fact.
+- Reader result: a test reader who saw only the article answered the questions below. Check each answer against the article and its sources. A wrong answer, an answer without a supporting quote, or "not in the text" on a question the brief calls for is a major finding and keeps this axis from clearing the bar; name the place where the article should have said it. It is no finding when the sources hold no answer and the grounding report says so. The axis clears when every answer is right and quoted. A worry the reader still has is a finding only when it is the fear or decision the brief names and the material can answer it. Ignore a complaint whose fix would lose a fact. "not tested" is not a finding.
 - Mechanics: grammar, links, and whether embedded figures open, clarify the adjacent text, have text alternatives appropriate to their purpose and are supported and cleared. Text alone can pass.
 
 Any single CRITICAL finding (factual error, unsupported claim) means the piece

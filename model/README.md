@@ -1,6 +1,6 @@
 # octomind-tap embedding model
 
-Fine-tune one small ONNX bi-encoder that octomind uses for three decisions:
+Fine-tune one small ONNX embedding model (a bi-encoder) that octomind uses for three decisions:
 
 - **Capability auto-activation**: which capability to switch on for a
   user message. `octomind/src/mcp/runtime/capability.rs` scores the

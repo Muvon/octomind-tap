@@ -1,4 +1,6 @@
-# SEO MCP Providers: Keyword Data, Public Research and Search Console
+# SEO MCP Providers: Keyword Data, Public Research and Google Search Console
+
+This page lists the SEO MCP servers you can connect to the `seo-data` capability and what each one needs.
 
 The default is `public.toml`. It adds no server, so SEO work uses the agent's own `websearch` and `webfetch` providers: keyless DuckDuckGo search and public-page inspection, unless the user picked others. That is enough for the `seo` agent and its GEO and keyword-research skills to work without credentials, but it gives no monthly volume, keyword difficulty, backlink metrics, DR (Ahrefs Domain Rating), or observed AI answers. A second search server here would collide with any websearch provider other than DuckDuckGo.
 
@@ -18,7 +20,7 @@ Users select one provider with `[capabilities] seo-data = "<provider>"` in their
 | `search-console` | Authorized first-party performance and URL inspection | `GOOGLE_APPLICATION_CREDENTIALS`: absolute path to private service-account JSON; enable API and grant property access |
 | `free-seo` (experimental) | Autocomplete suggestions and relative Trends | Keyless for exposed tools; third-party Git-pinned server, Python 3.11 via uv; unofficial endpoints, no volume guarantee |
 
-Search Console is a community MCP wrapper around Google's API, not a Google-published MCP server. Its credential file must remain outside version control. The registry exposes only read tools and excludes `submit_sitemap`; Google's `webmasters.readonly` OAuth scope is used upstream. It is complementary to competitor data, not an equivalent replacement. Search Console's Generative AI performance report shows impressions, not clicks, for AI Overviews and AI Mode, and Web totals also include these features; don't infer AI-specific clicks from either.
+The `search-console` provider is a community Google Search Console MCP server: it wraps Google's API and is not published by Google. Its credential file must remain outside version control. The registry exposes only read tools and excludes `submit_sitemap`; Google's `webmasters.readonly` OAuth scope is used upstream. It is complementary to competitor data, not an equivalent replacement. Search Console's Generative AI performance report shows impressions, not clicks, for AI Overviews and AI Mode, and Web totals also include these features; don't infer AI-specific clicks from either.
 
 The experimental free-seo profile exposes `suggest`, `trends_compare`, and `trends_related`, not Bing tools, volume estimates, storage helpers, or crawl expansion. Upstream Bing support requires `FREE_SEO_BING_API_KEY` but is not enabled here. Trends is relative interest, not monthly demand. Autocomplete/Trends can fail or rate-limit; do not solve CAPTCHAs or treat unavailable data as zero. The full Git commit is pinned; transitive dependencies follow upstream constraints.
 

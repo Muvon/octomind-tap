@@ -66,7 +66,7 @@ Every audit returns the same axis set. Weight per axis varies by content type â€
 |---|---|
 | Hook | First sentence / first 280 chars / title â€” does it earn the next read? |
 | Dwell risk | Visual density, paragraph length, scroll-friction. Low score = predicted scroll-past. |
-| Slop risk | Lines that do no work for this reader. Go line by line and quote each one that answers no question the reader has, repeats another line, or could be printed unchanged by a competitor; template shapes and recycled hooks count when they stand in for a fact. Score from the share of such lines, not from a feeling that it "sounds like AI": models judge that poorly, and AI-detector percentages are no evidence either. |
+| Slop risk | Lines that do no work for this reader. Go line by line and quote each one that answers no question the reader has, repeats another line, or could be printed unchanged by a competitor; template shapes and recycled hooks count when they stand in for a fact. Labels, steps, legal lines, and the mood or rhythm of a story do their own work and are not counted. Score from the share of such lines, not from a feeling that it "sounds like AI": models judge that poorly, and AI-detector percentages are no evidence either. |
 | Voice | Match to documented brand voice; first-person claims owned by the speaker; register and rhythm that fit the venue (no contraction or sentence-length quotas). |
 | Specificity | Real numbers, named tools, named people, dated events vs. abstractions. |
 | Structure | Format lets the reader complete the intended task and includes the elements they need; one idea per unit; transitions; conclusion landing. |
