@@ -12,7 +12,7 @@ A manifest is a TOML file at `agents/<name>/default.toml`. The agent's own skill
 octomind run doctor
 ```
 
-Octomind fetches `agents/doctor/default.toml` from this repo and merges it into their config — no installation, no global state.
+Octomind reads `agents/doctor/default.toml` from its local copy of this repo, adds the capabilities the agent lists, and installs any missing tools they need before the session starts. Your own config file stays as it is.
 
 ---
 
@@ -20,7 +20,7 @@ Octomind fetches `agents/doctor/default.toml` from this repo and merges it into 
 
 ### 1. Decide: skill, variant or agent
 
-The tap has one agent per field of work, for example `developer`, `devops`, `analyst`, `security-analyst`. Each agent has a namespace, the directory `agents/<ns>/`; its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. The name is lowercase letters, digits and hyphens. Skills are the default for anything smaller than a field: this tap has 34 base agents and no variants.
+The tap has one agent per field of work, for example `developer`, `devops`, `analyst`, `security-analyst`. Each agent has a namespace, the directory `agents/<ns>/`; its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. The name is lowercase letters, digits and hyphens. Skills are the default for anything smaller than a field: this tap has 36 base agents and no variants.
 
 - A specialty of an existing field (a procedure, a format, a jurisdiction, a platform; for example blood test interpretation for `doctor`) is a skill. Put it at `agents/<ns>/skills/<name>/SKILL.md` under the namespace that owns the work; omit `domains:`. If another field needs the result, ask the specialist.
 - A new field of work, with its own deliverables, is a new base agent.
@@ -59,14 +59,18 @@ Name capabilities only. Tool wiring (`[deps]`, `[roles.mcp]`, `[[mcp.servers]]`)
 ### 3. Test locally
 
 ```bash
-# Register this repo as a local tap (one-time setup)
-octomind tap muvon/tap /path/to/octomind-tap
+# Register your checkout as a local tap (one-time setup).
+# Any name but muvon/tap works: that one is built in and cannot be re-added.
+octomind tap <you>/tap-dev /path/to/octomind-tap
 
-# Run your agent
+# Run your agent; your own taps are searched before the default one
 octomind run <name>
 
-# Remove the local override when done
-octomind untap muvon/tap
+# After you edit the manifest, delete its cached copy (kept for 24 hours)
+rm ~/.local/share/octomind/agents/<name>.*.toml
+
+# Remove the local tap when done
+octomind untap <you>/tap-dev
 ```
 
 ### 4. Set up pre-commit (recommended)
@@ -76,7 +80,7 @@ pip install pre-commit
 pre-commit install
 ```
 
-This runs the manifest linter automatically before every commit.
+The hooks then run before every commit: shell formatting, whitespace and TOML checks, and the manifest, capability, skill and workflow lints for the files you changed.
 
 ### 5. Open a PR
 
@@ -105,7 +109,7 @@ Include a short description of:
 |-------------|-------------|
 | `{{CWD}}` | Current working directory at runtime |
 | `{{INPUT:KEY}}` | Prompts user once, cached in `~/.local/share/octomind/inputs.toml` |
-| `{{SYSTEM}}` | Full system info (shell, OS, binaries, CWD) |
+| `{{SYSTEM}}` | Full system info (date, shell, OS, binaries, CWD) |
 | `{{CONTEXT}}` | Project context (README, git status, file tree) |
 | `{{DATE}}` | Current date and time with timezone |
 | `{{ROLE}}` | Active role name |
@@ -117,9 +121,15 @@ Include a short description of:
 | `server_refs` | Tools provided |
 |---------------|----------------|
 | `core` | `recall` |
-| `octofs` | `view`, `text_editor`, `batch_edit`, `extract_lines`, `shell`, `workdir` |
 | `orchestration` | `tap` for delegation and session variants, `schedule`, `monitor` |
-| `octocode` | `semantic_search`, `remember`, `memorize`, `view_signatures`, `graphrag` and more |
+| `runtime` | `mcp`, `capability`, `skill`; every agent gets `skill` through the `core` capability |
+
+`octofs` and `octocode` are not built in. They are separate programs that Octomind starts as MCP servers, and a capability's provider file wires them:
+
+| `server_refs` | Tools the capabilities use |
+|---------------|----------------|
+| `octofs` | `view`, `text_edit`, `batch_edit`, `shell`, `symbol` |
+| `octocode` | `semantic_search`, `structural_search`, `view_signatures`, `graphrag` |
 
 ---
 
@@ -128,5 +138,5 @@ Include a short description of:
 - [ ] File is at `agents/<name>/default.toml`
 - [ ] No `name` field in `[[roles]]`
 - [ ] Required fields present: `capabilities`, `system`, `welcome`; no `temperature`, `top_p`, `top_k`
-- [ ] Tested locally with `octomind run <name>`
+- [ ] Tested locally with `octomind run <name>` from a local tap
 - [ ] `pre-commit run --all-files` passes

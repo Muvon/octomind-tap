@@ -1,8 +1,8 @@
 # Octomind Tap
 
-> Run a fully-configured AI agent with one command — no setup, no config files, no API plumbing.
+> Run a ready-made AI agent with one command. Its prompt, tools and install scripts come with it.
 
-The community registry for [Octomind](https://github.com/muvon/octomind), the CLI-first AI agent runtime. **36 agents**, 347 skill packs, 33 ready-made workflows, 160+ dependency scripts — defined in TOML and Markdown files that Octomind resolves and merges into your session at runtime.
+This is the community registry, called a tap, for [Octomind](https://github.com/muvon/octomind), an AI agent runtime for the command line. It holds **36 agents**, 390 skills, 33 ready-made workflows and 160+ dependency scripts. They are TOML, Markdown and shell files that Octomind reads when you start an agent.
 
 ```bash
 octomind run                   # the global assistant
@@ -12,7 +12,7 @@ octomind run doctor            # the doctor agent: cited answers to health quest
 
 Browse the catalog: [octomind.run/tap](https://octomind.run/tap/)
 
-One diagram: who takes a request, what an agent file contains, and when skills load.
+The diagram shows who takes a request, what an agent is made of, and when skills load.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works-dark.svg">
@@ -39,26 +39,28 @@ One diagram: who takes a request, what an agent file contains, and when skills l
 
 ## Quick Start
 
-You need the `octomind` binary first — the tap ships with it as the default registry, so no tap registration is required.
+You only need the `octomind` binary. This tap is its default registry, so there is nothing to register.
 
 ```bash
-# 1. Install Octomind (macOS & Linux) — single Rust binary, no runtime dependencies
+# 1. Install Octomind (macOS & Linux): one binary; it uses git to download the tap
 curl -fsSL https://raw.githubusercontent.com/muvon/octomind/master/install.sh | bash
 
-# 2. Sign in — models included, no API keys to manage
+# 2. Sign in to the Octomind hub: it runs the models, so you manage no API keys; you pay with credits you buy in advance
 octomind login
 
 # 3. Run an agent
 octomind run doctor
 ```
 
-The default tap is cloned automatically on first use and updated on every run.
+To use your own provider key instead of the hub, run `octomind configure`.
+
+Octomind clones the tap the first time you use it. After that it looks for updates in the background, about every 15 minutes while you use it. New agents and skills are there on your next run. A new version of an agent you already use can take about a day, because Octomind caches agent files for 24 hours (`cache_ttl_hours` under `[registry]` in your config).
 
 ```bash
-# Run a ready-made multi-step pipeline
-octomind workflow develop
+# Run a ready-made workflow; it reads the task from stdin
+echo "Add a --json flag to the export command" | octomind workflow plan-and-build
 
-# Bootstrap your own tap (private or team) — rendered, validated, ready to run
+# Create your own private or team tap, with a starter agent you can run right away
 octomind tap init acme/team && octomind run team
 ```
 
@@ -83,25 +85,25 @@ Agents for work that splits into parts can start copies of themselves: a read-on
 | Directory | What it holds | Count |
 |-----------|---------------|-------|
 | `agents/<ns>/default.toml` | Base agent manifests — a system prompt and capability declarations | 36 |
-| `capabilities/<name>/` | Capability definitions — the tools an agent needs, decoupled from how they're provided | 70+ |
-| `agents/<ns>/skills/<skill>/SKILL.md` | Skills — instruction packs (AgentSkills spec), each owned by one namespace | 347 |
+| `capabilities/<name>/` | Capabilities — named sets of tools an agent can ask for, each backed by a provider you can switch | 70+ |
+| `agents/<ns>/skills/<skill>/SKILL.md` | Skills — instructions for one specialty (AgentSkills spec), each owned by one agent | 390 |
 | `workflows/<name>.toml` | Multi-step pipelines chaining agent runs (sequential / parallel / loop / conditional) | 33 |
 | `deps/<org>/<tool>.sh` | Dependency install scripts — auto-run before sessions, macOS + Linux | 160+ |
-| `model/` | Embedding model fine-tune powering capability auto-activation | — |
-| `bin/load` | The resolver: merges capabilities into the final manifest (stdout) | — |
+| `model/` | Fine-tuned embedding model that matches a request to capabilities, skills and agents | — |
+| `bin/load` | Prints the final manifest of an agent, with its capabilities merged in; for debugging and lint | — |
 
 The 36 agents:
 
 | Agent | Title | What it does |
 |-------|-------|--------------|
 | `academic` | AI Research Assistant – Literature Reviews & Papers | An AI research assistant for literature reviews, research questions, thesis statements, paper drafts, abstracts, reviewer replies and citation checks. |
-| `ai-engineer` | AI Engineer – LLM Apps, Evals, Red Teaming | Builds LLM and RAG apps, runs LLM evaluation, red-teams prompts and agents, and classifies AI systems under the EU AI Act. Delivers specs, reports, memos. |
+| `ai-engineer` | AI Engineer – LLM Apps, Evals, AI Governance | Builds LLM and RAG apps, runs LLM evaluation, designs prompt-injection defenses, classifies AI systems under the EU AI Act. Delivers specs, reports, memos. |
 | `analyst` | AI Data Analyst – SQL, Pipelines & Spreadsheets | Answers data questions end to end: data analysis and statistics, SQL queries, warehouse pipelines, forecasting models, and Excel or Google Sheets formulas. |
 | `assistant` | AI Personal Assistant – Everyday Tasks & Delegation | Does everyday work itself: inbox, meetings, writing, research, life admin, notes, task briefs. Hands specialist work to the agent that fits. |
 | `chef` | AI Recipe Generator – Meal Plans & Grocery Lists | Suggests recipes from your ingredients, plans weekly meals with budget-capped priced grocery lists, scales recipes, and coaches technique with food safety. |
 | `coach` | AI Coach – Goals, Career, Habits & Accountability | An AI life coach for goals and accountability, career and job search, resumes, interviews, negotiation, speaking, habits, fitness and wellbeing. |
 | `community-manager` | Community Manager – Discord Moderation & Server Setup | Plans and runs online communities: Discord server setup, moderation rules and AutoMod packs, onboarding, engagement rituals and health audits. |
-| `designer` | AI Design Assistant – UX Audits, Accessibility, Logos | An AI design assistant for UX audits and microcopy, WCAG and EAA accessibility audits, user research synthesis, usability test plans, logos and brand kits. |
+| `designer` | AI Design Assistant – UX Audits, Accessibility, Logos | Designs landing pages, motion specs and native Apple app flows; reviews UX and accessibility, synthesizes research and creates logos and brand kits. |
 | `developer` | AI Coding Assistant – Fix Bugs & Build Features | An AI coding assistant that fixes bugs, builds features and refactors, writes tests, specs, docs and changelogs, and reviews diffs in plain language. |
 | `devops` | AI DevOps Engineer – Servers, Kubernetes, CI/CD | Fixes servers and infrastructure from logs and metrics: Linux, Docker, Kubernetes, Terraform, cloud IAM and cost, CI/CD, monitoring and incident response. |
 | `doctor` | AI Symptom Checker – Health Info, Labs, Urgency | Explains symptoms by urgency, lab results, medications, nutrition, sleep and medical bills with cited evidence. Information, not diagnosis or advice. |
@@ -122,7 +124,7 @@ The 36 agents:
 | `pm` | AI Product Manager – PRDs, Roadmaps, Status Reports | Turns ideas into PRDs, stories, RICE roadmaps and OKRs, and runs delivery as an AI project manager: milestone plans, RAID logs and RAG status reports. |
 | `producer` | AI Video Maker – Scripts, Ads, Edits, Uploads | AI video maker: scripts, UGC and short-form ads, explainers, motion graphics, product demos, edits, podcast clips, thumbnails, TikTok and YouTube uploads. |
 | `sales-rep` | AI Sales Assistant – B2B Outreach, Proposals & CRM | B2B sales work: cold outreach copy, lead enrichment and scoring, discovery and qualification, closing and negotiation, RFP proposals, CRM and pipeline. |
-| `security-analyst` | AI Cybersecurity Analyst – AppSec, SOC, Compliance | Defensive cybersecurity: secure code review, alert and phishing triage, incident response, GDPR and SOC 2 readiness, scam and identity-theft recovery. |
+| `security-analyst` | AI Cybersecurity Analyst – AppSec, SOC, Compliance | Defensive cybersecurity: code and LLM-app prompt-injection review, alert and phishing triage, incident response, GDPR and SOC 2 readiness, scam recovery. |
 | `seo` | AI SEO Tool – Site Audits, Keywords, AI Visibility | Audits sites for technical, on-page and link problems, plans keyword research, content clusters and link building, and diagnoses visibility in AI answers. |
 | `shopper` | AI Shopping Assistant – Product Research & Price Comparison | Compares products and prices across retailers, analyzes reviews, and suggests gifts for a person you describe. Honest trade-offs; no affiliate bias. |
 | `support-agent` | AI Customer Service Agent – Ticket Triage & Success | Triages support queues, drafts replies for approval, files tickets, writes help articles and macros, scores account health, runs churn saves and renewals. |
@@ -149,10 +151,10 @@ A role in your own Octomind config with the same name as a tap agent takes prior
 
 ## Capability System
 
-Agents declare **what they need**, not how to get it. This is the only supported way — manifests never contain `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` blocks.
+A capability is a named set of tools, such as `websearch` or `shell`. An agent lists the capabilities it needs and says nothing about where they come from, so you can switch the provider without touching the agent. A manifest never contains `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` blocks; the lint rejects them.
 
 ```toml
-# agents/developer/default.toml
+# agents/<name>/default.toml
 
 capabilities = ["core", "filesystem-read", "filesystem-write", "shell",
                 "codesearch-semantic", "codesearch-structural", "versioning"]
@@ -164,32 +166,40 @@ welcome = "..."
 
 ### How resolution works
 
-1. `bin/load <name>` reads each capability → `capabilities/<name>/default.toml`.
-2. `default.toml` is a symlink to the active provider (e.g. `octofs.toml`, `duckduckgo.toml`).
-3. The resolver merges every provider's `[deps]`, `[roles.mcp]`, and `[[mcp.servers]]` into the final manifest on stdout.
+1. When you start an agent, Octomind reads `capabilities/<name>/default.toml` for each capability it lists.
+2. `default.toml` is a symlink to the default provider (e.g. `octofs.toml`, `duckduckgo.toml`). A provider you set in your own config replaces it.
+3. Octomind merges every provider's `[deps]`, `[roles.mcp]`, and `[[mcp.servers]]` into the final manifest. `bin/load <name>` does the same merge with the default providers and prints the result.
 
 ### Capability highlights
 
 | Capability | What it provides | Default provider |
 |------------|-----------------|-----------------|
-| `core` | `recall` — universal self-management (every agent); a plugin sets the plan | built-in |
-| `orchestration` | `tap` (delegate work, create session variants, and persist them with explicit user approval) + `schedule` (defer/recur loops) + `monitor` | built-in |
-| `runtime` | `mcp` · `skill` · `capability` — runtime config (high-trust; only `octomind` declares it) | built-in |
+| `core` | `recall` brings back text that context compression folded away; `skill` lists, loads and removes skills by hand. Every agent declares it | built-in |
+| `orchestration` | `tap` (hand work to an agent, create a session variant, save it once you approve) · `schedule` (run something later or repeatedly) · `monitor` (watch events) | built-in |
+| `runtime` | `mcp` · `skill` · `capability` — add or remove MCP servers, skills and capabilities in the running session (high-trust; only `octomind` declares it) | built-in |
 | `filesystem-read` / `filesystem-write` | read files, list directories, search file contents / create, edit and delete files, copy line ranges | `octofs.toml` |
 | `shell` | run shell commands | `octofs.toml` |
-| `codesearch-semantic` | `semantic_search` | `octocode.toml` |
+| `codesearch-semantic` | `semantic_search` — find code by describing what it does | `octocode.toml` |
 | `codesearch-structural` / `-graph` | file outlines, AST pattern search, symbol definitions and references / a symbol's callers, callees, imports and type hierarchies; `octocode.toml` as alternative | `octofs.toml` |
 | `memory-read` / `memory-write` | persistent memory tools | `besydr.toml` |
 | `board` | shared boards of tasks, notes and questions that agents of one project read and update | `besydr.toml` |
 | `websearch` | web search | `duckduckgo.toml` |
-| `versioning` | git operations via octofs shell (default); MCP git server as `git.toml` | `octofs.toml` |
+| `versioning` | git commands through the shell (default); MCP servers for git, GitHub and GitLab as `git.toml`, `github.toml` and `gitlab.toml` | `octofs.toml` |
 
-Beyond these, the registry ships 50+ domain capabilities — `legal-*`, `video-gen`, `image-gen`, `messaging-*`, `trading-crypto`, and more. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full table.
+The registry also has 50+ capabilities for single fields — `legal-*`, `video-gen`, `image-gen`, `messaging-*`, `trading-crypto`, and more. [ARCHITECTURE.md](ARCHITECTURE.md#available-capabilities) describes the main ones; the `capabilities/` directory has them all.
 
-> **Access tiers (least privilege).** An agent declares `core` plus the tools its field needs. Only agents that start copies of themselves, and the agents that also hand tasks to other agents (see the current `# Uses:` headers with `grep -H '^# Uses:' agents/*/default.toml`), declare `orchestration`. Consult-style agents (a question in, an answer out) work in one session and do not. Only `octomind` declares `runtime`. A server that an agent does not declare is not in its tool set at all. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
+> **Access tiers (least privilege).** Every agent declares `core` plus the tools its field needs. An agent declares `orchestration` only if it starts copies of itself or hands tasks to other agents (`grep -H '^# Uses:' agents/*/default.toml` lists the second kind). Agents that answer a question in one session do not declare it. Only `octomind` declares `runtime`. An agent does not see tools it did not declare, unless your request matches the triggers of a capability and Octomind switches it on. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
 
 ### Switching providers
 
+To switch a provider for yourself, name it in your Octomind config:
+
+```toml
+[capabilities]
+websearch = "brave"
+```
+
+To change the default for everyone, edit the symlink in a checkout of this repo:
 ```bash
 # Switch websearch from DuckDuckGo to Brave
 ln -sf brave.toml capabilities/websearch/default.toml
@@ -212,22 +222,22 @@ bash scripts/validate-capabilities.sh
 
 ## Workflows
 
-Multi-step pipelines live outside agent manifests: portable TOML files that chain `octomind run` invocations — sequential, parallel, looping, or conditional — piping output between steps by name.
+A workflow runs several agents in order, in parallel, in a loop or on a condition, and passes the output of each step to later steps by name. It is a TOML file of its own, separate from the agents, and each step is one `octomind run`. A workflow reads its input from stdin and stops with an error if there is none:
 
 ```bash
-octomind workflow develop       # plan → implement → review pipeline
-octomind workflow deep-review   # multi-lens code review
-octomind workflow decode        # confusing bill/lease/letter → verified plain-language decode
-octomind workflow launch        # product idea → go/no-go → go-to-market kit
+octomind workflow develop < spec.md      # implements an existing spec, checked by a second agent
+echo "Review the current changes" | octomind workflow deep-review   # code review from five angles
+octomind workflow decode < letter.txt    # confusing bill/lease/letter → verified plain-language decode
+octomind workflow launch < idea.md       # product idea → go/no-go → go-to-market kit
 ```
 
-33 ready-made workflows ship in `workflows/` — build, content, research, and everyday-life pipelines; see [workflows/README.md](workflows/README.md) for the full list. A step names an agent and, where it needs a specialty, preloads skills: `role = "developer"`, `skills = ["spec-authoring"]`. Author your own with the `octomind-workflow` skill or the `octomind` agent.
+33 ready-made workflows ship in `workflows/`: build, content, research, and everyday-life ones. [workflows/README.md](workflows/README.md) lists them all. A step names an agent and, where it needs a specialty, the skills to load first: `role = "developer"`, `skills = ["spec-authoring"]`. To write your own, ask the `octomind` agent; its `octomind-workflow` skill covers the format.
 
 ---
 
 ## Skills
 
-Skills are reusable instruction packs ([AgentSkills](https://agentskills.io) spec) that carry one specialty of an agent — and activate themselves when the context matches.
+A skill is a `SKILL.md` file with the instructions for one specialty of an agent ([AgentSkills](https://agentskills.io) spec). It loads by itself when your message matches its rules.
 
 ```markdown
 ---
@@ -242,24 +252,24 @@ rules:
 ---
 ```
 
-- `rules:` predicates (`file()`, `match()`, `semantic()`, `grep()`, `env()`, …) drive auto-activation. Skills without `rules:` cannot activate by a declarative match.
-- `capabilities:` auto-loads capabilities when the skill activates.
-- A tap skill at `agents/<ns>/skills/<name>/SKILL.md` belongs to that namespace by location, so its base agent and variants get it. Omit `domains:` from tap skill frontmatter. If you need work from another field, delegate to its specialist or run that agent directly.
-- An optional `validate` script alongside `SKILL.md` checks the agent's output.
+- `rules:` says when the skill loads by itself, with checks such as `content()`, `match()`, `semantic()`, `file()`, `grep()` and `env()`. A skill without `rules:` loads only when you, the agent or a workflow step names it.
+- `capabilities:` lists the capabilities to switch on when the skill loads.
+- A skill at `agents/<ns>/skills/<name>/SKILL.md` belongs to that agent and its variants because of where it lives, so leave `domains:` out of the frontmatter. For work from another field, delegate to that field's agent or run it directly.
+- An optional `validate` script next to `SKILL.md` checks the agent's answer. It is off by default; set `auto_validation = true` under `[skills]` in your Octomind config to run it.
 
-Preload skills by name in their owner’s session:
+To load skills from the start, name them when you run the agent that owns them:
 
 ```bash
 OCTOMIND_SKILLS=programming-rust,spec-authoring octomind run developer
 ```
 
-Skill auto-activation is powered by the embedding fine-tune in `model/` — see [model/README.md](model/README.md) for the training pipeline.
+`semantic()` rules and capability auto-activation compare your message with short phrases, using the embedding model from `model/`. [model/README.md](model/README.md) covers how it is trained.
 
 ---
 
 ## Dependency Scripts
 
-Capabilities can require external tools. Octomind runs the matching `deps/<org>/<tool>.sh` automatically before the session starts — exit non-zero aborts the session with a clear error.
+A capability can need a program on your machine. Before the session starts, Octomind runs that program's `deps/<org>/<tool>.sh`, which installs it if it is missing. If the script fails, the session does not start and you see the script's error.
 
 ```toml
 # inside a capability file
@@ -271,15 +281,15 @@ Every dep script must:
 
 1. **Source `deps/lib/platform.sh`** — all platform helpers come from there, never re-implemented
 2. **Be idempotent** — exit 0 immediately if the tool is already installed
-3. **Cover macOS + Linux** — brew on macOS; apt/dnf/pacman/zypper/apk + universal fallback on Linux
+3. **Cover macOS + Linux** — brew on macOS; on Linux the system package manager (apt/dnf/pacman/zypper/apk) for root and a per-user install for everyone else, never `sudo`
 4. **Carry the required header** (parsed by tooling) and a companion `.md` doc:
 
 ```bash
 # dep: astral-sh/uv
 # type: dep
-# description: Fast Python package installer and resolver
+# description: uv - Python package and project manager with uv and uvx; installer needed to launch the uvx-based MCP servers in this tap
 # check: uv
-# https://docs.astral.sh/uv/
+# https://github.com/astral-sh/uv
 ```
 
 `type: mcp` marks scripts that exist to make an MCP server runnable; `type: dep` marks standalone CLI tools. The registry ships 160+ scripts — run `bash scripts/lint-deps.sh` to validate them.
@@ -297,8 +307,8 @@ capabilities/<name>/            # Capability definitions
 deps/<org>/<tool>.sh            # Dependency install scripts (+ companion .md)
 deps/lib/platform.sh            # Shared platform detection helpers
 workflows/<name>.toml           # Multi-step pipelines — octomind workflow <name>
-model/                          # Embedding fine-tune powering capability auto-activation
-bin/load                        # Resolver: merges capabilities → final manifest (stdout)
+model/                          # Embedding model for capabilities, skills and agent routing
+bin/load                        # Prints an agent's final manifest, capabilities merged (stdout)
 scripts/                        # Lint + validation tooling
 templates/                      # Canonical templates for agents, skills, deps, capabilities
 scaffolds/tap/                  # Source of truth for `octomind tap init` (new user taps)
@@ -308,7 +318,7 @@ CONTRIBUTING.md                 # Contribution guidelines
 
 ### Taps
 
-This repo is the **default tap** — always active, cloned to `~/.local/share/octomind/taps/`, auto-updated via `git pull` on every run. You can layer your own:
+This repo is the **default tap**. It is always active and lives in `~/.local/share/octomind/taps/`. Octomind refreshes that clone in the background, about every 15 minutes while you use it, and each refresh discards local edits. You can add your own taps on top:
 
 ```bash
 octomind tap myorg/agents                  # add a GitHub tap (checked before the default)
@@ -319,7 +329,7 @@ octomind untap myorg/agents                # remove a tap
 
 ### Create your own tap
 
-One command bootstraps a private or public tap from the scaffold in
+One command creates a private or public tap from the scaffold in
 [`scaffolds/tap/`](scaffolds/tap/):
 
 ```bash
@@ -327,7 +337,7 @@ octomind tap init acme/team
 ```
 
 This renders the scaffold into `./octomind-team/`, validates it, initializes
-Git, and registers it as a local tap — the starter agent runs immediately:
+Git, and registers it as a local tap, so you can run the starter agent right away:
 
 ```bash
 octomind run team
@@ -363,7 +373,7 @@ generated layout; any GitHub template repository is only a synchronized mirror.
 
 ### Placeholder variables
 
-Manifests support placeholders expanded at runtime — run `octomind vars` to see them all:
+Octomind fills in placeholders when it loads a manifest. `octomind vars` lists the runtime ones:
 
 | Placeholder | Behaviour |
 |-------------|-----------|
@@ -395,7 +405,7 @@ Key rules:
 - Agents declare `capabilities = [...]` only — never `[deps]`, `[roles.mcp]`, or `[[mcp.servers]]` in a manifest
 - System prompts use XML-tagged blocks in canonical order (`<identity>` → … → `<critical>`), 200–1000 words
 - Exactly one `[[roles]]` entry; never set `name` (injected at runtime from the tag)
-- New capabilities need a provider file, a `setup-symlinks.sh` entry, and a `DECLARED` registration
+- New capabilities need a `config.toml` with triggers, a provider file, and both a `link` line and a `DECLARED` entry in `setup-symlinks.sh`
 
 Full guidelines: [CONTRIBUTING.md](CONTRIBUTING.md) · Design doc: [ARCHITECTURE.md](ARCHITECTURE.md) · Agent conventions: [AGENTS.md](AGENTS.md)
 

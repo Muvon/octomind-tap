@@ -2,7 +2,7 @@
 
 **The most valuable contribution is expertise, not code.**
 
-If you have domain knowledge — medicine, law, finance, security, DevOps, or any other field — you can create an agent that thousands of people can run with a single command.
+If you have domain knowledge — medicine, law, finance, security, DevOps, or any other field — you can turn it into an agent that anyone can run with a single command.
 
 > Building a **private or team tap** instead of contributing here? Bootstrap one with `octomind tap init yourorg/yourtap` — see [`scaffolds/tap/`](scaffolds/tap/).
 
@@ -10,7 +10,7 @@ If you have domain knowledge — medicine, law, finance, security, DevOps, or an
 
 ## What is a Tap Agent?
 
-A tap agent is a fully-configured AI agent that anyone can run:
+A tap agent is a ready-made AI agent that anyone with Octomind can run:
 
 ```bash
 octomind run developer      # The developer agent
@@ -81,13 +81,19 @@ A manifest names capabilities and nothing else about tools. Never write `[deps]`
 
 ### 4. Test Locally
 
+Octomind runs agents from registered taps, so register your checkout as a local tap first. Your own taps are searched before the default one.
+
 ```bash
-octomind run <name>             # the agent you added
+octomind tap <you>/tap-dev "$(pwd)"   # once, from the repo root
+octomind run <name>                   # the agent you added
+octomind untap <you>/tap-dev          # when you are done
 ```
+
+Octomind caches an agent's manifest for 24 hours. After you edit `default.toml`, delete `~/.local/share/octomind/agents/<name>.*.toml`, or your next run still uses the old one.
 
 ### 5. Submit a Pull Request
 
-That's it! Your agent is ready for review.
+Open a pull request against `master`. CI runs the lints on it, then a maintainer reviews it.
 
 ---
 
@@ -148,7 +154,8 @@ deps/<org>/<tool>.sh
 ```bash
 #!/usr/bin/env bash
 # dep: <org>/<tool>
-# description: Brief description of what this installs
+# type: dep
+# description: <Name> - <what it installs and what needs it, 120–155 chars in total>
 # check: <command-to-check-if-installed>
 # https://example.com/tool-homepage
 
@@ -191,6 +198,8 @@ esac
 info "<tool> installed successfully."
 ```
 
+The lint expects the header lines in this order; use `# type: mcp` for a script that makes an MCP server runnable. Every script also needs a companion `deps/<org>/<tool>.md`: start from `templates/dep-mcp.md` or `templates/dep-tool.md`.
+
 ### Using Dependencies
 
 A dependency script is listed in the `[deps]` block of a capability's provider file, never in an agent manifest:
@@ -214,7 +223,7 @@ The dependency system will:
 
 | server_ref | Provides |
 |------------|----------|
-| `core` | `recall` — folded-context recall, offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear under runtime conditions; planning is not a tool: a plugin sets the plan; `skill` — list, load or remove skills by hand (served by the `runtime` server) |
+| `core` | `recall` — brings back text that context compression folded away; offered while compression attention or its governance is enabled. `code` and `search_tools` appear when external MCP tools exist and code mode is on, `context` only in delegated runs. There is no planning tool: a plugin sets the plan. `skill` — list, load or remove skills by hand (served by the `runtime` server) |
 | `orchestration` | `tap` for delegation and session variants, `schedule`, `monitor` |
 
 ### Adding Custom MCP Servers
@@ -226,7 +235,7 @@ Server blocks go in a capability's provider file, `capabilities/<name>/<provider
 name = "my-tool"
 type = "stdio"
 command = "npx"
-args = ["-y", "@scope/my-mcp-server@1.2.3"]
+args = ["-y", "@scope/my-mcp-server@<version>"]
 timeout_seconds = 60
 tools = []  # Empty = all tools exposed
 ```
@@ -238,7 +247,7 @@ tools = []  # Empty = all tools exposed
 name = "github"
 type = "stdio"
 command = "npx"
-args = ["-y", "@github/mcp-server@1.2.3"]
+args = ["-y", "@github/mcp-server@<version>"]
 env = { GITHUB_TOKEN = "{{INPUT:GITHUB_TOKEN}}" }
 timeout_seconds = 60
 tools = []
@@ -336,19 +345,18 @@ You are an archivist who catalogues records and writes finding aids.
 
 ## Need Help?
 
-- **GitHub Issues** — Ask questions, report bugs, request agents
-- **GitHub Discussions** — "What agent would you run if it existed?"
+- **GitHub Issues** — Ask questions, report bugs, or tell us which agent you would run if it existed
 - **Existing Agents** — Study `agents/doctor/default.toml` as a reference
 
 ---
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the same license as the project (MIT).
+By contributing, you agree that your contributions will be licensed under the same license as the project ([Apache License 2.0](LICENSE)).
 
 ---
 
-**Thank you for sharing your expertise!** Every agent and skill you create helps someone work smarter in their domain.
+**Thank you for sharing your expertise!**
 
 ---
 
@@ -358,7 +366,7 @@ Skills are a different kind of contribution from agents. Where an agent covers a
 
 ### What is a skill?
 
-A skill is a `SKILL.md` file in its own directory. Every tap skill lives at `agents/<ns>/skills/<name>/SKILL.md`; its location binds it to that namespace, so the base agent and every variant get it. A skill name is used once in the whole tap. When activated in an Octomind session, its full content is injected into the AI's context — giving it specific conventions, workflows, checklists, or decision guides for a particular task.
+A skill is a `SKILL.md` file in its own directory. Every tap skill lives at `agents/<ns>/skills/<name>/SKILL.md`; its location binds it to that namespace, so the base agent and every variant get it. A skill name is used once in the whole tap. When a skill loads, its full text is added to the agent's context, and the agent follows its conventions, workflow, checklist or decision guide for that task.
 
 **Good skill candidates:**
 - Coding conventions for a language or framework
@@ -382,7 +390,7 @@ Note: Skills **can** declare `capabilities` to auto-load MCP servers when activa
 | **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run <name>` |
 | **What it provides** | Domain knowledge + capabilities + validation | Full role: model, tools, system prompt |
 | **Composable** | Yes — multiple skills per session | No — one role per session |
-| **Auto-expand** | Yes — can auto-load MCP servers via capabilities | No — tools are static |
+| **Tools** | Can load more MCP servers through `capabilities` | Declares its base set; Octomind can switch on more when a message matches a capability's triggers |
 
 ### Step-by-step: Create a skill
 
@@ -394,7 +402,7 @@ Lowercase, hyphens only, max 64 chars. Be specific:
 
 **2. Choose the location and copy the template**
 
-Put the skill under the namespace that owns the work. Do not add a `domains:` field; this does not change the independent capability `domains` gate.
+Put the skill under the namespace that owns the work. Do not add a `domains:` field: the location already binds the skill. Capabilities have a `domains` setting of their own, which is separate from this.
 
 ```bash
 mkdir -p agents/<agent>/skills/<name>
@@ -418,7 +426,7 @@ rules:
 ```
 
 - `capabilities` — auto-loads MCP servers when skill activates (optional, space-delimited)
-- `rules` — list of auto-activation expressions; every line needs a message check (`content`, `match`); omit if no declarative activation is needed
+- `rules` — list of auto-activation expressions; every line needs a message check (`content`, `match` or `semantic`); leave it out if the skill should load only when someone names it
 
 **Available rule expressions:**
 
@@ -427,6 +435,7 @@ rules:
 | `file(<glob>)` | File matching glob exists in working directory (`*` and `**` supported) |
 | `content(<word>)` | User message contains the word (whole-word, case-insensitive) |
 | `match(<pattern>)` | User message matches the regular expression |
+| `semantic(<phrase>)` or `semantic(<phrase>, <threshold>)` | User message is close in meaning to the phrase: embedding similarity at or above the threshold (default `0.68`) |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a line matching the pattern |
 | `env(<VAR>)` | Environment variable `VAR` is set (non-empty) |
 | `env(<VAR>=<value>)` | Environment variable `VAR` equals `value` |
@@ -457,7 +466,7 @@ A line belongs in a skill only if it changes what the agent does. Put the source
   assets/       ← templates, config files, resources
 ```
 
-`validate` receives event type (`user`|`assistant`|`turn`) as argv[1] and content on stdin. It runs in the project working directory.
+`validate` gets `assistant` as argv[1] and the agent's message on stdin. It runs in the project working directory at the end of a turn. To reject the message, print the reason and exit non-zero; a non-zero exit with no output is ignored. Validators are off by default: set `auto_validation = true` under `[skills]` in your Octomind config.
 
 **6. Validate**
 
@@ -468,14 +477,14 @@ bash scripts/lint-skills.sh <skill dir>
 **7. Test in a session**
 
 ```bash
-octomind run <agent>       # the skill's owner
+octomind run <agent>       # the skill's owner, from your local tap (see "Test Locally" above)
 # Then in session:
 # /skill <name>
 ```
 
 **8. Submit a Pull Request**
 
-That's it! Include a brief description of what domain knowledge the skill encodes.
+Say in the description what domain knowledge the skill adds.
 
 ### Skill quality checklist
 
