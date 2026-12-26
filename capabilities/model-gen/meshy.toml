@@ -1,0 +1,20 @@
+# capabilities/model-gen/meshy.toml
+# Capability: model-gen
+# Provider: Meshy — official hosted MCP
+# Title: 3D Model Generation (Meshy)
+# Description: Generate textured 3D models from text or images with Meshy's hosted MCP server, retexture, remesh, poll tasks, check credits, and fetch download links.
+# https://github.com/meshy-dev/meshy-mcp-server
+# Auth: Browser OAuth with a Meshy account; no API key or local server required. The free plan can connect.
+# Generation spends Meshy credits. Download links expire within two days; below the Pro plan the model preview is encrypted and not downloadable.
+# Endpoint for China accounts is https://mcp.meshy.cn/mcp.
+
+[roles.mcp]
+server_refs = ["meshy"]
+allowed_tools = ["text_to_3d_preview", "text_to_3d_refine", "image_to_3d", "multi_image_to_3d", "texture_model", "remesh_model", "resize_model", "create_upload", "get_task", "list_tasks", "download_model", "get_balance", "get_account"]
+
+[[mcp.servers]]
+name = "meshy"
+type = "http"
+url = "https://mcp.meshy.ai/mcp"
+timeout_seconds = 600
+tools = []

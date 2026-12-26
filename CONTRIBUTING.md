@@ -2,7 +2,7 @@
 
 **The most valuable contribution is expertise, not code.**
 
-If you have domain knowledge — medicine, law, finance, security, DevOps, or any other field — you can create an agent that thousands of people can run with a single command.
+If you have domain knowledge — medicine, law, finance, security, DevOps, or any other field — you can turn it into an agent that anyone can run with a single command.
 
 > Building a **private or team tap** instead of contributing here? Bootstrap one with `octomind tap init yourorg/yourtap` — see [`scaffolds/tap/`](scaffolds/tap/).
 
@@ -10,88 +10,90 @@ If you have domain knowledge — medicine, law, finance, security, DevOps, or an
 
 ## What is a Tap Agent?
 
-A tap agent is a fully-configured AI specialist that anyone can run:
+A tap agent is a ready-made AI agent that anyone with Octomind can run:
 
 ```bash
-octomind run developer      # The developer domain: starts its lead agent
-octomind run doctor         # The doctor domain
-octomind run doctor:blood   # One exact agent: blood test interpreter
+octomind run developer      # The developer agent
+octomind run doctor         # The doctor agent
+octomind run                # The global assistant
 ```
 
-Each agent is a single TOML file that defines:
-- **System prompt** — The AI's personality, knowledge, and behavior
-- **MCP servers** — Tools the agent can use (databases, APIs, filesystem)
-- **Dependencies** — Tools that auto-install before the session starts
+Each agent is a directory `agents/<name>/` whose `default.toml` defines:
+- **System prompt** — The AI's role, scope, working method and guards
+- **Capabilities** — The tools the agent needs, named as capabilities; the registry resolves each one to a provider and installs its dependencies before the session starts
 
 ---
 
 ## Quick Start: Create Your First Agent
 
-### 1. Choose Your Domain and Spec
+### 1. Decide: Skill, Variant or Agent
 
-- **Domain**: The category (doctor, developer, devops, security, finance, lawyer, etc.)
-- **Spec**: The specialization (blood, rust, kubernetes, owasp, analyst, contracts)
+The tap has one agent per field of work (`developer`, `doctor`, `lawyer`, `devops`, and so on). Each agent has a namespace, the directory `agents/<ns>/`, and its base agent is `agents/<ns>/default.toml` with the tag `<ns>`. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace: put it at `agents/<ns>/skills/<skill>/SKILL.md`. If another field needs the result, delegate the work to the specialist rather than reusing that skill. Skills are the default; this tap has 36 base agents and no variants.
 
-Examples:
-- `doctor:blood` — Blood test analysis
-- `developer:rust` — Rust development
-- `devops:kubernetes` — Kubernetes management
-- `security:owasp` — OWASP security review
-- `finance:analyst` — Financial statement analysis
+- **A specialty of an existing field** (for example blood test interpretation for `doctor`) is a skill. See [Contributing a Skill](#contributing-a-skill).
+- **A new field of work** with its own deliverables is a new base agent. Its name is the directory name and its tag: lowercase letters, digits and hyphens. Examples: `developer`, `devops`, `financial-planner`.
+- **A variant** (`agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`) is the exception. Octomind supports variants and this tap's lint rejects them (`AGENT_VARIANT`), so a variant belongs in a private tap. Make one only when a skill cannot do the job, that is, when the agent needs its own system prompt and identity, its own capability set (fewer or different tools), its own model, or its own safety rules. Extra instructions, or extra tools on top of the base agent, are a skill: `capabilities:` in its frontmatter brings tools.
 
-A domain with two or more agents has an orchestrator named `chief` (`agents/<domain>/chief.toml`). It is the agent that `octomind run <domain>` starts, and it hands work to the other agents of its domain.
+The full statement is in [ARCHITECTURE.md](ARCHITECTURE.md#namespaces-base-agents-variants-and-skills).
 
-- A new domain with two or more agents needs a `chief`.
-- An agent added to an existing domain needs no edit elsewhere: the domain's `chief` is matched to it from its `# Title:` and `# Description:` lines, so the description must say what the agent takes in and what it returns.
-- A `chief` can also call other domains or single agents by declaring them in a header comment, a bare domain or a full tag per entry. Only a `chief` may do this.
-
-```toml
-# agents/marketing/chief.toml
-# Uses: content, seo:audit
-```
+An agent starts copies of itself or hands tasks to another agent only when it declares the `orchestration` capability. Delegation matches a task to an agent from its `# Title:` and `# Description:` lines, so the description must say what the agent takes in and what it returns. The rules are in [ARCHITECTURE.md](ARCHITECTURE.md#agents-skills-and-delegation).
 
 ### 2. Copy the Template
 
 ```bash
-cp templates/agent.toml agents/<domain>/<spec>.toml
+mkdir agents/<name>
+cp templates/agent.toml agents/<name>/default.toml
 ```
 
 ### 3. Edit Your Agent
 
-Open the file and customize:
+Open `default.toml` and customize:
 
 ```toml
-# agents/doctor/blood.toml
-# Agent: doctor:blood
+# agents/<name>/default.toml
+# Agent: <name>
 # Title: Blood Test Interpreter
-# Description: Blood test results interpreter. Explains CBC, metabolic panels...
+# Description: Explains blood test results (CBC, metabolic panels, lipids) in plain language, flags values to discuss with a clinician and never diagnoses.
+
+capabilities = ["core", "filesystem-read", "websearch"]
 
 [[roles]]
-welcome = "🩸 Blood test analysis agent ready..."
+welcome = "Blood test interpreter ready. Working in {{CWD}}"
 
 system = """
-You are a Blood Test Analysis Assistant...
+<identity>
+You explain laboratory results in plain language for patients and their families.
+</identity>
 
-[Your detailed system prompt here]
+<scope>
+Own: reading result values against reference ranges and saying what they usually mean.
+Don't own: diagnosis and treatment decisions; send those to a clinician.
+</scope>
+
+<critical>
+- Don't diagnose or recommend treatment.
+- Don't invent reference ranges; cite the range printed on the report.
+</critical>
 """
-
-[roles.mcp]
-server_refs = ["core", "octofs", "medical"]
-allowed_tools = ["core:plan", "octofs:*", "search-medical-literature"]
 ```
 
-> **Grant `core:plan`, not `core:*`.** The core server also hosts `tap` (delegation to other agents) and `schedule` (session loops), but those are **orchestrator-tier** — they belong to the `orchestration` capability, not to every agent. A normal domain specialist gets `core:plan` plus its domain tools and nothing else. Declare `orchestration` only when the agent is its domain's `chief`. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
+A manifest names capabilities and nothing else about tools. Never write `[deps]`, `[roles.mcp]` or `[[mcp.servers]]` in it; those blocks live in the capability's provider file. Declare `orchestration` only when the agent starts copies of itself or hands tasks to other agents. See [ARCHITECTURE.md](ARCHITECTURE.md#capability-access-tiers-least-privilege).
 
 ### 4. Test Locally
 
+Octomind runs agents from registered taps, so register your checkout as a local tap first. Your own taps are searched before the default one.
+
 ```bash
-octomind run doctor:blood    # one exact agent
-octomind run doctor          # the doctor domain's chief (doctor:chief)
+octomind tap <you>/tap-dev "$(pwd)"   # once, from the repo root
+octomind run <name>                   # the agent you added
+octomind untap <you>/tap-dev          # when you are done
 ```
+
+Octomind caches an agent's manifest for 24 hours. After you edit `default.toml`, delete `~/.local/share/octomind/agents/<name>.*.toml`, or your next run still uses the old one.
 
 ### 5. Submit a Pull Request
 
-That's it! Your agent is ready for review.
+Open a pull request against `master`. CI runs the lints on it, then a maintainer reviews it.
 
 ---
 
@@ -100,44 +102,32 @@ That's it! Your agent is ready for review.
 ### Required Fields
 
 ```toml
-# agents/<domain>/<spec>.toml
-# Agent: <domain>:<spec>
+# agents/<name>/default.toml
+# Agent: <name>
 # Title: <Short Agent Title (5–60 chars)>
-# Description: <One-line description (20–160 chars)>
+# Description: <What the agent does (120–155 chars)>
+
+capabilities = ["core"]
 
 [[roles]]
-welcome = "🩸 Agent ready. Working in {{CWD}}"
+welcome = "<Agent title> ready. Working in {{CWD}}"
 system = """
+<identity>
 Your system prompt here.
-
-Working directory: {{CWD}}
+</identity>
 """
 ```
+
+The system prompt uses XML-tagged blocks in a fixed order; copy `templates/agent.toml` for the full set. `{{CWD}}` and `{{DATE}}` belong in `welcome` only, because they break prompt caching inside `system`. Do not set `name`, `temperature`, `top_p` or `top_k`.
 
 ### Optional Fields
 
 ```toml
 # Override the global model
 model = "openrouter:anthropic/claude-sonnet-4"
-
-# MCP server configuration
-[roles.mcp]
-server_refs = ["core", "octofs", "octocode"]
-allowed_tools = ["core:plan", "octofs:*", "semantic_search"]
-
-# Additional MCP servers (beyond built-in)
-[[mcp.servers]]
-name = "medical"
-type = "stdio"
-command = "medical-mcp-server"
-args = []
-timeout_seconds = 60
-tools = []
-
-# Dependencies (auto-install before session)
-[deps]
-require = ["medical/medical", "astral-sh/uv"]
 ```
+
+A new tool or install step is a capability, not a manifest field. See [MCP Server Configuration](#mcp-server-configuration) and [Creating Dependency Scripts](#creating-dependency-scripts).
 
 ### Placeholder Variables
 
@@ -164,7 +154,8 @@ deps/<org>/<tool>.sh
 ```bash
 #!/usr/bin/env bash
 # dep: <org>/<tool>
-# description: Brief description of what this installs
+# type: dep
+# description: <Name> - <what it installs and what needs it, 120–155 chars in total>
 # check: <command-to-check-if-installed>
 # https://example.com/tool-homepage
 
@@ -190,34 +181,31 @@ case "$OS" in
     fi
     ;;
   linux)
-    case "$PKG_MANAGER" in
-      apt)
-        as_root apt-get install -y <package>
-        ;;
-      dnf)
-        as_root dnf install -y <package>
-        ;;
-      pacman)
-        as_root pacman -S --noconfirm <package>
-        ;;
-      *)
-        # Universal fallback
-        if pkg_check curl; then
-          curl -fsSL https://example.com/install.sh | sh
-        else
-          die "No supported package manager found."
-        fi
-        ;;
-    esac
+    if ! is_root; then
+      # Not root: no sudo, install for this user
+      user_install <tool> <conda-forge-package> -- <command>
+    else
+      case "$PKG_MANAGER" in
+        apt) as_root apt-get install -y <package> ;;
+        dnf) as_root dnf install -y <package> ;;
+        pacman) as_root pacman -S --noconfirm <package> ;;
+        *) user_install <tool> <conda-forge-package> -- <command> ;;
+      esac
+    fi
     ;;
 esac
 
 info "<tool> installed successfully."
 ```
 
-### Using Dependencies in Agents
+The lint expects the header lines in this order; use `# type: mcp` for a script that makes an MCP server runnable. Every script also needs a companion `deps/<org>/<tool>.md`: start from `templates/dep-mcp.md` or `templates/dep-tool.md`.
+
+### Using Dependencies
+
+A dependency script is listed in the `[deps]` block of a capability's provider file, never in an agent manifest:
 
 ```toml
+# capabilities/<name>/<provider>.toml
 [deps]
 require = ["nodejs/node", "astral-sh/uv"]
 ```
@@ -235,17 +223,19 @@ The dependency system will:
 
 | server_ref | Provides |
 |------------|----------|
-| `core` | `recall` — folded-context recall; planning is not a tool: a plugin sets the plan |
-| `agent` | `agent_*` tools — delegate to configured layers |
+| `core` | `recall` — brings back text that context compression folded away; offered while compression attention or its governance is enabled. `code` and `search_tools` appear when external MCP tools exist and code mode is on, `context` only in delegated runs. There is no planning tool: a plugin sets the plan. `skill` — list, load or remove skills by hand (served by the `runtime` server) |
+| `orchestration` | `tap` for delegation and session variants, `schedule`, `monitor` |
 
 ### Adding Custom MCP Servers
+
+Server blocks go in a capability's provider file, `capabilities/<name>/<provider>.toml`. An agent gets the server by declaring that capability. Servers launched with `npx` or `uvx` pin an exact version.
 
 ```toml
 [[mcp.servers]]
 name = "my-tool"
 type = "stdio"
 command = "npx"
-args = ["-y", "@scope/my-mcp-server"]
+args = ["-y", "@scope/my-mcp-server@<version>"]
 timeout_seconds = 60
 tools = []  # Empty = all tools exposed
 ```
@@ -257,7 +247,7 @@ tools = []  # Empty = all tools exposed
 name = "github"
 type = "stdio"
 command = "npx"
-args = ["-y", "@github/mcp-server"]
+args = ["-y", "@github/mcp-server@<version>"]
 env = { GITHUB_TOKEN = "{{INPUT:GITHUB_TOKEN}}" }
 timeout_seconds = 60
 tools = []
@@ -274,25 +264,19 @@ tools = []
 3. **Provide context** — Domain knowledge, reference tables, decision frameworks
 4. **Be specific** — "You are a Blood Test Analysis Assistant" not "You are helpful"
 5. **Include disclaimers** — For medical/legal/financial agents
-6. **Calibrate tone for Claude 4.5+** — Don't write `CRITICAL: YOU MUST X` / `🚨 HARD RULES` / stacked `NEVER`/`ALWAYS` blocks. They over-trigger on 4.6/4.7 and dilute attention. Use plain `Use X when …` / `Don't X.` / `Do X.` Reserve all-caps for one or two genuine safety hard-stops (e.g. `Never force-push to main`). Full recipe with verbatim Anthropic guidance: [`skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md`](skills/prompt-engineering/reference/claude-4-emphasis-and-tools.md).
-7. **Parallel tool use** — For tool-heavy agents, append the `<use_parallel_tool_calls>` block from the reference doc above. Anthropic's claim: takes parallel-call success from "high by default" to ~100%.
+6. **State the decision, not a skill name** — Octomind discovers optional skills from the request. Keep essential checks in the role prompt, and declare required workflow procedures in the step’s `skills` field. Use exact names when documenting a command or other literal interface.
+7. **State tool dependencies** — Batch independent reads; use their results before editing, and validate the edited artifact. Give the condition and action directly rather than adding emphatic instructions for a particular model.
+8. **Name the action, not the tool** — Write "search memory for the site profile" or "hand the design to the `designer` agent", never an MCP tool name, call syntax or parameter such as `memory(action="store")` or `readonly: true`. Providers name their tools differently, and each tool describes itself.
 
-### Temperature Settings
+### Sampling Settings
 
-| Domain | Recommended | Why |
-|--------|-------------|-----|
-| Medical/Legal | 0.1–0.2 | Precision matters |
-| Code Review | 0.2–0.3 | Accuracy over creativity |
-| Development | 0.1–0.3 | Consistent, correct code |
-| Creative Writing | 0.7–0.9 | Variety and exploration |
-| General Chat | 0.4–0.6 | Balanced |
+Do not set `temperature`, `top_p` or `top_k`. Octomind ignores them and sends no sampling parameters.
 
 ### Tool Selection
 
-- **Start minimal** — Only include tools the agent actually needs
-- **Use wildcards** — `"octofs:*"` for full file access
-- **Be specific** — `["view", "shell"]` for restricted access
-- **Consider security** — Can this agent modify files? Access secrets?
+- **Start minimal** — Declare only the capabilities the agent actually needs
+- **Reuse existing capabilities** — List `capabilities/` before adding one
+- **Consider security** — Can this agent modify files? Access secrets? Leave out `filesystem-write` and `shell` unless the work needs them
 
 ---
 
@@ -301,48 +285,51 @@ tools = []
 ### Minimal Agent
 
 ```toml
-# agents/utility/notes.toml
-# Agent: utility:notes
+# agents/<name>/default.toml
+# Agent: notes
 # Title: Note-Taking Assistant
-# Description: Quick note-taking and information organization assistant.
+# Description: Organizes notes, writes summaries and structures information from the files you point it at, keeping your wording and never inventing content.
+
+capabilities = ["core", "filesystem-read", "filesystem-write"]
 
 [[roles]]
-welcome = "📝 Note-taking agent ready. Working in {{CWD}}"
+welcome = "Note-taking agent ready. Working in {{CWD}}"
 
 system = """
-You are a note-taking assistant. Help users organize thoughts, create summaries, and structure information.
+<identity>
+You are a note-taking assistant. You organize thoughts, write summaries and structure information.
+</identity>
 
-Working directory: {{CWD}}
+<critical>
+- Don't invent content that is not in the user's notes.
+</critical>
 """
-
-[roles.mcp]
-server_refs = ["core", "octofs"]
-allowed_tools = ["core:plan", "octofs:*"]
 ```
 
-### Complex Agent with Dependencies
+### Agent with a Toolchain
+
+An agent that needs a toolchain declares the capability that installs it. The capability's provider file requires the dependency script.
 
 ```toml
-# agents/developer/rust.toml
-# Agent: developer:rust
-# Title: Rust Developer
-# Description: Rust development specialist with cargo, clippy, and rustfmt.
+# agents/<name>/default.toml
+# Agent: archivist
+# Title: Archivist – Records & Finding Aids
+# Description: Catalogues records and writes finding aids as Word and PDF files with the required fonts, margins and page layout, and checks each file.
 
-[deps]
-require = ["rust/cargo"]
+capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "documents"]
 
 [[roles]]
-welcome = "🦀 Rust developer agent ready. Working in {{CWD}}"
+welcome = "Archivist ready. Working in {{CWD}}"
 
 system = """
-You are a Rust development specialist...
+<identity>
+You are an archivist who catalogues records and writes finding aids.
+</identity>
 
-[Detailed system prompt]
+<critical>
+- Don't report a file as ready before its page count and fonts are checked.
+</critical>
 """
-
-[roles.mcp]
-server_refs = ["core", "octofs", "octocode"]
-allowed_tools = ["core:plan", "octofs:*", "octocode:*"]
 ```
 
 ---
@@ -351,36 +338,35 @@ allowed_tools = ["core:plan", "octofs:*", "octocode:*"]
 
 1. **Automated checks** — Manifest syntax, required fields
 2. **Manual review** — System prompt quality, appropriate tools
-3. **Testing** — Agent runs correctly with `octomind run <domain>:<spec>`
+3. **Testing** — Agent runs correctly with `octomind run <name>`
 4. **Merge** — Agent becomes available to all users
 
 ---
 
 ## Need Help?
 
-- **GitHub Issues** — Ask questions, report bugs, request agents
-- **GitHub Discussions** — "What specialist agent would you run if it existed?"
-- **Existing Agents** — Study `agents/doctor/blood.toml` as a reference
+- **GitHub Issues** — Ask questions, report bugs, or tell us which agent you would run if it existed
+- **Existing Agents** — Study `agents/doctor/default.toml` as a reference
 
 ---
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the same license as the project (MIT).
+By contributing, you agree that your contributions will be licensed under the same license as the project ([Apache License 2.0](LICENSE)).
 
 ---
 
-**Thank you for sharing your expertise!** Every agent and skill you create helps someone work smarter in their domain.
+**Thank you for sharing your expertise!**
 
 ---
 
 ## Contributing a Skill
 
-Skills are a different kind of contribution from agents. Where an agent defines a full AI persona, a skill encodes **focused domain knowledge** that any agent can activate on demand.
+Skills are a different kind of contribution from agents. Where an agent covers a whole field of work, a skill encodes **one specialty's knowledge** that its agent activates on demand.
 
 ### What is a skill?
 
-A skill is a `SKILL.md` file stored at `skills/<name>/SKILL.md`. When activated in an Octomind session, its full content is injected into the AI's context — giving it specific conventions, workflows, checklists, or decision guides for a particular task.
+A skill is a `SKILL.md` file in its own directory. Every tap skill lives at `agents/<ns>/skills/<name>/SKILL.md`; its location binds it to that namespace, so the base agent and every variant get it. A skill name is used once in the whole tap. When a skill loads, its full text is added to the agent's context, and the agent follows its conventions, workflow, checklist or decision guide for that task.
 
 **Good skill candidates:**
 - Coding conventions for a language or framework
@@ -390,21 +376,21 @@ A skill is a `SKILL.md` file stored at `skills/<name>/SKILL.md`. When activated 
 - API design guidelines
 - Deployment runbooks
 
-**Not a good skill** (use an agent instead):
-- Something that needs its own model settings
-- A full persona (doctor, lawyer, developer)
+**Not a good skill:**
+- Something that needs its own system prompt, tool set, model or safety rules (a variant, which belongs in a private tap)
+- A whole new field of work (a new base agent)
 
-Note: Skills **can** declare `capabilities` to auto-load MCP servers when activated. A skill that needs git tools can declare `capabilities: git` and the backing MCP server loads automatically.
+Note: Skills **can** declare `capabilities` to auto-load MCP servers when activated. A skill that needs git tools can declare `capabilities: versioning` and the backing MCP server loads automatically.
 
 ### Skill vs Agent
 
 | | Skill | Agent |
 |---|---|---|
-| **File** | `skills/<name>/SKILL.md` | `agents/<domain>/<spec>.toml` |
-| **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run domain:spec` |
+| **File** | `agents/<agent>/skills/<name>/SKILL.md` | `agents/<name>/default.toml` |
+| **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run <name>` |
 | **What it provides** | Domain knowledge + capabilities + validation | Full role: model, tools, system prompt |
 | **Composable** | Yes — multiple skills per session | No — one role per session |
-| **Auto-expand** | Yes — can auto-load MCP servers via capabilities | No — tools are static |
+| **Tools** | Can load more MCP servers through `capabilities` | Declares its base set; Octomind can switch on more when a message matches a capability's triggers |
 
 ### Step-by-step: Create a skill
 
@@ -414,10 +400,13 @@ Lowercase, hyphens only, max 64 chars. Be specific:
 - ✅ `rust-error-handling`, `git-workflow`, `openapi-design`
 - ❌ `rust`, `git`, `api` (too generic)
 
-**2. Copy the template**
+**2. Choose the location and copy the template**
+
+Put the skill under the namespace that owns the work. Do not add a `domains:` field: the location already binds the skill. Capabilities have a `domains` setting of their own, which is separate from this.
 
 ```bash
-cp templates/skill.md skills/<name>/SKILL.md
+mkdir -p agents/<agent>/skills/<name>
+cp templates/skill.md agents/<agent>/skills/<name>/SKILL.md
 ```
 
 **3. Fill in the frontmatter**
@@ -426,20 +415,18 @@ cp templates/skill.md skills/<name>/SKILL.md
 ---
 name: my-skill-name
 title: "My Skill Name"
-description: "One sentence: what this skill does and when to use it."
+description: "Check release readiness using rollout evidence and rollback criteria. Use when preparing a deployment or reviewing a release plan."
 license: Apache-2.0
 compatibility: "Requires git. Works with any project."
-capabilities: git memory
-domains: developer devops
+capabilities: versioning memory-read
 rules:
-  - file(some-marker-file)   # activate if file exists in workdir
-  - content(keyword)         # activate if user message contains keyword
+  - content(keyword)                          # activate if the user message contains keyword
+  - content(deploy) file(some-marker-file)    # message contains deploy AND the file exists in workdir
 ---
 ```
 
 - `capabilities` — auto-loads MCP servers when skill activates (optional, space-delimited)
-- `domains` — limits auto-activation to matching agent categories (optional, omit for manual-only)
-- `rules` — list of auto-activation expressions; omit for manual-only skills
+- `rules` — list of auto-activation expressions; every line needs a message check (`content`, `match` or `semantic`); leave it out if the skill should load only when someone names it
 
 **Available rule expressions:**
 
@@ -448,12 +435,13 @@ rules:
 | `file(<glob>)` | File matching glob exists in working directory (`*` and `**` supported) |
 | `content(<word>)` | User message contains the word (whole-word, case-insensitive) |
 | `match(<pattern>)` | User message matches the regular expression |
+| `semantic(<phrase>)` or `semantic(<phrase>, <threshold>)` | User message is close in meaning to the phrase: embedding similarity at or above the threshold (default `0.68`) |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a line matching the pattern |
 | `env(<VAR>)` | Environment variable `VAR` is set (non-empty) |
 | `env(<VAR>=<value>)` | Environment variable `VAR` equals `value` |
 | `bin(<command>)` | Command is available in `$PATH` (detects installed runtimes/tools) |
 | `workdir(<pattern>)` | Current working directory path contains the pattern (substring) |
-| `session(<word>)` | Current session name contains the word (e.g. `session(rust)` matches the tap-run session `tap-developer-rust-<hex>`; default `octomind run` names are `YYMMDD-<dir>-HHMM-<id>` and don't contain the role) |
+| `session(<word>)` | Current session name contains the word. Tap-run sessions are named `tap-<agent name>-<hex>`, so tap skills use message checks instead |
 
 Logic: each list item is an **OR branch**; multiple expressions on the same line are **AND**.
 
@@ -463,12 +451,14 @@ Structure:
 1. **Overview** — 2–4 sentences on what problem this solves
 2. **Instructions** — Core rules, workflows, decision guides (the main content)
 3. **Examples** — Concrete input/output pairs (most valuable part)
-4. **References** — Links to docs or bundled reference files
+4. **Live pages** (optional) — Only pages the agent must open during the task, such as current prices or laws, after one sentence that says when to open them
+
+A line belongs in a skill only if it changes what the agent does. Put the sources you used to write the skill in the pull request, not in the skill.
 
 **5. Add optional files and directories** (if needed)
 
 ```
-skills/<name>/
+<skill dir>/             # agents/<agent>/skills/<name>/
   SKILL.md
   validate      ← validation script (chmod +x, exit 0 = valid, stderr = error)
   scripts/      ← executable scripts the skill references
@@ -476,25 +466,25 @@ skills/<name>/
   assets/       ← templates, config files, resources
 ```
 
-`validate` receives event type (`user`|`assistant`|`turn`) as argv[1] and content on stdin. It runs in the project working directory.
+`validate` gets `assistant` as argv[1] and the agent's message on stdin. It runs in the project working directory at the end of a turn. To reject the message, print the reason and exit non-zero; a non-zero exit with no output is ignored. Validators are off by default: set `auto_validation = true` under `[skills]` in your Octomind config.
 
 **6. Validate**
 
 ```bash
-bash scripts/lint-skills.sh skills/<name>
+bash scripts/lint-skills.sh <skill dir>
 ```
 
 **7. Test in a session**
 
 ```bash
-octomind run octomind:tap   # the tap-authoring agent; it has the skill tool
+octomind run <agent>       # the skill's owner, from your local tap (see "Test Locally" above)
 # Then in session:
-# skill(action="use", name="<name>")
+# /skill <name>
 ```
 
 **8. Submit a Pull Request**
 
-That's it! Include a brief description of what domain knowledge the skill encodes.
+Say in the description what domain knowledge the skill adds.
 
 ### Skill quality checklist
 
@@ -503,10 +493,11 @@ That's it! Include a brief description of what domain knowledge the skill encode
 - [ ] `description` tells you *when* to activate the skill (not just what it is)
 - [ ] `compatibility` lists any required tools or environment constraints
 - [ ] `capabilities` lists all capabilities the skill needs (if any)
-- [ ] `domains` lists relevant agent categories (if auto-activation desired)
+- [ ] The skill lives under its owner namespace and has no `domains:` field
+- [ ] The skill name does not exist anywhere else in the tap
 - [ ] `rules` lists auto-activation expressions if auto-activation is desired
 - [ ] Body has at least an Overview and Instructions section
 - [ ] Instructions are specific enough to follow without guessing
 - [ ] Non-obvious rules have examples
 - [ ] `validate` script is executable if present (`chmod +x`)
-- [ ] `bash scripts/lint-skills.sh skills/<name>` passes
+- [ ] `bash scripts/lint-skills.sh <skill dir>` passes

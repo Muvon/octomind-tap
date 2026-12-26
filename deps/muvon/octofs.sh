@@ -10,8 +10,19 @@ set -euo pipefail
 DEPS_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")/../lib" && pwd)"
 source "$DEPS_LIB/platform.sh"
 
-# Fast path — already installed
-if pkg_check octofs; then
+# The filesystem-write capability allows `octofs:text_edit`, a tool octofs has from 0.26.0.
+MIN_VERSION="0.26.0"
+
+octofs_ok() {
+  pkg_check octofs || return 1
+  local v
+  v="$(octofs --version 2>/dev/null | sed -n '1s/^octofs[^0-9]*\([0-9.]*\).*/\1/p')"
+  [[ -n $v ]] || return 1
+  [[ "$(printf '%s\n%s\n' "$MIN_VERSION" "$v" | sort -V | head -1)" == "$MIN_VERSION" ]]
+}
+
+# Fast path — an octofs new enough for text_edit
+if octofs_ok; then
   exit 0
 fi
 
@@ -19,7 +30,7 @@ REPO="Muvon/octofs"
 BINARY="octofs"
 INSTALL_DIR="${HOME}/.local/bin"
 
-info "octofs not found — installing from GitHub releases..."
+info "octofs missing or older than $MIN_VERSION — installing from GitHub releases..."
 
 # On macOS, prefer Homebrew if available
 if [[ $OS == "macos" ]] && pkg_check brew; then
@@ -72,8 +83,10 @@ mkdir -p "$INSTALL_DIR"
 if [[ $OS == "windows" ]]; then
   cp "$TMP_DIR/${BINARY}.exe" "$INSTALL_DIR/${BINARY}.exe"
 else
-  cp "$TMP_DIR/$BINARY" "$INSTALL_DIR/$BINARY"
-  chmod +x "$INSTALL_DIR/$BINARY"
+  # Rename over the old file: a running octofs keeps its binary open, and cp onto it fails with "Text file busy".
+  cp "$TMP_DIR/$BINARY" "$INSTALL_DIR/$BINARY.new"
+  chmod +x "$INSTALL_DIR/$BINARY.new"
+  mv -f "$INSTALL_DIR/$BINARY.new" "$INSTALL_DIR/$BINARY"
 fi
 
 info "octofs $VERSION installed to $INSTALL_DIR"

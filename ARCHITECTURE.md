@@ -1,33 +1,33 @@
 # Octomind Tap — Architecture & Design Decisions
 
-This document captures the canonical design of the tap registry. Read this before making any changes.
+This page describes how the tap registry is designed and why. Read it before you make any changes.
 
 ---
 
 ## Core Principle: Capability-Based Manifests
 
-**Agents declare capabilities, not MCP servers. This is mandatory. There is no other way.**
+**Agents declare capabilities, not MCP servers.** This is mandatory: a manifest that declares `capabilities` and also wires a server itself fails the lint.
 
-Old (forbidden):
+Forbidden:
 ```toml
 [roles.mcp]
 server_refs = ["core", "octofs", "octocode"]
 allowed_tools = ["core:*", "octofs:*", "octocode:*"]
 ```
 
-New (the only way):
+Required:
 ```toml
 capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "codesearch-semantic", "codesearch-structural", "codesearch-graph"]
 ```
 
-`bin/load <domain>:<spec>` resolves capabilities at runtime and injects the full `[roles.mcp]` block automatically. Never write `[roles.mcp]` by hand in any manifest.
+When an agent starts, Octomind resolves its capabilities and fills in the full `[roles.mcp]` block. `bin/load <name>` does the same merge with the default providers and prints the result, for debugging and for the lint. Never write `[roles.mcp]` by hand in any manifest.
 
 ---
 
 ## How Capabilities Work
 
-A **capability** is something an agent can do, achievable by different tools (providers).
-Agents declare capabilities; the runtime resolves providers and injects dependencies.
+A **capability** is something an agent can do, such as searching the web. A **provider** is one tool that does it.
+The agent names the capability; Octomind picks the provider and installs what it needs.
 
 Each capability name maps to `capabilities/<name>/default.toml` (a symlink to the active provider).
 Users can override providers via `[capabilities]` in their config (e.g. `websearch = "brave"`).
@@ -35,23 +35,24 @@ Users can override providers via `[capabilities]` in their config (e.g. `websear
 Use prefix naming to group related capabilities: `programming-python`, `programming-rust`, etc.
 
 ```
-agents/developer/rust.toml
+agents/<name>/default.toml
   └── capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "codesearch-semantic", "codesearch-structural", "codesearch-graph", "programming-rust"]
            │
            ▼
-  bin/load developer:rust
+  bin/load <name>
            │
-           ├── capabilities/core/default.toml              (built-in)
-           ├── capabilities/filesystem/default.toml        → octofs.toml
-           ├── capabilities/codesearch/default.toml        → octocode.toml
-           └── capabilities/programming-rust/default.toml  → cargo.toml
+           ├── capabilities/core/default.toml                   (built-in)
+           ├── capabilities/filesystem-read/default.toml        → octofs.toml
+           ├── capabilities/codesearch-semantic/default.toml    → octocode.toml
+           ├── capabilities/codesearch-structural/default.toml  → octofs.toml
+           └── capabilities/programming-rust/default.toml       → cargo.toml
            │
            ▼
   Merged manifest with [deps], [roles.mcp], [[mcp.servers]] injected
 ```
 
 Each `capabilities/<name>/default.toml` is either:
-- A **real file** (built-ins: `core`, `agent`) — no symlink needed
+- A **real file** (built-ins: `core`, `orchestration`) — no symlink needed
 - A **symlink** pointing to the active provider (e.g. `default.toml → duckduckgo.toml`)
 
 Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates** them (`ln -sf`).
@@ -60,164 +61,190 @@ Symlinks are managed by `scripts/setup-symlinks.sh` which **always force-creates
 
 ## Available Capabilities
 
+These are the capabilities that most work builds on. The `capabilities/` directory has all of them, including the `legal-*`, `messaging-*`, publishing and media ones.
 | Capability     | Providers              | What it provides                                      |
 |----------------|------------------------|-------------------------------------------------------|
-| `core`         | default (built-in)     | `recall` (folded-context recall, only when attention compression is on); planning is not a tool: a plugin sets the plan — every agent declares it |
-| `agent`        | default (built-in)     | `agent_*` — delegate to your own **configured** sub-agents (intra-domain team) |
-| `orchestration`| default (built-in)     | `tap` (run registry specialists matched to the task) + `schedule` (defer/recur loops) — **orchestrator-tier, deliberate grant** |
-| `runtime`      | octomind (built-in)    | `mcp` · `agent`-register · `skill` · `capability` — runtime tool-surface config (**high-trust**) |
+| `core`         | default (built-in)     | `recall` (brings back text that context compression folded away; offered while `[compression.attention]` or its governance is enabled, and governance is on by default); `skill` (list, load or remove skills by hand; served by the built-in `runtime` server). There is no planning tool: a plugin sets the plan. Every agent declares `core` |
+| `orchestration`| default (built-in)     | `tap` (run copies, delegate to other agents, create session variants, or save them once the user explicitly approves) + `schedule` (run something later or repeatedly) + `monitor` (watch events) — **deliberate grant** |
+| `runtime`      | octomind (built-in)    | `mcp` · `capability` — change the tools of the running session (**high-trust**; only `octomind` declares it); also `skill`, which `core` already gives every agent |
 | `filesystem-read`  | octofs                 | read files, list directories, search file contents (read-only) |
 | `filesystem-write` | octofs                 | create, edit and delete files; several changes to one file in one call; copy line ranges |
 | `shell`            | octofs                 | run shell commands                        |
 | `codesearch-semantic`   | octocode               | `semantic_search` (natural-language code search) |
 | `codesearch-structural` | octofs (also octocode) | file outlines, AST pattern search, symbol definitions and references (structural code search) |
 | `codesearch-graph`      | octofs (also octocode) | a symbol's callers, callees, imports and type hierarchies (code relationship search) |
-| `memory-read` / `memory-write` | octobrain | `remember` / `memorize`, `forget`              |
-| `webfetch`     | octobrain              | `knowledge` — fetch URLs and local documents          |
+| `memory-read` / `memory-write` | besydr (also octobrain) | `memory` (octobrain: `remember` / `memorize`, `forget`) |
+| `webfetch`     | besydr (also octobrain, fetch) | `fetch` — read URLs and local documents       |
+| `board`        | besydr                 | `board` — shared boards of tasks, notes and questions for work in progress; every agent of the project sees the same entries |
 | `websearch`    | duckduckgo (also brave, deepseek, exa, tavily) | `search` — web search                     |
-| `versioning`   | git (default: octofs shell; alternate: `git.toml` MCP git server) | git operations                                        |
+| `versioning`   | octofs (also git, github, gitlab) | git commands through the shell; MCP servers for git, GitHub and GitLab as alternatives |
 | `programming-python`  | uv               | Python runtime (uv, uvx)                              |
 | `programming-rust`    | cargo            | Rust toolchain (cargo, rustc, clippy, rustfmt)        |
-| `programming-nodejs`  | node             | Node.js runtime (node, npm, npx)                      |
+| `programming-nodejs`  | bun (also node)  | JavaScript runtime: Bun (bun, bunx), or Node.js (node, npm, npx) |
 | `docker`              | docker           | Docker CLI (docker, docker-compose)                   |
 | `kubernetes`          | kubernetes       | Kubernetes CLI (kubectl, helm)                        |
 | `svelte`              | svelte           | Svelte/SvelteKit documentation MCP server             |
 | `medical-reference`   | medical          | medical references (PubMed, FDA, WHO, RxNorm)         |
+| `producthunt-research` / `uneed-research` / `devhunt-research` | official hosted MCPs | Public launch listings, competitors and channel evidence; the launch workflow preloads the research skill |
+| `publish-producthunt` | Product Hunt | Account draft edits and approved submission; separate from launch research and never preloaded by the launch workflow |
 | `market-data`         | yfinance         | financial data (Yahoo Finance)                        |
 
 ---
 
 ## Capability Access Tiers (least privilege)
 
-Capabilities are grouped by **who needs the tool**. Each tier is its own built-in server with its own code module, so capability ⟷ server ⟷ module map 1:1 — `core` (`recall`), `orchestration` (`tap`, `schedule`), `runtime` (the tool-surface controls). An agent only gets the tiers its role declares.
+Capabilities are grouped by **who needs the tool**. Each built-in tier is one built-in server with its own code module: `core` (`recall`), `orchestration` (`tap`, `schedule`, `monitor`), `runtime` (`mcp`, `capability`). The one exception is `skill`: the `runtime` server serves it, and the `core` capability allows that single tool for every agent. An agent only gets the tiers its role declares.
 
 | Tier | Capability | Tools | Who declares it |
 |------|-----------|-------|-----------------|
-| self-management | `core` | `recall` (a plugin sets the plan) | **every** agent |
+| self-management | `core` | `recall` (offered while compression attention or its governance is enabled; `code`, `search_tools` and `context` appear only under runtime conditions; a plugin sets the plan); `skill` (list, load or remove skills by hand; served by the `runtime` server) | **every** agent |
 | do the work | domain caps | `shell`, `filesystem-*`, `websearch`, `codesearch-*`, `legal-*`, … | per agent |
-| intra-domain team | `agent` | `agent_*` | sub-orchestrators (delegate to their *own configured* agents) |
-| **orchestration** | `orchestration` | `tap`, `schedule` | **orchestrators only** |
-| runtime config | `runtime` | `mcp`, `agent`-register, `skill`, `capability` | **high-trust only** |
+| **orchestration** | `orchestration` | `tap`, `schedule`, `monitor` | agents that start copies of themselves; agents with a `# Uses:` header, which also hand tasks to other agents |
+| runtime config | `runtime` | `mcp`, `capability` (and `skill`, which `core` also grants) | **high-trust only**; `octomind` |
 
-**The rule — orchestration is for those who intend to orchestrate.** A narrow domain specialist (`lawyer:us`, `doctor:blood`, `content:editor`) declares `core` + its domain tools and **never** `orchestration` or `runtime`. It does its job with domain tools, it does not route across domains, and it does not reconfigure the tool surface. This is enforced **structurally** — the unwanted tool is physically absent from the agent's context, not merely discouraged in the prompt. `tap` and `schedule` live on a separate built-in **`orchestration` server**, so an orchestrator that declares `core` + `orchestration` resolves to `core:*` (`recall`) + `orchestration:*` (`tap`, `schedule`), while a leaf agent that declares only `core` resolves to `core:*` (`recall`) alone — the orchestration server never enters its tool surface.
+**The rule — orchestration is for agents that intend to delegate.** An agent declares `core` + the tools its field needs. It declares `orchestration` only to start copies of itself (to scout or review read-only, or to split independent parts) or, with a `# Uses:` header, to hand tasks to other agents. Consult-style agents (a question in, an answer out) work in one session and do not declare it. `runtime` is declared only by `octomind`.
 
-Only agents that genuinely orchestrate carry `orchestration`:
-- Each domain's `chief` (the orchestrator), for example `developer:chief`, `content:chief` and `assistant:chief` (the global assistant, which routes every domain) (see [Domains and Orchestrators](#domains-and-orchestrators)).
-- `developer:general` — runs `developer:context` to ground a task before it writes code.
+The prompt does not have to forbid anything: a tool the agent did not declare is **not in its context at all**, unless a skill it loads brings the tool or its capability auto-activates (see the note below). An agent that declares only `core` resolves to `core:*` (`recall`) + `runtime:skill`. An agent that declares `core` + `orchestration` also gets `orchestration:*` (`tap`, `schedule`, `monitor`), which live on a separate built-in **`orchestration` server**.
 
-> `orchestration` (and `runtime`) may still **auto-activate** on intent — e.g. a request that clearly needs cross-domain delegation or a recurring loop — via `capabilities/orchestration/config.toml` triggers. Auto-activation is request-driven and temporary; it never becomes part of a domain agent's standing grant.
+Agents that carry `orchestration` are listed by `grep -l orchestration agents/*/default.toml`. `grep '^# Uses' agents/*/default.toml` lists the agents that carry a `# Uses:` header (see [Agents, Skills, and Delegation](#agents-skills-and-delegation)).
+
+> `orchestration` may still **auto-activate** on intent — e.g. a request that clearly needs delegation or a recurring loop — via the triggers in `capabilities/orchestration/config.toml`. `runtime` has triggers too, but its `domains` gate limits them to the `octomind` agent. Auto-activation is request-driven and temporary; it never becomes part of an agent's standing grant.
 
 ---
 
-## Domains and Orchestrators
+## Agents, Skills, and Delegation
 
-A domain is a directory under `agents/`: `developer`, `doctor`, `content`. An orchestrator is the agent that knows every other agent of its domain and hands work to them. In a domain that has one, the orchestrator is named `chief`, and a user reaches it by the domain name alone:
+The tap has one agent per field of work, plus two special ones. A field agent does that field's work itself: `developer`, `writer`, `lawyer`, `doctor`, `producer`, and so on. `assistant` is the global assistant that hands tasks across fields. `plain` is a baseline with a one-line system prompt and no persona, used for prompt testing. Each agent has a namespace, the directory `agents/<ns>/`, which holds the agent's base manifest `default.toml` and its skills under `skills/`. The base agent has the tag `<ns>`; `<ns>:default` names the same agent, and `<ns>` is its canonical form. An agent's prompt is short: role, scope, the common working method, guards and output conventions. [Namespaces, base agents, variants, and skills](#namespaces-base-agents-variants-and-skills) defines the terms and says when work becomes a skill and when it becomes a variant.
 
 | Command | Runs |
 |---------|------|
-| `octomind run` | `assistant:chief`, the global assistant that routes work across all domains |
-| `octomind run developer` | `developer:chief`, the orchestrator of the `developer` domain |
-| `octomind run developer:tester` | that exact agent |
+| `octomind run` | the config `default`, which is `assistant` |
+| `octomind run developer` | the `developer` agent |
+| `octomind run <name> --readonly` | that agent in a read-only session (see below) |
 
-The domain name is what users are expected to remember. Full tags keep working, and workflows use only full tags.
+A role in the user's local Octomind config with the same name as a tap agent takes priority over the tap agent. `octomind run <ns>:<variant>` starts a variant in a tap that has one.
 
 ```mermaid
 flowchart TD
     user([You])
-    global["Global assistant<br/>assistant:chief"]
-    dev["Developer orchestrator<br/>developer:chief"]
-    doc["Doctor orchestrator<br/>doctor:chief"]
-    devs["Developer specialists<br/>tester, spec, plan, ..."]
-    docs["Doctor specialists<br/>blood, sleep, nutrition, ..."]
+    global["assistant"]
+    dev["developer"]
+    doc["doctor"]
+    copies["copies of developer<br/>scout, review, parallel parts"]
+    skills["skills<br/>qa-test-planning, spec-authoring, ..."]
 
     user -->|octomind run| global
     user -->|octomind run developer| dev
     user -->|octomind run doctor| doc
-    user -.->|octomind run doctor:blood| docs
-    global -->|hands a task to a domain| dev
-    global -->|hands a task to a domain| doc
-    dev -->|hands a task to a specialist| devs
-    doc -->|hands a task to a specialist| docs
+    global -->|hands a task to the agent that fits| dev
+    global -->|hands a task to the agent that fits| doc
+    dev -->|starts copies of itself| copies
+    dev -.->|loads when the request matches| skills
 ```
 
-### The chief agent
+### Skills carry the specialties
 
-The orchestrator of a domain is the agent named `chief`: `agents/<domain>/chief.toml`, tag `<domain>:chief`. It declares the `orchestration` capability and delegates through the `tap` tool inside its own domain and to what its optional `# Uses:` header declares. The file name, not a header, marks it as the orchestrator.
+Each specialty procedure (QA test planning, contract review for one jurisdiction, lifecycle email) is a skill of one [namespace](#namespaces-base-agents-variants-and-skills). Its location under the namespace binds it, so tap skill frontmatter has no `domains:` field. The `domains` gate in a capability's `config.toml` is a separate setting. A skill is addressed by its bare name, which is unique in this tap. Within the owner namespace, a skill loads in four ways:
 
-`octomind run <domain>` starts `<domain>:chief`, and `octomind run <domain>:<spec>` starts that exact agent. If a domain has no `chief`, the bare domain name is an error that lists the domain's agents. In this registry every domain with two or more agents has a `chief`, including `assistant`, whose `chief` is the global assistant. The sole agent of a single-agent domain (`chef`, `device`, `shopping`, `travel`) is named `chief` too, so the bare domain name works and the global assistant can reach it. It has no one to delegate to, so it does not need `orchestration` until the domain gains a second agent.
+- automatically, when the user's message matches its `rules:`;
+- from a workflow step that lists it in `skills = [...]`;
+- from the environment: `OCTOMIND_SKILLS=a,b octomind run <name>`;
+- by hand: `/skill <name>`.
 
-`general` means something different: a generalist that does the work itself (`developer:general`, `assistant:general`). It is never the orchestrator. `DEFAULT_HEADER_REMOVED` fails any manifest that still carries a `# Default:` comment.
+A skill can bring tools with it: `capabilities:` in its frontmatter loads them on activation. A tool that only one specialty needs is declared by that skill, not by the agent.
 
-A name with no `:` is looked up as a role in the user's local Octomind config first, so a local role named like a domain keeps its old meaning. `octomind run assistant` therefore starts a local role named `assistant` when the config has one; `octomind run` with no name is the way to reach the global assistant.
+For example, `designer` owns `design-apple-apps` for native interaction design; `developer` owns `programming-ios`, `programming-osx` and `programming-swift` for implementation. Both base agents already have `webfetch` for primary sources. Only the engineering skills request the Swift toolchain; it does not supply a full Xcode installation, Apple SDKs or a simulator. For independent design review, check the caller’s `# Uses:` header and delegate to the design specialist where permitted; do not create a second Apple agent or import its skills.
 
-These rules hold in every tap, not only this registry. `octomind tap init` generates its starter agent as `agents/<domain>/chief.toml`, and the generated tap's own check enforces the same rules.
+`session(<word>)` rule checks exist in Octomind, but a tap-run session is named `tap-<agent name>-<hex>`, so they cannot tell specialties apart. Tap skills use message checks.
 
-### Aliases for renamed agents
+### Delegation
 
-A symlinked manifest under `agents/<domain>/` is an alias: another file name for an agent, kept so that the old tag of a renamed agent still works in Octomind releases that predate the rename. Aliases are made with `ln -s chief.toml agents/<domain>/<old>.toml`. An alias resolves when asked for by name (`bin/load <domain>:<old>`). It is left out of rosters, agent counts, `# Uses:` checks, workflow role checks and lint, so the agent behind it is listed and checked once, under its real name.
+An agent that declares the `orchestration` capability can delegate with the `tap` tool.
 
-### Who delegates to whom
-
-| Agent | Can be matched to |
-|-------|-------------------|
-| `assistant:chief` | every other domain that has a `chief`, by its bare name (`# Uses: *`); agents of its own `assistant` domain |
-| a domain's `chief` | agents of its own domain; the domains and agents in its `# Uses:` header |
-
-A `chief` hands work to another domain only when its `# Uses:` header declares it. A request for anything else outside its domain gets one answer: this is out of scope, use the global assistant (`octomind run` with no agent). Open-ended work across domains belongs to the global assistant.
-
-### Declaring other domains and agents
-
-A `chief` can reach other domains or single agents that it declares. The declaration is a header comment next to `# Title:` and `# Description:`: `# Uses: <entry>[, <entry>…]`. An entry is a bare domain (`content`, meaning that domain's `chief`), a full tag (`seo:audit`, meaning that agent), or `*`. `*` stands for every other domain that has a `chief`; only `assistant:chief` may use it, alone or together with exact tags, and in the loop check it expands to those domains. The runtime validates the header at load and uses it to bound which agents the delegation tool can match.
+- Copies. The agent can start copies of itself: `role` set to its own tag. An agent with a `# Uses:` header starts a copy only with `role` set to its own tag: a `tap` run without `role` is matched among the agents it reaches and never picks the caller. An agent with no header starts a copy when `role` is omitted. A base agent that declares `orchestration` also reaches its own variants without a header. Each copy is a fresh session of the same agent. `readonly: true` starts a read-only copy that scouts before a large change or reviews finished work independently. Several writable copies can run at once for independent parts, each on its own files. A copy cannot start further copies.
+- Session variants. Create a session variant with `tap(action="create", name=slug, description=description, system=system, tools=tools)`. Use a variant slug for `name`, list exact tool names (no wildcards) in `tools`, and pass `model` only to override the model. Run it with `tap(action="run", role=returned_tag, prompt=task)`. Only after the user explicitly approves saving that variant, call `tap(action="persist", role=returned_tag)`.
+- Other agents. The `# Uses:` header is a header comment next to `# Title:` and `# Description:`: `# Uses: <entry>[, <entry>…]`. The header exists only on a base agent; a variant has none. An entry is `<ns>`, `<ns>:<variant>` or `*` for every other agent. The header sets which other agents this agent's `tap` runs can be matched to. An agent with the header declares `orchestration`. `assistant` is the only agent with `# Uses: *`: it is the main entry point and hands tasks across all fields. Every other agent with the header lists only the agents that take over a part of its own work: an entry needs a part of this agent's deliverable that routinely belongs to that agent's field, and a request that lies wholly in another field goes through `assistant` instead. An agent with orchestration and no header starts copies of itself. Hand-offs must not form a cycle (`USES_CYCLE`). Inspect the current graph with `grep -H '^# Uses:' agents/*/default.toml`.
+- Matching. `tap` matches a task to an agent by comparing the brief with each reachable agent's `# Title:` and `# Description:`, so those headers must say the kind of work and the deliverable in the words a task brief would use.
+- What the delegate is told. Octomind adds a `<delegated_run>` section to every `tap` child: nobody can answer it mid-run, so it does not ask, takes the most reasonable reading, states its assumptions, leaves a step reserved for the user's explicit yes undone unless the brief names that step, and leads its final message with the outcome. Piped, JSONL and workflow runs get the same no-ask rules in `<autonomy>`. The brief carries the task, evidence, constraints and acceptance checks. Neither the brief nor the agent prompt repeats these rules; see "Runs nobody can answer are octomind's job" in `AGENTS.md`.
 
 ```toml
-# agents/marketing/chief.toml
-# Uses: content, seo:audit
+# agents/assistant/default.toml
+# Uses: *
 ```
 
-Only a `chief` may carry the header. A `chief` with the header declares `orchestration` even when its domain has no other agents. Two leads must not use each other, directly or through a longer loop of domain entries (`marketing → content → marketing`); tag entries end the walk, so they cannot form a loop. The `chief`'s prose still names no other domain's agent tag. The author-facing snippet is in the `tap-agent-authoring` skill.
-
-### Roster placeholders (removed)
-
-The placeholders `{{SPECIALISTS}}` and `{{USES}}` in `system` are removed:
-
-| Placeholder | Octomind 0.71 and older | Newer versions |
-|-------------|-------------------------|----------------|
-| `{{SPECIALISTS}}` | a list of the other agents of the same domain | nothing (empty text) |
-| `{{USES}}` | a list of the entries of the `# Uses:` header | nothing (empty text) |
-
-A manifest that still has one loads fine, but the lint rejects both (`SPECIALISTS_REMOVED`, `USES_PLACEHOLDER_REMOVED`) and no manifest in this registry carries one. The placeholder `{{DOMAINS}}` is gone too; `assistant:chief` declares `# Uses: *`.
+The delegation tool describes matching, invocation, continuation, and asynchronous delivery in its tool definition. Use an agent's prompt for routing boundaries, work worth delegating, what the brief must carry, and how to verify the result. A 2026 MCP study found that compact tool descriptions can retain behavioral reliability in its evaluation. Evaluate the complete prompt and tool together on Octomind tasks. [MCP tool-description study](https://arxiv.org/abs/2602.14878v3) · [Joint tool and prompt optimization](https://arxiv.org/abs/2604.19821)
 
 `{{CWD}}` and `{{DATE}}` change every session, which is why they stay banned from `system`.
 
-The runtime matches a task against each reachable agent's `# Title:` and `# Description:`, so those headers must say the kind of work and the deliverable in the words a task brief would use. Hand-written routing notes in a `chief` cover only what the descriptions cannot settle, and they name tags from the agent's own domain only.
+### Read-only runs
 
-The delegation tool describes matching, invocation, continuation, and asynchronous delivery in its tool definition. Use chief prompts for routing boundaries, work worth delegating, what the brief must carry, and how to verify the result. A 2026 MCP study found that compact tool descriptions can retain behavioral reliability in its evaluation. Evaluate the complete prompt and tool together on Octomind tasks. [MCP tool-description study](https://arxiv.org/abs/2602.14878v3) · [Joint tool and prompt optimization](https://arxiv.org/abs/2604.19821)
+`octomind run <name> --readonly` (also `octomind acp <name> --readonly`, and `readonly: true` on a `tap` run) starts a session in which only tools whose MCP `readOnlyHint` annotation is true are offered and executed. A tool with no hint counts as mutable. Shell runners declare `readOnlyHint: false`, so a read-only session has no shell. A read-only session cannot delegate.
 
-### Model per domain
+### Namespaces, base agents, variants, and skills
 
-In the user's Octomind config, `[taps]` sets the model for a whole domain or for one agent. The exact tag wins:
+These words mean the same thing in every document of this tap.
+
+- A namespace is the directory `agents/<ns>/`. Its name is lowercase letters, digits and hyphens.
+- The base agent of a namespace is `agents/<ns>/default.toml`, tag `<ns>`.
+- A variant is `agents/<ns>/<variant>.toml`, tag `<ns>:<variant>`.
+- An owned skill is `agents/<ns>/skills/<skill>/SKILL.md`. One namespace uses it, and the base agent and every variant of that namespace get it.
+
+How the tap is built:
+
+1. An agent covers a whole field of work and does the work itself. Its tag is `<ns>` and its file is `agents/<ns>/default.toml`.
+2. A specialty inside a field (a procedure, a format, a jurisdiction, a platform) is a skill of that namespace. For work belonging to another field, delegate to its specialist through `tap(action="run")` where authorized, or run that agent directly. Skills are the default: this tap has 36 base agents and no variants.
+3. A variant is the exception. Octomind supports variants. This tap's lint rejects them (`AGENT_VARIANT`); a private tap may use them.
+4. A base agent that declares `orchestration` reaches the variants of its own namespace without a header. The `# Uses:` header exists only on a base agent. In this tap `assistant` hands tasks across all fields; other agents with the header list only the agents that take over part of their own work.
+
+Skill or variant. Make a variant only when a skill cannot do the job, that is, when the agent needs one of these:
+
+- its own system prompt and identity;
+- its own capability set: fewer or different tools than the base agent, such as a reviewer with no shell;
+- its own model;
+- its own safety rules.
+
+When the work needs only extra instructions, or extra tools on top of the base agent, write a skill: a skill brings tools with `capabilities:` in its frontmatter. When the work is a new field with its own deliverables and approval boundary, add a new base agent, which is a new namespace.
+
+Keep work that depends on the same evidence in one session. Give a delegate the relevant source, constraints, authority, and acceptance checks. Split work at an independently verifiable boundary or an independent review.
+
+### Built-in tap setting
+
+In the Octomind config, the `[registry]` section names the built-in tap and the revision to serve: `tap = "muvon/tap"` is the built-in tap (always loaded last, after taps the user added) and `ref` names the branch, tag or commit of it to serve. Taps added with `octomind tap <user/repo>` follow their default branch.
+
+### Model per agent
+
+In the user's Octomind config, `[taps]` sets the model for one agent:
 
 ```toml
 [taps]
-"developer" = "openai:gpt-4o"          # every agent of the domain
-"developer:tester" = "ollama:glm-5"    # this one agent
+"developer" = "openai:gpt-4o"
 ```
 
-### Lint rules for domains
+### Lint rules for agents
 
 | Code | Fails when |
 |------|------------|
-| `DEFAULT_HEADER_REMOVED` | a manifest still carries a `# Default:` header comment |
-| `DOMAIN_NO_CHIEF` | a domain with two or more agents has no `chief.toml` |
+| `AGENT_PATH` | the manifest is not at `agents/<name>/default.toml` |
+| `AGENT_FLAT_FILE` | a `<name>.toml` file sits directly under `agents/`; the manifest belongs at `agents/<name>/default.toml` |
+| `AGENT_STRAY_FILE` | a file that is not a `.toml` manifest sits directly under `agents/`; only agent directories belong there |
+| `AGENT_NO_MANIFEST` | an agent directory has no `default.toml` |
+| `AGENT_VARIANT` | an agent directory holds a variant file `<variant>.toml`; this tap keeps one agent per field of work, and a variant belongs in a private tap |
+| `AGENT_DIR_ENTRY` | an agent directory holds something besides `default.toml` and `skills/`, or `skills` is not a directory |
+| `AGENT_SYMLINK` | an agent file or directory is a symlink |
+| `AGENT_NAME_INVALID` | the directory name does not start with a lowercase letter or is not lowercase letters, digits and hyphens |
+| `MISSING_AGENT_HEADER` | the `# Agent: <name>` header is missing |
+| `AGENT_HEADER_MISMATCH` | the `# Agent:` header differs from the directory name |
+| `DEFAULT_HEADER_REMOVED` | a manifest carries a `# Default:` header comment |
 | `SPECIALISTS_REMOVED` | `{{SPECIALISTS}}` appears in `system` |
 | `USES_PLACEHOLDER_REMOVED` | `{{USES}}` appears in `system` |
-| `DOMAINS_REMOVED` | `{{DOMAINS}}` appears in `system`; the global assistant declares `# Uses: *` |
-| `FOREIGN_DOMAIN_TAG` | a `chief`'s `system` or `welcome` names an agent of another domain |
-| `CHIEF_NO_ORCHESTRATION` | a `chief` does not declare the `orchestration` capability (required when its domain has other agents or it has a `# Uses:` header) |
-| `USES_MISPLACED` | a `# Uses:` header appears in an agent that is not a `chief` |
-| `USES_INVALID` | an entry is empty, malformed, repeated, in the `chief`'s own domain (its agents are reachable without it), written `<domain>:chief` (write the bare domain), or written `*` outside `assistant:chief` |
-| `USES_UNKNOWN` | a domain entry has no `agents/<domain>/chief.toml`, or a tag entry has no manifest file; in a generated tap, only entries whose domain is a local directory are checked |
-| `USES_CYCLE` | domain entries lead from chief to chief back to the starting domain (`*` counts as every other domain that has a `chief`); the message shows the loop |
+| `DOMAINS_REMOVED` | `{{DOMAINS}}` appears in `system` |
+| `USES_INVALID` | a `# Uses:` entry is empty, malformed, repeated, or the agent itself |
+| `USES_UNKNOWN` | a `# Uses:` entry has no `agents/<name>/default.toml` |
+| `SKILL_REF_UNKNOWN` | a prompt names a skill that has no `SKILL.md` under `agents/<namespace>/skills/<name>/` |
+| `USES_CYCLE` | agents use each other in a loop; the message shows the loop |
+| `USES_NO_ORCHESTRATION` | an agent with a `# Uses:` header does not declare `orchestration` |
+
+`lint-skills` rejects tap skills outside a namespace directory (`SKILL_PATH`), a `domains:` field in tap skill frontmatter (`OWNED_SKILL_HAS_DOMAINS`), and duplicate skill names (`SKILL_NAME_DUPLICATE`). `lint-workflows` fails with `ROLE_FORMAT` when a step `role` is not a base agent name (this tap has no variants), and with `ROLE_NOT_FOUND` when it names no agent. It fails with `SKILL_NOT_FOUND` when a step preloads a skill that has no `SKILL.md`, and with `SKILL_OWNER_MISMATCH` when the step's role is not in the owner's namespace. `lint-workflows` also fails with `READONLY_INVALID` when a step sets `readonly` to anything but `true` or `false`; `readonly = true` starts that step's agent with `--readonly`.
 
 ---
 
@@ -228,7 +255,7 @@ In the user's Octomind config, `[taps]` sets the model for a whole domain or for
 # Capability: <name>
 # Provider: <provider-name>
 # Title: <Short Capability Title (5–60 chars)>
-# Description: <What this capability provides (20–160 chars)>
+# Description: <What this capability provides (20–160 chars; 120–155 for the default provider)>
 
 [deps]
 require = ["muvon/octocode"]
@@ -250,18 +277,19 @@ args = ["mcp"]
 ## Manifest Rules (non-negotiable)
 
 1. **`capabilities = [...]` is mandatory** — every manifest must have it at the top level.
-2. **Never write `[roles.mcp]`** in an agent — injected by `bin/load` from capabilities.
+2. **Never write `[roles.mcp]`** in an agent — Octomind fills it in from the capabilities.
 3. **Never write `[deps]`** in an agent — deps belong in capability files only.
 4. **Never write `[[mcp.servers]]`** in an agent — MCP servers belong in capability files.
 5. **Never set `name`** in `[[roles]]` — injected from the tag at runtime.
 6. **One `[[roles]]` per file** — no multi-role manifests.
-7. **File path must match tag** — `developer:rust` → `agents/developer/rust.toml`.
-8. **One chief per multi-agent domain** — every `agents/<domain>/` with two or more agents has `agents/<domain>/chief.toml`, the domain's orchestrator.
+7. **File path is `agents/<name>/default.toml`** — no symlinks, no other files directly under `agents/`, and nothing in the agent directory but `default.toml` and `skills/`; the `# Agent:` header equals the directory name.
+8. **A `# Uses:` header needs `orchestration`** — an agent that lists other agents declares the capability that lets it delegate.
 
 ---
 
 ## Switching a Capability Provider
 
+This changes the default for everyone who uses the tap. To switch a provider only for yourself, set `[capabilities] websearch = "brave"` in your Octomind config.
 ```bash
 # Switch websearch from DuckDuckGo to Brave
 ln -sf brave.toml capabilities/websearch/default.toml
@@ -279,10 +307,11 @@ bash scripts/setup-symlinks.sh
 
 ## Adding a New Capability
 
-1. Create `capabilities/<name>/<provider>.toml` with `[deps]`, `[roles.mcp]`, optional `[[mcp.servers]]`
-2. Add a `link "<name>" "<provider>.toml"` line to `scripts/setup-symlinks.sh`
-3. Run `bash scripts/setup-symlinks.sh` to create the default symlink
-4. Use `"<name>"` in any agent
+1. Create `capabilities/<name>/config.toml` with a non-empty `triggers = [...]` and, if only some agents may use it, `domains = [...]`
+2. Create `capabilities/<name>/<provider>.toml` with `[deps]`, `[roles.mcp]`, and one `[[mcp.servers]]` block for each server ref
+3. In `scripts/setup-symlinks.sh`, add a `link "<name>" "<provider>.toml"` line and add `"<name>"` to the `DECLARED` array
+4. Run `bash scripts/setup-symlinks.sh` to create the default symlink
+5. Use `"<name>"` in any agent
 
 To add an alternative provider to an existing capability:
 1. Create `capabilities/<name>/<new-provider>.toml`
@@ -292,9 +321,9 @@ To add an alternative provider to an existing capability:
 
 ## bin/load
 
-`bin/load <domain>:<spec>` (Python 3, no external deps):
+`bin/load <name>` (Python 3, no external deps):
 
-1. Reads `agents/<domain>/<spec>.toml`
+1. Reads `agents/<ns>/default.toml` for the tag `<ns>` (or `<ns>:default`), or `agents/<ns>/<variant>.toml` for `<ns>:<variant>`
 2. Extracts `capabilities = [...]`
 3. For each capability, loads `capabilities/<name>/default.toml` (users switch providers in their own `[capabilities]` config, which `bin/load` does not read)
 4. Merges: `[deps].require`, `server_refs`, `allowed_tools`, `[[mcp.servers]]` (deduplicated by name)
@@ -306,19 +335,20 @@ To add an alternative provider to an existing capability:
 
 ## Skills
 
-Skills are reusable instruction packs stored alongside agents in the tap. They follow the [AgentSkills specification](https://agentskills.io/specification).
+A skill is a `SKILL.md` file with the instructions for one specialty, stored in the tap. Skills follow the [AgentSkills specification](https://agentskills.io/specification).
 
 ### Directory layout
 
 ```
-skills/
-  <skill-name>/
-    SKILL.md        # Required: YAML frontmatter + instruction body
-    validate        # Optional: executable script — validates LLM output quality
-    scripts/        # Optional: executable scripts the skill references
-    references/     # Optional: supplementary docs (REFERENCE.md, etc.)
-    assets/         # Optional: templates, config files, resources
+agents/<ns>/skills/<skill-name>/      # owned skill: rule activation and preloads scoped to this namespace
+  SKILL.md        # Required: YAML frontmatter + instruction body
+  validate        # Optional: executable script — validates LLM output quality
+  scripts/        # Optional: executable scripts the skill references
+  references/     # Optional: supplementary docs (REFERENCE.md, etc.)
+  assets/         # Optional: templates, config files, resources
 ```
+
+Put a new skill under the namespace that owns the deliverable. An agent of another namespace can load its text by hand as `namespace/name`, but not its capabilities, resources, or validator. Work that needs the owner's tools is still delegated to that specialist; do not copy the skill or preload it across namespaces.
 
 ### SKILL.md frontmatter
 
@@ -326,30 +356,33 @@ skills/
 |-------|----------|-------------|
 | `name` | ✅ | Max 64 chars. Lowercase letters, numbers, hyphens. No leading/trailing hyphen. Must match directory name. |
 | `title` | ✅ | 5–60 chars. Short human-readable label for the skill. |
-| `description` | ✅ | 20–1024 chars. What the skill does and when to use it. |
+| `description` | ✅ | 120–155 chars. What the skill does and when to use it. |
 | `capabilities` | optional | Capabilities to auto-load when skill activates. Space-delimited or array: `versioning memory-read` or `["versioning", "memory-read"]`. Names must match `capabilities/<name>/` directories. |
-| `domains` | optional | Agent domains for auto-activation scoping — each value must exactly match an existing `agents/<domain>/` name (runtime compares against the role's domain prefix). Space-delimited or array. Without this, skill is manual-only. |
 | `rules` | optional | Auto-activation rules — list of expressions evaluated against the project and conversation. See [Auto-activation rules](#auto-activation-rules). |
 | `license` | optional | License name or path to bundled license file. |
 | `compatibility` | optional | Max 500 chars. Environment requirements (tools, OS, network). |
 | `metadata` | optional | Arbitrary key-value mapping (author, version, tags). |
 | `allowed-tools` | optional | Space-delimited pre-approved tools (experimental). |
 
-### Activation: three methods
+### Activation: four methods
 
 **Environment variable** — preload skills at session start:
 ```bash
-OCTOMIND_SKILLS=programming-rust,git-workflow octomind run developer
+OCTOMIND_SKILLS=programming-rust,spec-authoring octomind run developer
 ```
-Comma-delimited skill names. Activated permanently, no rules evaluated.
+Separate the names with commas. The skills stay loaded, and their rules are not evaluated.
 
-**Auto-activation** — skills with a `rules:` frontmatter field are automatically evaluated on conversation events. The system scans skills whose `domains` match the current agent's role, evaluates their rules, and activates matching skills. Already-active skills (including env-loaded) are skipped.
+**Workflow step** — a step lists the skills it depends on with `skills = ["spec-authoring"]`; they load when the step starts.
+
+**Auto-activation** — on conversation events, Octomind evaluates the current namespace’s tap skills that have `rules:` and activates matching skills. Already-active skills (including env-loaded) are skipped.
 
 **Manual activation** — the AI calls the `skill` MCP tool or user runs `/skill` command:
 
-- `skill(action="use", name="<name>")` or `/skill use <name>` — inject skill into context
-- `skill(action="forget", name="<name>")` or `/skill forget <name>` — remove skill
-- `skill(action="list")` or `/skill list` — discover available skills
+- `skill(action="use", name="<name>")` — inject skill into context
+- `skill(action="forget", name="<name>")` — remove skill
+- `skill(action="list")` — discover available skills
+- `/skill <name>` — load the skill, or remove it when it is active
+- `/skill`, `/skill <page>`, `/skill <glob>` — list skills, by page or filtered by a pattern
 
 ### Auto-activation rules
 
@@ -362,8 +395,8 @@ Multiple expressions on the **same line** (space-separated) act as **AND** — a
 
 ```yaml
 rules:
-  - file(Cargo.toml)              # OR: activates if Cargo.toml exists
   - content(rust)                 # OR: activates if user message contains "rust"
+  - content(cargo)                # OR: activates if user message contains "cargo"
   - file(Cargo.toml) content(async)  # OR: activates if BOTH conditions are true
 ```
 
@@ -374,52 +407,45 @@ rules:
 | `file(<glob>)` | A file matching the glob pattern exists in the working directory. Supports `*` and `**`. Examples: `file(Cargo.toml)`, `file(*.rs)`, `file(src/**/*.go)` |
 | `content(<word>)` | The user's message contains the word as a whole-word match (word-boundary aware, case-insensitive). Example: `content(rust)` matches "Rust" but not "rusty" |
 | `match(<pattern>)` | The user's message matches the regular expression pattern. Example: `match(fix.*bug)` |
+| `semantic(<phrase>)` or `semantic(<phrase>, <threshold>)` | The user's message is close in meaning to the phrase: embedding similarity at or above the threshold (default `0.68`). Example: `semantic(deploying to production)` |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a line matching the pattern. Example: `grep(tokio, Cargo.toml)`, `grep(use async_trait, src/**/*.rs)` |
 | `env(<VAR>)` | The environment variable `VAR` is set (non-empty). Example: `env(CI)` |
 | `env(<VAR>=<value>)` | The environment variable `VAR` equals `value`. Example: `env(NODE_ENV=production)` |
 | `bin(<command>)` | The command is available in `$PATH`. Use to detect installed runtimes or tools. Example: `bin(cargo)`, `bin(docker)`, `bin(kubectl)` |
 | `workdir(<pattern>)` | The current working directory path contains the pattern (substring match). Example: `workdir(projects/backend)`, `workdir(monorepo)` |
-| `session(<word>)` | The current session name contains the word (case-insensitive substring). Default names are `YYMMDD-<dir>-HHMM-<id>`; sessions started by `tap run` are `tap-<domain>-<spec>-<hex>`. Example: `session(rust)` activates when an orchestrator runs `developer:rust` via `tap`, or for `octomind run developer:rust -n rust-work`; a plain `octomind run developer:rust` does not match |
+| `session(<word>)` | The current session name contains the word (case-insensitive substring). Default names are `YYMMDD-<dir>-HHMM-<id>`; sessions started by `tap run` are `tap-<agent name>-<hex>`, so the check cannot tell specialties of one agent apart. Tap skills use message checks. |
 
 #### Full example
 
 ```yaml
 rules:
-  - file(Cargo.toml)                        # Rust project marker
-  - file(*.rs)                              # any .rs file in workdir
+  - content(rust) file(Cargo.toml)          # user mentions "rust" AND the project has a Cargo.toml
   - content(rust) content(async)            # user mentions both "rust" AND "async"
-  - grep(tokio, Cargo.toml)                 # project uses tokio
+  - content(async) grep(tokio, Cargo.toml)  # user mentions "async" AND the project uses tokio
   - match(rewrite.*in rust)                 # user asks to rewrite something in Rust
-  - env(RUSTUP_HOME)                        # rustup is configured
-  - bin(cargo)                              # cargo is installed (Rust toolchain present)
-  - workdir(rust-projects)                  # working dir path contains "rust-projects"
-  - session(rust)                           # running under a rust-tagged agent session
+  - content(compile) bin(cargo)             # user mentions "compile" AND cargo is installed
+  - content(rustup) env(RUSTUP_HOME)        # user mentions "rustup" AND rustup is configured
+  - content(backend) workdir(rust-projects) # user mentions "backend" AND the path contains "rust-projects"
 ```
 
-Skills without `rules:` are manual-only — they never auto-activate.
+A skill without `rules:` never loads by itself; use one of the other three methods.
 
 ### validate script
 
-An executable file at `skills/<name>/validate`. Checks LLM output quality deterministically.
+An executable file named `validate` in the skill directory, next to `SKILL.md`. It checks the agent's message at the end of a turn. Validators are off by default: set `auto_validation = true` under `[skills]` in the Octomind config.
 
-- `argv[1]` = event type: `user` | `assistant` | `turn`
-- `stdin` = event content (user message, assistant response, or turn summary with tool names)
-- **exit 0** = output is valid
-- **exit non-zero** = invalid. stderr (or stdout if stderr empty) is captured and fed back to the LLM as an error message for correction.
+- `argv[1]` = `assistant`
+- `stdin` = the agent's message
+- **exit 0** = the message is valid
+- **exit non-zero** = invalid. stderr (or stdout if stderr is empty) goes back to the LLM as an error message for correction, so print the reason: a non-zero exit with no output is ignored.
 
 ### Capabilities auto-loading
 
-When a skill declares `capabilities: versioning memory-read`, activating the skill resolves each capability from tap files (`capabilities/<name>/<provider>.toml`) and automatically loads the backing MCP servers. This replaces the previous warning about missing tools.
+When a skill declares `capabilities: versioning memory-read`, activating the skill resolves each capability from tap files (`capabilities/<name>/<provider>.toml`) and automatically loads the backing MCP servers.
 
-### Domain scoping
+### Agent binding
 
-The `domains` field limits auto-activation to relevant agent categories:
-
-```yaml
-domains: developer devops
-```
-
-Matching is an exact comparison against the agent's domain prefix: `developer:rust` → domain `developer`. A value that isn't an existing `agents/<domain>/` directory name silently never matches — the skill will never auto-activate. Skills without `domains` are manual-only (backward compatible).
+A tap skill belongs to the namespace whose directory holds it. Omit `domains:` in tap skills. For example, a skill in `agents/developer/skills/` loads by itself or by preload only for `developer` and its variants; other namespaces can only load its text by hand (see [Directory layout](#directory-layout)). Octomind does not look for skills in a top-level `skills/` directory of a tap, and the tap lints reject one. Local `.agents/skills/`, Agent Plugin skills, Skills over MCP, and the capability `domains` gate have their own rules.
 
 ### Validation
 
@@ -427,17 +453,18 @@ Matching is an exact comparison against the agent's domain prefix: `developer:ru
 # Lint all skills
 bash scripts/lint-skills.sh
 
-# Lint a specific skill
-bash scripts/lint-skills.sh skills/git-workflow
+# Lint specific skills, by directory
+bash scripts/lint-skills.sh agents/developer/skills/spec-authoring
 ```
 
 The lint script validates:
 - Valid YAML frontmatter (delimited by `---`)
 - Required fields: `name`, `title`, `description`
 - `name` format and length constraints
-- `name` matches directory name
+- `name` matches directory name and exists once in the tap
+- every skill is under its owner namespace and has no `domains:` field
 - `title` length (5–60 chars)
-- `description` length (20–1024 chars) and `compatibility` length limits
+- `description` length (120–155 chars) and `compatibility` length limits
 - Non-empty body after frontmatter
 - Every `reference/<file>` cited in the body exists
 - `validate` script is executable if it exists
@@ -448,42 +475,43 @@ Skills and agents serve different purposes:
 
 | | Skill | Agent |
 |---|---|---|
-| **File** | `skills/<name>/SKILL.md` | `agents/<domain>/<spec>.toml` |
-| **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run domain:spec` |
+| **File** | `agents/<agent>/skills/<name>/SKILL.md` | `agents/<name>/default.toml` |
+| **Activation** | Manual via `skill` tool, or auto via `rules:` frontmatter field | `octomind run <name>` |
 | **What it provides** | Domain knowledge + capabilities + validation | Full role: model, tools, system prompt |
 | **Composable** | Yes — multiple skills per session | No — one role per session |
 | **Tool access** | Can request capabilities when activated | Declares baseline capabilities. The runtime can activate additional capabilities on intent. |
+
+The agent column means a base agent. A variant of a namespace is the exception that [Namespaces, base agents, variants, and skills](#namespaces-base-agents-variants-and-skills) describes.
 
 ### Choosing a role, skill, or workflow
 
 Keep a role focused on a recognizable deliverable, its authority to act, and its baseline capabilities. Put reusable procedures, decision rules, examples, and output constraints in focused skills. Use a workflow to bind the input, skills, output, and checks for a repeatable job. Declare the required skills in the workflow step's `skills` field so activation has an explicit input.
 
-Describe the work in the role prompt and put optional skill discovery in domain-scoped frontmatter with task-specific descriptions and activation rules. Keep the role's essential output and permission checks in the prompt so a direct run remains useful when discovery abstains or is disabled. Mention an exact skill name in the prompt when the skill itself is the subject of the work or when an exact manual reference is part of the role's contract. Keep workflow skill dependencies in `skills`.
+Describe the work in the role prompt. Octomind takes a tap skill’s namespace from `agents/<ns>/skills/`. Its `rules:` match requests within that scope. Keep the role's essential output and permission checks in the prompt so a direct run remains useful when discovery abstains or is disabled. Mention an exact skill name in the prompt when the skill itself is the subject of the work or when an exact manual reference is part of the role's contract. Keep workflow skill dependencies in `skills`. In step prompts and skill bodies, state the choice, evidence or output required instead of listing which skills to use. Retain literal identifiers in executable examples, resource paths and operator instructions that need them.
 
-Before merging roles, compare their authority, deliverables, callers, and behavior when no skill activates. Remove explicitly retired tags and update references to the current role. Keep a compatibility alias only when required and when the canonical role preserves the contract. Update workflow roles and routing declarations to the canonical tag. Check near-miss and unrelated inputs alongside intended activations. SkillRet finds that retrieval completeness drops as the number of required skills rises on its benchmark. Keep activation narrow and measure each required procedure's availability on representative tap tasks. [SkillRet, §5.3](https://arxiv.org/html/2605.05726v3#S5.SS3)
+Before adding an agent, compare its authority, deliverables, callers, and behavior when no skill activates with those of an existing agent plus a skill. Name workflow roles and routing declarations by agent name. Check near-miss and unrelated inputs alongside intended activations. SkillRet finds that retrieval completeness drops as the number of required skills rises on its benchmark. Keep activation narrow and measure each required procedure's availability on representative tap tasks. [SkillRet, §5.3](https://arxiv.org/html/2605.05726v3#S5.SS3)
 
 SkillsBench measures curated access and reports a mean gain of 16.6 percentage points across 87 tasks and 18 model–harness configurations. SkillRouter shows that name and description alone can omit routing information on its large-catalog retrieval benchmark. SkillBuffBench v2 separates automatic selection from curated access and presents the evaluation protocol. Measure discovery separately on tap workloads, including short direct requests, detached briefs, unrelated near-matches, and workflows with explicit preloads. [SkillsBench v4](https://arxiv.org/html/2602.12670v4) · [SkillRouter](https://arxiv.org/html/2603.22455) · [SkillBuffBench v2](https://arxiv.org/html/2611.22017v2)
 
-In the content domain, the editorial drafter owns source intake and angle development. The social writer owns platform-native copy. The `promote` workflow makes the boundary explicit by passing a verified source brief to the writing step. Both roles have the same declared capabilities. Their output contracts justify keeping both.
+The `promote` workflow shows the pattern: its `brief` step runs the `writer` agent with the `source-to-draft` skill, and its `draft` step runs the same agent with the `content-social` skill, so one agent covers both specialties.
 
 Keep decisions that depend on the same evidence in one session. The `document` workflow derives one verified change list and uses it for the README, changelog, and release notes. Reserve separate sessions for independently verifiable work or an independent review with a concrete acceptance check. Give each delegate the relevant source evidence, shared decisions, and output contract, plus an authorized way to resolve missing inputs. Preserve valid early exits.
 
 Use capability declarations for the tools a role needs to deliver its baseline job. As task-specific tooling becomes available, attach optional MCP access through capability-backed skills or explicit step capabilities. Keep the capability scope tied to the task and surface unavailable required tools before making decisions that depend on them.
 
-Measure migrations on paired tasks with the model and inputs held fixed. Compare output correctness, missing or fabricated fields, tokens, wall time, and tool availability. Include failed and incomplete runs in the denominator. Measure explicit skill preload separately from automatic activation so discovery misses are visible.
+Measure changes to an agent or skill on paired tasks with the model and inputs held fixed. Compare output correctness, missing or fabricated fields, tokens, wall time, and tool availability. Include failed and incomplete runs in the denominator. Measure explicit skill preload separately from automatic activation so discovery misses are visible.
 
 Controlled enterprise SOP experiments show sensitivity to missing decision context, output contracts, and tool access, with substantial coordination costs. SkillsBench reports that results vary by task and that focused guidance outperformed comprehensive documentation in its observed length buckets. These results motivate the design and its evaluation on tap workloads. [Enterprise SOP study, §4](https://arxiv.org/html/2611.12953v1#S4) · [SkillsBench, Appendix F](https://arxiv.org/html/2602.12670v4#A6) · [Agent Systems Scaling](https://arxiv.org/abs/2512.08296)
 
-### Domain Isolation (skills do not reach across domains)
+### Agent Binding (skills do not reach across agents)
 
-A skill belongs to a single domain (its `domains:` field) and must stay inside it. Concretely:
+A tap skill belongs to the namespace that holds it and stays inside that field. Concretely:
 
-- **`domains:` is single-valued where possible.** `domains: marketing content launch` couples one skill to three agent roles and is almost always wrong — pick the domain that owns this skill's deliverable.
-- **`compatibility:` describes environment only.** Tools, OS, network requirements. Not "Pairs with X agent" — pairing is the orchestrator's responsibility.
-- **The body does not name agents from other domains.** No `content:article`, no `developer:typescript`, no `marketing:seo`. If the work needs to continue elsewhere, describe it as a downstream concern owned by another domain — without pinning a specific agent.
-- **Within-domain references are fine** but should be minimal (e.g., a marketing skill mentioning a sibling marketing skill).
+- **Give the skill to the namespace that owns the deliverable.** If another field needs that deliverable, hand off the task, not the instructions. In workflows, put the work in a step whose `role` belongs to the owner namespace.
+- **`compatibility:` describes environment only.** Tools, OS, network requirements. Not "Pairs with X agent" — pairing is the delegating agent's responsibility.
+- **The body does not name other agents.** If the work needs to continue elsewhere, describe it as a downstream concern owned by another field — without pinning a specific agent.
 
-The reason: a skill that names downstream agents bakes routing decisions into instruction content. When a different agent in the same domain loads the skill, or the orchestrator restructures composition, those names become stale. Keeping skills domain-isolated lets the agent layer compose them freely without rewriting skill bodies. This is the same separation as capabilities — agents declare *what they need*, capabilities provide *how it's delivered*; skills encode *what to know inside one domain*, and the agent decides *which domains to pull together*.
+The reason: a skill that names downstream agents bakes routing decisions into instruction content, and those names go stale when composition changes. Keeping skills free of agent names lets the agent layer compose them freely without rewriting skill bodies. This is the same separation as capabilities — agents declare *what they need*, capabilities provide *how it's delivered*; skills encode *what to know inside one field*, and the agent decides *which skills to load*.
 
 ---
 
@@ -505,7 +533,7 @@ bash scripts/validate-capabilities.sh
 # Lint all dep scripts (headers + companion docs)
 bash scripts/lint-deps.sh
 
-# All five run in .github/workflows/lint.yml on every push/PR
+# All five run in .github/workflows/lint.yml on pushes to master or main and on pull requests to them
 ```
 
 The lint script skips the `server_refs` cross-check for capability-driven agents (those with `capabilities =` at top level), since MCP wiring is resolved at runtime.
@@ -516,7 +544,7 @@ The lint script skips the `server_refs` cross-check for capability-driven agents
 
 `octomind tap init <owner/name>` bootstraps a new user tap from `scaffolds/tap/`
 in this repository (read from the installed default tap on the user's machine).
-`scaffold.toml` is the render contract; everything under `root/` is copied after
+`scaffold.toml` lists the tokens to fill in and what to run afterwards; everything under `root/` is copied after
 `__TOKEN__` substitution in paths and contents, then validated with the
 generated repo's own `scripts/check.sh`, git-initialized, and registered as a
 local tap. See `scaffolds/tap/README.md` for the token table and renderer rules.
@@ -534,19 +562,19 @@ All agents and capabilities require `# Title:` and `# Description:` comment line
 | Entity | Field | Constraints |
 |--------|-------|-------------|
 | Agent | `# Title:` | 5–60 chars. Short human-readable label. |
-| Agent | `# Description:` | 20–160 chars. What the agent does. |
+| Agent | `# Description:` | 120–155 chars. What the agent does. |
 | Capability | `# Title:` | 5–60 chars. Short capability label. |
-| Capability | `# Description:` | 20–160 chars. What the capability provides. |
+| Capability | `# Description:` | 20–160 chars; 120–155 for the default provider. What the capability provides. |
 
 ---
 
 ## Canonical Manifest Template
 
 ```toml
-# agents/<domain>/<spec>.toml
-# Agent: <domain>:<spec>
+# agents/<name>/default.toml
+# Agent: <name>
 # Title: Short Agent Title
-# Description: One-line description of what this agent does.
+# Description: What this agent does, in 120–155 characters.
 
 capabilities = ["core", "filesystem-read", "filesystem-write", "shell", "programming-python"]   # REQUIRED
 

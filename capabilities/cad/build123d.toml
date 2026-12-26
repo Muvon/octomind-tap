@@ -1,0 +1,24 @@
+# capabilities/cad/build123d.toml
+# Capability: cad
+# Provider: build123d — parametric B-rep CAD by Python code, with render, measure and validate tools
+# Title: CAD Modeling (build123d)
+# Description: Build parametric CAD parts as build123d Python code in a live session, render views, measure volume and bounding box, validate, and export STEP and STL.
+# https://pypi.org/project/build123d-mcp/
+# Needs uv; uv downloads Python 3.12 when none is installed. Runs locally, no API key.
+# The server sandboxes the code it runs: no file, network or shell access from inside a script.
+
+[deps]
+require = ["astral-sh/uv"]
+
+[roles.mcp]
+server_refs = ["build123d"]
+# Left out: install_skill (writes files into the project), the drawing tools its README marks deprecated, and session housekeeping.
+allowed_tools = ["execute", "execute_file", "render_view", "measure", "validate", "locate_gate_defects", "design_audit", "analyze_printability", "cross_sections", "mesh_section", "mesh_holes", "inspect_part", "export", "save_snapshot", "restore_snapshot", "session_state", "health_check", "reset", "compare", "find_holes", "find_hole_patterns", "find_bosses", "find_countersinks", "inspect_features", "diff_step", "edit_feature", "script", "import_cad_file", "repair_hints", "repair_advice", "last_error", "version", "workflow_hints"]
+
+[[mcp.servers]]
+name = "build123d"
+type = "stdio"
+command = "uvx"
+args = ["--python", "3.12", "build123d-mcp==0.3.93"]
+timeout_seconds = 300
+tools = []
