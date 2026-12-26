@@ -149,7 +149,10 @@ as_root() {
 }
 
 # Tools with no official static build are installed for this user from conda-forge
-# by micromamba, one static binary, pinned here by version and checksum.
+# by micromamba, one static binary, pinned here by version and checksum. The binary comes
+# from conda-forge's own package: a published package is never replaced, while the copies on
+# the GitHub release were uploaded again with other contents. An update changes the version
+# and all four checksums (sha256 of bin/micromamba inside each platform's package).
 MICROMAMBA_VERSION="2.10.0-0"
 USER_PKG_ROOT="$HOME/.local/share/octomind/pkgs"
 USER_INSTALL_WAIT_SECONDS=900
@@ -157,6 +160,15 @@ USER_INSTALL_WAIT_SECONDS=900
 LOCK_WAIT_EXPIRED=75
 # This file, for the process that installs while it holds the install lock.
 PLATFORM_LIB="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/platform.sh"
+
+# Octomind Cloud machines have python3 but no bzip2, which tar needs for this format.
+unpack_micromamba() {
+  if pkg_check bzip2; then
+    tar -xjf "$1/package.tar.bz2" -C "$1" bin/micromamba
+  else
+    python3 -I -c 'import sys, tarfile; tarfile.open(sys.argv[1] + "/package.tar.bz2", "r:bz2").extract("bin/micromamba", sys.argv[1])' "$1"
+  fi
+}
 
 micromamba_ready() {
   local platform sha tmp
@@ -182,19 +194,25 @@ micromamba_ready() {
     *) die "No user-level package install for $OS $ARCH." ;;
   esac
   pkg_check curl || die "curl not found. Install curl first, then re-run."
+  pkg_check bzip2 || pkg_check python3 || die "bzip2 or python3 not found. Install one of them first, then re-run."
   mkdir -p "$USER_PKG_ROOT/bin" || die "cannot create $USER_PKG_ROOT/bin"
-  tmp="$(mktemp "$USER_PKG_ROOT/bin/.micromamba.XXXXXX")" || die "cannot write to $USER_PKG_ROOT/bin"
-  if ! curl -fsSL --retry 3 -o "$tmp" \
-    "https://github.com/mamba-org/micromamba-releases/releases/download/${MICROMAMBA_VERSION}/micromamba-${platform}"; then
-    rm -f "$tmp"
+  tmp="$(mktemp -d "$USER_PKG_ROOT/bin/.micromamba.XXXXXX")" || die "cannot write to $USER_PKG_ROOT/bin"
+  if ! curl -fsSL --retry 3 -o "$tmp/package.tar.bz2" \
+    "https://conda.anaconda.org/conda-forge/${platform}/micromamba-${MICROMAMBA_VERSION}.tar.bz2"; then
+    rm -rf "$tmp"
     die "micromamba download failed"
   fi
-  if [[ "$(sha256_of "$tmp")" != "$sha" ]]; then
-    rm -f "$tmp"
+  if ! unpack_micromamba "$tmp"; then
+    rm -rf "$tmp"
+    die "micromamba package could not be unpacked"
+  fi
+  if [[ "$(sha256_of "$tmp/bin/micromamba")" != "$sha" ]]; then
+    rm -rf "$tmp"
     die "micromamba download failed its checksum"
   fi
-  chmod 755 "$tmp"
-  mv -f "$tmp" "$MICROMAMBA_BIN"
+  chmod 755 "$tmp/bin/micromamba"
+  mv -f "$tmp/bin/micromamba" "$MICROMAMBA_BIN"
+  rm -rf "$tmp"
 }
 
 # install_packages <name> <package>...
