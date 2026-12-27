@@ -44,6 +44,22 @@ class WriterSurfaces(unittest.TestCase):
                 self.assertEqual([s for s in (blog, article, social) if matches(s, prompt)],
                                  [expected] if expected else [])
 
+    def test_agent_instructions_need_an_agent_as_reader(self):
+        for prompt, expected in (
+            ("Write the protocol file for our refunds agent from my notes", True),
+            ("This is the system prompt of our release notes agent. Fix the prompt.", True),
+            ("Draft the handoff brief for the copywriter agent", True),
+            ("Improve the tool descriptions of my MCP server", True),
+            ("Our agent keeps ignoring rule 3 in the prompt", True),
+            ("Write a blog post about how to write a system prompt", False),
+            ("Write an article about agent protocols", False),
+            ("Write the meeting protocol from these notes", False),
+            ("Write a brief for the designer", False),
+            ("Draft community rules for our forum", False),
+        ):
+            with self.subTest(prompt=prompt):
+                self.assertEqual(matches("agent-instructions", prompt), expected)
+
     def test_social_formats_are_distinct(self):
         guide = (WRITER / "content-social" / "SKILL.md").read_text()
         for surface in ("Short feed post, caption or bio", "Developed feed post, thread or carousel",
