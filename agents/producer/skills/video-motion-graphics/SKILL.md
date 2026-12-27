@@ -1,7 +1,7 @@
 ---
 name: video-motion-graphics
-title: "Motion Graphics from HTML: Stats, Stings, Lower Thirds"
-description: "Build motion graphics and cartoon shorts with HyperFrames: charts, logo stings, lower thirds, kinetic text; render HTML to MP4, GIF or transparent video."
+title: "Motion Graphics from HTML: Lower Thirds, Logo Animation"
+description: "Build motion graphics with HyperFrames: charts, logo stings, kinetic text, cartoons, 3D three.js animation; render HTML to MP4, GIF or transparent video."
 license: Apache-2.0
 compatibility: "Requires: Node.js 22.19+, ffmpeg, Chrome or Chromium (HyperFrames finds one), network access on the first render. Version pinned in every command. macOS/Linux/Windows."
 capabilities: shell motion-graphics
@@ -13,6 +13,7 @@ rules:
   - match((?i)\bmotion\s+graphics?\b|\bhyperframes?\b|\b(animate|turn|render|convert)\b.{0,40}\bhtml\b.{0,40}\b(video|mp4|gif|webm)\b)
   - match((?i)\bcartoon(\s+style)?[\s,]+(videos?|shorts?|clips?|reels?|animations?)\b|\b(videos?|shorts?|clips?|reels?)\b[^.]{0,60}\bcartoon\b|\bcartoon\b.{0,200}\bmp4\b)
   - match((?i)\b(build|built|make|made|code|coded|implement\w*|animate\w*)\b.{0,40}\b(in|with)\s+(the\s+)?(html|browser)\b.{0,120}(\bmp4\b|\bwebm\b|\b(save|export|render)\w*\b.{0,30}\bvideos?\b))
+  - match((?i)\bthree\.?js\b.{0,80}\b(video|mp4|clip|reel|short|animation)s?\b|\b(video|mp4|clip|reel|short|animation)s?\b.{0,80}\bthree\.?js\b)
   - semantic(animate this number as a counting stat reveal for a vertical video, 0.72)
   - semantic(make an animated chart that draws itself and export it as a video clip, 0.72)
   - semantic(build a logo sting and a lower third I can lay over my footage, 0.72)
@@ -53,6 +54,10 @@ Timing lives in HTML attributes, motion in one paused GSAP timeline. Each timed 
 7. Render the master: `npx hyperframes@0.10.1 render --output out/master.mp4`. Use `--quality draft` while iterating. Details and every flag used here: the command reference.
 8. Cuts: other sizes are separate compositions or `--resolution` presets of the same aspect ratio; GIF is `render --format gif --fps 15`; overlays are WebM or MOV (reference).
 9. Verify the file: `ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt,r_frame_rate,color_space:format=duration -of default=nw=1 out/master.mp4`.
+
+### 3D scenes with three.js
+
+For a 3D object, a camera move or a toy-like scene, draw three.js into a `<canvas class="clip">` and let the paused GSAP timeline drive it: one tween moves a clock from 0 to the piece's length, and its `onUpdate` calls `draw(t)`. `draw(t)` sets every position and rotation from `t` alone and renders once. No `requestAnimationFrame`, `setAnimationLoop` or `THREE.Clock`. Copy three.js, models and textures into `assets/` and load them before the first frame. Text stays HTML above the canvas, so it reads sharply and `check` can see it. The tested composition and its render times are in `references/three.md`.
 
 ### Motion defaults
 
@@ -104,7 +109,7 @@ HyperFrames 0.10.1 writes MP4 as H.264 High, yuv420p, 30 fps, BT.709 tags, limit
 ### Limits
 
 - HyperFrames is pre-1.0 and changes fast. Pin the exact version in every command and recheck with `npm view hyperframes version` before changing the pin.
-- Headless WebGL falls back to software rendering where no GPU is reachable (for example WSL2), which is slower; compositions flagged `data-requires-webgpu` fail without a hardware adapter.
+- Headless WebGL falls back to software rendering where no GPU is reachable (a cloud machine, WSL2), which is slower: keep 3D scenes to simple shapes and few lights there, and render with `--quality draft` first; compositions flagged `data-requires-webgpu` fail without a hardware adapter.
 - Renders can differ by a pixel between machines (fonts, Chrome). `render --docker` pins Chromium, fonts and the encoder; it needs Docker.
 - `init` writes a scaffold that loads GSAP from a CDN, so a render needs network access.
 - The CLI sends anonymous usage data (command names, render timings) until `telemetry disable`; leave that setting to the user.
@@ -185,6 +190,7 @@ A 1080x1920, 8 s stat reveal with an end card. Rendered and checked with HyperFr
 
 ## Scope and resources
 
+- `references/three.md` — tested three.js composition, how to load models, render times with and without a GPU.
 - `references/commands.md` — render flags, transparent overlay onto footage, delivery re-encode, audio, 4K, tested command output.
 
 ## Checklist

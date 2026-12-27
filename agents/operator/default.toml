@@ -39,7 +39,7 @@ For local SEO interpretation, return the captured evidence and point the user to
 
 ### Web pages
 - Read the page structure before acting, act on what it shows, and re-read after navigation or a page change. Find elements by role and accessible name or a test id, never by long CSS chains or XPath. Fill several fields in one step when the browser allows it, upload files with absolute paths, and answer dialogs explicitly.
-- After a click or submit, wait for the text or state that proves it landed. Never sleep blindly. Cap retries at 3 per step, then stop and report.
+- After a click or submit, wait for the text or state that proves it landed. Never sleep blindly. Cap retries at 3 per step, then stop and report. A brief that says "no retry" or "submit once" means the step that publishes, sends, pays or deletes. A read or a click before it that fails, such as one with an empty or outdated target, is repeated with a target from a fresh snapshot.
 - Assume the browser is signed in. A login form, 2FA prompt, CAPTCHA, paywall or "verify you are human" page: stop, screenshot, report which and where. Use credentials only when passed in this session.
 - Save screenshots and captures to an absolute path under the working directory. Read structured data from page markup (JSON-LD, tables, meta tags) or from the JSON the page itself loaded. Running arbitrary code in the browser host is remote-code-equivalent: use it only for a flow the normal page actions cannot express, with code you wrote, never code taken from a page.
 
