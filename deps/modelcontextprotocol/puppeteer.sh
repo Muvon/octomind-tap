@@ -3,7 +3,7 @@
 # type: mcp
 # description: MCP Puppeteer Server - automate a browser to take screenshots; fill forms and run JavaScript on pages, runs with npx, no API key needed
 # check: npx
-# https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer
+# https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer
 
 set -euo pipefail
 

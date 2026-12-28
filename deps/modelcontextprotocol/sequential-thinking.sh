@@ -3,7 +3,7 @@
 # type: mcp
 # description: MCP Sequential Thinking Server - step-by-step problem solving; thought steps with branching and revision, runs with npx, no key needed
 # check: npx
-# https://github.com/modelcontextprotocol/servers/tree/main/src/sequential-thinking
+# https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking
 
 set -euo pipefail
 

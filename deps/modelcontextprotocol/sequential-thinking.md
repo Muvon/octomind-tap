@@ -36,4 +36,4 @@ tools = []
 
 ## Links
 
-- [Homepage](https://github.com/modelcontextprotocol/servers/tree/main/src/sequential-thinking)
+- [Homepage](https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking)

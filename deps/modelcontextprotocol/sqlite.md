@@ -40,4 +40,4 @@ tools = []
 
 ## Links
 
-- [Homepage](https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite)
+- [Homepage](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite)

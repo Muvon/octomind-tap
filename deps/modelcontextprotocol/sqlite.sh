@@ -3,7 +3,7 @@
 # type: mcp
 # description: MCP SQLite Server - query and manage a SQLite database file; given by path, runs via uvx, no authentication needed, installs uv if missing
 # check: uvx
-# https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite
+# https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite
 
 set -euo pipefail
 

@@ -3,7 +3,7 @@
 # type: mcp
 # description: MCP Slack Server - list channels, post and reply to messages; also threads, reactions and user profiles, needs SLACK_BOT_TOKEN and SLACK_TEAM_ID
 # check: npx
-# https://github.com/modelcontextprotocol/servers/tree/main/src/slack
+# https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack
 
 set -euo pipefail
 

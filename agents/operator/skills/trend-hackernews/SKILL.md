@@ -49,7 +49,7 @@ All HN paths below use https://news.ycombinator.com. Follow the live navigation 
 | Highlights | https://news.ycombinator.com/highlights | Selected comments from across years; use for depth and register, not current trend frequency. |
 | Second-chance pool | https://news.ycombinator.com/pool | Record pool inclusion when visible; don't infer the original submission's trajectory. |
 | Repost invitations | https://news.ycombinator.com/invited | Overlooked links invited to repost; don't treat an invitation as a self-serve entitlement. |
-| Hiring threads | https://news.ycombinator.com/whoishiring | Locate the relevant recurring thread and read its own instructions. |
+| Hiring threads | https://news.ycombinator.com/submitted?id=whoishiring | Locate the relevant recurring thread and read its own instructions. |
 | Algolia | https://hn.algolia.com/ | Search topic terms and prior URLs; set filters in the live interface. |
 
 Ask and Show have a small points threshold before inclusion in their main feeds; their new feeds cover incoming submissions (official, HN FAQ, 2026-09). Don't assign a numeric threshold.

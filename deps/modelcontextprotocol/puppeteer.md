@@ -43,4 +43,4 @@ tools = []
 
 ## Links
 
-- [Homepage](https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer)
+- [Homepage](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer)
