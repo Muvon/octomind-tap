@@ -111,3 +111,22 @@ ffmpeg -ss 1.2 -i cuts/master-9x16.mp4 -frames:v 1 -q:v 2 meta/cover.jpg
 ```
 
 Check that captions and the face survive the crop; if not, re-render captions at the cut-down's size with `--video` pointing at the cropped file.
+
+## Final check of a short
+
+Run on the finished cut (`cut.mp4` here):
+
+```bash
+mkdir -p qa
+ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 cut.mp4
+ffmpeg -hide_banner -i cut.mp4 -af silencedetect=n=-40dB:d=0.5 -vn -f null - 2>&1 | grep silence_
+ffmpeg -hide_banner -i cut.mp4 -vf freezedetect=n=-50dB:d=1 -map 0:v -f null - 2>&1 | grep freeze_
+ffmpeg -v error -y -i cut.mp4 -vf "fps=2,scale=270:480,tile=8x8:padding=4:color=white" -frames:v 1 qa/sheet.png
+ffmpeg -v error -y -i cut.mp4 -vf "fps=10,scale=270:480,tile=5x2:padding=4:color=white" -frames:v 1 qa/first-second.png
+```
+
+- Streams pass when both a video and an audio line are listed and their durations differ by less than 0.1 s, because `silencedetect` prints nothing for a file with no audio or with audio that stops early.
+- Silence passes when the body prints nothing, apart from pauses the beat sheet plans. A silent card the brief supplies shows up as one silence line at the end: report it, don't fail it.
+- Freeze: an organic short has none in the last 3 s of its body. Check an end card the brief supplies apart; it may be a still. A `freeze_start` with no `freeze_end` runs to the end of the file.
+- `qa/sheet.png` shows 2 frames a second, 8 per row (4 s), and holds 32 s. For a longer cut, drop `-frames:v 1` and write `qa/sheet-%02d.png`.
+- Open both sheets: the first frame already shows the situation and readable text; the subject fills at least a third of the height in every beat; no row (4 s) is eight near-identical tiles; the last frame of the body is the payoff (an ad may end on its CTA card).

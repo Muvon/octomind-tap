@@ -50,7 +50,10 @@ Write script.md with these parts:
   its relevant conditions before drawing a conclusion. For a review, show the
   observed tradeoff, who it's for and what wasn't tested when it affects the
   decision. Deliver the payoff before any useful next step or optional ad CTA from the brief.
-  Don't make the viewer follow, comment or click for the promised answer.
+  Don't make the viewer follow, comment or click for the promised answer. For a
+  video that is not an ad, the first line opens on the situation happening to a
+  person (a product category or tool name is not a hook), and nothing is planned
+  after the payoff except an end card the brief supplies.
 - Sources: trace facts, numbers, quotes and names to the brief, a supplied file
   or a page you opened. Don't invent experience or a result. Keep unverified
   claims out of spoken and on-screen assertions, including the hook and payoff.
@@ -87,6 +90,9 @@ than a caption. Mark beats with no audio needing captions. Plan the essential
 action, conditions and payoff to work without audio, with enough time to follow
 and read them. For narration, describe essential visual details that would
 otherwise go unexplained.
+When the brief supplies or allows audio, plan sound for the whole timeline and
+mark any planned pause. When the brief names a recurring character or an earlier
+video of the same series, record the path of its character sheet in beats.md.
 
 End with the paths of script.md and beats.md.
 
@@ -117,8 +123,8 @@ files, never from the writer's report.
 Rubric, in order:
 1. Viewer and angle: the intended viewer and payoff are clear. The script adds a demonstration, observation, analysis or story of its own, not a reading of the source or a reskin of earlier videos.
 2. Evidence: trace facts, numbers, quotes and names to sources. Unverified claims belong only in the Sources section of script.md, with their source and what needs confirming, not in spoken or displayed assertions, including hooks and payoff. No invented experience or unsupported payoff. Show the relevant conditions with the result; a review explains the tradeoff and who it suits.
-3. Hook: all five first-beat alternatives are fully specified in beats.md and match their numbered script.md hooks. Pick the strongest that makes the payoff or tension clear within the workflow's two-second window, before any greeting or preamble, with and without audio.
-4. Body: each beat advances the point. The ending delivers the promised action, decision, insight or story outcome without padding or making the viewer engage or leave to get it.
+3. Hook: all five first-beat alternatives are fully specified in beats.md and match their numbered script.md hooks. Pick the strongest that makes the payoff or tension clear within the workflow's two-second window, before any greeting or preamble, with and without audio. For a non-ad the hook is the situation, not a product category or tool name.
+4. Body: each beat advances the point. The ending delivers the promised action, decision, insight or story outcome without padding or making the viewer engage or leave to get it. For a non-ad nothing is planned after the payoff except an end card the brief supplies.
 5. Length and access: the complete beat timeline meets the brief's hard duration bounds (e.g. 10–12s); never widen them with a tolerance. The lines fit their allotted holds at a natural pace where voiced. The visual sequence and text carry the essentials without audio and have time to be understood.
 6. CTA and claims: a next step, including an ad CTA, does not replace the payoff. No engagement bait or promised result beyond the evidence.
 7. Every beat or first-beat alternative marked `footage` names a file the brief supplies and identifies the segment used.
@@ -252,6 +258,8 @@ holds and retained supplied audio; do not expect generated voice files.
 Lay any generated narration under the picture, retain the planned supplied speech
 and meaningful sounds, and mix to the platform's loudness target. Add music only
 when the brief supplies the file or names a source the account may use.
+A cut whose plan has audio carries sound from its first frame to its last, with
+no silence of 0.5 s or more outside planned pauses.
 
 Follow the caption plan in beats.md. Once the cut and mix are locked, align one
 caption treatment to the actual cut: use measured word timings for included
@@ -358,6 +366,11 @@ timeline. Alternatively, check the exported master in muted playback and record
 by beat (with timestamps) whether its overlays and captions stay visible long
 enough to read and follow the action.
 
+After exporting the review set, run "Final check of a short" from the
+video-editing skill's references/ffmpeg-recipes.md on the exact review master.
+Record in timing.md the stream check lines, every silence_ and freeze_ line
+(or "none"), and the paths of both sheets.
+
 Separately verify caption sync after any retiming. For each captioned beat,
 record timestamped sound-on observations of the exported master comparing the
 visible captions to the speech and meaningful sounds, or compare the actual
@@ -424,9 +437,10 @@ Rubric, in order:
 3. Every beat of the selected plan is present, in order. Editorial overlays match the selected hook and shared script, with no label, number or name the script does not have. The demonstration or story turn is visible, with material conditions and review tradeoffs intact.
 4. Text is sharp and readable at phone size. Nothing is cut off, overlapping, outside the frame or under the platform's interface areas. Use the final-cut hold intervals or timestamped muted playback observations in timing.md to check that overlays and captions can be read and processed. If timing evidence is absent, stale or incomplete, flag `Timing unverified` for the affected beats and end with REVIEW-FAIL. Planned times and sampled stills alone are not evidence of hold duration.
 5. The master follows the selected hook's caption plan and the shared beats' caption plan. Captions match the voiced script, retained supplied speech and meaningful sounds as applicable, without duplicates or confusion with editorial overlays; respect an explicit opt-out. Confirm sync using timestamped sound-on observations or actual final audio timings compared with visible caption times in timing.md. Muted playback can verify holds, not sync. Out-of-sync captions fail review. If required sync evidence is absent, stale or incomplete, flag `Timing unverified` for the affected beats and end with REVIEW-FAIL. With or without captions or narration, the visible sequence and text make the essential point understandable without audio.
-6. It is not a slideshow: neighbouring beats differ in layout and motion, and each advances the viewer's understanding or the story rather than padding it.
+6. It is not a slideshow: neighbouring beats differ in layout and motion, and each advances the viewer's understanding or the story rather than padding it. On a vertical cut the beat's subject (character or object) fills at least a third of the frame height, a reaction is a close-up, and the picture changes (cut, push-in or new element) at least every 4 seconds. A recurring character matches the character sheet named in beats.md.
 7. Supplied footage appears with the commentary the script adds, and shows no other app's watermark or logo.
-8. The ending delivers the promised payoff without empty frames. A useful next step or an optional ad CTA from the brief may follow after the payoff, but it must not replace the answer or make the viewer engage or leave to get it.
+8. The ending delivers the promised payoff without empty frames. An organic short ends on that payoff; the only thing after it may be an end card the brief supplies, unchanged. A next step or brand mark is spoken or shown inside the last beat. An optional ad CTA from the brief may follow after the payoff, but it must not replace the answer or make the viewer engage or leave to get it.
+9. When beats.md plans audio, sound runs from the first frame to the last of the body, before any end card the brief supplies (voice, or music or effects), with no unplanned silence of 0.5 seconds or more. Judge from the final-check lines in timing.md; if they are missing, flag `Timing unverified` and end with REVIEW-FAIL. A cut planned with no audio at all passes this item.
 
 If every item passes, reply with exactly one plain-text line: `REVIEW-PASS`.
 If any item fails, list each failing item with the beat number and exact fix,
@@ -489,7 +503,7 @@ Make:
 
 Then report in under 150 words: the path of the master, its size, frame rate and
 duration, the paths of the cover and the two files, and what the person must
-check before publishing.
+check before publishing. When the cut has no audio, say so in one sentence.
 
 <writer_report>
 {{write}}

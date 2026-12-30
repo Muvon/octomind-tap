@@ -55,7 +55,7 @@ The request names one operation on an existing file (burn these exact text lines
 9. Loudness: two-pass to -14 LUFS integrated, -1 dBTP.
 10. Captions and hook box: follow the caption plan. For captioned cuts, run `video-captions` only after the cut and mix are final; use measured word times for retained speech and cue times for meaningful sounds. Presets: `pop` default, `box` for a native lo-fi look, `clean` for 16:9. Write the SRT sidecar; place or correct timed captions in built compositions and burn only onto footage. Do not duplicate existing captions; flag any baked-in captions that conflict with an opt-out and cannot be removed. The editorial hook box is independent of captions: use `--hook` when running the caption tool, or place it in the edit when not.
 11. Encode to the verified target placement spec; export 4:5 and 1:1 cut-downs, rechecking caption timing against each final mix and layout at each size where planned. Bundle caption files only for captioned cuts. Render the cover with `video-thumbnail render <hook frame> --format reels --layout top --text "<hook text>"` (a 16:9 cut also gets a `--format youtube` thumbnail).
-12. QA: watch each final cut, then open frames at the hook, every cutaway, the CTA, and the cover preview. Check loudness, caption safe zones and caption script warnings where applicable. Check readability and that the essentials work muted; separately verify caption content and sync against the final audio using timestamped sound-on playback or measured timings. If an image can't be read, list the frame files for the user; flag missing hold or sync evidence as `Timing unverified` rather than passing the cut.
+12. QA: watch each final cut, then open frames at the hook, every cutaway, the CTA, and the cover preview. Check loudness, caption safe zones and caption script warnings where applicable. Check readability and that the essentials work muted; separately verify caption content and sync against the final audio using timestamped sound-on playback or measured timings. For a short, also run "Final check of a short" in `references/ffmpeg-recipes.md` and record its output in `review/timing.md` when the job has one. If an image can't be read, list the frame files for the user; flag missing hold or sync evidence as `Timing unverified` rather than passing the cut.
 
 ### Edit conventions
 
@@ -66,7 +66,7 @@ Examples, with the strength of their evidence, not organic timing mandates. Let 
 | Hook | Draft spoken and on-screen hooks in the first 1–3 s when the format uses both. For TikTok performance ads, introduce the proposition within 3 s; showing the product or brand is one way. | Drafting example; TikTok performance-ad guidance for proposition timing |
 | Captions | Social shorts: sync speech and meaningful sounds by default unless the brief opts out; other formats: caption or subtitle when requested. Keep captions readable and inside the safe zone. | Producer caption plan |
 | On-screen text pace | TikTok suggests 5–10 words/sec for performance-ad overlays. Treat it as an overlay example, not a caption speed or universal cap; cut text or extend the hold if it isn't readable at phone size. | TikTok performance-ad guidance |
-| Ending | Ads: CTA on a held frame or card, not a fade. Organic: end right after the payoff, last frame flows back into the hook | TikTok-cited recall data; practitioner |
+| Ending | Ads: CTA on a held frame or card, not a fade. Organic: end on the payoff, add no end card of your own and nothing after the last word or sound; a next step or brand mark is spoken or shown inside the last beat; a card the brief supplies or asks for goes unchanged after the payoff, as short as the brief allows; last frame flows back into the hook | TikTok-cited recall data; YouTube ranks on average view duration and percentage viewed and says viewers prefer concise videos |
 | Length | By platform and goal (next section); ad length follows the platform's ad spec and the creative test | Measured, per platform |
 | Visual change | Every 2–3 s | Practitioner |
 | Punch-ins | 110–120%, hard cut on an emphasis word | Practitioner |
@@ -152,6 +152,10 @@ Keep generation loss low: intermediates at `-crf 16 -preset veryfast`, one final
 - [ ] Hook and subject clear early (e.g. in the first 3 s); essential information works without speech.
 - [ ] Visual changes serve the story (e.g. every 2–3 s); cutaways show the product in use where relevant.
 - [ ] Voice clear over music; loudness about -14 LUFS, true peak ≤ -1 dBTP.
+- [ ] Short: sound from first frame to last, no unplanned silence of 0.5 s or more (Instagram says it makes muted reels less visible).
+- [ ] Vertical: the beat's subject fills at least a third of the height (reactions close-up); picture changes at least every 4 s.
+- [ ] Organic ends on the payoff; no end card unless the brief supplies or asks for one (appended unchanged, as short as the brief allows).
+- [ ] Final check of a short run and both contact sheets opened.
 - [ ] Caption plan followed on each cut, including opt-outs; where captioned, no duplicates, readable holds inside the safe zone, and speech and sound cues verified against the final mix.
 - [ ] Encode verified for the target placement; only captioned cuts include caption files; cover frame saved.
 - [ ] Variants named by the convention and listed in `meta/variants.md`.

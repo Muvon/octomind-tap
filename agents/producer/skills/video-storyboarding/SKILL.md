@@ -45,6 +45,10 @@ This skill turns a brief or a finished script into a frame-accurate storyboard: 
    ```
 4. Save the prompt and seed beside each frame in `asset-checklist.md` so the prompt can be re-run for variants.
 
+### Recurring character
+
+When the brief names a recurring character or an earlier video of the same series, reuse its character sheet (look, colours, proportions, voice) from the supplied files or memory, and never restyle it. When no sheet exists, make one from the approved earlier video, save it under `./video-out/<slug>/`, and record its path in memory.
+
 ### Guards
 
 - Don't generate frames before the beat list is approved.

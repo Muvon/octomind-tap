@@ -146,6 +146,8 @@ tl.fromTo(counter, { value: 0 },
 
 A 1080x1920, 8 s stat reveal with an end card. Rendered and checked with HyperFrames 0.10.1: `lint` 0 errors, `check` no layout, motion or contrast issues; `lint` also gives two `nested_structure_needs_subcomposition` warnings, which are expected for a single-file piece.
 
+The end card is here to show two clips on one track; an organic short ends on its payoff, with such a card only when the brief supplies one.
+
 ```html
 <!doctype html>
 <html lang="en" data-resolution="portrait">

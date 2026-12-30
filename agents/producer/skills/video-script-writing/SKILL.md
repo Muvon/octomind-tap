@@ -69,7 +69,7 @@ Save to `./video-out/<slug>/script.md` unless the brief or workflow gives its ow
 # Script — <subject>, <platform>, <length>
 
 **Viewer and need:** <who and why they would watch>
-**Payoff and last line:** <decision, action, insight or story outcome; exact ending line or silent end frame>
+**Payoff and last line:** <decision, action, insight or story outcome; exact ending line or final picture>
 **Evidence and conditions:** <supplied assets, sources, limits or what to capture>
 **Aspect and length:** <format and duration>
 **CTA:** <one useful next step, or none>
