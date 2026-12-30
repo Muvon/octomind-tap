@@ -73,7 +73,7 @@ info "Downloading $BINARY $VERSION for $TARGET..."
 curl -fsSL "$URL" -o "$TMP_DIR/$FILENAME"
 
 if [[ $ARCHIVE_EXT == "zip" ]]; then
-  unzip -qo "$TMP_DIR/$FILENAME" -d "$TMP_DIR"
+  extract_zip "$TMP_DIR/$FILENAME" "$TMP_DIR"
 else
   tar xzf "$TMP_DIR/$FILENAME" -C "$TMP_DIR"
 fi
