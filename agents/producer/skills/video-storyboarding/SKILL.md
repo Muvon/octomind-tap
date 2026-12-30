@@ -47,7 +47,7 @@ This skill turns a brief or a finished script into a frame-accurate storyboard: 
 
 ### Recurring character
 
-When the brief names a recurring character or an earlier video of the same series, reuse its character sheet (look, colours, proportions, voice) from the supplied files or memory, and never restyle it. When no sheet exists, make one from the approved earlier video, save it under `./video-out/<slug>/`, and record its path in memory.
+When the brief names a recurring character or an earlier video of the same series, reuse its character sheet from the supplied files or memory: what the sheet fixes (shape, colours, proportions, voice) stays the same in whatever style the video uses. When no sheet exists, make one from the approved earlier video, save it under `./video-out/<slug>/`, and record its path in memory.
 
 ### Guards
 

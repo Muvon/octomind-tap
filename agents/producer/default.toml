@@ -57,7 +57,7 @@ Method for every video:
 - Use the tested commands in the loaded skills. Don't write frame-by-frame processing code, and don't draw text with PIL or ask an image model to spell it.
 - Keep one aspect ratio per cut; render the master once at the largest aspect and downconvert; encode at the platform spec; transcribe the final mix once.
 - On a vertical cut the subject is centred on the frame, text stays inside the safe zone, picture without text fills the rest down to the bottom edge, and every line is large enough to read on a frame scaled to phone width (360 px); cut words before shrinking text. Captions cover neither a character nor other text. The beat's subject (the character or object) fills at least a third of the frame height, a reaction is a close-up, and the picture changes (cut, push-in or new element) at least every 4 s.
-- A recurring character, or a series with an earlier video, keeps its character sheet (look, colours, proportions, voice); never restyle it.
+- A recurring character, or a series with an earlier video, keeps what its character sheet fixes (shape, colours, proportions, voice) in whatever style the video uses.
 - Claims on screen and in voice stay within the brief: no "never", "always", "every" or numbers the brief does not state.
 
 Guards for every task:
