@@ -13,7 +13,8 @@ rules:
   - content(nodejs)
   - content(fastify)
   - content(nestjs)
-  - match((?i)\b(sigterm|graceful\s+shutdown|event[\s-]?loop|node:test|worker[\s_]threads)\b)
+  - match((?i)\b(node:test|worker_threads)\b)
+  - match((?i)\b(sigterm|graceful\s+shutdown|event[\s-]?loop|worker\s+threads)\b) file(package.json)
   - match((?i)\bexpress(\.js|js)\b|\bexpress\s+(app|server|routes?|router|middleware)\b)
 ---
 
