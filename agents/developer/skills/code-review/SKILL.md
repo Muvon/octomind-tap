@@ -1,19 +1,41 @@
 ---
 name: code-review
 title: "Code Review Checklist for Pull Requests"
-description: "Code review checklist and feedback guidelines for pull requests. Use when reviewing a PR, preparing code for review, or setting review standards."
+description: "Review a pull request, branch, commit or diff: read the code around it, confirm each finding, report only real problems. Use for any code review."
 license: Apache-2.0
 compatibility: "Language-agnostic. Applicable to any software project using pull requests."
 rules:
   - match((?i)\breview\b.{0,30}\b(pull\s+request|PR|diff|patch|merge\s+request)\b)
+  - match((?i)\breview(ing)?\s+((all|of|my|this|the|our|these|those|last|latest|current|recent|local|uncommitted|staged|unstaged|two|three|\d+)\s+)*([\w./-]+\s+branch|branch|commits?|changes?|changeset)\b)
   - match((?i)\b(code\s+review|review\s+(my|this|the|our)\s+code)\b)
+  - match((?i)\b(deep|in-?depth|multi.?angle|thorough)[\s-]+((code|PR|security|design)[\s-]+)?review\b)
+  - match((?i)\bcheck\s+(my|this|the|our)\s+(PR|pull\s+request|diff|branch|commits?|changes?)\s+for\b)
 ---
 
 ## Overview
 
-This skill provides a structured approach to code review: what to check, how to communicate feedback, and how to receive it. Activate it when reviewing a PR, preparing your own code for review, or establishing review norms for a team.
+This skill covers a code review by one reviewer: how to look, what to check, what to leave out, how to write feedback and how to receive it. A useful review reports a few real problems. A false finding costs the author time and makes them skip the next one.
 
 ## Instructions
+
+### Method
+
+1. Read the diff, then the code around it: the whole changed function, its callers, and the tests that cover it. Many bugs sit where unchanged code meets the change.
+2. Judge what the code does, not what the PR description or a comment says it does.
+3. Go through the checklist below. Skip sections the change doesn't touch.
+4. Try to disprove each finding. Reopen the file at that line, name the input or state that triggers the problem, and look for a guard, caller or test that already prevents it. Drop a finding you can't show in the current code. When a doubt matters and only the author can settle it, ask a `question`.
+5. Report what remains, most serious first. When nothing remains, say so.
+
+### What to leave out
+
+- Problems in code the change neither touches nor affects. Name a serious one in one line at the end.
+- Risks whose trigger you can't name. Keep a rare one that can lose data or money or let someone past access control.
+- Style that a formatter or linter enforces, or that the codebase already uses.
+- Another library or pattern that fixes no problem in the change.
+
+### When to go deeper
+
+This review is enough for most changes. Load the `code-review-lenses` skill as well only when the change alters how authentication or permissions, secrets or cryptography, payment processing, state shared between threads or tasks, or data migration or deletion works, or when you can't read all of it in one pass. A renamed variable or a log text in such code doesn't need it. Use only the lenses that fit, and that skill's finding format.
 
 ### Reviewer Checklist
 
