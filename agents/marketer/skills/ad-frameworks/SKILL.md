@@ -6,13 +6,13 @@ license: Apache-2.0
 compatibility: "Stack-agnostic."
 rules:
   - content(advertisement)
-  - match(\bad\s+(copy|creative|script|frame|funnel|account)\b)
-  - match(\b(facebook|meta|tiktok|google|youtube|reddit|x|twitter|linkedin)\s+ads?\b)
-  - match(\bpaid\s+(social|search|media)\b)
+  - match((?i)\bad\s+(copy|creative|script|frame|funnel|account)\b)
+  - match((?i)\b(facebook|meta|tiktok|google|youtube|reddit|x|twitter|linkedin)\s+ads?\b)
+  - match((?i)\bpaid\s+(social|search|media)\b)
   - match(\bAIDA\b)
   - match(\bPAS\b)
-  - match(\bproblem.agitation.solution\b)
-  - match(\bbefore.after.bridge\b)
+  - match((?i)\bproblem.agitation.solution\b)
+  - match((?i)\bbefore.after.bridge\b)
   - semantic(write a punchier ad for our product)
   - semantic(structure this ad copy better)
   - semantic(make this ad creative more compelling)

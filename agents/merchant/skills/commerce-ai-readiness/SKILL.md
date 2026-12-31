@@ -6,15 +6,15 @@ license: Apache-2.0
 compatibility: "Needs web access for channel documentation and live product pages. Connected store data is optional. Proposes changes only."
 capabilities: webfetch
 rules:
-  - match(\b(ai|llm)[ -](shopping|shoppers?|visibility|discovery|ready|readiness|readable|search)\b)
-  - match(\b(chatgpt|copilot|gemini|perplexity)\b.{0,40}\b(shopping|recommend\w*|visibility|discover\w*)\b)
-  - match(\b(recommend\w*|listed|visib\w*|show\s+up|appear\w*)\b.{0,40}\b(chatgpt|copilot|gemini|perplexity)\b)
-  - match(\bshopping\s+(assistants?|agents?)\b)
-  - match(\b(aeo|geo)\b.{0,40}\b(store|shop|catalog|catalogue|products?|ecommerce|e-commerce|retail\w*)\b)
-  - match(\b(product|catalog|catalogue|merchant)\s+feeds?\b)
-  - match(\bmerchant\s+center\b)
-  - match(\bagentic\s+(commerce|checkout|shopping)\b)
-  - match(\b(product|offer)\s+schema\b)
+  - match((?i)\b(ai|llm)[ -](shopping|shoppers?|visibility|discovery|ready|readiness|readable|search)\b)
+  - match((?i)\b(chatgpt|copilot|gemini|perplexity)\b.{0,40}\b(shopping|recommend\w*|visibility|discover\w*)\b)
+  - match((?i)\b(recommend\w*|listed|visib\w*|show\s+up|appear\w*)\b.{0,40}\b(chatgpt|copilot|gemini|perplexity)\b)
+  - match((?i)\bshopping\s+(assistants?|agents?)\b)
+  - match((?i)\b(aeo|geo)\b.{0,40}\b(store|shop|catalog|catalogue|products?|ecommerce|e-commerce|retail\w*)\b)
+  - match((?i)\b(product|catalog|catalogue|merchant)\s+feeds?\b)
+  - match((?i)\bmerchant\s+center\b)
+  - match((?i)\bagentic\s+(commerce|checkout|shopping)\b)
+  - match((?i)\b(product|offer)\s+schema\b)
 ---
 
 ## Overview

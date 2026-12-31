@@ -7,7 +7,7 @@ compatibility: "Requires access to the target Mac through supported shell or dev
 rules:
   - content(macos)
   - content(osx)
-  - match(mac.*administration|mac.*diagnostics|mac.*maintenance)
+  - match((?i)mac.*administration|mac.*diagnostics|mac.*maintenance)
 ---
 
 ## Overview

@@ -6,12 +6,12 @@ license: Apache-2.0
 compatibility: "Requires web search and page fetching. Decay diagnosis needs authorized Search Console access or a supplied performance export."
 capabilities: websearch webfetch seo-data
 rules:
-  - match(\b(refresh|update|rewrite|republish|revamp)\w*\s+(\w+\s+){0,3}?(old|stale|existing|outdated|out-of-date)\s+(\w+\s+)?(content|posts?|pages?|articles?)\b)
-  - match(\b(old|stale|existing|outdated|out-of-date)\s+(content|posts?|pages?|articles?)\b[^.!?\n]{0,40}\b(refresh|update|rewrite|republish)\w*)
-  - match(\bcontent\s+(decay|pruning|refresh)\b)
-  - match(\b(decaying|decayed)\s+(content|pages?|posts?|articles?)\b)
-  - match(\b(losing|lost|declining|dropping|falling)\s+(\w+\s+)?(traffic|clicks|rankings?)\b)
-  - match(\b(traffic|clicks|rankings?)\s+(are\s+|is\s+|have\s+|has\s+)?(drop\w*|declin\w+|decay\w*|loss|fall\w*|fell)\b)
+  - match((?i)\b(refresh|update|rewrite|republish|revamp)\w*\s+(\w+\s+){0,3}?(old|stale|existing|outdated|out-of-date)\s+(\w+\s+)?(content|posts?|pages?|articles?)\b)
+  - match((?i)\b(old|stale|existing|outdated|out-of-date)\s+(content|posts?|pages?|articles?)\b[^.!?\n]{0,40}\b(refresh|update|rewrite|republish)\w*)
+  - match((?i)\bcontent\s+(decay|pruning|refresh)\b)
+  - match((?i)\b(decaying|decayed)\s+(content|pages?|posts?|articles?)\b)
+  - match((?i)\b(losing|lost|declining|dropping|falling)\s+(\w+\s+)?(traffic|clicks|rankings?)\b)
+  - match((?i)\b(traffic|clicks|rankings?)\s+(are\s+|is\s+|have\s+|has\s+)?(drop\w*|declin\w+|decay\w*|loss|fall\w*|fell)\b)
 ---
 
 ## Overview

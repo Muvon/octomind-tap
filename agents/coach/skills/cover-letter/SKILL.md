@@ -5,9 +5,9 @@ description: "Write a truthful cover letter tailored to the posting and grounded
 license: Apache-2.0
 compatibility: "No external tools required. Works from a resume plus a job posting (file, URL text, or pasted)."
 rules:
-  - match(\bcover letter\b)
-  - match(\bmotivation letter\b)
-  - match(\bwrite\s+(a|my|the)\s+cover letter\b)
+  - match((?i)\bcover letter\b)
+  - match((?i)\bmotivation letter\b)
+  - match((?i)\bwrite\s+(a|my|the)\s+cover letter\b)
   - semantic(write a cover letter for this job, 0.74)
   - semantic(make my cover letter less generic)
 ---

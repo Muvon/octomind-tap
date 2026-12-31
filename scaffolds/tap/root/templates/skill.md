@@ -9,6 +9,7 @@ compatibility: "<Required tools, operating systems, or network access.>"
 # rules:
 #   - file(Cargo.toml) content(<keyword>)
 #   - content(<keyword>)
+#   - match((?i)\b(<verb>|<verb>)\b.{0,30}\b<noun>\b)
 ---
 
 # <Skill Title>

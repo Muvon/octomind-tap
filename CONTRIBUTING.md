@@ -434,7 +434,7 @@ rules:
 |------------|-------------|
 | `file(<glob>)` | File matching glob exists in working directory (`*` and `**` supported) |
 | `content(<word>)` | User message contains the word (whole-word, case-insensitive) |
-| `match(<pattern>)` | User message matches the regular expression |
+| `match(<pattern>)` | User message matches the regular expression; case counts, so start with `(?i)` |
 | `semantic(<phrase>)` or `semantic(<phrase>, <threshold>)` | User message is close in meaning to the phrase: embedding similarity at or above the threshold (default `0.68`) |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a line matching the pattern |
 | `env(<VAR>)` | Environment variable `VAR` is set (non-empty) |

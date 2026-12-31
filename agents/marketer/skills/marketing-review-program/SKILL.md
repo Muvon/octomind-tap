@@ -6,14 +6,14 @@ license: Apache-2.0
 compatibility: "Needs web search or page fetching to check current platform policies. Any OS. Plans only; sends nothing."
 capabilities: webfetch
 rules:
-  - match(\b(customer|user|product)\s+reviews?\b)
-  - match(\b(ask|collect|get|generate|request)\w*\s+(more\s+|honest\s+|positive\s+|\d+\s+)?(public\s+)?reviews\b)
-  - match(\b(ask|request)\w*\b.*\b(customers|users|clients)\b.*\breviews?\b)
-  - match(\b(g2|capterra|trustpilot)\b.*\breviews?\b)
-  - match(\breview\s+(program|campaign|incentive|request|site)s?\b)
+  - match((?i)\b(customer|user|product)\s+reviews?\b)
+  - match((?i)\b(ask|collect|get|generate|request)\w*\s+(more\s+|honest\s+|positive\s+|\d+\s+)?(public\s+)?reviews\b)
+  - match((?i)\b(ask|request)\w*\b.*\b(customers|users|clients)\b.*\breviews?\b)
+  - match((?i)\b(g2|capterra|trustpilot)\b.*\breviews?\b)
+  - match((?i)\breview\s+(program|campaign|incentive|request|site)s?\b)
   - content(testimonials)
   - match((?i)\b(ugc|user[- ]generated\s+content)\b.{0,40}\b(reviews?|testimonials?)\b)
-  - match(\bcustomer\s+advocacy\b)
+  - match((?i)\bcustomer\s+advocacy\b)
 ---
 
 ## Overview

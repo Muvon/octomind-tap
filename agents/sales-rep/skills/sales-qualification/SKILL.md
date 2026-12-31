@@ -8,7 +8,7 @@ rules:
   - content(meddpicc)
   - content(meddic)
   - content(bant)
-  - content(spiced)
+  - match(\bSPICED\b)
   - match((?i)\b(economic buyer|paper process|mutual action plan)\b)
   - match((?i)\b(\d+% off|indecision|think it over|brush-?off|just send (me )?a (proposal|quote)|circle back)\b)
   - match((?i)\b(discovery|demo)s?\b.{0,40}\b(call|meeting|questions?|recap|feature tour)\b|\b(spin|gap selling)\b)

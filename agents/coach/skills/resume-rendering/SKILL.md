@@ -7,7 +7,7 @@ compatibility: "Requires: rendercv (installed with uv), poppler-utils; doc-expor
 capabilities: shell resume-render documents
 rules:
   - content(rendercv)
-  - match(\b(resume|cv|curriculum vitae)\s+(pdf|docx|word|file|template|format)\b)
+  - match((?i)\b(resume|cv|curriculum vitae)\s+(pdf|docx|word|file|template|format)\b)
   - semantic(make my resume into a pdf)
   - semantic(give me the tailored resume as a word document too)
 ---

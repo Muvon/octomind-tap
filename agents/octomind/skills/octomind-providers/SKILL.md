@@ -8,10 +8,10 @@ rules:
   - match((?i)\boctomind\b.{0,60}\b(providers?|api[ -]?keys?|model (string|name|format))\b)
   - match((?i)\b(providers?|api[ -]?keys?)\b.{0,60}\boctomind\b)
   - match((?i)\b(ollama|openrouter|anthropic|openai|vertex|bedrock|groq|deepseek|moonshot|kimi)\b.{0,60}\boctomind\b|\boctomind\b.{0,60}\b(ollama|openrouter|anthropic|openai|vertex|bedrock|groq|deepseek|moonshot|kimi)\b)
-  - match(Invalid model format|Unsupported provider|Unknown provider '|credentials missing|API key not found for provider|does not support model|Invalid cli model format)
-  - match(\b[a-z][a-z-]*:[a-z0-9][\w./-]*\b.{0,60}\b(rejected|invalid|unsupported|not accepted|not work(s|ing)?)\b)
+  - match((?i)Invalid model format|Unsupported provider|Unknown provider '|credentials missing|API key not found for provider|does not support model|Invalid cli model format)
+  - match((?i)\b[a-z][a-z-]*:[a-z0-9][\w./-]*\b.{0,60}\b(rejected|invalid|unsupported|not accepted|not work(s|ing)?)\b)
   - match((?i)\boctomind\b.{0,40}\b(local|self-hosted|ollama|llama\.cpp|vllm|lm studio)\b.{0,30}\bmodel\b)
-  - match(OCTOHUB_API_(KEY|URL)|OLLAMA_API_URL|LOCAL_API_URL|X-Model-Purpose|octomind login chatgpt)
+  - match((?i)OCTOHUB_API_(KEY|URL)|OLLAMA_API_URL|LOCAL_API_URL|X-Model-Purpose|octomind login chatgpt)
   - semantic(which model providers does octomind support and which key does each need, 0.72)
 metadata:
   version: "1.0"

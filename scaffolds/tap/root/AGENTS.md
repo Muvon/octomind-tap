@@ -257,6 +257,22 @@ license: MIT
 
 Optional `capabilities`, `allowed-tools`, and activation `rules` may follow.
 A tap skill auto-activates only in its owner namespace when its rules match.
+
+Each `rules` item is one alternative; checks on the same line must all match:
+
+```yaml
+rules:
+  - content(changelog)
+  - match((?i)\b(deploy|release)\b.{0,30}\bstaging\b) file(deploy.yml)
+```
+
+`scripts/check.sh` rejects rules that cannot work: a line without `content`,
+`match` or `semantic` (`RULE_NO_INTENT`), an unknown check
+(`RULE_UNKNOWN_CHECK`), a line it cannot read (`RULE_UNPARSED`), a `match` or
+`grep` pattern Octomind cannot compile, such as one with look-ahead or a
+backreference (`RULE_BAD_PATTERN`), and a lower-case `match` without `(?i)`
+(`RULE_CASE`). Put a part whose case matters in `(?-i:...)`.
+
 Keep skills tied to the agents they serve and do not mention other agents in
 the body. Their recommended body order is:
 

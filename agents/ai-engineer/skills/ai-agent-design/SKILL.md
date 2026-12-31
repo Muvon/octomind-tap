@@ -7,7 +7,7 @@ compatibility: "Stack-agnostic. Production agent stacks typically need: LLM prov
 rules:
   - match((?i)\b(design|implement|build|write|rework|rewrite|fix|refactor|debug|package)\b.{0,40}\b(agent\s+loop|tool\s+schemas?|agent\s+skills?|MCP\s+server|multi[\s-]agent\s+(pipeline|system|workflow|orchestration)|tool\s+descriptions?)\b)
   - match((?i)\b(tool[\s-]?(calls?|use))\b.{0,40}\b(loops?|schema|errors?|malformed|retr(y|ies))\b|\b(max[\s-]iteration|infinite\s+loop|agent\s+(is\s+)?(stuck|looping))\b)
-  - match((?i)\b(ReAct|Reflexion|Plan-and-Execute|LangGraph|CrewAI|AutoGen)\b)
+  - match((?i)\b((?-i:ReAct)|Reflexion|Plan-and-Execute|LangGraph|CrewAI|AutoGen)\b)
   - match((?i)\b(message\s+history|context\s+(window|limit)|context\s+engineering|compaction)\b)
   - match((?i)\b(add|wire|instrument|set\s+up)\b.{0,30}\b(tracing|Langfuse|OpenTelemetry)\b)
   - semantic(design an LLM agent with tools)

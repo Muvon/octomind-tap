@@ -6,9 +6,9 @@ license: Apache-2.0
 compatibility: "No external tools required. Works on any resume text; parser-safe output is plain-format friendly."
 rules:
   - match(\bATS\b)
-  - match(\bapplicant tracking system\b)
-  - match(\btailor\s+(my|the|this)\s+(resume|cv)\b)
-  - match(\b(optimi[sz]e|beat|pass)\s+.{0,20}(ats|applicant tracking)\b)
+  - match((?i)\bapplicant tracking system\b)
+  - match((?i)\btailor\s+(my|the|this)\s+(resume|cv)\b)
+  - match((?i)\b(optimi[sz]e|beat|pass)\s+.{0,20}(ats|applicant tracking)\b)
   - semantic(tailor this resume to a job posting so it passes ATS)
   - semantic(optimize my resume keywords for this job)
   - semantic(why is my resume getting rejected by applicant tracking systems)

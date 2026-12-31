@@ -48,6 +48,9 @@ jobs:
       - name: Test source list and live page checks
         run: python3 scripts/test-skill-sources.py
 
+      - name: Test activation rule checks
+        run: python3 scripts/test-skill-rules.py
+
       - name: Test landing page design routing and example contrast
         run: python3 scripts/test-landing-page-design.py
 

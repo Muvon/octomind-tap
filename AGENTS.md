@@ -337,7 +337,7 @@ Where a skill lives decides which agents it is bound to. One namespace uses it: 
 |------------|-------------|
 | `file(<glob>)` | File matching glob exists in workdir (`*`, `**`) |
 | `content(<word>)` | User message contains the word (whole-word, case-insensitive) |
-| `match(<regex>)` | User message matches the pattern |
+| `match(<regex>)` | User message matches the pattern. Case counts: start with `(?i)`, and put a part whose case matters in `(?-i:...)`. Rust regex syntax: no look-ahead, look-behind or backreferences |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a matching line |
 | `env(<VAR>)` / `env(<VAR>=<value>)` | Env var set / equals value |
 | `bin(<command>)` | Command available in `$PATH` |
@@ -348,7 +348,7 @@ Where a skill lives decides which agents it is bound to. One namespace uses it: 
 
 **Body — U-shape section order:** Overview (top) → Mental model → Rules → Examples → Checklist (near the end — final gate) → Live pages (only when the agent must open a page during the task, with one sentence saying when). Under ~2000 words; beyond that, context rot hits skill recall. A line belongs in a skill only if it changes what the agent does. Sources used to write the skill go in the commit message or pull request.
 
-**Hard rules enforced by `lint-skills.sh`:** valid frontmatter; required fields and length limits; `name` matches directory (`NAME_MISMATCH`); non-empty body; every `reference/<file>` cited exists; `validate` executable; no `**bold**` in body outside code; no source list such as a References section (`BODY_HAS_SOURCE_LIST`); a Live pages section says when to open its pages (`LIVE_PAGES_NO_TRIGGER`) and links no dated article (`LIVE_PAGES_ARTICLE`); every rule line has a message check (`RULE_NO_INTENT`); no unknown check types (`RULE_UNKNOWN_CHECK`); a skill name exists once in the tap (`SKILL_NAME_DUPLICATE`); every skill sits at `agents/<agent>/skills/<name>/SKILL.md` (`SKILL_PATH`); a skill has no `domains:` line (`OWNED_SKILL_HAS_DOMAINS`).
+**Hard rules enforced by `lint-skills.sh`:** valid frontmatter; required fields and length limits; `name` matches directory (`NAME_MISMATCH`); non-empty body; every `reference/<file>` cited exists; `validate` executable; no `**bold**` in body outside code; no source list such as a References section (`BODY_HAS_SOURCE_LIST`); a Live pages section says when to open its pages (`LIVE_PAGES_NO_TRIGGER`) and links no dated article (`LIVE_PAGES_ARTICLE`); every rule line has a message check (`RULE_NO_INTENT`); no unknown check types (`RULE_UNKNOWN_CHECK`); no text the rule parser cannot read (`RULE_UNPARSED`); every `match` and `grep` pattern compiles in Octomind (`RULE_BAD_PATTERN`); a `match` with lower-case letters has a case flag (`RULE_CASE`); a skill name exists once in the tap (`SKILL_NAME_DUPLICATE`); every skill sits at `agents/<agent>/skills/<name>/SKILL.md` (`SKILL_PATH`); a skill has no `domains:` line (`OWNED_SKILL_HAS_DOMAINS`).
 
 **Agent binding:** a skill is bound to its agent by location; the body does not name other agents; `compatibility:` describes environment only. Handing work to another agent is the delegating agent's job.
 

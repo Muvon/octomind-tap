@@ -5,9 +5,9 @@ description: "Turn raw data into a decision-ready data report: answer-first Mint
 license: Apache-2.0
 compatibility: "Produces self-contained HTML by default; markdown or PDF when requested and a renderer is available."
 rules:
-  - match(\b(generate|build|write|make)\s+(a|the|an)\s+(report|analytics report|data report)\b)
-  - match(\breport\s+(from|on)\s+(this|the|my)\s+(data|csv|metrics|logs|numbers)\b)
-  - match(\b(pdf|html)\s+report\b)
+  - match((?i)\b(generate|build|write|make)\s+(a|the|an)\s+(report|analytics report|data report)\b)
+  - match((?i)\breport\s+(from|on)\s+(this|the|my)\s+(data|csv|metrics|logs|numbers)\b)
+  - match((?i)\b(pdf|html)\s+report\b)
   - semantic(turn this data into a readable report)
   - semantic(generate a professional analytics report from these numbers)
   - semantic(make a PDF report a human can read)

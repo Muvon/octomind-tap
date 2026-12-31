@@ -5,9 +5,9 @@ description: "Resume and CV conventions by country: length, photo, GDPR consent,
 license: Apache-2.0
 compatibility: "No external tools required. Markets covered: US/CA, UK/IE, continental Europe, AU/NZ, plus photo/data norms for DE, FR, and Asia."
 rules:
-  - match(\b(resume|cv)\s+(format|convention|for)\s+.{0,20}(germany|france|uk|us|europe|canada|australia|asia)\b)
-  - match(\b(cv|resume)\s+photo\b)
-  - match(\bGDPR\s+.{0,15}(cv|resume|application)\b)
+  - match((?i)\b(resume|cv)\s+(format|convention|for)\s+.{0,20}(germany|france|uk|us|europe|canada|australia|asia)\b)
+  - match((?i)\b(cv|resume)\s+photo\b)
+  - match((?i)\bGDPR\s+.{0,15}(cv|resume|application)\b)
   - semantic(what resume format should I use for a job in another country)
   - semantic(should my CV have a photo for this country)
   - semantic(do I need a GDPR clause on my CV)

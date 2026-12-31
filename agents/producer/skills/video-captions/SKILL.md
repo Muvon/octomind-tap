@@ -8,7 +8,7 @@ capabilities: shell captions
 rules:
   - content(captions)
   - content(subtitles)
-  - match(\b(burn(ed)?[- ]in|word[- ]by[- ]word|karaoke)\s+(captions?|subtitles?|text)\b)
+  - match((?i)\b(burn(ed)?[- ]in|word[- ]by[- ]word|karaoke)\s+(captions?|subtitles?|text)\b)
   - semantic(add animated captions to this video)
   - semantic(the subtitles look ugly, make them look like TikTok captions)
   - semantic(highlight each word as it is spoken)

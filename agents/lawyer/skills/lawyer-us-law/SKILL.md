@@ -9,7 +9,7 @@ rules:
   - match((?i)\b(alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|illinois|indiana|iowa|kansas|kentucky|louisiana|maryland|massachusetts|michigan|minnesota|missouri|nevada|new jersey|new york|north carolina|ohio|oklahoma|oregon|pennsylvania|tennessee|texas|virginia|wisconsin|denver)\b.{0,100}\b(law|laws|statutes?|rules?|courts?|attorney|cases?|legal|agreement|deadlines?)\b)
   - match((?i)\b(fair labor standards act|flsa|miranda|federal circuit|model penal code|expungement|50[- ]state|state[- ]by[- ]state|uspto|usc|cfr)\b)
   - match((?i)\b(united states|american|u\.s\.)\b.{0,80}\b(law|laws|legal|lawsuit|statute|court|attorney|lawyer|rights|contract|employer|tenant|landlord)\b)
-  - match(\b(US|USA)\b.{0,60}\b(law|laws|legal|lawsuit|statute|court|attorney|rights|employer|landlord)\b|\b(law|legal|lawsuit|court)\b.{0,60}\b(in|under)\s+(the\s+)?(US|USA)\b)
+  - match((?i)\b(?-i:US|USA)\b.{0,60}\b(law|laws|legal|lawsuit|statute|court|attorney|rights|employer|landlord)\b|\b(law|legal|lawsuit|court)\b.{0,60}\b(in|under)\s+(the\s+)?(?-i:US|USA)\b)
   - match((?i)\b(frcp|title vii|ucc article 2|miranda rights|at-will employment|eeoc|courtlistener|statute of frauds|state statutes? of limitations?)\b)
   - match((?i)\b(california|texas|new york|florida|illinois|massachusetts|washington state)\b.{0,40}\b(law|statute|landlord|tenant|non-compete|small claims|lawsuit)\b)
   - semantic(what do US federal and state statutes say about this employment problem, 0.74)

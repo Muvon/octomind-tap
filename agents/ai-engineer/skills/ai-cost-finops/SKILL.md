@@ -5,12 +5,12 @@ description: "Cutting LLM cost: model price book, prompt caching, Batch tiers, r
 license: Apache-2.0
 compatibility: "Stack-agnostic. FinOps observability typically needs a proxy (Helicone) or instrumented SDK (Langfuse / Phoenix / OpenLLMetry / Vantage). All major providers expose Batch APIs and prompt caching."
 rules:
-  - match(\b(token\s+(cost|economics|budget|usage|waste))\b)
-  - match(\b(prompt\s+caching|cache\s+control)\b)
-  - match(\b(batch\s+api)\b)
-  - match(\b(model\s+(routing|selection|router))\b)
-  - match(\b(finops|cost\s+optimization|reduce\s+(ai|llm)\s+cost)\b)
-  - match(\b(Helicone|Langfuse|Vantage|Phoenix|LangSmith|OpenLLMetry)\b)
+  - match((?i)\b(token\s+(cost|economics|budget|usage|waste))\b)
+  - match((?i)\b(prompt\s+caching|cache\s+control)\b)
+  - match((?i)\b(batch\s+api)\b)
+  - match((?i)\b(model\s+(routing|selection|router))\b)
+  - match((?i)\b(finops|cost\s+optimization|reduce\s+(ai|llm)\s+cost)\b)
+  - match((?i)\b(Helicone|Langfuse|(?-i:Vantage|Phoenix)|LangSmith|OpenLLMetry)\b)
   - semantic(reduce our LLM API spend)
   - semantic(why is our AI bill so high)
   - semantic(should we use Opus or Haiku for this)

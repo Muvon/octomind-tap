@@ -10,7 +10,7 @@ rules:
   - content(skilled nursing)
   - content(estate recovery)
   - content(Aid and Attendance)
-  - content(PACE)
+  - match(\bPACE\b)
   - match((?i)(mom|dad|mother|father|parent).*(hospital|\ber\b|emergency).*(fell|fall|admitted|discharge))
 ---
 

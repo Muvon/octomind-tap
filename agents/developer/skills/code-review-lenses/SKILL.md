@@ -5,8 +5,8 @@ description: "Code review lenses: correctness, security, concurrency, performanc
 license: Apache-2.0
 compatibility: "Requires read access to the code under review. Powers multi-lens parallel review plus an adversarial verify gate."
 rules:
-  - match(\b(deep|multi.?angle|thorough)\s+(code\s+)?review\b)
-  - match(\breview\s+(this|the|my)\s+(branch|diff|change|PR|code)\b)
+  - match((?i)\b(deep|multi.?angle|thorough)\s+(code\s+)?review\b)
+  - match((?i)\breview\s+(this|the|my)\s+(branch|diff|change|PR|code)\b)
   - semantic(do a deep multi-angle review of this code)
   - semantic(review this branch for bugs security performance and design)
 ---

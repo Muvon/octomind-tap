@@ -68,7 +68,7 @@ Rules are evaluated on fresh user messages when `[skills] auto_activation` is on
 |------------|--------------|
 | `file(<path or glob>)` | Path exists in the workdir, or the glob matches (`*.rs`, `src/**/*.go`) |
 | `content(<word>)` | User message contains the word (whole word, case-insensitive) |
-| `match(<regex>)` | User message matches the regex (nested parentheses are fine) |
+| `match(<regex>)` | User message matches the regex (nested parentheses are fine). Case counts: start with `(?i)`, and put a part whose case matters in `(?-i:...)`. No look-ahead, look-behind or backreferences |
 | `grep(<pattern>[, <glob>])` | A gitignore-respecting workdir file contains the pattern; the glob filters by file name only (`*.toml`, not `src/**/*.rs`) |
 | `env(<VAR>)` / `env(<VAR>=<value>)` | Variable set and non-empty / equals value |
 | `bin(<command>)` | Command found on `PATH` |
@@ -78,7 +78,7 @@ Rules are evaluated on fresh user messages when `[skills] auto_activation` is on
 
 Deterministic matches activate directly. Semantic-only candidates must also beat the runner-up by a 0.05 margin, so near-ties abstain. Changing `semantic(...)` phrases changes the tap embedding model's training data: rebuild and evaluate the routing model.
 
-A skill loads only when the request shows the work. Every rule line carries at least one check on the message (`content`, `match` or `semantic`); `file`, `grep`, `bin`, `env` and `workdir` only narrow a line, because alone they fire in every session in a matching repo. Lint enforces this (`RULE_NO_INTENT`) and rejects unknown check types (`RULE_UNKNOWN_CHECK`), which the runtime would silently ignore. Single common words (`review`, `cost`, `pdf`, `node`) fire on passing mentions; use a phrase or a `match()` that needs the task verb. A message under 8 non-whitespace characters (`ok`, `fix bug`) never activates a skill, and text inside `<tag>…</tag>` blocks is ignored, so test with realistic requests.
+A skill loads only when the request shows the work. Every rule line carries at least one check on the message (`content`, `match` or `semantic`); `file`, `grep`, `bin`, `env` and `workdir` only narrow a line, because alone they fire in every session in a matching repo. Lint enforces this (`RULE_NO_INTENT`) and rejects what the runtime would silently ignore: unknown check types (`RULE_UNKNOWN_CHECK`), text it cannot read (`RULE_UNPARSED`) and patterns it cannot compile (`RULE_BAD_PATTERN`). It also rejects a lower-case `match` without a case flag (`RULE_CASE`), which misses the first word of a sentence. Single common words (`review`, `cost`, `pdf`, `node`) fire on passing mentions; use a phrase or a `match()` that needs the task verb. A message under 8 non-whitespace characters (`ok`, `fix bug`) never activates a skill, and text inside `<tag>…</tag>` blocks is ignored, so test with realistic requests.
 
 ### Validate script
 

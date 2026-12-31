@@ -406,7 +406,7 @@ rules:
 |------------|-------------|
 | `file(<glob>)` | A file matching the glob pattern exists in the working directory. Supports `*` and `**`. Examples: `file(Cargo.toml)`, `file(*.rs)`, `file(src/**/*.go)` |
 | `content(<word>)` | The user's message contains the word as a whole-word match (word-boundary aware, case-insensitive). Example: `content(rust)` matches "Rust" but not "rusty" |
-| `match(<pattern>)` | The user's message matches the regular expression pattern. Example: `match(fix.*bug)` |
+| `match(<pattern>)` | The user's message matches the regular expression pattern. Case counts, so start with `(?i)`. Example: `match((?i)fix.*bug)` |
 | `semantic(<phrase>)` or `semantic(<phrase>, <threshold>)` | The user's message is close in meaning to the phrase: embedding similarity at or above the threshold (default `0.68`). Example: `semantic(deploying to production)` |
 | `grep(<pattern>, <glob>)` | A file matching the glob contains a line matching the pattern. Example: `grep(tokio, Cargo.toml)`, `grep(use async_trait, src/**/*.rs)` |
 | `env(<VAR>)` | The environment variable `VAR` is set (non-empty). Example: `env(CI)` |
@@ -422,7 +422,7 @@ rules:
   - content(rust) file(Cargo.toml)          # user mentions "rust" AND the project has a Cargo.toml
   - content(rust) content(async)            # user mentions both "rust" AND "async"
   - content(async) grep(tokio, Cargo.toml)  # user mentions "async" AND the project uses tokio
-  - match(rewrite.*in rust)                 # user asks to rewrite something in Rust
+  - match((?i)rewrite.*in rust)             # user asks to rewrite something in Rust
   - content(compile) bin(cargo)             # user mentions "compile" AND cargo is installed
   - content(rustup) env(RUSTUP_HOME)        # user mentions "rustup" AND rustup is configured
   - content(backend) workdir(rust-projects) # user mentions "backend" AND the path contains "rust-projects"

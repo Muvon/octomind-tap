@@ -27,7 +27,8 @@ overwrite policy says otherwise.
 
 The renderer reads through symlinks and writes real files, so files shared
 with the community tap (e.g. `root/templates/*`, `root/deps/lib/platform.sh`)
-exist once here and are symlinked from the repository root.
+exist once here and are symlinked from the repository root. `root/scripts/rule_lint.py`,
+the check of skill activation rules, is shared the same way.
 
 ## After rendering
 

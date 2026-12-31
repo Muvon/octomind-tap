@@ -14,6 +14,8 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.11+ is the contract
     print("ERROR: validation requires Python 3.11 or newer", file=sys.stderr)
     raise SystemExit(2)
 
+from rule_lint import lint_rules
+
 AGENT_NAME = re.compile(r"[a-z][a-z0-9-]*")
 # Tag `<ns>` is the base agent in agents/<ns>/default.toml; `<ns>:<variant>` is agents/<ns>/<variant>.toml.
 AGENT_TAG = re.compile(r"([a-z][a-z0-9-]*)(?::([a-z][a-z0-9-]*))?")
@@ -334,6 +336,7 @@ def validate_skill(path: Path, root: Path, errors: list[str]) -> None:
             errors.append(f"{path}: frontmatter field '{required}' is required")
     if fields.get("name") != path.parent.name:
         errors.append(f"{path}: frontmatter name must match directory '{path.parent.name}'")
+    errors.extend(f"{path}: {error}" for error in lint_rules(frontmatter))
     if "**" in body:
         errors.append(f"{path}: Markdown bold is not allowed in skill bodies")
     prose = re.sub(r"```.*?```", "", body, flags=re.DOTALL)

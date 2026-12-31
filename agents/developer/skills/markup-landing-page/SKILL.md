@@ -10,13 +10,13 @@ rules:
   - content(marketing site)
   - match((?i)\b(?:website|webpage|web page|blog post|article|homepage|github pages|published (?:page|url))\b) match((?i)\b(?:open\s?graph|og:image|og (?:card|image|tags)|link[- ]preview|social[- ]preview|share card)\b)
   - content(product page)
-  - match(\blanding\s+page\b)
-  - match(\bbuild.*landing\b)
-  - match(\bdesign.*landing\b)
-  - match(\bproduct\s+page\b)
-  - match(\bmarketing\s+site\b)
-  - match(\bhero\s+section\b)
-  - match(\bpricing\s+page\b)
+  - match((?i)\blanding\s+page\b)
+  - match((?i)\bbuild.*landing\b)
+  - match((?i)\bdesign.*landing\b)
+  - match((?i)\bproduct\s+page\b)
+  - match((?i)\bmarketing\s+site\b)
+  - match((?i)\bhero\s+section\b)
+  - match((?i)\bpricing\s+page\b)
 ---
 
 ## Overview

@@ -6,17 +6,17 @@ license: Apache-2.0
 compatibility: "Requires web search and page fetching. AI visibility measurement needs supplied answer captures or authorized engine access."
 capabilities: websearch webfetch seo-data
 rules:
-  - content(geo)
+  - match((?i)\b(?-i:GEO)\b|\bgeo\s+(audit|visibility|score|strategy|optimi[sz]ation)\b)
   - content(aeo)
-  - match(\b(generative|answer)\s+engine\s+optimization\b)
-  - match(\bai[ -]search\b)
-  - match(\b(ai|llm)[ -](visibility|citations?|recommendations?)\b)
-  - match(\b(ai|llm)[ -](answers?|mentions?)\b)
-  - match(\bai\s+(overviews?|mode)\b)
-  - match(\bcitation\s+(gaps?|audit|tracking)\b)
-  - match(\b(buyer|buying)[ -](questions?|decisions?)\b)
-  - match(\b(chatgpt|perplexity|copilot|gemini|claude)\b.*\b(visibility|citations?|recommend\w*|mentions?|show\s+up|appear\w*|list\w*|includ\w*|rank\w*)\b)
-  - match(\b(visibility|citations?|recommend\w*|mentions?|show\s+up|appear\w*|list\w*|includ\w*|rank\w*)\b.*\b(chatgpt|perplexity|copilot|gemini|claude)\b)
+  - match((?i)\b(generative|answer)\s+engine\s+optimization\b)
+  - match((?i)\bai[ -]search\b)
+  - match((?i)\b(ai|llm)[ -](visibility|citations?|recommendations?)\b)
+  - match((?i)\b(ai|llm)[ -](answers?|mentions?)\b)
+  - match((?i)\bai\s+(overviews?|mode)\b)
+  - match((?i)\bcitation\s+(gaps?|audit|tracking)\b)
+  - match((?i)\b(buyer|buying)[ -](questions?|decisions?)\b)
+  - match((?i)\b(chatgpt|perplexity|copilot|gemini|claude)\b.*\b(visibility|citations?|recommend\w*|mentions?|show\s+up|appear\w*|list\w*|includ\w*|rank\w*)\b)
+  - match((?i)\b(visibility|citations?|recommend\w*|mentions?|show\s+up|appear\w*|list\w*|includ\w*|rank\w*)\b.*\b(chatgpt|perplexity|copilot|gemini|claude)\b)
 ---
 
 ## Overview
