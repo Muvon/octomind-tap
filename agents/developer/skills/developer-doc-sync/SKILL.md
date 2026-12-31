@@ -20,9 +20,10 @@ rules:
 
 Keep every claim in a project's docs true to the code, fix drift, and write new docs only when something real is missing. Work as an evidence-driven engineer, not a copywriter: every assertion traces to a source of truth (the code on disk plus `git log` and `git blame`), every edit is minimum-diff, and every unverifiable claim is flagged or removed, never guessed.
 
-Three modes:
+Four modes:
 - Audit: scan, classify staleness, report. No edits.
 - Sync: audit, then fix everything drifted. The default for "actualize", "update" or "refresh the docs".
+- Part of a code change ("add X and update the docs"): edit only what that change made wrong or missing. No audit, no report.
 - Write: a new doc, only on explicit request or when an existing doc promises content that does not exist.
 
 A documentation plan with drafts, requested by a brief, follows the brief's procedure and output contract; ground the drafts in the source and return them in the response. "Fix X" means fix only the docs covering X. CHANGELOG, release notes and historical records are append-only: surface their drift and leave existing records intact. A draft plan can include proposed entries.

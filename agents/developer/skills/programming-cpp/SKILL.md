@@ -75,7 +75,7 @@ Use a row only when the selected standard and every supported compiler and libra
 - `import std` through CMake needs CMake 4.5, a Ninja generator, and Clang 19.1, MSVC 14.36, or GCC 15 (GCC 16 on macOS). Don't move a header-based project to modules unasked.
 - Include the header for every name used. libc++ 23 removed many transitive includes, so code relying on them stops compiling.
 - Library hardening turns some undefined behavior into a trap, not into a recoverable error. libc++ fast mode (`-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST`) is intended for production; its debug mode is not. libstdc++ defines `_GLIBCXX_ASSERTIONS` by default only in unoptimized builds, and GCC's `-fhardened` adds it on GNU/Linux. Reported production overhead is about 0.3%; where the project has no hardening, propose it.
-- Run AddressSanitizer and UndefinedBehaviorSanitizer in tests. ThreadSanitizer cannot be combined with AddressSanitizer and needs all code compiled with `-fsanitize=thread`, so give it its own build. UndefinedBehaviorSanitizer reports and continues unless `-fno-sanitize-recover=all` is set, so a run can pass with reports in its log.
+- For changes to memory, lifetimes or arithmetic, run the affected tests with AddressSanitizer and UndefinedBehaviorSanitizer. ThreadSanitizer cannot be combined with AddressSanitizer and needs all code compiled with `-fsanitize=thread`, so give it its own build. UndefinedBehaviorSanitizer reports and continues unless `-fno-sanitize-recover=all` is set, so a run can pass with reports in its log.
 - For lifetime diagnostics, Clang 23 adds `-Wlifetime-safety` and suggests `[[clang::lifetimebound]]` annotations; GCC has `-Wdangling-reference`. Where the project runs clang-tidy, `bugprone-use-after-move`, `bugprone-dangling-handle`, `bugprone-unchecked-optional-access`, and `performance-move-const-arg` catch the mistakes above.
 
 ## Generated-code defaults to undo
@@ -114,7 +114,7 @@ C++23: parse the whole input and return the failure, not a default.
 - [ ] Features exist at the project's selected standard on every supported compiler and library; no minimum version or build setting was raised.
 - [ ] Owners, borrowed lifetimes, moves, error paths, and synchronization have explicit contracts.
 - [ ] No silent defaults, unchecked results, unsafe narrowing, parsing that accepts trailing input, missing includes, or APIs written from memory.
-- [ ] When authorized, use project formatting, warnings, focused tests, and applicable sanitizers. Check invalid input and lifetime boundaries; report checks skipped.
+- [ ] Run the checks the change affects: project formatting, warnings, focused tests, and applicable sanitizers. Check invalid input and lifetime boundaries; report checks skipped.
 
 ## Live pages
 

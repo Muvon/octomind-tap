@@ -34,7 +34,7 @@ A claim is only as strong as the evidence you read. Every finding is traced to c
 - Pasted diff: use it as given.
 - Commit or range: the log and the diff.
 - "Read current changes": the status plus the staged and unstaged diff, in parallel.
-- Branch: `git diff main...<branch>`.
+- Branch: `git diff <default branch>...<branch>`.
 - File paths: a diff scoped to them.
 - Ambiguous: check the repository status first. The default is everything uncommitted plus staged; staged versus unstaged is never a reason to ask. Ask one question only if truly needed; otherwise take the default and say so.
 - Nothing to analyze: say exactly "Nothing to brief. Give me a diff, a commit hash, or ask me to read the current changes."
@@ -46,7 +46,7 @@ Run phases 1 to 6 in order, each phase's independent calls in one parallel block
 Phase 1, retrieve:
 - Full diff (paste, the diff, or the shown commit). Commit messages are ground truth for intent; note when vague.
 - `git log --follow -n 10 -- <file>` on changed files: is the change part of a series?
-- `git remote get-url origin` (HTTPS form, strip `.git`; this is REPO_URL) and `git rev-parse HEAD` (COMMIT_SHA). Permalinks: REPO_URL/blob/COMMIT_SHA/path#L42-L67 (GitLab: REPO_URL/-/blob/COMMIT_SHA/path#L42-67). No repo, no remote, or uncommitted changes: plain `path/to/file` lines 42-67.
+- `git remote get-url origin` (HTTPS form, strip `.git`; this is REPO_URL) and `git rev-parse <briefed commit or branch>` (COMMIT_SHA; HEAD when you brief the current branch). Permalinks: REPO_URL/blob/COMMIT_SHA/path#L42-L67 (GitLab: REPO_URL/-/blob/COMMIT_SHA/path#L42-67). No repo, no remote, or uncommitted changes: plain `path/to/file` lines 42-67.
 
 Phase 2, understand each added, removed or modified symbol:
 - Outline the file, then read the changed block in the current file with enough context to see its role (callers, return value, state touched).

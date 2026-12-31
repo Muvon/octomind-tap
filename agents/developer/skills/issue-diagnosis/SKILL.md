@@ -27,7 +27,7 @@ A reported issue describes a symptom from the reporter's point of view; the merg
 
 - Search the project's issue tracker and changelog for this report, linked discussion, or an existing fix.
 - Resolve the chain in order: the issue page itself → the pull request linked as closing it → that pull request's actual diff. An issue number is not a PR number; never fetch a PR by the issue's number or trust an artifact not confirmed to match this issue. On GitHub, `gh issue view <n> --json closedByPullRequestsReferences` (recent gh releases) or the issue timeline's cross-references name the closing PR.
-- When upstream work exists, align with it exactly: names, signatures, parameter names, call conventions, which layer owns the change, and every file the upstream diff touches — an upstream-touched surface not visited is an unfinished step.
+- When upstream work exists, align with it exactly: names, signatures, parameter names, call conventions, which layer owns the change, and every file the upstream diff touches for this problem — such a surface not visited is an unfinished step.
 - Private code, or nothing public found: note that and continue; the rest of the method applies unchanged.
 
 ### 3. Survey the surface
@@ -45,7 +45,7 @@ A reported issue describes a symptom from the reporter's point of view; the merg
 ### 5. Contain the blast radius
 
 - Pick the narrowest fix point the reported scenario actually passes through.
-- Changing a widely-shared helper's contract (error type, raise condition, return shape) to solve one caller's case is a blast-radius mistake: if the cause genuinely lives in the shared helper, enumerate its other callers and check them; otherwise guard at the reported path.
+- Changing a widely-shared helper's contract (error type, raise condition, return shape) to solve one caller's case is a blast-radius mistake: if the cause genuinely lives in the shared helper, enumerate its other callers and check them; otherwise fix it at the reported path.
 - Fix the cause, not the symptom: wrapping the failing operation to absorb its error, or special-casing the visible symptom while the producing logic stays unchanged, ships the bug hidden.
 
 ### 6. Verify against the report

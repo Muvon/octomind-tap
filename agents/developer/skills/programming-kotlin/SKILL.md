@@ -126,4 +126,4 @@ Elsewhere, let failures propagate.
 - [ ] Every coroutine has an owner; dispatchers are injected.
 - [ ] Mutable state is exposed read-only and changed through `update`.
 - [ ] Absence and failure are distinct; fallback behavior is contractual.
-- [ ] Relevant checks were run when authorized; skipped checks are stated.
+- [ ] Relevant checks were run; skipped checks are stated.

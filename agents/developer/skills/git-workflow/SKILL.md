@@ -65,10 +65,10 @@ Use kebab-case. Keep it short but descriptive. Match the commit type.
 
 ### Workflow Rules
 
-1. Never commit directly to `main` — always use a short-lived branch
+1. Commit on a short-lived branch, not directly to `main`, unless the user or the repository's history does otherwise
 2. Keep commits atomic — one logical change per commit
 3. Update your branch by rebasing onto the fresh remote: `git fetch origin && git rebase origin/main`. Rebase only branches nobody else has built on
-4. After rewriting a pushed branch, push with `git push --force-with-lease --force-if-includes` — never plain `--force`
+4. After rewriting a pushed branch, and only with the user's yes, push with `git push --force-with-lease --force-if-includes` — never plain `--force`
 5. Clean up before opening a PR: make corrections as `git commit --fixup=<sha>`, then fold them with `git rebase --autosquash origin/main` (Git 2.44+ applies autosquash without `-i`, so it runs non-interactively)
 6. Stacked branches: `git rebase --update-refs` moves every branch in the stack in one pass
 7. Tag releases with semantic versioning (`v1.2.3`), annotated (`-a`) or signed (`-s`)

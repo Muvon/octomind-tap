@@ -138,4 +138,4 @@ Optimistic UI with a reassigned `$derived` (Svelte 5.25 and later), not a `$stat
 - No effect assigns state that `$derived` could compute; values computed from props or `data` are `$derived`; no prop is mutated.
 - No per-user data sits in module scope; secrets stay in server-only modules; every server `load`, action, endpoint and remote function that touches protected data checks the user itself.
 - Forms work without JavaScript; validation failures, unknown errors and rejected streamed promises each have a visible state.
-- Run `npx sv check` (it needs `svelte-check` installed), the linter and focused tests when authorized; report what was not run.
+- Run `npx sv check` (it needs `svelte-check` installed), the linter and focused tests; report what was not run.

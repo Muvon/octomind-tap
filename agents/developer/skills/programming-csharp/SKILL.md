@@ -148,5 +148,5 @@ There is no `catch`: stopping cancels the wait, and any other exception reaches 
 - [ ] Nullability is decided, not silenced; boundaries validate.
 - [ ] Every task is awaited, every token forwarded, every scope and disposable owned.
 - [ ] Queries project, page and stream in the database; no `DbContext` is shared across parallel work.
-- [ ] Nothing from the generated-code list remains.
+- [ ] Code you added or changed has nothing from the generated-code list.
 - [ ] Tests ran with a non-zero count, or the omitted checks are reported.

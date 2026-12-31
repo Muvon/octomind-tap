@@ -7,7 +7,7 @@ compatibility: "Requires: uv with Python 3.12 (trimesh, manifold3d, pymeshlab, P
 rules:
   - match((?i)\b(repair|fix|heal|mend|clean ?up)\b.{0,30}\b(stl|3mf|\.obj|\.ply|non-?manifold|(broken|holey|damaged|corrupt\w*|leaky|open|bad)\s+(mesh|stl|3d model)))
   - match((?i)\bnon-?manifold\b.{0,20}\b(edges?|geometry|mesh|faces?|vertices|stl|model)\b|\bmake\b.{0,25}\bwatertight\b|\b(mesh|stl|model|solid)\b.{0,30}\b(is(n't| not)|not|isnt)\s+watertight\b|\bwatertight\b.{0,20}\b(mesh|stl|check)\b)
-  - match((?i)\b(stl|step|stp|3mf|ply|obj|fbx|dae)\b[^.\n]{0,15}\b(to|into)\s+(?:an?\s+|the\s+)?\.?(stl|step|stp|3mf|ply|obj|fbx|dae)\b(?!\s+(?:through|over|into|by|out))|\b(stl|step|stp|3mf|ply)\b[^.\n]{0,15}\b(to|into)\b[^.\n]{0,10}\bglb\b)
+  - match((?i)\b(stl|step|stp|3mf|ply|obj|fbx|dae)\b[^.\n]{0,15}\b(to|into)\s+(?:an?\s+|the\s+)?\.?(?:(?:stl|stp|3mf|ply|obj|fbx|dae)\b|step(?:[ \t]*(?:$|\n|[^\w\s])|[ \t]+(?:files?|format|and|with|using|via|for|so|in|without|please)\b))|\b(stl|step|stp|3mf|ply)\b[^.\n]{0,15}\b(to|into)\b[^.\n]{0,10}\bglb\b)
   - match((?i)\blithophanes?\b|\b(image|photo|picture|png|jpe?g|heightmap)\b.{0,15}\b(to|into)\b.{0,10}\bstl\b)
   - match((?i)\b(decimate|decimation|simplify|reduce|shrink)\b.{0,30}\b(stl|\.obj|\.ply|3mf|scan|triangle count|face count)\b|\bquadric (edge collapse|decimation)\b)
   - match((?i)\b(trimesh|pymeshlab|meshlab|manifold3d|admesh|assimp)\b)

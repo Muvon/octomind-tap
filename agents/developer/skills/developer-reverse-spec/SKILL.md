@@ -7,7 +7,7 @@ compatibility: "Requires git and a checked-out repository."
 capabilities: versioning
 rules:
   - match((?i)\breverse[- ]?(spec|engineer)\w*\b)
-  - match((?i)\b(reconstruct|recover|infer|derive|work out|work backwards|figure out|reverse[- ]engineer)\b.{0,60}\b(task|prompt|spec|requirements?|ticket|request|ask|intent)\b)
+  - match((?i)\b(reconstruct|recover|infer|derive|work out|work backwards|figure out|reverse[- ]engineer)\b.{0,60}\b(task|prompt|spec|requirements?|ticket|request|ask|intent)\b.{0,40}\b(from|behind|of|for)\s+(this|the|that|these|my|a|an)\s+(\w+\s+)?(commits?|diff|branch|patch|pr|pull request|changes?|hunks?)\b|\b(reconstruct|infer|derive|work out|work backwards|figure out)\b.{0,40}\b(commits?|diff|branch|patch|pr|pull request|hunks?)\b.{0,60}\b(task|prompt|spec|requirements?|ticket|intent)\b)
   - match((?i)\b(original|likely|probable)\s+(request|prompt|task|ask)\b)
   - match((?i)\b(prompt|task|request)\b.{0,50}\b(behind|that (led|produced)|would.ve led|originat\w+)\b)
   - match((?i)\bwhat (task|request|prompt)\b.{0,60}\b(commits?|diff|branch|changes|given)\b)

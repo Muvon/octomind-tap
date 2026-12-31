@@ -128,6 +128,8 @@ Raw to decimated. Bad: 200,000 points drawn at 600 px wide. Good: lttb decimatio
 
 ## Checklist
 
+For the chart parts you build or change:
+
 - [ ] Library choice follows the table, or the existing library meets every rule.
 - [ ] The container has a CSS size; the chart resizes and is cleaned up on unmount.
 - [ ] Short alternative, long description and a data table exist; keyboard reaches every tooltip.

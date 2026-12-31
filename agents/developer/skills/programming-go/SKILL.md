@@ -136,4 +136,4 @@ func fetchAll(ctx context.Context, urls []string, limit int,
 - [ ] No older idiom or deprecated API where a replacement is available.
 - [ ] Each `%w` exposes its cause on purpose; each error is handled once; success returns a literal `nil`.
 - [ ] Every goroutine has a waiter, a stop signal and a bound. Servers and clients have timeouts.
-- [ ] When allowed to run commands: `gofmt`, `go vet ./...`, focused tests, `go test -race`. Report skips.
+- [ ] Run `gofmt`, `go vet` and focused tests on the changed packages; add `-race` when the change touches concurrency. Report skips.

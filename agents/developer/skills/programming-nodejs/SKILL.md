@@ -106,8 +106,8 @@ Type stripping deletes annotations and checks nothing; keep `tsc --noEmit` in CI
 ## Dependencies and supply chain
 
 - Commit the lockfile; CI runs `npm ci`, which fails on a lockfile mismatch, then `npm audit` so known-vulnerable dependencies fail the build.
-- Install scripts depend on the npm major; check `npm --version`. npm 12 (2026-07-08) blocks dependency lifecycle scripts unless the root `package.json` lists the package in `allowScripts`; approve one package at a time with `npm approve-scripts <pkg>` after reading its script. It also refuses git and remote-tarball dependencies by default (`allow-git`, `allow-remote`). Node.js 24 and 26 bundle npm 11, which still runs those scripts: set `ignore-scripts=true` there.
-- Set `min-release-age` (npm 11.10.0+, in days) as a cooldown on new releases; pass `--min-release-age=0` when a security fix cannot wait.
+- Install scripts depend on the npm major; check `npm --version`. npm 12 (2026-07-08) blocks dependency lifecycle scripts unless the root `package.json` lists the package in `allowScripts`; approve one package at a time with `npm approve-scripts <pkg>` after reading its script. It also refuses git and remote-tarball dependencies by default (`allow-git`, `allow-remote`). Node.js 24 and 26 bundle npm 11, which still runs those scripts: propose `ignore-scripts=true` there.
+- Propose `min-release-age` (npm 11.10.0+, in days) as a cooldown on new releases; pass `--min-release-age=0` when a security fix cannot wait.
 - Before publishing, `npm publish --dry-run` shows which files ship.
 
 ## Permission model
@@ -155,6 +155,6 @@ async function getUser(id, { signal }) {
 - Imports match the file's module system; built-ins use `node:`.
 - Outbound calls have a deadline; response bodies are read or cancelled.
 - No CPU-bound loop or synchronous I/O on a request path; `'error'` events are handled.
-- Server timeouts set; shutdown has a deadline; the container starts `node`.
+- For server changes: timeouts set; shutdown has a deadline; the container starts `node`.
 - Lockfile committed; install scripts reviewed; new packages confirmed to exist.
 - Tests were run, or the report says they were not.

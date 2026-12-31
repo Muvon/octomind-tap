@@ -62,7 +62,7 @@ Use a feature only at or above its line.
 - Top-level `await` in `<script setup>` compiles to `async setup()`, which needs a `<Suspense>` ancestor, still an experimental feature. Do not add it to a project without Suspense.
 - Give `v-for` a stable id as `:key`, and never put `v-if` on the same element.
 - Never pass user-provided content to `v-html` or use it as a component template. Sanitize user-provided URLs on the backend.
-- Type-check with `vue-tsc`, not `tsc`. Pin `vue` with a tilde range (`~3.5.47`): a minor release may change TypeScript definitions incompatibly.
+- Type-check with `vue-tsc`, not `tsc`. When you add or upgrade `vue`, pin it with a tilde range (`~3.5.47`): a minor release may change TypeScript definitions incompatibly.
 
 ## State and routing
 

@@ -130,4 +130,4 @@ A crash or timeout arrives as `{:exit, {id, reason}}`, so every account ends in 
 - Each task has a decided link, concurrency bound and timeout action; results and exits are consumed.
 - Required keys are asserted; no atom comes from input.
 - Invariants have database constraints; every event is authorized on the server.
-- When you may run commands: `mix format --check-formatted`, `mix compile --warnings-as-errors`, `mix test`, plus Credo or Dialyzer if configured. No type warning remains.
+- Run the checks the change affects: `mix format --check-formatted`, `mix compile --warnings-as-errors`, focused `mix test`, plus Credo or Dialyzer if configured. The change adds no type warning.

@@ -131,4 +131,4 @@ function RenameForm() {
 - No derivable state or contradictory flags; each effect names an external system, lists its dependencies and cleans up.
 - Pending, failure and empty states are visible; stale responses are ignored; labels and keyboard interaction work.
 - Server Functions validate arguments and authorize the user.
-- Run the project's lint, type-check and tests when authorized; report what was run and what was only read.
+- Run the project's lint, type-check and the tests the change affects; report what was run and what was only read.

@@ -10,8 +10,8 @@ rules:
   - content(webhook)
   - content(webhooks)
   - content(idempotency)
-  - match((?i)\b(rest(ful)?\s+apis?|api\s+(design|contract|errors?|versions?|versioning|deprecation)|design\s+(an?\s+|the\s+|our\s+)?(api|endpoints?))\b)
-  - match((?i)\b(paginat\w*|idempoten\w*|swagger|problem\s+details|rfc\s*9457)\b)
+  - match((?i)\b(rest(ful)?\s+apis?|api\s+(design|contract|error\s+(responses?|formats?|models?|shapes?|codes?|bodies|schemas?)|versions?|versioning|deprecation)|design\s+(an?\s+|the\s+|our\s+)?(api|endpoints?))\b)
+  - match((?i)\b(paginat\w*|idempotent\s+(requests?|endpoints?|apis?|retries)|(apis?|endpoints?|webhooks?|payments?|(post|put)\s+/\S*)\b.{0,40}\bidempotent|swagger|problem\s+details|rfc\s*9457)\b)
   - match((?i)\bversion(ing)?\b.{0,20}\bapi\b)
 ---
 

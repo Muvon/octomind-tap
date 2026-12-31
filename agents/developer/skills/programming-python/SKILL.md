@@ -133,4 +133,4 @@ class PoolConfig:
 - [ ] Input is validated at the boundary; truthiness checks, mutable defaults and naive datetimes don't change meaning.
 - [ ] No handler hides a failure; causes are chained; cleanup, cancellation and worker shutdown preserve the contract.
 - [ ] New dependencies and unfamiliar library calls were checked against the package index and the installed version.
-- [ ] When authorized, run the project's formatter, linter, type checker and focused tests; report skipped checks without installing missing tools implicitly.
+- [ ] Run the checks the change affects: the project's formatter, linter, type checker and focused tests; report skipped checks without installing missing tools implicitly.

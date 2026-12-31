@@ -31,7 +31,7 @@ A profile answers "where is the time (or memory) going", not "what is wrong". Sa
 2. Reproduce on a fixed input and a quiet machine; record the baseline before touching code.
 3. Profile CPU first when the process is busy; profile wall-clock or off-CPU when it is waiting; profile allocations when memory or garbage collection is the symptom.
 4. Change one thing, then repeat the same measurement. Keep the change only if the comparison shows it helps against the target.
-5. Keep the result as a regression guard (a benchmark, or a load-test threshold in CI).
+5. Offer the result as a regression guard (a benchmark, or a load-test threshold in CI); add it when the request asks for one.
 
 ### Profiler by runtime
 

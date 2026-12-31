@@ -8,7 +8,7 @@ rules:
   - match((?i)\blearn (this|the|our) (project|codebase|repo|repository)\b)
   - match((?i)\b(build|curate|store|clean|audit|fix|prune|write|record|learn|update|fill)\b.{0,40}\b(project|long-term|codebase|stored|saved)\s+(memory|memories|notes)\b)
   - match((?i)\b(audit|dedupe|deduplicate|remove|prune|fill|relate|link|build|curate|correct|fix|repair)\b.{0,40}\b(memory|memories)\b.{0,30}\b(entries|entry|graph|store|gaps?|duplicates?)\b)
-  - match((?i)\b(store|record|save|memorize|correct|fix|update)\b.{0,40}\b(in|to|the|our)\s+(memory|memories)\b)
+  - match((?i)\b(store|record|save|memorize)\b.{0,15}\b(this|that|these|those|what|lessons?|decisions?|conventions?|facts?)\b.{0,40}\b(in|to)\s+((the|our|your|project)\s+)?(memory|memories)\b|\b(correct|fix|update)\b.{0,15}\b(our|your|project|stored)\s+(memory|memories)\b)
   - match((?i)\b(remember this|first-time memory|memory build)\b)
   - match((?i)\b(stored|saved|memory)\b.{0,40}\b(entry|entries|note|notes)\b.{0,60}\b(wrong|out of date|stale|verify|code)\b)
   - semantic(study this codebase and store what you learn as long-term memory, 0.72)
@@ -20,7 +20,7 @@ rules:
 
 ## Overview
 
-The product of this work is the project's long-term memory: a complete, structured, de-duplicated, retrievable knowledge base about this codebase that makes every later session faster and more correct. Read code to understand it; do not change it. In this mode write memories and nothing else: no source edits, no builds, no refactor proposals.
+The product of this work is the project's long-term memory: a complete, structured, de-duplicated, retrievable knowledge base about this codebase that makes every later session faster and more correct. Read code to understand it; do not change it. When the request is only about memory, write memories and nothing else: no source edits, no builds, no refactor proposals.
 
 - "Learn the project": run the autonomous grounding pass, then report what was stored.
 - "Update memory about X": recall X, verify against code, reconcile, store.

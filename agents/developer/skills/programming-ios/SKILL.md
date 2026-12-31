@@ -73,6 +73,8 @@ Reviewers report these patterns in generated SwiftUI. In new code write the repl
 
 ## Performance, tests and archive
 
+Do the parts the request or your change needs.
+
 - Use a Release build on hardware with representative data. Record launch, hangs or scroll hitches before/after; use SwiftUI Instruments for body updates, Time Profiler and Swift Executors for the blocking work, and MetricKit for field signals where supported. Simulator timing is not a device baseline.
 - Run the declared scheme and test plan on listed destinations (`xcodebuild -list`, `-showdestinations`). Use model/route tests for invalid links and stale writes; keep XCUI tests in XCTest. Exercise cold/warm links, an upgrade over seeded data and resize/rotation mid-edit, with minimum/current runtimes plus real hardware for protected data, background transfers and purchases. On supported 27 runtimes use XCUIVoiceOverService for focus/spoken output and verify manually with VoiceOver, larger type and reduced effects.
 - Archive with the project’s Release scheme on `generic/platform=iOS`; check the archive’s merged Info.plist and signed entitlements (`codesign -d --entitlements - --xml`), embedded extensions/frameworks, privacy manifests and provisioning. Compare executable/dSYM UUIDs with `xcrun dwarfdump --uuid`. Validate/export through the existing distribution path when authorized; test the actual signed artifact and keep its symbols. No upload or release is implied by a successful archive.

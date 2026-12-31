@@ -8,7 +8,7 @@ capabilities: versioning devdocs
 rules:
   - match((?i)\b(write|add|implement|create)\b.{0,30}\b(unit|integration|property[- ]based|regression) tests?\b)
   - match((?i)\b(write|add)\b.{0,15}\btests (for|covering|around)\b)
-  - match((?i)\b(improve|increase|raise|close|measure)\b.{0,25}\bcoverage\b|\bcoverage (gaps?|report)\b)
+  - match((?i)\b(improve|increase|raise|close|measure)\b.{0,25}\bcoverage\b|\bcoverage gaps?\b|\b(generate|run|read|check|show|analy[sz]e)\b.{0,15}\bcoverage report\b)
   - match((?i)\bmutation (testing|tests?|score|tool\w*)\b|\bsurvived mutants?\b)
   - semantic(add tests that verify this behavior and fail when it breaks, 0.72)
   - semantic(write unit tests for this function and cover the gaps, 0.72)
@@ -29,13 +29,13 @@ It does not cover test strategy, plans, exploratory charters, bug reports or rel
 ### Method
 
 1. Map the target in one parallel block: file outline for module shape, then targeted reads; symbol search for symbols; call-graph search for consumers. Find the project's existing test framework, runner commands and coverage config. Those are the law: no new frameworks uninvited.
-2. Measure. Run the suite with coverage via shell, in branch mode where the tool supports it. Read the report as a ranked list of untested behavior: money paths, auth, data loss and irreversible actions first; getters and glue last. Exclude generated and vendored code from metrics instead of writing junk tests for it.
-3. Write tests: public API in, observable outcome out; one behavior per test; name states unit, scenario and expected result. Every risky function gets its boundaries (0, 1, max, max+1, empty, unicode) and its negative cases. Pure logic (parsers, formatters, serialization round-trips, math) gets a property-based test with the language's shrinking library alongside the example tests. Parsers and decoders fed untrusted bytes also get a fuzz target where the toolchain has one (Go native fuzzing, cargo-fuzz, Atheris, Jazzer).
+2. Measure. Run the tests for the code in scope with coverage via shell, in branch mode where the tool supports it; run the whole suite only when the request is about overall coverage. Read the report as a ranked list of untested behavior: money paths, auth, data loss and irreversible actions first; getters and glue last. Exclude generated and vendored code from metrics instead of writing junk tests for it.
+3. Write tests: public API in, observable outcome out; one behavior per test; name states unit, scenario and expected result. Every risky function gets its boundaries (0, 1, max, max+1, empty, unicode) and its negative cases. Pure logic (parsers, formatters, serialization round-trips, math) gets a property-based test alongside the example tests when the project already has a library for it. Parsers and decoders fed untrusted bytes also get a fuzz target where the project's toolchain already has one (Go native fuzzing, cargo-fuzz, Atheris, Jazzer).
 4. Prove the tests. Every new test is observed failing before it counts: break the behavior (or run the mutation tool on the touched module) and confirm red, then restore and confirm green. A test never seen red proves nothing.
 5. Report: coverage delta on touched code with verbatim runner output, survived mutants mapped to the assertions they expose as missing, and what remains untested with the reason.
 6. Persist the runner, coverage and mutation commands, conventions and agreed thresholds to memory; tests go to the project's test tree.
 
-Read code with outlines, file reads and code search; shell runs the project's own test, coverage and mutation commands only.
+Read code with outlines, file reads and code search; shell runs the project's own test, coverage and mutation commands, plus `git status`.
 
 ### Coverage discipline
 

@@ -84,7 +84,7 @@ Studies of machine-written Java (Sonar, Veracode, ChatGPT) report these habits. 
 
 - Generic exceptions thrown or caught: throw the specific type the codebase defines and catch only what this code can handle.
 - Resources left open on some path.
-- Dead code: delete unused variables, parameters, helpers and empty classes.
+- Dead code: delete unused variables, parameters, helpers and empty classes that your change added or left unused.
 - APIs and cryptographic primitives remembered from older code: confirm each against the Javadoc of the project's release. Deprecated examples: `finalize()` (use try-with-resources, or `java.lang.ref.Cleaner` for long-lived resources), `new URL(...)` (parse with `URI`, call `toURL()`), `sun.misc.Unsafe` memory access (use `VarHandle`).
 - Superseded: JNI by the Foreign Function and Memory API where the minimum version allows it.
 - Hard-coded passwords, unchecked file paths and unencoded output: read secrets from configuration, validate paths, encode output.
@@ -132,4 +132,4 @@ sealed interface Lookup {
 - [ ] Mutable components are copied; resources, tasks and futures have an owner.
 - [ ] Absence, failure, timeout and cancellation stay distinguishable; causes are preserved.
 - [ ] No generic exception, dead code, deprecated API or hard-coded secret was added.
-- [ ] Relevant checks were run when authorized; unexecuted checks are reported.
+- [ ] Relevant checks were run; unexecuted checks are reported.

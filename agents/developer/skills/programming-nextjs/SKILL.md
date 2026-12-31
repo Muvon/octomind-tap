@@ -24,7 +24,7 @@ Build and upgrade Next.js applications on the App Router. As of 2026-12: Next.js
 
 A newer Next.js release does not authorize raising the project's minimum Next.js, Node.js or TypeScript version, or enabling flags such as `cacheComponents` or `reactCompiler`. Use what the installed version and config allow, and propose the rest.
 
-Security releases come about monthly, plus out-of-band fixes. Minimum as of 2026-12-15: 16.5.2 or 15.5.31. Keep the project patched.
+Security releases come about monthly, plus out-of-band fixes. Minimum as of 2026-12-15: 16.5.2 or 15.5.31. Report an older version; upgrade only when asked.
 
 ## Mental model
 
@@ -141,8 +141,8 @@ export async function removeItem(itemId: string) {
 
 ## Checklist
 
-- Installed Next.js is patched; router, caching model, config and hosting target were read; no minimum version raised and no flag enabled unasked.
+- An unpatched Next.js was reported; router, caching model, config and hosting target were read; no minimum version raised and no flag enabled unasked.
 - Request APIs are awaited, read outside cached scopes and inside `<Suspense>`.
 - Every cached scope calls `cacheLife`; every Server Function authenticates, authorizes the resource and validates input.
 - `revalidateTag` has two arguments; `redirect` is outside `try/catch`; no removed flags or segment configs remain.
-- Build, lint and tests were run, or the report lists what was only read.
+- The checks the change affects were run, or the report lists what was only read.

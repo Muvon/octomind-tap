@@ -37,7 +37,7 @@ Order of preference (Playwright documentation): `getByRole` with the accessible 
 - Use web-first assertions (`await expect(locator).toBeVisible()`, `toHaveText`, `toHaveURL`); they retry until the condition holds or the timeout ends.
 - Never use fixed sleeps. Wait for a condition the user could observe: an element, a URL, a network response (`page.waitForResponse`) tied to the action.
 - Do not assert on a snapshot of a value (`expect(await locator.isVisible())`); that skips the retry.
-- Enable the `@typescript-eslint/no-floating-promises` lint rule and run `tsc --noEmit` so a missing `await` fails CI.
+- Propose the `@typescript-eslint/no-floating-promises` lint rule and run `tsc --noEmit` so a missing `await` fails CI.
 
 ### Isolation and test data
 
@@ -57,7 +57,7 @@ Order of preference (Playwright documentation): `getByRole` with the accessible 
 - Playwright reports a test as flaky when it fails first and passes on retry. Retries are a detector and a stopgap, not a fix: every flaky test gets an owner and a root cause.
 - Collect traces on the first retry (`trace: 'on-first-retry'`) in CI rather than on every test, which is slow. Open the trace viewer, find the first action whose state differs from expectation.
 - Common causes: asserting before the app settled, shared data between tests, order dependence, animations, real network or clock dependence, and genuine race conditions in the product (a product bug, not a test bug).
-- Quarantine a flaky test out of the blocking gate the same day, with an exit date, instead of letting people learn to rerun.
+- Propose moving a flaky test out of the blocking gate the same day, with an exit date, and do it after the user's yes, instead of letting people learn to rerun.
 - After a failure Playwright discards the worker and its browser and starts a new one; `testInfo.retry` lets a test clean server state before a retry.
 
 ### Visual regression

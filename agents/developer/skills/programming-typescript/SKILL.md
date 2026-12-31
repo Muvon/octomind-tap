@@ -113,4 +113,4 @@ export function parseRole(value: unknown): Role {
 - External data enters as `unknown` and is validated once. Unions are handled exhaustively.
 - Exported functions have explicit return types. Each type parameter relates two positions. Syntax is erasable where the project strips types.
 - Every promise is awaited, returned, or handled. No failure becomes an empty result.
-- Run the existing type-check, lint, and test scripts when execution is authorized. Report skipped checks.
+- Run the existing type-check, lint, and test scripts the change affects. Report skipped checks.

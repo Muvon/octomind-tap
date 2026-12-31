@@ -5,7 +5,7 @@ description: "Write safe Bash, POSIX sh and PowerShell scripts: strict mode and 
 license: Apache-2.0
 compatibility: "Bash 4.4+ or POSIX sh on Linux and macOS; PowerShell 7 or Windows PowerShell 5.1. ShellCheck and PSScriptAnalyzer optional."
 rules:
-  - content(bash)
+  - match((?i)(?:^|[^`\w])bash\b)
   - content(shell script)
   - content(powershell)
   - content(posix)

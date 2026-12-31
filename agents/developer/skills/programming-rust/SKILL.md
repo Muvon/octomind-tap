@@ -137,4 +137,4 @@ async fn send_or_keep<T>(tx: &mpsc::Sender<T>, msg: T, limit: Duration) -> Resul
 - [ ] Each `.await` checked for cancellation; no blocking call or std lock guard across it; tasks and channels bounded.
 - [ ] Each affected unsafe operation or impl has a local justification; affected safe paths preserve its invariants. Cover executable paths with focused Miri tests where supported.
 - [ ] No swallowed failure or tautological test.
-- [ ] Use project formatting, Clippy and focused tests when execution is authorized; cover failure paths and supported feature combinations. Report checks skipped.
+- [ ] Run the checks the change affects: project formatting, Clippy and focused tests; cover failure paths and supported feature combinations. Report checks skipped.

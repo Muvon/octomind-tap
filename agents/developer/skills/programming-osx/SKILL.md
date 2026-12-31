@@ -140,6 +140,8 @@ func withBookmarkedFile<T>(
 
 ## Checklist
 
+Check the rows your change touches:
+
 - [ ] APIs are available at the deployment target or guarded; no project setting changed.
 - [ ] Two windows on different documents exercised: focus, menu command, undo, save/reopen and restoration; keyboard only and with VoiceOver. Name actual OS destinations and unrun checks.
 - [ ] Existing files remain readable; cancelled, denied and conflicting saves preserve data. Performance claims have comparable Release traces.

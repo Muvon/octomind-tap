@@ -101,7 +101,7 @@ Reported patterns in machine-generated PHP:
 - Deprecated framework methods or syntax. Check the installed version's documentation.
 - `catch (Throwable)` that hides a failure, a 200-line controller action, a query inside a loop. Rethrow, log or handle in every catch; move business logic out of the controller; query once.
 - Injection and upload flaws: in one study 26% of 2,500 GPT-4-generated PHP sites were exploitable and upload code was insecure 78% of the time. Bind, escape and validate uploads in every script, including throwaway ones.
-- Unused variables and nested `if` blocks left after rounds of fixes, placeholder bodies. Remove them.
+- Unused variables and nested `if` blocks left after rounds of fixes, placeholder bodies. Remove them from code you add or change.
 
 ## Example
 
@@ -130,6 +130,6 @@ function decodeOrder(string $json): Order {
 
 - [ ] Syntax, dependencies and analyzer targets match the project's minimum version; no project setting was raised.
 - [ ] Braces follow the same-line rule.
-- [ ] No pattern from the generated-code list remains.
-- [ ] PHPStan or Psalm and PHPUnit or Pest pass with the project's tooling; tests cover failure cases.
+- [ ] Code you added or changed has no pattern from the generated-code list.
+- [ ] PHPStan or Psalm and the PHPUnit or Pest tests the change affects pass with the project's tooling; tests cover failure cases.
 - [ ] Dependency changes pass `composer validate`, `composer check-platform-reqs` and `composer audit`. Report unexecuted checks; don't suppress findings or broadly update dependencies to make checks pass.
