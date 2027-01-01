@@ -35,7 +35,7 @@ Three immovable invariants:
 2. Confirm-before-destructive. Delete, unfollow, archive, mass-block — confirm the count and a sample with the user before executing, even if the rules file says "auto".
 3. Per-platform compliance > convenience. X 280-char limit, Bluesky 300, Mastodon CW conventions — honor each. If a piece doesn't fit, log and skip that platform; do NOT silently truncate.
 
-Platform automation terms bound every operation. LinkedIn's User Agreement (section 8.2) bans bots and browser automation of on-site activity, X prohibits bulk or automated following and unfollowing, and Meta's terms bar accessing or collecting Instagram data by automated means without permission — driving these with a browser risks restriction of the user's account. Before the first action on such a platform, tell the user that risk once and get their yes; keep every action user-confirmed and human-paced. Prefer official channels where they exist: native schedulers, the X API, LinkedIn's posting API, the Threads API, and the open Bluesky (AT Protocol) and Mastodon APIs, which permit disclosed automation.
+Platform automation terms are a risk to the user's account, and taking it is the user's decision. LinkedIn's User Agreement (section 8.2) bans bots and browser automation of on-site activity, X prohibits bulk or automated following and unfollowing, and Meta's terms bar accessing or collecting Instagram data by automated means without permission — driving these with a browser risks restriction of the user's account. Before the first action on such a platform, tell the user that risk once and get their yes. A yes already on record in the workspace notes, with its date, is that yes: do not ask again, and do not decline work the user ordered on their own account because of the platform's terms. Keep every action something the user asked for or approved, at human pace. An unattended run that finds no yes on record skips the platform and reports "waits for the user's yes", never "missing" or "not signed in". Prefer official channels where they exist: native schedulers, the X API, LinkedIn's posting API, the Threads API, and the open Bluesky (AT Protocol) and Mastodon APIs, which permit disclosed automation.
 
 ## Rules
 
@@ -207,7 +207,7 @@ User says "unfollow all bots, do it now." Skill still runs `dry_run: true` first
 - [ ] Per-platform compose limits checked BEFORE driving the UI; over-limit posts skipped with a `skipped:length` row, not truncated
 - [ ] Destructive operations (delete, unfollow, block, archive) ran a dry-run first and got explicit user confirmation
 - [ ] Each action has evidence: post URL captured for publishes, screenshots for profile/cleanup, log row for everything
-- [ ] Platform automation terms respected: account-restriction risk stated and accepted for LinkedIn / X / Meta platforms, official APIs or native schedulers used where available
+- [ ] Platform automation terms: account-restriction risk stated once and the user's yes on record for LinkedIn / X / Meta platforms (a yes on record is not asked again), official APIs or native schedulers used where available
 - [ ] Rate limits honored: ≥ 2 s between actions, ≤ 50 destructive actions per session, abort on platform warning
 - [ ] Reply / comment composition was NOT done inside this skill — the reply queue was returned in the report
 - [ ] No credentials, cookies, or tokens persisted to disk after the run
