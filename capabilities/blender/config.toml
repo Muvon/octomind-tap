@@ -1,0 +1,17 @@
+# capabilities/blender/config.toml
+# Capability metadata: trigger phrases for deterministic auto-activation.
+#
+# Blender driven by Python scripts: modelling, modifiers, renders and mesh export.
+
+triggers = [
+	"write a blender python script that builds this model",
+	"run blender in the background and render a preview",
+	"export this blend file to glb",
+	"script a procedural model in blender",
+	"add a bevel modifier and export the mesh",
+	"render the model from three angles with blender",
+	"use bpy to make a low poly object",
+	"connect to my open blender session",
+]
+
+domains = ["modeler"]

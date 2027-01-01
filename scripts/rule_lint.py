@@ -1,0 +1,1 @@
+../scaffolds/tap/root/scripts/rule_lint.py

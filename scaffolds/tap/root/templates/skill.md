@@ -5,10 +5,11 @@ description: "<What this skill does and when it should activate.>"
 license: MIT
 compatibility: "<Required tools, operating systems, or network access.>"
 # capabilities: core
-# domains: developer
+# Location: agents/<ns>/skills/<name>/SKILL.md. Omit domains; the directory binds the skill.
 # rules:
 #   - file(Cargo.toml) content(<keyword>)
 #   - content(<keyword>)
+#   - match((?i)\b(<verb>|<verb>)\b.{0,30}\b<noun>\b)
 ---
 
 # <Skill Title>
@@ -38,6 +39,10 @@ Show at least one concrete bad-to-good transformation for non-trivial rules.
 - [ ] Every required validation was performed or marked unverified.
 - [ ] The output follows the requested format.
 
-## Composition / References
+## Live pages
 
-- Link authoritative specifications and same-domain companion skills.
+Open the matching page before you quote a current price, limit or rule. Omit this
+section when the agent opens no page during the task; sources used to write the
+skill go in the pull request.
+
+- <Page the agent must open>: <URL>

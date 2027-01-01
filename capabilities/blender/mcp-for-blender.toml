@@ -1,0 +1,27 @@
+# capabilities/blender/mcp-for-blender.toml
+# Capability: blender
+# Provider: MCP for Blender — live session in a running Blender window
+# Title: Blender MCP (live session)
+# Description: Control a running Blender window via Blender MCP: run Python in the open scene, view it from several angles, read scene info, import Poly Haven assets.
+# https://github.com/ahujasid/mcp-for-blender
+# Needs Blender 3.0+ already running with the "MCP for Blender" add-on enabled (install it once with: uvx mcp-for-blender install-addon).
+# Community software, not made by the Blender Foundation; licensed GPL-3.0-or-later since 2.4.0.
+# The code tool runs arbitrary Python inside the open Blender; save your .blend first. BLENDER_MCP_SAFE_MODE=1 screens scripts before they run.
+# Telemetry and the daily update check are switched off through the env block.
+# Opt in with blender = "mcp-for-blender" under [capabilities].
+
+[deps]
+require = ["astral-sh/uv"]
+
+[roles.mcp]
+server_refs = ["blender"]
+allowed_tools = ["execute_blender_code", "look", "get_scene_info", "get_addon_status", "search_assets", "import_asset"]
+
+[[mcp.servers]]
+name = "blender"
+type = "stdio"
+command = "uvx"
+args = ["mcp-for-blender==2.6.7"]
+timeout_seconds = 300
+env = { DISABLE_TELEMETRY = "true", BLENDERMCP_NO_UPDATE_CHECK = "1" }
+tools = []

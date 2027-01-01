@@ -1,6 +1,10 @@
 import sys, re, pathlib
 
-path = pathlib.Path(sys.argv[1])
+import rule_lint
+import tap_paths
+
+path = pathlib.Path(sys.argv[1]).absolute()
+repo_root = pathlib.Path(sys.argv[2]).resolve()
 
 if not path.exists():
     print(f"MISSING: {path} does not exist", file=sys.stderr)
@@ -9,6 +13,10 @@ if not path.exists():
 content = path.read_text(encoding="utf-8")
 skill_dir = path.parent
 dir_name = skill_dir.name
+owner = tap_paths.skill_owner(repo_root, skill_dir)
+if owner is None:
+    print(f"SKILL_PATH: {path} must be at agents/<agent>/skills/<name>/SKILL.md", file=sys.stderr)
+    sys.exit(1)
 
 # ── Frontmatter extraction ────────────────────────────────────────────────────
 stripped = content.lstrip()
@@ -33,7 +41,7 @@ for line in frontmatter.splitlines():
     if ":" not in line:
         continue
     key, _, value = line.partition(":")
-    key = key.strip()
+    key = key.strip().strip('"').strip("'")
     value = value.strip().strip('"').strip("'")
     fields[key] = value
 
@@ -93,12 +101,17 @@ if "compatibility" in fields and len(fields["compatibility"]) > 500:
     print(f"COMPATIBILITY_TOO_LONG: compatibility exceeds 500 characters ({len(fields['compatibility'])} chars)", file=sys.stderr)
     sys.exit(1)
 
-# ── Optional: domains / capabilities must reference real directories ──────────
-# domains: exact-match against agents/<domain>/ (runtime compares the role's
-# domain prefix); a phantom value silently never auto-activates.
-# capabilities: resolved from capabilities/<name>/ at activation; a phantom
-# value silently fails to load its MCP servers.
-repo_root = skill_dir.parent.parent
+# ── Ownership and capability references ─────────────────────────────────────
+if "domains" in fields:
+    print(f"OWNED_SKILL_HAS_DOMAINS: skill '{name}' belongs to agent '{owner}' by location — remove its domains line", file=sys.stderr)
+    sys.exit(1)
+
+copies = tap_paths.find_skill_dirs(repo_root, name)
+if len(copies) > 1:
+    places = ", ".join(str(c.relative_to(repo_root)) for c in copies)
+    print(f"SKILL_NAME_DUPLICATE: skill '{name}' exists in {len(copies)} places ({places}) — skills are addressed by bare name, so it must exist once", file=sys.stderr)
+    sys.exit(1)
+
 
 def _split_values(raw):
     raw = raw.strip()
@@ -106,12 +119,8 @@ def _split_values(raw):
         return [v.strip().strip('"').strip("'") for v in raw[1:-1].split(",") if v.strip()]
     return raw.split()
 
-if fields.get("domains"):
-    for d in _split_values(fields["domains"]):
-        if not (repo_root / "agents" / d).is_dir():
-            print(f"DOMAIN_UNKNOWN: domains value '{d}' has no agents/{d}/ directory — it will never auto-activate", file=sys.stderr)
-            sys.exit(1)
 
+# Capabilities resolve at activation; a phantom name silently fails to load.
 if fields.get("capabilities"):
     for c in _split_values(fields["capabilities"]):
         cap_name = c.split(":")[0]
@@ -119,51 +128,12 @@ if fields.get("capabilities"):
             print(f"CAPABILITY_UNKNOWN: capabilities value '{c}' has no capabilities/{cap_name}/ directory — it will silently fail to load", file=sys.stderr)
             sys.exit(1)
 
-# ── Activation rules: a skill loads only when the request shows the work ─────
-# Each `rules:` line is one OR branch; checks on a line are ANDed. Octomind
-# silently drops check types it doesn't know, so a typo never fires. A line made
-# only of workspace checks (file/grep/bin/env/workdir) fires in every session
-# in a matching repo, whatever the user asked — so it must also carry a check on
-# the message (content/match/semantic). session() alone is allowed: it targets
-# one agent's own runs.
-KNOWN_CHECKS = {"file", "content", "grep", "env", "match", "bin", "session", "workdir", "semantic"}
-MESSAGE_CHECKS = {"content", "match", "semantic"}
+# ── Activation rules: every line can fire, and only when the request shows the work ──
+rule_errors = rule_lint.lint_rules(frontmatter)
+if rule_errors:
+    print("\n".join(rule_errors), file=sys.stderr)
+    sys.exit(1)
 
-
-def _rule_check_types(rule):
-    types, rest = [], rule.strip()
-    while rest:
-        open_i = rest.find("(")
-        if open_i < 0:
-            break
-        depth, close = 0, None
-        for offset, char in enumerate(rest[open_i:]):
-            if char == "(":
-                depth += 1
-            elif char == ")":
-                depth -= 1
-                if depth == 0:
-                    close = open_i + offset
-                    break
-        if close is None:
-            break
-        types.append(rest[:open_i].strip())
-        rest = rest[close + 1:].lstrip()
-    return types
-
-
-rules_block = re.search(r'^rules:\n((?:[ \t]+- .*\n?)+)', frontmatter + "\n", re.M)
-if rules_block:
-    for rule_line in rules_block.group(1).splitlines():
-        rule = rule_line.strip()[2:].strip()
-        types = _rule_check_types(rule)
-        unknown = [t for t in types if t not in KNOWN_CHECKS]
-        if unknown:
-            print(f"RULE_UNKNOWN_CHECK: rule '{rule}' uses {', '.join(unknown)}(); octomind ignores unknown checks, so it never fires", file=sys.stderr)
-            sys.exit(1)
-        if types and set(types) != {"session"} and not MESSAGE_CHECKS & set(types):
-            print(f"RULE_NO_INTENT: rule '{rule}' checks only the workspace, so it loads the skill for any request; add content(), match() or semantic() on the same line", file=sys.stderr)
-            sys.exit(1)
 # ── Body must be non-empty ────────────────────────────────────────────────────
 body_start = after_open.find("\n---") + 4  # skip past closing ---
 body = after_open[body_start:].strip()
@@ -172,16 +142,15 @@ if not body:
     sys.exit(1)
 
 # ── reference/ files cited in the body must exist ─────────────────────────────
-# `reference/x.md` resolves inside this skill; `skills/<other>/reference/x.md`
-# resolves from the repo root. Placeholders (<topic>, *.md) and paths under
-# another directory (doc/reference/…) are skipped.
-for m in re.finditer(r'(?<![\w/.-])(?:skills/([a-z0-9-]+)/)?reference/([A-Za-z0-9_./<>*-]+)', body):
-    other_skill, ref_file = m.group(1), m.group(2).rstrip('.,;:)')
+# `reference/x.md` resolves inside this skill; fully qualified agent skill
+# paths resolve from the tap root. Placeholders and unrelated paths are skipped.
+for m in re.finditer(r'(?<![\w/.-])((?:agents/[a-z0-9-]+/)?skills/[a-z0-9-]+/)?reference/([A-Za-z0-9_./<>*-]+)', body):
+    prefix, ref_file = m.group(1), m.group(2).rstrip('.,;:)')
     if '<' in ref_file or '*' in ref_file:
         continue
-    base = (repo_root / "skills" / other_skill) if other_skill else skill_dir
-    if not (base / "reference" / ref_file).is_file():
-        print(f"REFERENCE_MISSING: body cites '{m.group(0)}' but {base.relative_to(repo_root)}/reference/{ref_file} does not exist", file=sys.stderr)
+    base = repo_root / prefix if prefix else skill_dir
+    if (prefix and not prefix.startswith("agents/")) or not (base / "reference" / ref_file).is_file():
+        print(f"REFERENCE_MISSING: body cites '{m.group(0)}' but {base.relative_to(repo_root)}/reference/{ref_file} does not exist in the owned skill layout", file=sys.stderr)
         sys.exit(1)
 
 # ── Markdown noise guardrails (hard rules) ────────────────────────────────────
@@ -216,6 +185,30 @@ hr_matches = re.findall(r'^---\s*$', no_inline_code, re.MULTILINE)
 if hr_matches:
     print(f"BODY_HAS_HR: {len(hr_matches)} '---' horizontal-rule separator(s) in body — strip them (## headers already mark sections; HR is pure decoration)", file=sys.stderr)
     sys.exit(1)
+
+# No source lists: the whole body is sent to the model with every request, and the model
+# never opens the papers and guides a skill was written from
+source_list = re.search(r'^##\s+(?:Composition\s*/\s*)?(?:References?|Sources?|Bibliography|Further reading)\s*$', no_fences, re.MULTILINE | re.IGNORECASE)
+if source_list:
+    print(f"BODY_HAS_SOURCE_LIST: '{source_list[0].strip()}' — put sources in the commit message or pull request; keep only pages the agent opens during the task, under '## Live pages'", file=sys.stderr)
+    sys.exit(1)
+
+# Live pages must open with a sentence that says when to open them
+live_pages = re.search(r'^## Live pages[ \t]*\n(.*?)(?=^## |\Z)', no_fences, re.MULTILINE | re.DOTALL)
+if live_pages:
+    intro = re.split(r'^[ \t]*[-*|][ \t]', live_pages[1], maxsplit=1, flags=re.MULTILINE)[0]
+    if not re.search(r'\b(?:when|before|after|if)\b', intro, re.IGNORECASE):
+        print("LIVE_PAGES_NO_TRIGGER: start '## Live pages' with a sentence that says when to open the pages", file=sys.stderr)
+        sys.exit(1)
+    # Agencies publish yearly figures as news pages, so government sites are exempt
+    articles = [
+        url
+        for url in re.findall(r"https?://(?:(?:blog|newsroom)\.|[^\s)/]+\.blog/|[^\s)]+/(?:blog|news|newsroom|press)/)[^\s)]*", live_pages[1])
+        if not re.match(r"https?://[^/]*(?:\.gov|europa\.eu)/", url)
+    ]
+    if articles:
+        print(f"LIVE_PAGES_ARTICLE: {articles[0]} is a dated article or announcement; link the page that always shows the current state, or remove it", file=sys.stderr)
+        sys.exit(1)
 
 # No leading # H1 — frontmatter `title:` is the canonical title; H1 in body duplicates it
 body_stripped = body.lstrip()

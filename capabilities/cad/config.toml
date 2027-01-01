@@ -1,0 +1,17 @@
+# capabilities/cad/config.toml
+# Capability metadata: trigger phrases for deterministic auto-activation.
+#
+# Parametric solid models written as code, then rendered, measured and exported.
+
+triggers = [
+	"model a bracket with a hole pattern in code",
+	"make a parametric part I can resize by changing the dimensions",
+	"design a 60 by 40 mm mounting plate with two holes",
+	"write build123d code for this part",
+	"write openscad for an enclosure",
+	"export this part as step and stl",
+	"measure the volume and bounding box of the cad model",
+	"check that the solid is watertight before I export it",
+]
+
+domains = ["modeler"]

@@ -40,4 +40,4 @@ tools = []
 
 ## Links
 
-- [Homepage](https://github.com/seranking/seo-data-api-mcp-server)
+- [Homepage](https://seranking.com/api/integrations/mcp/)

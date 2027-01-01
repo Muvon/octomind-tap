@@ -1,0 +1,17 @@
+# capabilities/model-gen/config.toml
+# Capability metadata: trigger phrases for deterministic auto-activation.
+#
+# AI-generated 3D models from a prompt or a picture, delivered as GLB or similar files.
+
+triggers = [
+	"turn this photo into a 3d model",
+	"generate a 3d model of a chair from a text prompt",
+	"make a textured glb from this concept art",
+	"create a 3d asset from an image with ai",
+	"text to 3d model",
+	"image to 3d with meshy",
+	"generate a 3d mesh from my drawing",
+	"make a 3d printable figurine from a picture",
+]
+
+domains = ["modeler"]

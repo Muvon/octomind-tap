@@ -1,0 +1,13 @@
+# Social benchmarks for planning, not forecasts
+
+Use these observational benchmarks to choose a starting range or explain a hypothesis. Keep the metric and comparison attached to the figure. None sets a universal optimum or ranking rule.
+
+| Decision | Source and scope | Finding | Limit |
+|---|---|---|---|
+| Keep a sustainable weekly cadence | Buffer, “Consistent Posting Means 5x More Likes, Comments, and Shares” (2025-01); 100,000+ users over 26 weeks | Roughly 5× median engagements per post for users active in 20+ weeks vs. at most 4 | Group comparison, not the cost of one skipped week. |
+| Review missed weeks | Buffer, “State of Social Media Engagement in 2026” (2026-03); within-account analysis of 4.8M channel-weeks from ~161,000 Facebook, Instagram and X profiles | No-post weeks coincided with below-baseline follower growth | Not a causal estimate or a Threads result. |
+| LinkedIn cadence | Buffer, “How Often Should You Post on LinkedIn?” (2025-08); 2M+ posts, 94,000+ accounts | At 2–5 posts/week vs. 1, the within-account model estimated +1,182 impressions per post and +0.23 percentage points in engagement rate | Starting range; not a ranking threshold. |
+| Instagram cadence | Buffer, “How Often Should You Post on Instagram?” (2025-08); 2.1M posts, 102,000 accounts | At 3–5 posts/week vs. 1–2, median reach per post was ~12% higher | Reach is not sends or conversion. |
+| TikTok cadence | Buffer, “How Often Should You Post on TikTok?” (2025-10); 11.4M posts, 150,000+ accounts | At 2–5 posts/week vs. 1, the model estimated 17% more views per post; raw medians at 1, 2–5 and 11+ were 489, 506 and 459. The 90th percentile was 3,722 at 1 and 14,401 at 11+ | More breakout views in a group does not mean a higher typical result or guaranteed breakout on this account. |
+| Cover replies on your own posts | Buffer, “Replying to Comments Boosts Engagement” (2025-11); nearly 2M posts from 220,000+ accounts, within-account comparisons | Estimated relative engagement differences on posts with creator replies: Threads +42%, LinkedIn +30%, Instagram +21%, Facebook +9%, Bluesky +5%; X +8% was uncertain (p ≈ 0.097) | Better posts may attract both comments and creator replies. No estimate for outbound replies, quota or timing. |
+| Decide whether to test X Premium | Buffer, “Does X Premium Really Boost Your Reach?” (2025-10); 18.8M posts from 71,000 accounts, Aug 2024–Aug 2025 | Around 10× median reach per post for Premium users vs. free users in the sample; reported outcomes differed by tier | Accounts and tiers differ; not what buying a subscription will do to an individual account. An account before/after comparison cannot isolate the subscription either. |

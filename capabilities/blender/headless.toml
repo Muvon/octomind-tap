@@ -1,0 +1,11 @@
+# capabilities/blender/headless.toml
+# Capability: blender
+# Provider: headless Blender — scripted through the shell, no window and no MCP server
+# Title: Blender (headless)
+# Description: Run Blender without a window through the shell with blender --background --python to build scenes, render PNG previews, and export glTF, STL, OBJ and FBX.
+# https://www.blender.org
+# Provides tools: (none — `blender` via shell)
+# The dep installs a pinned Blender for the current user when none is on PATH.
+
+[deps]
+require = ["blender/blender"]

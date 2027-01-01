@@ -38,4 +38,4 @@ tools = []
 
 ## Links
 
-- [Homepage](https://github.com/modelcontextprotocol/servers/tree/main/src/postgres)
+- [Homepage](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres)

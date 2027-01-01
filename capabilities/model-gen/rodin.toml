@@ -1,0 +1,20 @@
+# capabilities/model-gen/rodin.toml
+# Capability: model-gen
+# Provider: Hyper3D Rodin — official hosted MCP
+# Title: 3D Model Generation (Hyper3D Rodin)
+# Description: Generate 3D models from text or images with the hosted Hyper3D Rodin MCP server, track the job, and get a GLB download link. Billed to your workspace.
+# https://hyper3d.ai/features/mcp
+# Auth: Browser OAuth with a Hyper3D account; you pick the billing workspace at sign-in. No API key or local server required.
+# Hyper3D does not publish the tool names, so every tool the server offers is allowed.
+# Opt in with model-gen = "rodin" under [capabilities].
+
+[roles.mcp]
+server_refs = ["hyper3d-rodin"]
+allowed_tools = ["hyper3d-rodin:*"]
+
+[[mcp.servers]]
+name = "hyper3d-rodin"
+type = "http"
+url = "https://api.hyper3d.com/api/mcp"
+timeout_seconds = 600
+tools = []

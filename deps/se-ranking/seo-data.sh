@@ -3,7 +3,7 @@
 # type: mcp
 # description: SE Ranking MCP Server - SERP analysis and keyword research; backlinks, site audits, rank tracking, competitor monitoring, Docker, needs DATA_API_TOKEN
 # check: docker
-# https://github.com/seranking/seo-data-api-mcp-server
+# https://seranking.com/api/integrations/mcp/
 
 set -euo pipefail
 
