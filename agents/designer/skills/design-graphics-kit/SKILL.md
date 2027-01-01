@@ -9,11 +9,15 @@ rules:
   - match((?i)\b(make|design|create|draw|generate)\b.{0,25}\b(a\s+|my\s+|our\s+)?(logo|brand\s+kit|poster|flyer|banner|icon\s+set)\b)
   - match((?i)\b(brand\s+kit|logo\s+(design|concepts?|variations?|versions?)|usage\s+sheet)\b)
   - match((?i)\b(svg|png)\b.{0,30}\b(logo|poster|banner|icon)\b)
+  - match((?i)\b(make|design|create|draw|generate|redo|redraw)\b.{0,40}\b(covers?|headers?|banners?)\b.{0,40}\b(x|twitter|linkedin|youtube|facebook|bluesky|mastodon|threads|instagram|tiktok|twitch|profile|channel)\b)
+  - match((?i)\b(make|design|create|draw|generate|redo|redraw)\b.{0,40}\b(x|twitter|linkedin|youtube|facebook|bluesky|mastodon|threads|instagram|tiktok|twitch|profile|channel)\b.{0,30}\b(covers?|headers?|banners?)\b)
   - semantic(design a simple brand kit with colours and fonts, 0.72)
   - semantic(make a logo for my project as SVG, 0.72)
   - semantic(design a poster and a flyer for my event, 0.72)
   - semantic(put together a brand kit with logo sizes and clear space, 0.72)
   - semantic(design a banner image in our brand colours, 0.72)
+  - semantic(make a header image for our X profile, 0.72)
+  - semantic(design a cover for our LinkedIn page, 0.72)
 ---
 
 ## Overview
@@ -36,7 +40,7 @@ Method:
 2. Check current platform sizes: before naming any pixel size for a social network or marketplace, look it up on the platform's own help page and record the page and date.
 3. Concepts: three one-line directions that differ in one variable (symbol versus wordmark, geometric versus hand-drawn, one colour versus two). Wait for a pick unless the user cannot be asked.
 4. Build: write SVG by hand for marks, type, layouts, and posters, with text as live `<text>` in a font the user can install, or converted to outlines for the final logo. Use `generate_image` only for text-free backgrounds, textures, or illustrations, with "no text, no letters, no logos" in the prompt.
-5. Render and look: export PNG with an installed renderer (check with `command -v rsvg-convert magick inkscape`; if none exists, deliver the SVG and say PNG export is pending). Open each export and look at it: test the mark at 16, 32, and 64 px, on white and on a dark background, and in one colour.
+5. Render and look: export PNG with an installed renderer (check with `command -v rsvg-convert magick inkscape`; if none exists, deliver the SVG and say PNG export is pending). Open each export and look at it: test the mark at 16, 32, and 64 px, on white and on a dark background, and in one colour. Open a cover, header or banner at full size and in the platform's phone crop, and say what a stranger would take the account to be about and what is happening in the picture; if the answer is "a logo", it is not finished.
 6. Write the usage sheet, then record the approved palette, fonts, and logo direction.
 
 Defaults:
@@ -49,6 +53,7 @@ Defaults:
 | Clear space | A margin on every side equal to the height of the logo's main symbol element, or half the mark's height when it has no element to measure; write the rule with a diagram |
 | Minimum size | State the smallest width at which the logo stays legible, from the 16 / 32 / 64 px test |
 | Files | SVG master, PNG at 1x and 2x of each stated size, transparent background unless the use needs a fill |
+| Cover, header or banner | A scene or one line of text, never the logo alone on an empty field: the profile picture already shows the logo beside it. Nothing that matters sits where the platform puts the profile picture or where the phone crop cuts; read both from the platform's own page |
 | Text in images | Set as SVG text or outlines, never drawn by an image model |
 
 Likeness and ownership:
@@ -83,6 +88,7 @@ Files go under `./design-out/<slug>/`: `concepts.md` (three directions and the p
 - [ ] Three directions shown and one picked, or assumptions listed
 - [ ] Every mark tested at 16, 32, and 64 px, in one colour, and on dark
 - [ ] No text drawn by an image model; the logo exists as SVG
+- [ ] Every cover, header or banner was opened at full size and in the phone crop, and shows a scene or a line of text, not the logo alone
 - [ ] Platform sizes cite the platform page and the date
 - [ ] Contrast ratios computed for every text and background pair
 - [ ] Usage sheet written with sizes, colours, and clear space
