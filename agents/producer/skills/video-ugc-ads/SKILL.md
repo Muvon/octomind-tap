@@ -3,8 +3,8 @@ name: video-ugc-ads
 title: "AI UGC Ads: Avatar Talking-Head Performance Creative"
 description: "Produce avatar talking-head UGC ads for Meta and TikTok: persona, HeyGen render, voice, lipsync, b-roll, 3-5 hook variants, disclosures. Use for UGC ads."
 license: Apache-2.0
-compatibility: "Requires: ffmpeg, auto-editor; HeyGen and optional Sync.so keys, an ElevenLabs account; Node.js for the optional Remotion path. macOS/Linux."
-capabilities: video-gen voice avatar lipsync music stock composition variety
+compatibility: "Requires: ffmpeg, auto-editor; HeyGen and optional Sync.so keys, a provider for the `voice` capability; Node.js for the optional Remotion path. macOS/Linux."
+capabilities: video-gen voice avatar lipsync stock composition variety
 rules:
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|write|need|want|generate|render|script|design|shoot|do)\b.{0,40}\bugc(\s|-)?(style\s+|looking\s+)?(ads?|videos?|creatives?|content)\b|\bugc\s+(style|ads?\s+(script|campaign))\b)
   - match((?i)\b(ai\s+)?avatars?\b.{0,40}\b(ads?|videos?|talking[- ]head|spokesperson|presenter)\b)
@@ -34,9 +34,9 @@ It does not cover polished cinematic ads, long-form explainers, or publishing.
    - Stylized, illustrated or non-human: not covered by the wired provider; say so and offer the closest HeyGen avatar.
 4. Pick the voice:
    - Avatar lines: a HeyGen voice from the provider's voice list (the render needs a HeyGen voice ID).
-   - Narration over cutaways: a voice from the ElevenLabs library.
-   - Cloned founder or employee: an ElevenLabs voice clone in the user's account (consent on file).
-   - Localized: the ElevenLabs multilingual model.
+   - Narration over cutaways: a voice from the `voice` library.
+   - Cloned founder or employee: a `voice` clone in the user's account (consent on file).
+   - Localized: a multilingual `voice` model.
 5. Before writing, name the share trigger (why viewers send it on; Instagram weighs sends over likes for non-follower reach), reveal the product in the first 3–5 s, and decide the ending: a paid ad closes on a held CTA card; an organic cut ends right after the payoff, loop-friendly. Script: hook and last line first, 3 hook variants, one body. The avatar speaks as a presenter ("here's what this does"), not a fictional buyer ("I tried this and lost 10 lbs"). First-person results only when voicing a real, documented customer review the user may use, with typical results stated. Read the VO aloud and rewrite stock phrasing and repetitive cadence. Save to `./video-out/<slug>/script.md`.
 6. Storyboard, marking avatar shots (talking head), cutaway shots (product, b-roll, screen-cap) and on-screen text cards.
 
@@ -61,8 +61,8 @@ If the avatar's lipsync looks soft (HeyGen sometimes drifts on consonant-heavy l
 
 ### Phase 5 — Voice and audio bed
 
-1. Pre-render voiceover in `voice` (ElevenLabs) per beat, for any non-avatar narration over cutaways.
-2. Generate or pick a low-key bed via `music` (ElevenLabs Music). UGC ads typically run muted music or none; don't fight the voice.
+1. Pre-render voiceover in `voice` per beat, for any non-avatar narration over cutaways.
+2. Pick a low-key bed from a supplied or licensed track; generate one via `music` only when the user asks for it. UGC ads typically run muted music or none; don't fight the voice.
 3. Sound design stays minimal. UGC reads as authentic when it sounds like a phone-recorded clip.
 
 ### Phase 6 — Stitch and variant scaling

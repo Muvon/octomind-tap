@@ -104,7 +104,7 @@ Save to `./video-out/<slug>/storyboard.md`:
 - BPM: <range>
 - Energy curve: <flat | rises into offer | drops at hook then rises>
 - Mix: try ducking the bed by 8 dB under VO; listen back for clear speech and meaningful sounds. Bring the bed back only where it helps.
-- Track sources, in order of preference: ElevenLabs Music → curated stock library
+- Track sources, in order of preference: supplied or licensed track → curated stock library; generated with `music` only when the user asks for it
 
 ## Sound design layer
 

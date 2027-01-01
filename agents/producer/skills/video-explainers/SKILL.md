@@ -3,8 +3,8 @@ name: video-explainers
 title: "Explainer Videos: SaaS Demos and Hero Videos"
 description: "Produce 60-180s explainer, SaaS demo and landing-page hero videos with Remotion motion graphics, voiceover, screen-capture briefs and captions."
 license: Apache-2.0
-compatibility: "Requires: Node.js, ffmpeg; ElevenLabs account for voice and music; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
-capabilities: video-gen voice music composition screen-recording
+compatibility: "Requires: Node.js, ffmpeg; a provider for the `voice` capability; Remotion (free for individuals and companies of up to 3 people, licence needed beyond). macOS/Linux."
+capabilities: video-gen voice composition screen-recording
 rules:
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|put together|turn|deliver|need|want|write|design|record|render)\b.{0,40}\bexplainer\s+(videos?|films?|animations?)\b|\bexplainers?\b.{0,40}\b(voiceover|captions?|diagrams?|animated)\b)
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|create|produce|build|put together|turn|deliver|need|want|write|design|record|render)\b.{0,40}\b(explainer|walkthrough|recap video|hero (explainer|video)|pre-?roll)\b|\b(i|we)\s+(need|want)\s+an?\s+(\w+\s+){0,3}(hero\s+video|pre-?roll|explainer)\b|\bhelp\s+me\s+(put together|make|create|build)\b.{0,40}\b(pre-?roll|explainer)\b)
@@ -28,8 +28,8 @@ brief
   → narrative arc (AIDA: hook, problem, solution, demo, CTA)
   → screen capture (scripted recording of the live web app, or a brief for the user to record)
   → motion-graphics storyboard (Remotion compositions)
-  → voiceover (ElevenLabs, single voice, conversational pace ~2.5 wps)
-  → music bed (ElevenLabs Music, low-energy, ducks under VO)
+  → voiceover (`voice`, single voice, conversational pace ~2.5 wps)
+  → music bed (supplied or licensed track, low-energy, ducks under VO)
   → Remotion composition of motion graphics and screen captures
   → captions burned in
   → multi-aspect cut (16:9 master, 9:16 cut-down for Shorts)
@@ -82,14 +82,14 @@ For the moments not covered by screen capture (hook, problem framing, transition
 
 ### Phase 4 — Voiceover
 
-1. A single voice for the whole explainer, ElevenLabs default, conversational and mid-energy.
+1. A single voice for the whole explainer, the `voice` default, conversational and mid-energy.
 2. Generate per beat (`vo/beat-NN.mp3`) so timing can be tightened.
 3. Cadence about 2.5 words per second for technical content, about 3 for marketing-led explainers.
 4. Pause discipline: at least 0.5 s between beats; longer before the offer.
 
 ### Phase 5 — Music bed
 
-- A low-energy instrumental from `music` (ElevenLabs Music).
+- A low-energy instrumental from a supplied or licensed track; generate one via `music` only when the user asks for it.
 - Ducks -8 to -10 dB under VO; full at silent transitions and the offer.
 - One track for the whole explainer; switching tracks mid-piece kills coherence.
 

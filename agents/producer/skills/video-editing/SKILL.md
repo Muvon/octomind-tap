@@ -4,7 +4,7 @@ title: "AI Video Editing: Captioned Shorts and Ad Variants"
 description: "Edit existing footage into captioned shorts: silence cuts, reframes, b-roll, ad variants, single edits like trims and joins. Use for cutting raw video."
 license: Apache-2.0
 compatibility: "Requires: ffmpeg (libass build for captions and text), auto-editor, python3, whisper-ctranslate2; Node.js for Remotion motion graphics. macOS/Linux."
-capabilities: video-editing thumbnails voice music stock
+capabilities: video-editing thumbnails voice stock
 rules:
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(edit|cut|trim|re-?cut|re-?frame|reframe|clean up|tighten)\b.{0,50}\b(footage|recording|talking[- ]head|vlog|raw (video|clip)|founder video|ugc delivery|podcast|webinar|keynote|interview|livestream|stream|vod)\b)
   - match((?i)\b(jump cuts?|punch[- ]ins?|silence (removal|cut)|dead air|b-?roll (inserts?|footage)|(silences?|filler words?)\b.{0,30}\b(out|cut|remove)\w*)\b)
@@ -51,7 +51,7 @@ The request names one operation on an existing file (burn these exact text lines
 5. Cut: `auto-editor raw/clip.mp4 --margin 0.15s --cut A,B --cut C,D -c:v libx264 -crf 16 -o work/cut.mp4` — silence removal plus one `--cut` per flub range from `edit.md` (`3.2sec,3.6sec`). Keep 0.1–0.2 s of air so speech still breathes.
 6. Reframe to the target aspect: face-centred crop for talking heads, blurred fill for screens and wide shots.
 7. Visual rhythm: cut when the viewer needs a change; hold the evidence and text long enough to follow. Examples: changes every 2–3 s, hard 110–120% punch-ins on emphasis words (times from the transcript), b-roll cutaways of 1–3 s showing the product in use (the user's b-roll first, then Pexels via `searchVideos` / `downloadVideo`, otherwise list the gap), and text cards for numbers and lists. For talking heads, the speaker's face can carry the hook.
-8. Audio: SFX on cutaway entries only (one whoosh or pop, not every cut; generated with `music` when no library exists). Music bed ducked under the voice, or none for UGC-style; licensed or generated music only.
+8. Audio: SFX on cutaway entries only (one whoosh or pop, not every cut; from a local library, generated via `music` only when the user asks for it). Music bed ducked under the voice, or none for UGC-style; licensed or generated music only.
 9. Loudness: two-pass to -14 LUFS integrated, -1 dBTP.
 10. Captions and hook box: follow the caption plan. For captioned cuts, run `video-captions` only after the cut and mix are final; use measured word times for retained speech and cue times for meaningful sounds. Presets: `pop` default, `box` for a native lo-fi look, `clean` for 16:9. Write the SRT sidecar; place or correct timed captions in built compositions and burn only onto footage. Do not duplicate existing captions; flag any baked-in captions that conflict with an opt-out and cannot be removed. The editorial hook box is independent of captions: use `--hook` when running the caption tool, or place it in the edit when not.
 11. Encode to the verified target placement spec; export 4:5 and 1:1 cut-downs, rechecking caption timing against each final mix and layout at each size where planned. Bundle caption files only for captioned cuts. Render the cover with `video-thumbnail render <hook frame> --format reels --layout top --text "<hook text>"` (a 16:9 cut also gets a `--format youtube` thumbnail).

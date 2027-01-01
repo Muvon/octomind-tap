@@ -4,7 +4,7 @@ title: "Video Ad Maker: Short-Form Brief to Platform Render"
 description: "Produce a cinematic short-form video ad end to end: script, frames, generated clips, voiceover, music, captions, platform-spec render. Use for ad builds."
 license: Apache-2.0
 compatibility: "Requires: ffmpeg, auto-editor; provider keys for image and video generation, voice and music; Node.js for the optional Remotion path. macOS/Linux."
-capabilities: websearch video-gen voice music composition variety
+capabilities: websearch video-gen voice composition variety
 rules:
   - match((?im)(?:^|[.!?:;]\s+|\b(?:please|then|and|can you|could you|to|should|need to|needs to|want to|ready to|go ahead and|before we|after we)\s+)(make|produce|create|build|generate|ship|render|develop)\b.{0,25}\b(\d+[- ]?(second|sec)s?|stories|reels?|tiktok|shorts?|cinematic|product-led|product|video|short-form|promo|vertical)\s+ad\b)
   - match((?i)\b(image[- ]to[- ]video|generated (video |image )?(clips?|shots?)|ai[- ]generated (video|clips?|ad)|slick generated|cheap (draft )?(variants?|drafts?))\b)
@@ -55,9 +55,9 @@ For each user-picked winner:
 
 ### Phase 5 — Voiceover, music, sound design
 
-- Voiceover via `voice` (ElevenLabs default). One file per beat (`vo/beat-NN.mp3`); splitting per beat makes timing trivial. One voice across all beats unless the script calls for two.
-- Music via `music` (ElevenLabs Music). Generate a track matching the storyboard's music brief (genre, BPM, energy curve, length).
-- Sound design: SFX from a local library (`assets/sfx/`) or generated with `music`. Whooshes on cuts, a riser at the offer, impact on stat reveals.
+- Voiceover via `voice`. One file per beat (`vo/beat-NN.mp3`); splitting per beat makes timing trivial. One voice across all beats unless the script calls for two.
+- Music: a supplied or licensed track matching the storyboard's music brief (genre, BPM, energy curve, length). Generate one via `music` only when the user asks for it.
+- Sound design: SFX from a local library (`assets/sfx/`); generate them via `music` only when the user asks for it. Whooshes on cuts, a riser at the offer, impact on stat reveals.
 
 ### Phase 6 — Stitch and mix
 
@@ -97,7 +97,7 @@ Final asset tree under `./video-out/<slug>/`: `brief.md`, `script.md`, `storyboa
 ### Compliance
 
 - Realistic AI footage, cloned voices, AI people and paid partnerships are disclosed at upload after verifying the platform and jurisdiction requirements. The ffmpeg encode strips C2PA credentials, so platforms will not detect AI content for you. Note each disclosure in `publish-checklist.md`.
-- Music for ads comes from the generated track (paid ElevenLabs plan), TikTok's Commercial Music Library, or a licence the user holds, never trending sounds.
+- Music for ads comes from a supplied track, TikTok's Commercial Music Library, or a licence the user holds, never trending sounds; a generated track only when the user asks for it.
 - Health, finance and before/after claims need substantiation the user supplies.
 
 ### Approval gates
